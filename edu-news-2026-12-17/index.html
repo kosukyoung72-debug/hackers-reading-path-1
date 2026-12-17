@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의 교육 뉴스 | ILS</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --paper: #ffffff;
+    --ink: #14213d;
+    --sub: #5f6b7d;
+    --line: #e4e0d6;
+    --navy: #14213d;
+    --hl: #ffd23f;
+    --c-exam: #d64545;
+    --c-eng: #12905f;
+    --c-subj: #e07b00;
+    --c-hist: #0e7490;
+    --c-ai: #2f6fed;
+    --c-new: #7c4dff;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 16px; line-height: 1.7;
+    word-break: keep-all;          /* 단어 중간에서 끊지 않음 */
+    overflow-wrap: break-word;
+  }
+  /* 줄바꿈은 띄어쓰기에서만. 숫자+다음 단어는 nbsp로 묶어 둠 (text-wrap: balance 사용 안 함) */
+  .k { display: inline; }
+
+
+  /* ── 상단 ── */
+  .masthead { background: var(--navy); color: #fff; padding: 26px 0 34px; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 18px; }
+  .brand { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+  .logo {
+    font-size: 17px; font-weight: 800; letter-spacing: .3px;
+    background: var(--hl); color: var(--navy);
+    padding: 2px 10px; border-radius: 6px;
+  }
+  .slogan { font-size: 12.5px; color: #b9c2d6; }
+  .dateline { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 22px 0 4px; }
+  .date { margin: 0; font-size: 14px; color: #b9c2d6; }
+  .dday {
+    flex: none; font-size: 13px; font-weight: 800; color: var(--navy);
+    background: var(--hl); padding: 2px 10px; border-radius: 999px;
+  }
+  h1 { margin: 0; font-size: 30px; line-height: 1.3; font-weight: 800; letter-spacing: -0.5px; }
+  h1 em { font-style: normal; }
+
+  /* ── 핵심 3가지 ── */
+  .top3 {
+    margin: -18px 0 0; background: var(--paper);
+    border-radius: 16px; padding: 18px 18px 8px;
+    border-top: 5px solid var(--hl);
+    box-shadow: 0 8px 22px rgba(20,33,61,.12);
+  }
+  .top3 h2 { margin: 0 0 6px; font-size: 17px; }
+  .top3 ol { list-style: none; margin: 0; padding: 0; counter-reset: n; }
+  .top3 li {
+    counter-increment: n; display: flex; gap: 12px; align-items: flex-start;
+    padding: 12px 0; border-top: 1px solid var(--line);
+    font-size: 16px; font-weight: 600; line-height: 1.55;
+  }
+  .top3 li:first-child { border-top: 0; }
+  .top3 li::before {
+    content: counter(n); flex: none; width: 26px; height: 26px; margin-top: 1px;
+    border-radius: 50%; background: var(--navy); color: var(--hl);
+    font-size: 14px; font-weight: 800; text-align: center; line-height: 26px;
+  }
+
+  /* ── 한눈에 보기(바로가기) ── */
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+  .jump a {
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 12px; font-size: 14px; font-weight: 700; color: var(--ink);
+  }
+  .jump a i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+  .jump a span { color: var(--sub); font-weight: 600; }
+
+  /* ── 주제 섹션 ── */
+  section { margin-top: 34px; --c: var(--navy); scroll-margin-top: 12px; }
+  section.exam { --c: var(--c-exam); }
+  section.eng  { --c: var(--c-eng); }
+  section.subj { --c: var(--c-subj); }
+  section.ai   { --c: var(--c-ai); }
+  section.new  { --c: var(--c-new); }
+  .jump a.exam { --c: var(--c-exam); } .jump a.eng { --c: var(--c-eng); }
+  .jump a.subj { --c: var(--c-subj); }
+  .jump a.ai { --c: var(--c-ai); }     .jump a.new { --c: var(--c-new); }
+  section > h2 {
+    display: flex; align-items: center; gap: 10px;
+    margin: 0 0 14px; font-size: 21px;
+  }
+  section > h2::before {
+    content: ""; width: 6px; height: 24px; border-radius: 3px; background: var(--c);
+  }
+  section > h2 small { font-size: 13px; font-weight: 700; color: var(--sub); margin-left: auto; }
+
+  .card {
+    background: var(--paper); border: 1px solid var(--line);
+    border-left: 5px solid var(--c);
+    border-radius: 12px; padding: 16px 16px 14px; margin-bottom: 14px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.45; font-weight: 800; }
+  .meta { font-size: 12.5px; color: var(--sub); margin-bottom: 10px; }
+  .meta b { color: var(--c); }
+  .tag {
+    display: inline-block; margin-left: 2px; padding: 0 8px; border-radius: 999px;
+    background: color-mix(in srgb, var(--c) 12%, white); color: var(--c); font-weight: 700;
+  }
+  .lead {
+    margin: 0 0 10px; padding: 8px 12px; border-radius: 8px;
+    background: color-mix(in srgb, var(--c) 9%, white);
+    font-size: 15px; font-weight: 700; line-height: 1.55;
+  }
+  .facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .chip {
+    display: inline-flex; align-items: baseline; gap: 5px;
+    border: 1px solid var(--line); border-radius: 8px; padding: 3px 9px;
+    font-size: 12.5px; color: var(--sub); background: #faf9f6;
+  }
+  .chip b { font-size: 15px; font-weight: 800; color: var(--c); }
+  .sum { margin: 0 0 14px; padding: 0; list-style: none; }
+  .sum li {
+    position: relative; padding-left: 16px; margin: 5px 0;
+    font-size: 15.5px; color: #2a3550;
+  }
+  .sum li::before {
+    content: ""; position: absolute; left: 0; top: .72em;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--c);
+  }
+  .btn {
+    display: block; text-align: center; text-decoration: none;
+    background: var(--navy); color: #fff;
+    font-weight: 700; font-size: 15px; padding: 12px; border-radius: 10px;
+  }
+  .btn::after { content: " →"; color: var(--hl); }
+  .btn:active { background: #0d1830; }
+
+  /* ── 역사 속 오늘 (한 건짜리 작은 카드) ── */
+  section.hist { --c: var(--c-hist); }
+  .hcard { display: flex; gap: 14px; align-items: flex-start; background: #f2f8fa; }
+  .hcard .year {
+    flex: none; min-width: 74px; text-align: center; padding-top: 2px;
+    font-size: 30px; font-weight: 800; line-height: 1.1; color: var(--c); letter-spacing: -1px;
+  }
+  .hcard .year span { font-size: 13px; font-weight: 700; margin-left: 1px; }
+  .hcard .hbody { min-width: 0; }
+  .hcard .meta { margin-bottom: 4px; }
+  .hcard h3 { font-size: 17px; margin-bottom: 4px; }
+  .hdesc { margin: 0 0 8px; font-size: 15px; color: #2a3550; }
+  .hlink { font-size: 14px; font-weight: 700; color: var(--c); text-decoration: none; border-bottom: 1px solid var(--c); }
+
+  footer {
+    margin-top: 40px; padding: 22px 0 34px; text-align: center;
+    font-size: 13px; color: var(--sub); border-top: 1px solid var(--line);
+  }
+  footer strong { color: var(--navy); }
+  footer .contact { margin: 0 0 8px; }
+  footer .contact a { color: var(--navy); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--hl); }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="wrap">
+    <div class="brand">
+      <span class="logo">ILS</span>
+      <span class="slogan">Smarter Edu-Tech, Wiser Humans</span>
+    </div>
+    <div class="dateline">
+      <p class="date">2026년 12월 17일 목요일</p>
+    </div>
+    <h1>오늘의 <em>교육 뉴스</em></h1>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="top3">
+    <h2>오늘의 핵심 3가지</h2>
+    <ol>
+      <li><span><span class="k">교육부 AI 윤리원칙 개정 시안,</span> <span class="k">AI 평가·부정행위 판별의</span> <span class="k">최종 판단은 사람이</span></span></li>
+      <li><span><span class="k">국민 61% "수능 서·논술형 찬성"…</span> <span class="k">국교위 내부는</span> <span class="k">신중론</span></span></li>
+      <li><span><span class="k">전북 4년제 대학 10곳 모두,</span> <span class="k">2027 정시에서</span> <span class="k">학폭 이력에 불이익</span></span></li>
+    </ol>
+  </div>
+
+  <ul class="jump">
+    <li><a class="exam" href="#exam"><i></i>입시·수능 <span>5</span></a></li>
+    <li><a class="eng" href="#eng"><i></i>영어교육 <span>3</span></a></li>
+    <li><a class="subj" href="#subj"><i></i>교과 소식 <span>4</span></a></li>
+    <li><a class="ai" href="#ai"><i></i>AI 교육 <span>5</span></a></li>
+    <li><a class="new" href="#new"><i></i>최신 AI 소식 <span>4</span></a></li>
+  </ul>
+
+  <section class="exam" id="exam">
+    <h2>입시·수능 <small>5건</small></h2>
+
+    <div class="card">
+      <h3><span class="k">"수능, 서·논술형으로"</span> <span class="k">성인 61%&nbsp;찬성…</span> <span class="k">공정한 채점이 첫 과제</span></h3>
+      <div class="meta"><b>경향신문</b> · 2026.12.16</div>
+      <p class="lead"><span class="k">성인 10명 중 6명이</span> <span class="k">선택형 수능을</span> <span class="k">서·논술형으로 바꾸는 데</span> <span class="k">찬성했습니다.</span></p>
+      <div class="facts">
+        <span class="chip"><b>61.1%</b> 서·논술형 전환 찬성</span>
+        <span class="chip"><b>76.4%</b> 평가 방식 변화 찬성</span>
+        <span class="chip"><b>41.2%</b> "채점 기준이 먼저"</span>
+      </div>
+      <ul class="sum">
+        <li><span class="k">교육의봄 등 교육단체 3곳이</span> <span class="k">성인 1006명에게</span> <span class="k">물은 결과입니다.</span></li>
+        <li><span class="k">60대(73.9%)는 찬성이 많았지만</span> <span class="k">20대(49.6%)와 40대(48.1%)는</span> <span class="k">절반에 못 미쳤습니다.</span></li>
+        <li><span class="k">먼저 준비할 일로</span> <span class="k">믿을 수 있는 채점 기준,</span> <span class="k">학교 글쓰기 교육 여건이</span> <span class="k">꼽혔습니다.</span></li>
+      </ul>
+      <a class="btn" href="https://v.daum.net/v/20261216205830118" target="_blank" rel="noopener">원문 보기</a>
+    </div>
+
+    <div class="card">
+      <h3><span class="k">AI 커닝에</span> <span class="k">서·논술형 수능 힘 받지만…</span> <span class="k">국교위 안에선 신중론</span></h3>
+      <div class="meta"><b>한국일보</b> · 2026.12.17</div>
+      <p class="lead"><span class="k">12월 28일 공개될</span> <span class="k">국가교육발전계획 시안에</span> <span class="k">대입 개편안은</span> <span class="k">빠질 것으로 알려졌습니다.</span></p>
+      <div class="facts">
+        <span class="chip"><b>12월 28일</b> 시안 공개 예정</span>
+        <span class="chip"><b>2027년 3월</b> 최종안 확정</span>
+      </div>
+      <ul class="sum">
+        <li><span class="k">서·논술형 시험도</span> <span class="k">AI 부정행위에서</span> <span class="k">자유롭지 않다는 걱정이</span> <span class="k">나옵니다.</span></li>
+        <li><span class="k">학교 현장의 부담과</span> <span class="k">사교육이 늘어날 수 있다는</span> <span class="k">우려도 있습니다.</span></li>
+        <li><span class="k">서·논술형 도입 논란은</span> <span class="k">2027년 3월 최종안 확정 때까지</span> <span class="k">이어질 전망입니다.</span></li>
+      </ul>
+      <a class="btn" href="https://v.daum.net/v/20261217043215690" target="_blank" rel="noopener">원문 보기</a>
+    </div>
+
+    <div class="card">
+      <h3><span class="k">정시 의대 모의지원</span> <span class="k">25%&nbsp;급증…</span> <span class="k">원서 3장 중 2장은 의대</span></h3>
+      <div class="meta"><b>이데일리</b> · 2026.12.16</div>
+      <p class="lead"><span class="k">지역의사선발전형 신설과</span> <span class="k">평이했던 수능이 겹쳐</span> <span class="k">의대 쏠림이 커졌습니다.</span></p>
+      <div class="facts">
+        <span class="chip"><b>25.1%</b> 의대 모의지원 증가</span>
+        <span class="chip"><b>3445건</b> 2027학년도 의대 모의지원</span>
+        <span class="chip"><b>1.99건</b> 1인당 의대 지원(2.86건 중)</span>
+      </div>
+      <ul class="sum">
+        <li><span class="k">진학사 분석에서</span> <span class="k">의대 모의지원은</span> <span class="k">2753건에서 3445건으로</span> <span class="k">늘었습니다.</span></li>
+        <li><span class="k">전체 정시 모의지원은</span> <span class="k">0.8% 늘어나는 데</span> <span class="k">그쳤습니다.</span></li>
+        <li><span class="k">의대 지망생 원서의</span> <span class="k">89.3%가</span> <span class="k">의약학계열에</span> <span class="k">몰렸습니다.</span></li>
+      </ul>
+      <a class="btn" href="https://v.daum.net/v/20261216111230828" target="_blank" rel="noopener">원문 보기</a>
+    </div>
+
+    <div class="card">
+      <h3><span class="k">전북 대학 10곳 모두</span> <span class="k">2027 정시에서</span> <span class="k">학폭 이력에 불이익</span></h3>
+      <div class="meta"><b>전라일보</b> · 2026.12.16</div>
+      <p class="lead"><span class="k">6곳은 전학·퇴학 처분자를</span> <span class="k">뽑지 않고,</span> <span class="k">나머지 4곳도</span> <span class="k">점수를 깎습니다.</span></p>
+      <div class="facts">
+        <span class="chip"><b>10곳</b> 전북 4년제 대학 모두</span>
+        <span class="chip"><b>6곳</b> 일부 처분자 불합격·부적격</span>
+        <span class="chip"><b>90%</b> 2026 수시 학폭 지원자 불합격</span>
+      </div>
+      <ul class="sum">
+        <li><span class="k">전주교대는</span> <span class="k">1호부터 감점하고</span> <span class="k">4호 이상은</span> <span class="k">지원조차 할 수 없습니다.</span></li>
+        <li><span class="k">2026학년도 수시에서도</span> <span class="k">거점국립대 9곳</span> <span class="k">학폭 이력 지원자</span> <span class="k">180명 중 162명이</span> <span class="k">떨어졌습니다.</span></li>
+        <li><span class="k">전북교육청은</span> <span class="k">요약 자료 대신</span> <span class="k">모집요강 원문을 꼭</span> <span class="k">확인하라고 당부했습니다.</span></li>
+      </ul>
+      <a class="btn" href="http://www.jeollailbo.com/news/articleView.html?idxno=820065" target="_blank" rel="noopener">원문 보기</a>
+    </div>
+
+    <div class="card">
+      <h3><span class="k">중앙대 정시 2112명&nbsp;선발…</span> <span class="k">기업 채용 연계</span> <span class="k">계약정원 전형 신설</span></h3>
+      <div class="meta"><b>한겨레</b> · 2026.12.16</div>
+      <p class="lead"><span class="k">전체 모집인원의 42.5%를</span> <span class="k">정시로 뽑고,</span> <span class="k">산업보안학과에</span> <span class="k">채용조건형 전형을 새로 둡니다.</span></p>
+      <div class="facts">
+        <span class="chip"><b>2112명</b> 정시 선발(42.5%)</span>
+        <span class="chip"><b>7명</b> 계약정원 특별전형</span>
+      </div>
+      <ul class="sum">
+        <li><span class="k">2026학년도 2092명보다</span> <span class="k">20명 늘어난</span> <span class="k">규모입니다.</span></li>
+        <li><span class="k">두산·LG씨엔에스·LG유플러스·</span><span class="k">LIG디펜스&amp;에어로스페이스와</span> <span class="k">협약해 학생을 뽑습니다.</span></li>
+        <li><span class="k">수능(일반)전형에서</span> <span class="k">가장 많은 1718명을</span> <span class="k">선발합니다.</span></li>
+      </ul>
+      <a class="btn" href="https://v.daum.net/v/20261216183609551" target="_blank" rel="noopener">원문 보기</a>
+    </div>
+  </section>
+
+  <section class="eng" id="eng">
+    <h2>영어교육 <small>3건</small></h2>
+
+    <div class="card">
+      <h3><span class="k">학비 수천만 원</span> <span class="k">'미인가 국제학교'</span> <span class="k">교육당국 집중 단속</span></h3>
+      <div class="meta"><b>JTBC</b> · 2026.12.16</div>
+      <p class="lead"><span class="k">학원으로 등록하고</span> <span class="k">학교처럼 운영한 곳들이</span> <span class="k">오전 프로그램을 멈추거나</span> <span class="k">문을 닫습니다.</span></p>
+      <div class="facts">
+        <span class="chip"><b>278곳</b> 전국 미인가 교육시설</span>
+        <span class="chip"><b>10곳 중 7곳</b> 조치 대상</span>
+      </div>
+      <ul class="sum">
+        <li><span class="k">서울 서초구의 한 시설은</span> <span class="k">2027년 3월부터</span> <span class="k">초등부 오전 프로그램을</span> <span class="k">중단합니다.</span></li>
+        <li><span class="k">영어유치원 출신 학생이</span> <span class="k">많이 다니고,</span> <span class="k">졸업해도 학력 인정은</span> <span class="k">받을 수 없습니다.</span></li>
+        <li><span class="k">학교처럼 운영하는 것은</span> <span class="k">초중등교육법 위반으로,</span> <span class="k">교육 불평등 비판이</span> <span class="k">이어졌습니다.</span></li>
+      </ul>
+      <a class="btn" href="https://v.daum.net/v/20261216203020682" target="_blank" rel="noopener">원문 보기</a>
+    </div>
+
+    <div class="card">
+      <h3><span class="k">바닷가에서 영어 역할극,</span> <span class="k">울진 중3&nbsp;영어캠프와</span> <span class="k">'AI 영어캠프'</span></h3>
+      <div class="meta"><b>경북도민일보</b> · 2026.12.16</div>
+      <p class="lead"><span class="k">영어를 시험 과목이 아닌</span> <span class="k">실제 소통 도구로 쓰도록</span> <span class="k">체험 중심으로 운영했습니다.</span></p>
+      <div class="facts">
+        <span class="chip"><b>40명</b> 해양레포츠센터 캠프</span>
+        <span class="chip"><b>180명</b> 울진중 3학년 전원 AI 캠프</span>
+      </div>
+      <ul class="sum">
+        <li><span class="k">12월 14~16일</span> <span class="k">울진해양레포츠센터에서</span> <span class="k">2박 3일&nbsp;캠프가</span> <span class="k">열렸습니다.</span></li>
+        <li><span class="k">영어 보물찾기, 역할극,</span> <span class="k">영어로 배우는</span> <span class="k">해양안전 교육을</span> <span class="k">했습니다.</span></li>
+        <li><span class="k">AI 영어캠프는</span> <span class="k">사교육 부담을 줄이려</span> <span class="k">교육발전특구 사업과</span> <span class="k">연계했습니다.</span></li>
+      </ul>
+      <a class="btn" href="https://v.daum.net/v/20261216172030195" target="_blank" rel="noopener">원문 보기</a>
+    </div>
+
+    <div class="card">
+      <h3><span class="k">해외 인턴십 준비하는</span> <span class="k">직업계고 학생 위한</span> <span class="k">'실전 영어 캠프'</span></h3>
+      <div class="meta"><b>충청매일</b> · 2026.12.16</div>
+      <p class="lead"><span class="k">충남교육청 국제교육원이</span> <span class="k">면접 영어와</span> <span class="k">일터에서 쓰는 영어를</span> <span class="k">집중 지도했습니다.</span></p>
+      <div class="facts">
+        <span class="chip"><b>24교 143명</b> 직업계고 참여</span>
+        <span class="chip"><b>6명</b> 원어민 강사</span>
+      </div>
+      <ul class="sum">
+        <li><span class="k">해외현장학습 동아리</span> <span class="k">1~2학년 학생을</span> <span class="k">4기로 나눠</span> <span class="k">운영했습니다.</span></li>
+        <li><span class="k">실전 면접, 업무·일상 대화,</span> <span class="k">현지 문화 적응을</span> <span class="k">주제로 했습니다.</span></li>
+        <li><span class="k">원어민 강사 6명과</span> <span class="k">한국인 교사 5명이</span> <span class="k">소규모 모둠을</span> <span class="k">맡았습니다.</span></li>
+      </ul>
+      <a class="btn" href="https://www.ccdn.co.kr/news/articleView.html?idxno=1118083" target="_blank" rel="noopener">원문 보기</a>
+    </div>
+  </section>
+
+  <section class="subj" id="subj">
+    <h2>교과 소식 <small>4건</small></h2>
+
+    <div class="card">
+      <h3><span class="k">전교생 37명&nbsp;시골 중학교,</span> <span class="k">'돈키호테'를 읽고</span> <span class="k">연극으로 만나다</span></h3>
+      <div class="meta"><b>뉴시스</b> · 2026.12.16 · <span class="tag">초·중 · 국어</span></div>
+      <p class="lead"><span class="k">국어 시간에 읽은 고전을</span> <span class="k">연극으로 보고,</span> <span class="k">수학 시간에는</span> <span class="k">풍차 날개 각도를 구했습니다.</span></p>
+      <div class="facts">
+        <span class="chip"><b>37명</b> 내촌중 전교생</span>
+        <span class="chip"><b>68명</b> 초·중 함께 관람</span>
+      </div>
+      <ul class="sum">
+        <li><span class="k">경기 포천 내촌중은</span> <span class="k">11월부터 아침 독서와</span> <span class="k">국어 시간에</span> <span class="k">'돈키호테'를 읽었습니다.</span></li>
+        <li><span class="k">이웃 내촌초 4~6학년과</span> <span class="k">함께하는 공동교육과정으로</span> <span class="k">운영됐습니다.</span></li>
+        <li><span class="k">책 한 권을</span> <span class="k">수학 등 여러 교과와 잇는</span> <span class="k">독서 인문 융합 축제였습니다.</span></li>
+      </ul>
+      <a class="btn" href="https://v.daum.net/v/20261216173910250" target="_blank" rel="noopener">원문 보기</a>
+    </div>
+
+    <div class="card">
+      <h3><span class="k">영주 동산여중,</span> <span class="k">경북 첫 'IB 중등교육</span> <span class="k">월드스쿨' 승인</span></h3>
+      <div class="meta"><b>매일신문</b> · 2026.12.16 · <span class="tag">중등 · 교육과정</span></div>
+      <p class="lead"><span class="k">학생이 스스로 질문하고</span> <span class="k">과목을 넘나들며 탐구하는</span> <span class="k">국제 교육과정을</span> <span class="k">공식 인정받았습니다.</span></p>
+      <div class="facts">
+        <span class="chip"><b>12월 15일</b> IB 기구 승인</span>
+      </div>
+      <ul class="sum">
+        <li><span class="k">2024년 IB 수업탐구학교로</span> <span class="k">시작해 후보학교를 거쳐</span> <span class="k">승인을 받았습니다.</span></li>
+        <li><span class="k">2022 개정 교육과정과</span> <span class="k">IB를 연결한</span> <span class="k">탐구 수업을</span> <span class="k">만들어 왔습니다.</span></li>
+        <li><span class="k">국어·영어, 수학·체육,</span> <span class="k">과학·역사를 묶은</span> <span class="k">교과통합 프로젝트를</span> <span class="k">운영했습니다.</span></li>
+      </ul>
+      <a class="btn" href="https://v.daum.net/v/20261216154723276" target="_blank" rel="noopener">원문 보기</a>
+    </div>
+
+    <div class="card">
+      <h3><span class="k">잘된 수업도, 고민도</span> <span class="k">함께 나눈다…</span> <span class="k">'2026 강릉 수업 축제'</span></h3>
+      <div class="meta"><b>헤럴드경제</b> · 2026.12.16 · <span class="tag">유·초·중·고 · 수업</span></div>
+      <p class="lead"><span class="k">강릉 교사들이</span> <span class="k">교실에서 실천한 수업을</span> <span class="k">학교급과 교과를 넘어</span> <span class="k">나눴습니다.</span></p>
+      <div class="facts">
+        <span class="chip"><b>150명</b> 참여 교원</span>
+        <span class="chip"><b>17팀</b> 수업 나눔 장터</span>
+      </div>
+      <ul class="sum">
+        <li><span class="k">강릉교육지원청이</span> <span class="k">12월 16일에 연</span> <span class="k">교사 수업 나눔 행사입니다.</span></li>
+        <li><span class="k">보드게임 참여 수업,</span> <span class="k">질문 중심 수업,</span> <span class="k">수학 수업·평가 일체화 등이</span> <span class="k">소개됐습니다.</span></li>
+        <li><span class="k">동료 교사와 꾸준히</span> <span class="k">수업을 연구하는 방법도</span> <span class="k">함께 논의했습니다.</span></li>
+      </ul>
+      <a class="btn" href="https://v.daum.net/v/20261216185323941" target="_blank" rel="noopener">원문 보기</a>
+    </div>
+
+    <div class="card">
+      <h3><span class="k">스마트폰 대신 고전,</span> <span class="k">신장초 '고전에 빠진</span> <span class="k">한 달'</span></h3>
+      <div class="meta"><b>한국교육신문</b> · 2026.12.16 · <span class="tag">초등 · 국어</span></div>
+      <p class="lead"><span class="k">저학년은 옛이야기를,</span> <span class="k">고학년은 고전을 필사하며</span> <span class="k">책과 가까워졌습니다.</span></p>
+      <ul class="sum">
+        <li><span class="k">경기 신장초가</span> <span class="k">학교도서관 방문주간에</span> <span class="k">고전읽기를 운영했습니다.</span></li>
+        <li><span class="k">고학년 필사 활동은</span> <span class="k">학급별 대항전으로</span> <span class="k">이어졌습니다.</span></li>
+        <li><span class="k">행사가 끝난 뒤에도</span> <span class="k">스스로 책을 찾아 읽는</span> <span class="k">학생이 늘었다고 합니다.</span></li>
+      </ul>
+      <a class="btn" href="https://www.hangyo.com/news/article.html?no=110436" target="_blank" rel="noopener">원문 보기</a>
+    </div>
+  </section>
+
+  <section class="ai" id="ai">
+    <h2>AI 교육 <small>5건</small></h2>
+
+    <div class="card">
+      <h3><span class="k">교육 AI 윤리원칙 4년&nbsp;만에 개정…</span> <span class="k">"최종 판단은</span> <span class="k">교사가"</span></h3>
+      <div class="meta"><b>한국교육신문</b> · 2026.12.16</div>
+      <p class="lead"><span class="k">AI 탐지 결과만으로</span> <span class="k">부정행위나 점수를</span> <span class="k">확정하지 말고,</span> <span class="k">사람이 다시 살피도록 했습니다.</span></p>
+      <div class="facts">
+        <span class="chip"><b>3대</b> 핵심가치</span>
+        <span class="chip"><b>9대</b> 기본원칙</span>
+      </div>
+      <ul class="sum">
+        <li><span class="k">교육부가</span> <span class="k">2022년 윤리원칙에</span> <span class="k">생성형·에이전틱·피지컬 AI</span> <span class="k">변화를 반영한 시안입니다.</span></li>
+        <li><span class="k">학생은 AI 평가 결과에</span> <span class="k">설명·재검토를 요구할 수 있고,</span> <span class="k">과제엔 AI 도움 범위를</span> <span class="k">밝혀야 합니다.</span></li>
+        <li><span class="k">한국교총은 환영하면서도</span> <span class="k">초등 단계의 AI 직접 사용은</span> <span class="k">최소화하자고 했습니다.</span></li>
+      </ul>
+      <a class="btn" href="https://www.hangyo.com/news/article.html?no=110441" target="_blank" rel="noopener">원문 보기</a>
+    </div>
+
+    <div class="card">
+      <h3><span class="k">인문·예체능 대학생도</span> <span class="k">전공에 AI 활용…</span> <span class="k">지원 대학 40곳으로</span></h3>
+      <div class="meta"><b>한국교육신문</b> · 2026.12.16</div>
+      <p class="lead"><span class="k">AI 기초 교양을 넘어</span> <span class="k">전공 문제를 AI로 푸는</span> <span class="k">교육으로 무게를</span> <span class="k">옮깁니다.</span></p>
+      <div class="facts">
+        <span class="chip"><b>40개</b> 대학 지원</span>
+        <span class="chip"><b>약 3억 원</b> 대학별 연간</span>
+        <span class="chip"><b>132억1000만 원</b> 2027년 사업비</span>
+      </div>
+      <ul class="sum">
+        <li><span class="k">2026년 20개 대학에 이어</span> <span class="k">2027년 20개 대학을</span> <span class="k">추가로 뽑습니다.</span></li>
+        <li><span class="k">비공학계열 AI 소단위 전공은</span> <span class="k">대학마다 2개 이상</span> <span class="k">열어야 합니다.</span></li>
+        <li><span class="k">교수의 AI 융합 수업</span> <span class="k">설계 역량을 키우는</span> <span class="k">연수·컨설팅도</span> <span class="k">지원합니다.</span></li>
+      </ul>
+      <a class="btn" href="https://www.hangyo.com/news/article.html?no=110449" target="_blank" rel="noopener">원문 보기</a>
+    </div>
+
+    <div class="card">
+      <h3><span class="k">구글, 美 FTC와 합의…</span> <span class="k">학교에선 제미나이</span> <span class="k">기본 비활성화</span></h3>
+      <div class="meta"><b>뉴스1</b> · 2026.12.17</div>
+      <p class="lead"><span class="k">아동 개인정보 보호 규정 위반으로</span> <span class="k">역대 최대 합의금을 내고,</span> <span class="k">학교의 AI 통제권을</span> <span class="k">넓힙니다.</span></p>
+      <div class="facts">
+        <span class="chip"><b>10억 달러</b> 합의금</span>
+        <span class="chip"><b>13세 미만</b> 아동 이용 문제</span>
+      </div>
+      <ul class="sum">
+        <li><span class="k">13세 미만 아동이</span> <span class="k">부모 동의 없이</span> <span class="k">제미나이를 쓸 수 있었다는</span> <span class="k">의혹이 조사됐습니다.</span></li>
+        <li><span class="k">학교는 'AI 오버뷰'·'AI 모드'를</span> <span class="k">뺀 검색을</span> <span class="k">쓸 수 있게 됩니다.</span></li>
+        <li><span class="k">부모와 학교에</span> <span class="k">이용 제어 기능과</span> <span class="k">알림을 제공합니다.</span></li>
+      </ul>
+      <a class="btn" href="https://v.daum.net/v/20261217064402424" target="_blank" rel="noopener">원문 보기</a>
+    </div>
+
+    <div class="card">
+      <h3><span class="k">AI가 답 알려주니</span> <span class="k">시험 점수 17%&nbsp;뚝…</span> <span class="k">'힌트형 AI'는 달랐다</span></h3>
+      <div class="meta"><b>시대신문</b> · 2026.12.17</div>
+      <p class="lead"><span class="k">AI를 어떻게 쓰게 하느냐가</span> <span class="k">실력을 가른다는</span> <span class="k">연구 결과가 소개됐습니다.</span></p>
+      <div class="facts">
+        <span class="chip"><b>17%</b> 정답형 AI 학생 시험 점수 하락</span>
+        <span class="chip"><b>127%</b> 힌트형 AI 연습 점수 상승</span>
+      </div>
+      <ul class="sum">
+        <li><span class="k">튀르키예 고교 수학 실험에서</span> <span class="k">정답을 주는 AI를 쓴 학생은</span> <span class="k">혼자 친 시험 점수가 낮았습니다.</span></li>
+        <li><span class="k">힌트만 주는 AI 학급은</span> <span class="k">시험 점수가</span> <span class="k">떨어지지 않았습니다.</span></li>
+        <li><span class="k">전문가들은</span> <span class="k">학생이 학습을 이끌고</span> <span class="k">AI는 최소한만 돕게 하라고</span> <span class="k">조언합니다.</span></li>
+      </ul>
+      <a class="btn" href="https://v.daum.net/v/20261217062230130" target="_blank" rel="noopener">원문 보기</a>
+    </div>
+
+    <div class="card">
+      <h3><span class="k">AI 배웠더니</span> <span class="k">"종이책 더 읽고 싶다"…</span> <span class="k">강남구 'AI 질문력 수업'</span></h3>
+      <div class="meta"><b>대한뉴스</b> · 2026.12.17</div>
+      <p class="lead"><span class="k">명화와 문학을 보고</span> <span class="k">스스로 질문을 만든 뒤</span> <span class="k">AI와 연결하는</span> <span class="k">수업이었습니다.</span></p>
+      <div class="facts">
+        <span class="chip"><b>1576명</b> 참여 학생</span>
+        <span class="chip"><b>17개</b> 초·중·고</span>
+      </div>
+      <ul class="sum">
+        <li><span class="k">7~12월 초5부터 고2까지를</span> <span class="k">대상으로</span> <span class="k">운영됐습니다.</span></li>
+        <li><span class="k">모둠별로 질문을 정리해</span> <span class="k">새 이야기를 설계하고</span> <span class="k">AI로 만들어 발표했습니다.</span></li>
+        <li><span class="k">수업 뒤 설문에서</span> <span class="k">많은 학생이</span> <span class="k">종이책 독서를</span> <span class="k">더 좋아한다고 답했습니다.</span></li>
+      </ul>
+      <a class="btn" href="https://www.daehannews.kr/news/article.html?no=522928" target="_blank" rel="noopener">원문 보기</a>
+    </div>
+  </section>
+
+  <section class="new" id="new">
+    <h2>최신 AI 소식 <small>4건</small></h2>
+
+    <div class="card">
+      <h3><span class="k">네이버 AI 비서 '버드' 출시…</span> <span class="k">쇼핑·예약·일정까지</span> <span class="k">알아서</span></h3>
+      <div class="meta"><b>세계일보</b> · 2026.12.17</div>
+      <p class="lead"><span class="k">네이버 서비스를</span> <span class="k">하나로 묶은</span> <span class="k">개인용 AI 비서 앱이</span> <span class="k">12월 16일 나왔습니다.</span></p>
+      <div class="facts">
+        <span class="chip"><b>최대 8배</b> 할인가 비교 속도(네이버 설명)</span>
+      </div>
+      <ul class="sum">
+        <li><span class="k">쇼핑·예약·지도·캘린더·메일을</span> <span class="k">직접 연결해</span> <span class="k">일을 처리합니다.</span></li>
+        <li><span class="k">생활 패턴을 보고</span> <span class="k">미용실 예약처럼</span> <span class="k">필요한 일을 먼저</span> <span class="k">제안합니다.</span></li>
+        <li><span class="k">예약 확정과 결제는</span> <span class="k">이용자가 최종 승인해야</span> <span class="k">진행됩니다.</span></li>
+      </ul>
+      <a class="btn" href="https://v.daum.net/v/20261217060612954" target="_blank" rel="noopener">원문 보기</a>
+    </div>
+
+    <div class="card">
+      <h3><span class="k">'모두의 AI'에</span> <span class="k">AI 비서 '피클'</span> <span class="k">연동 검토</span></h3>
+      <div class="meta"><b>KBS</b> · 2026.12.17</div>
+      <p class="lead"><span class="k">기능이 부족하다는 지적에</span> <span class="k">정부가 '모두의 AI'</span> <span class="k">보완에 나섰습니다.</span></p>
+      <div class="facts">
+        <span class="chip"><b>150만 명</b> 피클 하루 이용자</span>
+      </div>
+      <ul class="sum">
+        <li><span class="k">배경훈 부총리가</span> <span class="k">피클과의 연동을</span> <span class="k">고민하겠다고</span> <span class="k">밝혔습니다.</span></li>
+        <li><span class="k">오픈AI는 AI 비서 '닷츠'</span> <span class="k">체험 공간을</span> <span class="k">서울 성동구에 열었습니다.</span></li>
+        <li><span class="k">카카오도 AI 비서로</span> <span class="k">팔고 결제하는</span> <span class="k">플랫폼을 내놨습니다.</span></li>
+      </ul>
+      <a class="btn" href="https://v.daum.net/v/20261217065838676" target="_blank" rel="noopener">원문 보기</a>
+    </div>
+
+    <div class="card">
+      <h3><span class="k">구글 보안 AI</span> <span class="k">'제미나이 티타늄' 출시…</span> <span class="k">너무 강력해 일반엔 비공개</span></h3>
+      <div class="meta"><b>이데일리</b> · 2026.12.17</div>
+      <p class="lead"><span class="k">소프트웨어의 보안 구멍을</span> <span class="k">찾고 고치는 AI로,</span> <span class="k">해킹 악용을 막으려</span> <span class="k">접근을 제한했습니다.</span></p>
+      <div class="facts">
+        <span class="chip"><b>63.5%</b> 보안 평가 성공률</span>
+        <span class="chip"><b>100개 이상</b> 새 취약점 발견</span>
+      </div>
+      <ul class="sum">
+        <li><span class="k">구글 딥마인드가</span> <span class="k">12월 16일(현지시간)</span> <span class="k">공개했습니다.</span></li>
+        <li><span class="k">외부 연구진이</span> <span class="k">이틀 만에 알려지지 않은</span> <span class="k">취약점 100개 이상을</span> <span class="k">찾았습니다.</span></li>
+        <li><span class="k">오픈AI·앤스로픽에 이어</span> <span class="k">구글도 최고 성능 보안 AI를</span> <span class="k">제한적으로만 엽니다.</span></li>
+      </ul>
+      <a class="btn" href="https://v.daum.net/v/20261217061732060" target="_blank" rel="noopener">원문 보기</a>
+    </div>
+
+    <div class="card">
+      <h3><span class="k">집에서 초거대 AI를 돌린다…</span> <span class="k">삼성, 'AI 스테이션'</span> <span class="k">시장 겨냥</span></h3>
+      <div class="meta"><b>서울경제</b> · 2026.12.17</div>
+      <p class="lead"><span class="k">셋톱박스처럼 집에 두고</span> <span class="k">큰 AI 모델을 직접 돌리는</span> <span class="k">소형 컴퓨터를</span> <span class="k">노립니다.</span></p>
+      <div class="facts">
+        <span class="chip"><b>1조 개</b> 매개변수 모델 구동 목표</span>
+      </div>
+      <ul class="sum">
+        <li><span class="k">클라우드 AI 요금 부담이</span> <span class="k">커지면 수요가</span> <span class="k">생길 것으로 봤습니다.</span></li>
+        <li><span class="k">대형 AI 모델을 저장하고</span> <span class="k">빠르게 읽는</span> <span class="k">전용 낸드플래시도</span> <span class="k">개발 중입니다.</span></li>
+        <li><span class="k">12월 16일 정부 주최</span> <span class="k">AI 반도체 컨퍼런스에서</span> <span class="k">밝힌 내용입니다.</span></li>
+      </ul>
+      <a class="btn" href="https://v.daum.net/v/20261217063208241" target="_blank" rel="noopener">원문 보기</a>
+    </div>
+  </section>
+
+  <section class="hist" id="hist">
+    <h2>역사 속 오늘 <small>12월 17일</small></h2>
+    <div class="card hcard">
+      <div class="year">1963<span>년</span></div>
+      <div class="hbody">
+        <div class="meta"><span class="tag">한국사</span> · 12월 17일에 있었던 일</div>
+        <h3>박정희, 제5대 대통령 취임…제3공화국 출범</h3>
+        <p class="hdesc">국민투표로 확정된 새 헌법에 따라 직접 선거로 뽑힌 박정희가 제5대 대통령에 취임하며 제3공화국이 시작됐습니다. 같은 날 제6대 국회도 문을 열었습니다. 제3공화국은 1972년 10월 유신으로 끝났습니다.</p>
+        <a class="hlink" href="https://ko.wikipedia.org/wiki/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_%EC%A0%9C3%EA%B3%B5%ED%99%94%EA%B5%AD" target="_blank" rel="noopener">자세히 보기 →</a>
+        <a class="hlink" href="https://theme.archives.go.kr/next/chronology/searchArchive.do?page=201" target="_blank" rel="noopener" style="margin-left:10px">국가기록원 연표 →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <strong>ILS</strong>
+  </footer>
+</div>
+</body>
+</html>
