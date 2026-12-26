@@ -416,9 +416,46 @@
     .soon-banner{background:#3F2C10;color:#FFE1A6}
     .seat-item.soon{border-color:#E2861A;background:#3F2C10}
   }
-  .student-quick-row{display:flex}
+  .student-quick-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .new-route-btn{width:100%;border-style:dashed;color:var(--brand-text)}
+  .withdraw-open-btn{width:100%;border-style:dashed;border-color:var(--danger-tx);color:var(--danger-tx);background:var(--card)}
   .edit-withdraw-btn{width:100%;margin-top:4px}
+  /* v2.6 출생연도 → 학년·나이 자동 갱신 + 퇴원생 등록 */
+  .birth-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .birth-input{width:112px;flex:0 0 auto;text-align:center;font-weight:800;letter-spacing:.04em}
+  .birth-preview{font-size:12.5px;font-weight:800;color:var(--brand-text);line-height:1.4}
+  .birth-preview:empty{display:none}
+  .grade-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .grade-chips .chip{min-height:36px;padding:0 9px;font-size:12px;border-radius:10px;font-weight:800;border:1.5px solid var(--border);background:var(--card-soft);color:var(--text);white-space:nowrap}
+  .grade-chips .chip.is-on{background:var(--primary-bg);border-color:var(--primary-bg);color:var(--primary-on)}
+  .grade-badge{display:inline-flex;align-items:center;font-size:10.5px;font-weight:900;padding:2px 6px;border-radius:999px;white-space:nowrap;border:1px solid transparent;line-height:1.35}
+  .grade-badge.cat-kid{background:#FCE7F3;color:#86198F;border-color:#F5C2E0}
+  .grade-badge.cat-elem{background:#DCFCE7;color:#166534;border-color:#BBF7D0}
+  .grade-badge.cat-mid{background:#DBEAFE;color:#1E40AF;border-color:#BFDBFE}
+  .grade-badge.cat-high,.grade-badge.cat-other{background:var(--neutral-bg);color:var(--neutral-tx);border-color:var(--border)}
+  @media (prefers-color-scheme: dark){
+    .grade-badge.cat-kid{background:#4A1D45;color:#F9C9EE;border-color:#6D2C63}
+    .grade-badge.cat-elem{background:#123F26;color:#BDF3CF;border-color:#1E6B3F}
+    .grade-badge.cat-mid{background:#152E5C;color:#C7DAFF;border-color:#24457F}
+  }
+  .birth-inline{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
+  .edit-birth-line{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+  .withdraw-main{min-width:0;display:flex;flex-direction:column;gap:2px}
+  .withdraw-list{display:flex;flex-direction:column;gap:6px;max-height:42vh;overflow-y:auto;margin-top:2px;padding-right:2px}
+  .withdraw-item{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:52px;padding:8px 11px;border-radius:12px;border:1.5px solid var(--border);background:var(--card-soft);color:var(--text);text-align:left}
+  .withdraw-item.is-on{border-color:var(--danger-solid);background:var(--danger-bg)}
+  .withdraw-name{font-size:14px;font-weight:800;line-height:1.3}
+  .withdraw-meta{font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+  .withdraw-rowcount{flex:none;font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap}
+  .withdraw-confirm{margin-top:4px;padding:11px 12px;border-radius:14px;border:1.5px solid var(--danger-tx);background:var(--danger-bg);color:var(--danger-tx);font-size:13px;font-weight:800;line-height:1.5;display:flex;flex-direction:column;gap:8px}
+  .withdraw-confirm .wc-title{font-size:14.5px;font-weight:900}
+  .withdraw-confirm .wc-sub{font-size:12px;font-weight:700;line-height:1.5}
+  .withdraw-confirm-actions{display:flex;gap:8px}
+  .withdraw-confirm-actions .btn-ghost{flex:0 0 auto;min-width:84px}
+  .withdraw-confirm-actions .btn-danger{flex:1;min-height:44px;border-radius:12px;border:none;background:var(--danger-solid);color:var(--danger-on);font-size:13.5px;font-weight:900}
+  .withdraw-empty{font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.55;padding:12px;border-radius:12px;border:1.5px dashed var(--border);background:var(--card-soft);text-align:center}
+  .withdraw-msg{font-size:12.5px;font-weight:700;color:var(--danger-tx);min-height:0;margin:0}
+  .withdraw-msg:empty{display:none}
   .roster-actions{display:flex;gap:6px;flex:none}
   .edit-btn{min-height:44px;min-width:48px;padding:0 10px;border-radius:12px;border:1.5px solid var(--brand);background:var(--brand-soft);color:var(--brand-text);font-weight:800;font-size:12.5px;white-space:nowrap}
   .edit-old{margin:0;padding:9px 11px;border-radius:12px;background:var(--card-soft);border:1.5px solid var(--line);font-size:12px;font-weight:700;color:var(--muted);line-height:1.5;display:flex;flex-direction:column;gap:4px;min-width:0}
@@ -577,6 +614,7 @@
       </div>
       <div class="student-quick-row">
         <button type="button" class="btn-ghost new-route-btn" data-act="open-route-modal" id="newRouteBtn">+ 신규 노선 추가</button>
+        <button type="button" class="btn-ghost withdraw-open-btn" data-act="open-withdraw-modal" id="withdrawOpenBtn">− 퇴원생 등록</button>
       </div>
       <details class="card counsel-box" id="counselBox">
         <summary class="counsel-summary">
@@ -599,6 +637,13 @@
         </div>
         <label class="field-label" for="addName">학생 이름</label>
         <input id="addName" class="field" type="text" placeholder="예: 김하린 (3)" autocomplete="off">
+
+        <label class="field-label" for="addBirthYear">출생연도 <span class="field-hint">(선택 · 매년 학년·나이 자동 갱신)</span></label>
+        <div class="birth-row">
+          <input id="addBirthYear" class="field birth-input" type="text" inputmode="numeric" maxlength="4" placeholder="예: 2018" autocomplete="off">
+          <span class="birth-preview" id="addBirthPreview" role="status" aria-live="polite"></span>
+        </div>
+        <div class="grade-chips" id="addGradeChips" role="group" aria-label="학년으로 출생연도 빠른 선택"></div>
 
         <span class="field-label" id="lblAddMode">요일 설정</span>
         <div class="chip-row mode-chips" id="addModeChips" role="group" aria-labelledby="lblAddMode"></div>
@@ -711,7 +756,7 @@
           <button type="button" class="btn-ghost danger-ghost" id="resetDemoBtn" data-act="reset-demo">데모 기록 초기화</button>
         </div>
       </div>
-      <p class="app-foot">ILS 테크노관 차량 웹앱 v2.5<br>문의 043-265-5553 · 연결 가이드: ILS_테크노관_차량웹앱_연결가이드.md</p>
+      <p class="app-foot">ILS 테크노관 차량 웹앱 v2.6<br>문의 043-265-5553 · 연결 가이드: ILS_테크노관_차량웹앱_연결가이드.md</p>
     </section>
   </main>
 </div>
@@ -791,6 +836,13 @@
 
     <label class="field-label" for="editName">이름</label>
     <input id="editName" class="field" type="text" autocomplete="off">
+
+    <label class="field-label" for="editBirthYear">출생연도 <span class="field-hint">(선택 · 매년 학년·나이 자동 갱신)</span></label>
+    <div class="birth-row">
+      <input id="editBirthYear" class="field birth-input" type="text" inputmode="numeric" maxlength="4" placeholder="예: 2018" autocomplete="off">
+      <span class="birth-preview" id="editBirthPreview" role="status" aria-live="polite"></span>
+    </div>
+    <div class="grade-chips" id="editGradeChips" role="group" aria-label="학년으로 출생연도 빠른 선택"></div>
 
     <span class="field-label" id="lblEditMode">요일 설정</span>
     <div class="chip-row mode-chips" id="editModeChips" role="group" aria-labelledby="lblEditMode"></div>
@@ -874,6 +926,12 @@
     <p class="modal-sub">기존 8개 시간대 외에 <strong>새 시간대(노선)</strong>를 만들어 첫 학생을 등록해요. 정류장 이름이 기존 정류장과 같으면 시각 차이를 확인해 <strong>3분 이하 자동 반영 / 4분 이상 승인 요청</strong>으로 처리해요.</p>
     <label class="field-label" for="routeName">학생 이름</label>
     <input id="routeName" class="field" type="text" placeholder="예: 김하린 (3)" autocomplete="off">
+    <label class="field-label" for="routeBirthYear">출생연도 <span class="field-hint">(선택 · 매년 학년·나이 자동 갱신)</span></label>
+    <div class="birth-row">
+      <input id="routeBirthYear" class="field birth-input" type="text" inputmode="numeric" maxlength="4" placeholder="예: 2018" autocomplete="off">
+      <span class="birth-preview" id="routeBirthPreview" role="status" aria-live="polite"></span>
+    </div>
+    <div class="grade-chips" id="routeGradeChips" role="group" aria-label="학년으로 출생연도 빠른 선택"></div>
     <label class="field-label" for="routeSlotName">새 시간대(노선) 이름</label>
     <input id="routeSlotName" class="field" type="text" placeholder="예: 7시 하원, 4시 30분 등원" autocomplete="off">
     <span class="field-label">등원 / 하원</span>
@@ -904,6 +962,28 @@
 </div>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- v2.6 퇴원생 등록 모달 -->
+<div class="modal" id="withdrawModal" hidden>
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="withdrawTitle">
+    <div class="modal-head">
+      <h2 class="modal-title" id="withdrawTitle">− 퇴원생 등록</h2>
+      <button type="button" class="modal-close" data-act="close-modal" aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <p class="modal-sub">퇴원할 학생을 이름으로 찾아 선택하면, 그 학생의 모든 노선 행을 제외해 <strong>빈자리를 바로 돌려놔요</strong>.</p>
+    <label class="field-label" for="withdrawSearch">학생 이름 검색</label>
+    <input id="withdrawSearch" class="field" type="search" placeholder="예: 김하린" autocomplete="off">
+    <div class="withdraw-list" id="withdrawList" role="listbox" aria-label="재원 학생 목록"></div>
+    <div id="withdrawConfirmArea"></div>
+    <p class="withdraw-msg" id="withdrawMsg" role="status"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" data-act="close-modal">닫기</button>
+    </div>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -974,8 +1054,9 @@
     counselSlot:'all',
     edit:null,
     route:null,
+    withdraw:{ search:'', pick:'' },
     form:{
-      name:'', stop:'', dir:'', slotKey:'', bus:'auto', time:'', timeAuto:false, slotAuto:null,
+      name:'', birthYear:'', stop:'', dir:'', slotKey:'', bus:'auto', time:'', timeAuto:false, slotAuto:null,
       stopMode:'pick', newStopName:'', newStopTime:'', stopSearch:'', pickSourceSlot:'',
       autoTime:null, timeDirty:false,
       mode:'same', subject:'', pdDays:{}, pdOpen:{},
@@ -1036,6 +1117,124 @@
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
     });
+  }
+
+  /* ================= v2.6 출생연도 → 매년 자동 학년·나이 ================= */
+  const BIRTH_TAG_PATTERN = '\\[출생\\s*:\\s*((?:19|20)\\d{2})\\s*\\]';
+  function parseBirthNote(note) {
+    const raw = String(note == null ? '' : note);
+    let by = '';
+    let m;
+    const re = new RegExp(BIRTH_TAG_PATTERN, 'g');
+    while ((m = re.exec(raw))) by = m[1];
+    const clean = raw.replace(new RegExp(BIRTH_TAG_PATTERN, 'g'), ' ').replace(/\s+/g, ' ').trim();
+    return { note: clean, birthYear: by };
+  }
+  function normBirthYear(v) {
+    const m = String(v == null ? '' : v).match(/(?:19|20)\d{2}/);
+    if (!m) return '';
+    const y = parseInt(m[0], 10);
+    const cy = new Date().getFullYear();
+    if (y < 1990 || y > cy) return '';
+    return String(y);
+  }
+  function withBirthTag(note, birthYear) {
+    const clean = parseBirthNote(note).note;
+    const by = normBirthYear(birthYear);
+    if (!by) return clean;
+    return clean ? (clean + ' [출생:' + by + ']') : ('[출생:' + by + ']');
+  }
+  function birthInfoOf(birthYear, now) {
+    const by = normBirthYear(birthYear);
+    if (!by) return null;
+    const d = now || new Date();
+    const y = parseInt(by, 10);
+    const curYear = d.getFullYear();
+    const age = curYear - y + 1;
+    const schoolYear = (d.getMonth() + 1 >= 3) ? curYear : (curYear - 1);
+    const lv = schoolYear - y - 6;
+    let grade, cat, catKey;
+    if (lv <= 0) { grade = '유치부'; cat = '유치'; catKey = 'kid'; }
+    else if (lv <= 6) { grade = '초' + lv; cat = '초등'; catKey = 'elem'; }
+    else if (lv <= 9) { grade = '중' + (lv - 6); cat = '중등'; catKey = 'mid'; }
+    else if (lv <= 12) { grade = '고' + (lv - 9); cat = '고등'; catKey = 'high'; }
+    else { grade = '성인'; cat = '일반'; catKey = 'other'; }
+    return {
+      birthYear: by, age: age, grade: grade, cat: cat, catKey: catKey, schoolYear: schoolYear,
+      text: by + '년생 · ' + grade + ' (' + age + '세)'
+    };
+  }
+  function gradeBadgeHtml(birthYear) {
+    const info = birthInfoOf(birthYear);
+    if (!info) return '';
+    return '<span class="grade-badge cat-' + info.catKey + '" title="' + esc(info.text) + '">' + esc(info.cat) + '</span>';
+  }
+  function birthBadgeLineHtml(birthYear) {
+    const info = birthInfoOf(birthYear);
+    if (!info) return '';
+    return '<span class="grade-badge cat-' + info.catKey + '" title="' + esc(info.text) + '">' + esc(info.cat) + '</span>' +
+      '<span class="birth-inline">' + esc(info.text) + '</span>';
+  }
+  function editBirthLineHtml(birthYear) {
+    const info = birthInfoOf(birthYear);
+    if (!info) return '';
+    return '<div class="edit-birth-line" id="editBirthBadge" role="status" aria-live="polite">' +
+      '<span class="grade-badge cat-' + info.catKey + '" title="' + esc(info.text) + '">' + esc(info.cat) + '</span>' +
+      '<span class="birth-inline">' + esc(info.text) + '</span></div>';
+  }
+  function gradeChipDefs(now) {
+    const d = now || new Date();
+    const curYear = d.getFullYear();
+    const schoolYear = (d.getMonth() + 1 >= 3) ? curYear : (curYear - 1);
+    const list = [{ key:'kid', label:'유치(6~7세)', by:String(curYear - 6) }];
+    for (let lv = 1; lv <= 9; lv++) {
+      const label = lv <= 6 ? ('초' + lv) : ('중' + (lv - 6));
+      list.push({ key:(lv <= 6 ? 'e' : 'm') + (lv <= 6 ? lv : lv - 6), label:label, by:String(schoolYear - 6 - lv) });
+    }
+    return list;
+  }
+  function gradeChipsHtml(currentBirthYear, act) {
+    const cur = normBirthYear(currentBirthYear);
+    return gradeChipDefs().map(function (g) {
+      const on = cur && cur === g.by;
+      return '<button type="button" class="chip generic' + (on ? ' is-on' : '') + '" data-act="' + act + '" data-by="' + g.by + '" aria-pressed="' + !!on + '">' + esc(g.label) + '</button>';
+    }).join('');
+  }
+  function birthPreviewText(v) {
+    const raw = String(v == null ? '' : v).trim();
+    if (!raw) return '';
+    const info = birthInfoOf(raw);
+    if (info) return info.text;
+    return '4자리 출생연도를 입력해 주세요 (예: 2018)';
+  }
+  function syncBirthField(kind, birthYear) {
+    const map = {
+      add:['addBirthYear','addBirthPreview','addGradeChips','add-grade'],
+      edit:['editBirthYear','editBirthPreview','editGradeChips','edit-grade'],
+      route:['routeBirthYear','routeBirthPreview','routeGradeChips','route-grade']
+    }[kind];
+    if (!map) return;
+    const by = String(birthYear == null ? '' : birthYear);
+    const inp = document.getElementById(map[0]);
+    if (inp && document.activeElement !== inp && inp.value !== by) inp.value = by;
+    const pv = document.getElementById(map[1]);
+    if (pv) pv.textContent = birthPreviewText(by);
+    const ch = document.getElementById(map[2]);
+    if (ch) ch.innerHTML = gradeChipsHtml(by, map[3]);
+  }
+  function toggleGradeChip(kind, by) {
+    const y = normBirthYear(by);
+    if (!y) return;
+    if (kind === 'form') {
+      app.form.birthYear = (String(app.form.birthYear) === y) ? '' : y;
+      syncStudentForm();
+    } else if (kind === 'edit' && app.edit) {
+      app.edit.birthYear = (String(app.edit.birthYear) === y) ? '' : y;
+      syncEditForm();
+    } else if (kind === 'route' && app.route) {
+      app.route.birthYear = (String(app.route.birthYear) === y) ? '' : y;
+      syncRouteForm();
+    }
   }
   function busClass(bus) {
     if (bus === '1호차') return 'bus1';
@@ -1107,7 +1306,11 @@
   }
   function initDemo() {
     const savedMaster = safeParse(safeGet(LS.demoMaster));
-    app.demoMaster = (Array.isArray(savedMaster) && savedMaster.length) ? savedMaster : seedRows();
+    const base = (Array.isArray(savedMaster) && savedMaster.length) ? savedMaster : seedRows();
+    app.demoMaster = base.map(function (r) {
+      const pn = parseBirthNote(r.note || '');
+      return Object.assign({}, r, { note: pn.note, birthYear: normBirthYear(r.birthYear) || pn.birthYear });
+    });
     const savedReqs = safeParse(safeGet(LS.demoReqs));
     app.demoReqs = Array.isArray(savedReqs) ? savedReqs : [];
   }
@@ -1210,7 +1413,7 @@
       const uid = 'u' + (uidSeq++);
       const ro = {
         uid:uid, raw:r, id:r.id, dir:r.dir, slot:r.slot, slotKey:slotKeyOf(r), bus:bus,
-        stop:r.stop, name:r.name, days:r.days, note:r.note || '', status:r.status || '정상',
+        stop:r.stop, name:r.name, days:r.days, note:r.note || '', birthYear:r.birthYear || '', status:r.status || '정상',
         baseTime:r.baseTime || '', newTime:r.newTime || '',
         state:ls.state, reason:ls.reason
       };
@@ -1490,7 +1693,8 @@
       studentsHtml += '<div class="student ' + (isAbsent ? 'is-absent' : '') + ' ' + (isBoard ? 'is-board' : '') + '">' +
         '<div class="student-row">' +
         '<div class="student-info"><span class="student-name">' + esc(r.name) + '</span>' +
-        '<span class="days-tag">' + esc(daysLabel(r.days)) + '</span></div>' +
+        '<span class="days-tag">' + esc(daysLabel(r.days)) + '</span>' +
+        birthBadgeLineHtml(r.birthYear) + '</div>' +
         '<div class="state-btns">' +
         '<button type="button" class="state-btn board ' + (isBoard ? 'is-on' : '') + '" data-act="student-state" data-uid="' + r.uid + '" data-state="탑승" aria-pressed="' + isBoard + '">탑승</button>' +
         '<button type="button" class="state-btn absent ' + (isAbsent ? 'is-on' : '') + '" data-act="student-state" data-uid="' + r.uid + '" data-state="안 탐" aria-pressed="' + isAbsent + '">안 탐</button>' +
@@ -3049,7 +3253,7 @@
       const existOpt = findSlotStopOptionForBus(state.slotKey, stop, bus);
       if (existOpt && existOpt.time) time = existOpt.time;
       if (!time && !stopExistsFor(state.slotKey, stop, bus, ex)) return { ok:false, error:'새 정류장은 상·하차 시각을 입력해 주세요.' };
-      return { ok:true, manual:manualBus, rows:[{ dir:sl.dir, slot:sl.label, slotKey:state.slotKey, stop:stop, time:time, bus:bus, days:days, note:state.subject || '' }], days:days };
+      return { ok:true, manual:manualBus, rows:[{ dir:sl.dir, slot:sl.label, slotKey:state.slotKey, stop:stop, time:time, bus:bus, days:days, note:state.subject || '', birthYear:normBirthYear(state.birthYear) }], days:days };
     }
     const activeDays = DAYS.filter(function (d) { return state.pdDays && state.pdDays[d] && state.pdDays[d].length; });
     if (!activeDays.length) return { ok:false, error:'요일별 스케줄을 하나 이상 입력해 주세요.' };
@@ -3088,7 +3292,7 @@
         extras.push({ id:'__new__', dir:sl.dir, slot:sl.label, bus:bus, stop:stop, name:'__new__', days:[d], baseTime:time, newTime:time });
       }
     }
-    rows.forEach(function (g) { g.note = g.subj.join('/'); delete g.subj; });
+    rows.forEach(function (g) { g.note = g.subj.join('/'); delete g.subj; g.birthYear = normBirthYear(state.birthYear); });
     return { ok:true, manual:manualBus, rows:rows, days:activeDays };
   }
   function syncStudentForm() {
@@ -3146,6 +3350,7 @@
     }
     const subjEl = document.getElementById('addSubjectChips');
     if (subjEl) subjEl.innerHTML = subjectChipsHtml(app.form.subject, 'form-subject');
+    syncBirthField('add', app.form.birthYear);
     renderStopSection();
     renderCounsel();
     renderAutoPreview();
@@ -3281,7 +3486,7 @@
     });
     app.edit = {
       oldRows: oldRows, oldSigs: oldSigs, primaryKey: key,
-      name: row.name, mode: mode,
+      name: row.name, mode: mode, birthYear: normBirthYear(row.birthYear) || normBirthYear((oldRows.find(function (r) { return normBirthYear(r.birthYear); }) || {}).birthYear),
       category: stopCategory(stop),
       dir: dir, slotKey: slotKey, stop: stop, time: time, subject: subjectFromNote(row.note || ''), days: daysUnion, slotAuto: null,
       autoTime: null, timeDirty: !!time,
@@ -3331,7 +3536,7 @@
     const e = app.edit;
     if (!e) return;
     const oldEl = document.getElementById('editOldInfo');
-    if (oldEl) oldEl.innerHTML = editOldSummaryHtml(e.oldRows);
+    if (oldEl) oldEl.innerHTML = editBirthLineHtml(e.birthYear) + editOldSummaryHtml(e.oldRows);
     const nameEl = document.getElementById('editName');
     if (nameEl && document.activeElement !== nameEl && nameEl.value !== (e.name || '')) nameEl.value = e.name || '';
     const modeEl = document.getElementById('editModeChips');
@@ -3449,6 +3654,7 @@
       busSel.innerHTML = opts.map(function (o) { return '<option value="' + esc(o.v) + '">' + esc(o.t) + '</option>'; }).join('');
       busSel.value = e.bus;
     }
+    syncBirthField('edit', e.birthYear);
     renderEditPreview();
     renderEditAutoTimeBox();
   }
@@ -3644,13 +3850,14 @@
         hintEl.innerHTML = '✓ 기존 정류장(' + esc(rule.opt.slot) + ' ' + esc(timeLabel(rule.opt.time)) + ')와 같은 시각이에요';
       } else { hintEl.hidden = true; hintEl.innerHTML = ''; }
     }
+    syncBirthField('route', r.birthYear);
     renderRouteAutoTimeBox();
   }
   function openRouteModal() {
-    app.route = { name:'', slotName:'', dir:'등원', stop:'', time:'', days:new Set(DAYS), bus:'auto', subject:'', autoTime:null, timeDirty:false };
+    app.route = { name:'', birthYear:'', slotName:'', dir:'등원', stop:'', time:'', days:new Set(DAYS), bus:'auto', subject:'', autoTime:null, timeDirty:false };
     cancelAutoRec('route');
     setRouteMsg('', false);
-    [['routeName',''], ['routeSlotName',''], ['routeStop',''], ['routeTime','']].forEach(function (p) {
+    [['routeName',''], ['routeBirthYear',''], ['routeSlotName',''], ['routeStop',''], ['routeTime','']].forEach(function (p) {
       const el = document.getElementById(p[0]); if (el) el.value = p[1];
     });
     syncRouteForm();
@@ -3703,7 +3910,7 @@
       // ---- 3분 이하(또는 기존 정류장 없음): 자동 반영 — 신규 노선 행 생성 ----
       const autoTxt = (rule && rule.diff > 0) ? '기존 시각(' + timeLabel(rule.opt.time) + ')과 ' + rule.diff + '분 차이 — 3분 이하라 자동 반영했어요.' : '';
       if (app.mode === 'live') {
-        const res = await postAction({ action:'add_student', name:name, stop:stop, dir:r.dir, slot:slotName, slotKey:'', bus:(r.bus === 'auto' ? '' : r.bus), busAuto:(r.bus === 'auto'), time:time, days:days, note:r.subject || '' });
+        const res = await postAction({ action:'add_student', name:name, stop:stop, dir:r.dir, slot:slotName, slotKey:'', bus:(r.bus === 'auto' ? '' : r.bus), busAuto:(r.bus === 'auto'), time:time, days:days, note:withBirthTag(r.subject || '', r.birthYear), birthYear:normBirthYear(r.birthYear) || '' });
         if (!res || !res.ok) throw new Error((res && res.error) || '신규 노선 저장에 실패했어요');
         if (rule && rule.diff > 0 && rule.diff <= 3) {
           try { await postAction({ action:'request_time_change', stop: rule.opt.stop, dir: rule.opt.dir, slot: rule.opt.slot, bus: rule.opt.bus, newTime: time }); } catch (eTC) {}
@@ -3722,7 +3929,7 @@
           return x.name === name && normStopName(x.stop) === normStopName(stop) && x.dir === r.dir && x.slot === slotName && (x.bus || '미지정') === bus;
         });
         if (dup) throw new Error(name + ' 학생은 이미 같은 노선에 등록되어 있습니다.');
-        app.demoMaster.push({ id:'c-' + Date.now(), dir:r.dir, slot:slotName, bus:bus, baseTime:time, newTime:time, diff:0, stop:stop, name:name, days:days, note:r.subject || '', status:'정상' });
+        app.demoMaster.push({ id:'c-' + Date.now(), dir:r.dir, slot:slotName, bus:bus, baseTime:time, newTime:time, diff:0, stop:stop, name:name, days:days, note:r.subject || '', birthYear:normBirthYear(r.birthYear) || '', status:'정상' });
         saveDemoMaster();
       }
       closeModal('routeModal');
@@ -3781,7 +3988,8 @@
         '<div class="roster-main">' +
           '<div class="roster-name-line"><span class="roster-name">' + esc(r.name) + '</span>' +
           '<span class="bus-badge mini ' + busClass(bus) + '">' + esc(busLabel(bus)) + '</span>' +
-          (pending ? '<span class="badge warn mini">승인 대기</span>' : '') + '</div>' +
+          (pending ? '<span class="badge warn mini">승인 대기</span>' : '') +
+          birthBadgeLineHtml(r.birthYear) + '</div>' +
           '<div class="roster-sub">' + esc(r.slot) + ' · ' + esc(r.stop) + ' · ' + esc(daysLabel(r.days)) +
             (t ? ' · ' + esc(timeLabel(t)) : '') + '</div>' +
         '</div>' +
@@ -3791,6 +3999,97 @@
         '</div>' +
       '</div>';
     }).join('');
+  }
+
+  /* ================= v2.6 퇴원생 등록 모달 ================= */
+  function withdrawStudentGroups(query) {
+    const q = String(query || '').trim().toLowerCase();
+    const map = {}; const list = [];
+    currentRows().forEach(function (r) {
+      const nm = String(r.name || '').trim();
+      if (!nm) return;
+      if (!map[nm]) { map[nm] = { name:nm, rows:[], slots:[], stops:[] }; list.push(map[nm]); }
+      const g = map[nm];
+      g.rows.push(r);
+      if (r.slot && g.slots.indexOf(r.slot) === -1) g.slots.push(r.slot);
+      if (r.stop && g.stops.indexOf(r.stop) === -1) g.stops.push(r.stop);
+    });
+    list.sort(function (a, b) { return String(a.name).localeCompare(String(b.name), 'ko'); });
+    const out = q ? list.filter(function (g) { return g.name.toLowerCase().indexOf(q) !== -1; }) : list;
+    out.forEach(function (g) {
+      g.slots.sort(function (a, b) { return slotOrder(slotKeyOf({ slot:a, dir:'' })) - slotOrder(slotKeyOf({ slot:b, dir:'' })); });
+    });
+    return out;
+  }
+  function setWithdrawMsg(msg) {
+    const el = document.getElementById('withdrawMsg');
+    if (el) el.textContent = msg || '';
+  }
+  function renderWithdrawConfirm() {
+    const area = document.getElementById('withdrawConfirmArea');
+    if (!area || !app.withdraw) return;
+    const pick = app.withdraw.pick;
+    const g = pick ? withdrawStudentGroups('').find(function (x) { return x.name === pick; }) : null;
+    if (!g) { area.innerHTML = ''; return; }
+    area.innerHTML = '<div class="withdraw-confirm" role="group" aria-label="퇴원 처리 확인">' +
+      '<div class="wc-title">정말 퇴원 처리할까요?</div>' +
+      '<div class="wc-sub"><strong>' + esc(g.name) + '</strong> 학생의 노선 ' + g.rows.length + '행 (' + esc(g.slots.join(' · ')) + ')을 모두 제외하고, 빈자리를 바로 돌려놔요.</div>' +
+      '<div class="withdraw-confirm-actions">' +
+      '<button type="button" class="btn-ghost" data-act="withdraw-cancel">취소</button>' +
+      '<button type="button" class="btn-danger" data-act="withdraw-confirm" id="withdrawConfirmBtn">퇴원 처리</button>' +
+      '</div></div>';
+  }
+  function renderWithdrawList() {
+    const listEl = document.getElementById('withdrawList');
+    if (!listEl || !app.withdraw) return;
+    const q = String(app.withdraw.search || '').trim();
+    const all = withdrawStudentGroups('');
+    const list = q ? all.filter(function (g) { return g.name.toLowerCase().indexOf(q.toLowerCase()) !== -1; }) : all;
+    if (app.withdraw.pick && !list.some(function (g) { return g.name === app.withdraw.pick; })) app.withdraw.pick = '';
+    if (!list.length) {
+      listEl.innerHTML = '<p class="withdraw-empty">' + (all.length ? '「' + esc(q) + '」 검색 결과가 없어요.' : '재원 학생이 없어요.') + '</p>';
+    } else {
+      listEl.innerHTML = list.map(function (g) {
+        const on = app.withdraw.pick === g.name;
+        return '<button type="button" class="withdraw-item' + (on ? ' is-on' : '') + '" role="option" aria-selected="' + on + '" data-act="withdraw-pick" data-name="' + esc(g.name) + '">' +
+          '<span class="withdraw-main"><span class="withdraw-name">' + esc(g.name) + '</span>' +
+          '<span class="withdraw-meta">' + esc(g.slots.join(' · ') + (g.stops.length ? ' · ' + g.stops.join(' / ') : '')) + '</span></span>' +
+          '<span class="withdraw-rowcount">' + g.rows.length + '행</span></button>';
+      }).join('');
+    }
+    renderWithdrawConfirm();
+  }
+  function openWithdrawModal() {
+    app.withdraw = { search:'', pick:'' };
+    const s = document.getElementById('withdrawSearch'); if (s) s.value = '';
+    setWithdrawMsg('');
+    renderWithdrawList();
+    openModal('withdrawModal');
+    setTimeout(function () { try { s.focus(); } catch (e) {} }, 60);
+  }
+  function toggleWithdrawPick(name) {
+    if (!app.withdraw) return;
+    app.withdraw.pick = (app.withdraw.pick === name) ? '' : String(name || '');
+    setWithdrawMsg('');
+    renderWithdrawList();
+  }
+  async function confirmWithdraw() {
+    if (app.busy || !app.withdraw || !app.withdraw.pick) return;
+    if (app.mode === 'cache') { setWithdrawMsg('오프라인 캐시 상태에서는 퇴원 처리할 수 없어요.'); return; }
+    const name = app.withdraw.pick;
+    const targets = currentRows().filter(function (r) { return r.name === name; });
+    if (!targets.length) { setWithdrawMsg('이미 노선에서 빠진 학생이에요.'); renderWithdrawList(); return; }
+    const btn = document.getElementById('withdrawConfirmBtn'); if (btn) btn.disabled = true;
+    setWithdrawMsg('퇴원 처리하는 중…');
+    const okRes = await doWithdraw(rosterKey(targets[0]));
+    if (okRes) {
+      closeModal('withdrawModal');
+      app.withdraw = { search:'', pick:'' };
+      renderAll();
+    } else {
+      setWithdrawMsg('퇴원 처리하지 못했어요. 잠시 후 다시 시도해 주세요.');
+      renderWithdrawList();
+    }
   }
 
   /* ================= 설정 렌더 ================= */
@@ -3891,12 +4190,14 @@
     app.syncDate = date || data.date || '';
   }
   function normalizeServerRow(r) {
+    const pn = parseBirthNote(r.note || '');
+    const by = normBirthYear(r.birthYear) || pn.birthYear;
     return {
       id: String(r.id || ''), dir: r.dir || '', slot: r.slot || '', bus: r.bus || '미지정',
       baseTime: r.baseTime || '', newTime: r.newTime || '',
       diff: Number(r.diff) || 0, stop: r.stop || '', name: r.name || '',
       days: Array.isArray(r.days) ? r.days : String(r.days || '').split(/[,·\s]+/).filter(Boolean),
-      note: r.note || '', status: r.status || '정상'
+      note: pn.note, birthYear: by, status: r.status || '정상'
     };
   }
   async function postAction(payload) {
@@ -4233,10 +4534,11 @@
     if (id === 'timeModal') app.timeCtx = null;
     if (id === 'noticeModal') app.noticeCtx = [];
     if (id === 'editModal') app.edit = null;
+    if (id === 'withdrawModal') app.withdraw = { search:'', pick:'' };
     if (!document.querySelector('.modal:not([hidden])')) document.body.classList.remove('has-modal');
   }
   function closeAllModals() {
-    ['timeModal','noticeModal','editModal'].forEach(function (id) {
+    ['timeModal','noticeModal','editModal','routeModal','withdrawModal'].forEach(function (id) {
       const el = document.getElementById(id);
       if (el && !el.hidden) closeModal(id);
     });
@@ -4301,14 +4603,14 @@
   }
   /* ================= 학생 수정 저장 (라이브 호환) ================= */
   function liveAddPayload(name, r) {
-    return { action:'add_student', name:name, stop:r.stop, dir:r.dir, slot:r.slot, slotKey:r.slotKey || '', bus:r.bus, busAuto:true, time:r.time || '', days:r.days, note:r.note || '' };
+    return { action:'add_student', name:name, stop:r.stop, dir:r.dir, slot:r.slot, slotKey:r.slotKey || '', bus:r.bus, busAuto:true, time:r.time || '', days:r.days, note:withBirthTag(r.note || '', r.birthYear), birthYear:normBirthYear(r.birthYear) || '' };
   }
   function liveOldPayload(o) {
     return { action:'remove_student', name:o.name, stop:o.stop, dir:o.dir, slot:o.slot, bus:o.bus || '미지정', id:o.id || '' };
   }
   function oldRowAsNew(o) {
     const t = effectiveTime(o) || o.baseTime || o.newTime || '';
-    return { name:o.name, stop:o.stop, dir:o.dir, slot:o.slot, bus:o.bus || '미지정', time:t, days:(o.days || []).slice(), note:o.note || '' };
+    return { name:o.name, stop:o.stop, dir:o.dir, slot:o.slot, bus:o.bus || '미지정', time:t, days:(o.days || []).slice(), note:o.note || '', birthYear:normBirthYear(o.birthYear) || '' };
   }
   async function liveTwoStepSingle(o, n) {
     const dupBlocked = o.name === n.name && o.stop === n.stop && o.dir === n.dir && o.slot === n.slot && (o.bus || '미지정') === n.bus;
@@ -4377,7 +4679,7 @@
   async function applyLiveStudentChange(oldRows, newRows) {
     if (oldRows.length === 1 && newRows.length === 1) {
       const o = oldRows[0], n = newRows[0];
-      const res = await postAction({ action:'update_student', old:{ name:o.name, stop:o.stop, dir:o.dir, slot:o.slot, bus:o.bus || '미지정', id:o.id || '' }, name:n.name, stop:n.stop, dir:n.dir, slot:n.slot, slotKey:n.slotKey, bus:n.bus, time:n.time, days:n.days, note:n.note || '' });
+      const res = await postAction({ action:'update_student', old:{ name:o.name, stop:o.stop, dir:o.dir, slot:o.slot, bus:o.bus || '미지정', id:o.id || '' }, name:n.name, stop:n.stop, dir:n.dir, slot:n.slot, slotKey:n.slotKey, bus:n.bus, time:n.time, days:n.days, note:withBirthTag(n.note || '', n.birthYear), birthYear:normBirthYear(n.birthYear) || '' });
       if (res && res.ok) return { mode:'update' };
       if (!res || !/알 수 없는 action/.test((res && res.error) || '')) throw new Error((res && res.error) || '학생 수정에 실패했어요');
       return await liveTwoStepSingle(o, n);
@@ -4385,7 +4687,7 @@
     const res2 = await postAction({
       action:'replace_student', oldName: oldRows[0].name,
       oldRows: oldRows.map(function (o) { return { id:o.id || '', name:o.name, stop:o.stop, dir:o.dir, slot:o.slot, bus:o.bus || '미지정' }; }),
-      newRows: newRows.map(function (n) { return { name:n.name, stop:n.stop, dir:n.dir, slot:n.slot, bus:n.bus, time:n.time, days:n.days, note:n.note || '' }; })
+      newRows: newRows.map(function (n) { return { name:n.name, stop:n.stop, dir:n.dir, slot:n.slot, bus:n.bus, time:n.time, days:n.days, note:withBirthTag(n.note || '', n.birthYear), birthYear:normBirthYear(n.birthYear) || '' }; })
     });
     if (res2 && res2.ok) return { mode:'replace' };
     if (res2 && res2.error && !/알 수 없는 action/.test(res2.error)) throw new Error(res2.error);
@@ -4400,7 +4702,7 @@
       });
       const id = same ? same.id : ('c-' + Date.now() + '-' + Math.floor(Math.random() * 1000));
       const baseTime = same ? (same.baseTime || '') : n.time;
-      app.demoMaster.push({ id:id, dir:n.dir, slot:n.slot, bus:n.bus, baseTime:baseTime, newTime:baseTime, diff:0, stop:n.stop, name:n.name, days:n.days.slice(), note:n.note || '', status:'정상' });
+      app.demoMaster.push({ id:id, dir:n.dir, slot:n.slot, bus:n.bus, baseTime:baseTime, newTime:baseTime, diff:0, stop:n.stop, name:n.name, days:n.days.slice(), note:n.note || '', birthYear:n.birthYear || '', status:'정상' });
     });
     saveDemoMaster();
   }
@@ -4414,11 +4716,11 @@
     if (!plan.ok) { setEditMsg(plan.error, true); toast(plan.error); return; }
     const oldRows = e.oldRows;
     const newRows = plan.rows.map(function (r) {
-      return { name:name, stop:r.stop, dir:r.dir, slot:r.slot, slotKey:r.slotKey, bus:r.bus, time:r.time, days:r.days.slice(), note:r.note || legacyNoteForStop(oldRows, r.stop) || '' };
+      return { name:name, stop:r.stop, dir:r.dir, slot:r.slot, slotKey:r.slotKey, bus:r.bus, time:r.time, days:r.days.slice(), note:r.note || legacyNoteForStop(oldRows, r.stop) || '', birthYear: normBirthYear(r.birthYear) || '' };
     });
-    // 변경 내용이 없는지 비교 (요일별 \"이름|정류장|방향|시간대|호차|시각|메모|요일\" 집합)
-    const oldFlat = []; oldRows.forEach(function (r) { (r.days || []).forEach(function (d) { oldFlat.push([r.name, r.stop, r.dir, r.slot, r.bus || '미지정', effectiveTime(r) || r.baseTime || '', r.note || '', d].join('|')); }); });
-    const newFlat = []; newRows.forEach(function (r) { r.days.forEach(function (d) { newFlat.push([r.name, r.stop, r.dir, r.slot, r.bus || '미지정', r.time || '', r.note || '', d].join('|')); }); });
+    // 변경 내용이 없는지 비교 (요일별 "이름|정류장|방향|시간대|호차|시각|메모|출생연도|요일" 집합)
+    const oldFlat = []; oldRows.forEach(function (r) { (r.days || []).forEach(function (d) { oldFlat.push([r.name, r.stop, r.dir, r.slot, r.bus || '미지정', effectiveTime(r) || r.baseTime || '', r.note || '', r.birthYear || '', d].join('|')); }); });
+    const newFlat = []; newRows.forEach(function (r) { r.days.forEach(function (d) { newFlat.push([r.name, r.stop, r.dir, r.slot, r.bus || '미지정', r.time || '', r.note || '', r.birthYear || '', d].join('|')); }); });
     oldFlat.sort(); newFlat.sort();
     if (oldFlat.join('~') === newFlat.join('~')) { closeEditModal(); toast('변경된 내용이 없어요'); return; }
     app.busy = true;
@@ -4445,6 +4747,7 @@
 
   function resetAddInputs() {
     app.form.name = '';
+    app.form.birthYear = '';
     app.form.stop = '';
     app.form.time = '';
     app.form.timeAuto = false;
@@ -4462,6 +4765,7 @@
     app.form.pdDays = {};
     app.form.pdOpen = {};
     const n = document.getElementById('addName'); if (n) n.value = '';
+    const by = document.getElementById('addBirthYear'); if (by) by.value = '';
     const s = document.getElementById('stopSearch'); if (s) s.value = '';
     const mt = document.getElementById('addSlotTime'); if (mt) mt.value = '';
     const nn = document.getElementById('addNewStopName'); if (nn) nn.value = '';
@@ -4484,7 +4788,7 @@
       if (app.mode === 'live') {
         for (let i = 0; i < plan.rows.length; i++) {
           const r = plan.rows[i];
-          const res = await postAction({ action:'add_student', name:name, stop:r.stop, dir:r.dir, slot:r.slot, slotKey:r.slotKey, bus:r.bus, busAuto:!plan.manual, time:r.time, days:r.days, note:r.note || '' });
+          const res = await postAction({ action:'add_student', name:name, stop:r.stop, dir:r.dir, slot:r.slot, slotKey:r.slotKey, bus:r.bus, busAuto:!plan.manual, time:r.time, days:r.days, note:withBirthTag(r.note || '', r.birthYear), birthYear:normBirthYear(r.birthYear) || '' });
           if (!res || !res.ok) throw new Error((res && res.error) || '학생 추가에 실패했어요');
           added.push({ name:name, stop:r.stop, dir:r.dir, slot:r.slot, bus:r.bus, id:(res.student && res.student.id) || '' });
         }
@@ -4503,7 +4807,7 @@
           });
           const id = same ? same.id : ('c-' + Date.now() + '-' + Math.floor(Math.random() * 1000));
           const baseTime = same ? (same.baseTime || '') : r.time;
-          app.demoMaster.push({ id:id, dir:r.dir, slot:r.slot, bus:r.bus, baseTime:baseTime, newTime:baseTime, diff:0, stop:r.stop, name:name, days:r.days.slice(), note:r.note || '', status:'정상' });
+          app.demoMaster.push({ id:id, dir:r.dir, slot:r.slot, bus:r.bus, baseTime:baseTime, newTime:baseTime, diff:0, stop:r.stop, name:name, days:r.days.slice(), note:r.note || '', birthYear:r.birthYear || '', status:'정상' });
         });
         saveDemoMaster();
       }
@@ -4693,6 +4997,13 @@
       case 'pd-etc-cancel': onPdAction(t.getAttribute('data-kind') === 'edit' ? 'edit' : 'add', 'etc-cancel', t.getAttribute('data-day'), t.getAttribute('data-idx')); break;
       case 'pd-subject': onPdAction(t.getAttribute('data-kind') === 'edit' ? 'edit' : 'add', 'subject', t.getAttribute('data-day'), t.getAttribute('data-idx'), t.getAttribute('data-subject')); break;
       case 'open-route-modal': openRouteModal(); break;
+      case 'open-withdraw-modal': openWithdrawModal(); break;
+      case 'withdraw-pick': toggleWithdrawPick(t.getAttribute('data-name')); break;
+      case 'withdraw-cancel': if (app.withdraw) { app.withdraw.pick = ''; setWithdrawMsg(''); renderWithdrawList(); } break;
+      case 'withdraw-confirm': await confirmWithdraw(); break;
+      case 'add-grade': toggleGradeChip('form', t.getAttribute('data-by')); break;
+      case 'edit-grade': toggleGradeChip('edit', t.getAttribute('data-by')); break;
+      case 'route-grade': toggleGradeChip('route', t.getAttribute('data-by')); break;
       case 'route-dir': if (app.route) { app.route.dir = t.getAttribute('data-dir') === '하원' ? '하원' : '등원'; syncRouteForm(); if (String(app.route.stop || '').trim().length >= 2) runRouteAutoRec(); } break;
       case 'route-pick-stop': if (app.route) { app.route.stop = t.getAttribute('data-stop') || ''; const rs = document.getElementById('routeStop'); if (rs) rs.value = app.route.stop; syncRouteForm(); if (String(app.route.stop || '').trim().length >= 2) runRouteAutoRec(); } break;
       case 'route-bus': if (app.route) { app.route.bus = t.getAttribute('data-bus') || 'auto'; syncRouteForm(); } break;
@@ -4782,8 +5093,15 @@
 
     const nt = document.getElementById('newTimeInput');
     if (nt) { nt.addEventListener('input', updateTimeModal); nt.addEventListener('change', updateTimeModal); }
-    const nameEl = document.getElementById('addName');
-    if (nameEl) nameEl.addEventListener('input', function (e) { app.form.name = e.target.value; });
+    const addNameEl = document.getElementById('addName');
+    if (addNameEl) addNameEl.addEventListener('input', function (e) { app.form.name = e.target.value; });
+    const addBirthEl = document.getElementById('addBirthYear');
+    if (addBirthEl) addBirthEl.addEventListener('input', function (e) {
+      const v = String(e.target.value || '').replace(/[^0-9]/g, '').slice(0, 4);
+      if (e.target.value !== v) e.target.value = v;
+      app.form.birthYear = v;
+      syncBirthField('add', v);
+    });
     const stopSearchEl = document.getElementById('stopSearch');
     if (stopSearchEl) stopSearchEl.addEventListener('input', function (e) { onStopSearchInput(e.target.value); });
     const newStopNameEl = document.getElementById('addNewStopName');
@@ -4799,6 +5117,13 @@
     // ---- 학생 수정 모달 ----
     const editNameEl = document.getElementById('editName');
     if (editNameEl) editNameEl.addEventListener('input', function (e) { if (app.edit) app.edit.name = e.target.value; });
+    const editBirthEl = document.getElementById('editBirthYear');
+    if (editBirthEl) editBirthEl.addEventListener('input', function (e) {
+      const v = String(e.target.value || '').replace(/[^0-9]/g, '').slice(0, 4);
+      if (e.target.value !== v) e.target.value = v;
+      if (app.edit) app.edit.birthYear = v;
+      syncBirthField('edit', v);
+    });
     const editTimeEl = document.getElementById('editTime');
     if (editTimeEl) editTimeEl.addEventListener('input', function (e) { onEditTimeInput(e.target.value); });
     const editEtcTimeEl = document.getElementById('editEtcTime');
@@ -4810,6 +5135,13 @@
     // ---- 신규 노선 추가 모달 ----
     const routeNameEl = document.getElementById('routeName');
     if (routeNameEl) routeNameEl.addEventListener('input', function (e) { if (app.route) app.route.name = e.target.value; });
+    const routeBirthEl = document.getElementById('routeBirthYear');
+    if (routeBirthEl) routeBirthEl.addEventListener('input', function (e) {
+      const v = String(e.target.value || '').replace(/[^0-9]/g, '').slice(0, 4);
+      if (e.target.value !== v) e.target.value = v;
+      if (app.route) app.route.birthYear = v;
+      syncBirthField('route', v);
+    });
     const routeSlotEl = document.getElementById('routeSlotName');
     if (routeSlotEl) routeSlotEl.addEventListener('input', function (e) { if (app.route) { app.route.slotName = e.target.value; debounceAutoRec('route', runRouteAutoRec, 200); } });
     const routeStopEl = document.getElementById('routeStop');
@@ -4826,6 +5158,12 @@
     bindPdToggles();
     const searchEl = document.getElementById('rosterSearch');
     if (searchEl) searchEl.addEventListener('input', function (e) { app.form.search = e.target.value; renderRosterList(); });
+    const wSearchEl = document.getElementById('withdrawSearch');
+    if (wSearchEl) wSearchEl.addEventListener('input', function (e) {
+      if (app.withdraw) app.withdraw.search = e.target.value;
+      setWithdrawMsg('');
+      renderWithdrawList();
+    });
     const refreshBtn = document.getElementById('refreshBtn');
     if (refreshBtn) refreshBtn.addEventListener('click', async function () {
       if (app.url) await fetchState({ silent:false });
@@ -4845,6 +5183,8 @@
     app.pin = String(safeGet(LS.pin) || '').trim();
     app.day = defaultDay();
     app.form.dir = '';
+    app.form.birthYear = '';
+    app.withdraw = { search:'', pick:'' };
     app.form.slotKey = '';
     app.form.stop = '';
     app.form.time = '';
