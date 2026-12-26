@@ -275,6 +275,35 @@
   .btn-row .btn-ghost{flex:0 1 auto}
   .form-msg{min-height:18px;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--muted)}
   .form-msg.is-error{color:var(--danger-tx)}
+  /* 자동 호차 배정 */
+  .add-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+  .add-head .card-title{margin:0}
+  .add-sub{font-size:11.8px;font-weight:800;color:var(--brand-text);background:var(--brand-soft);border-radius:999px;padding:4px 9px;line-height:1.3}
+  .slot-chip-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .slot-chip-grid .chip{min-width:0;padding:0 3px;font-size:12.5px;border-radius:11px;letter-spacing:-.03em}
+  .stop-suggest-label{font-size:11.5px;font-weight:800;color:var(--faint);margin:8px 0 4px;padding-left:2px;line-height:1.4}
+  .stop-chip{min-height:40px;padding:0 9px;font-size:12.5px;gap:5px;border-radius:11px}
+  .stop-chip .stop-chip-time{font-size:11.5px;font-weight:700;opacity:.72}
+  .chip.stop-chip.is-on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-text)}
+  .chip.stop-chip.is-on .chip-dot{background:currentColor}
+  .auto-preview{margin-top:12px;border-radius:14px;border:1.5px solid var(--border);background:var(--card-soft);padding:11px 12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+  .auto-preview.bus1{background:var(--bus1-bg);border-color:var(--bus1-solid);color:var(--bus1-tx)}
+  .auto-preview.bus2{background:var(--bus2-bg);border-color:var(--bus2-solid);color:var(--bus2-tx)}
+  .auto-preview.is-manual{border-style:dashed}
+  .auto-preview.is-over{border-color:var(--danger-tx)}
+  .auto-preview-main{display:flex;align-items:center;flex-wrap:wrap;gap:4px 5px;font-size:13.5px;font-weight:800;line-height:1.4;letter-spacing:-.01em}
+  .auto-preview-main strong{font-size:15.5px;font-weight:900}
+  .auto-preview-reason{font-size:12px;font-weight:700;line-height:1.5;opacity:.95;overflow-wrap:anywhere}
+  .auto-preview-warn{font-weight:900}
+  .auto-reset-btn{margin-top:5px;align-self:flex-start;min-height:38px;padding:0 11px;border-radius:10px;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:12px;font-weight:800}
+  .bus-manual{margin-top:10px;border:1.5px solid var(--border);border-radius:12px;background:var(--card-soft);padding:0 12px;min-width:0}
+  .bus-manual summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-size:12.5px;font-weight:800;color:var(--muted);list-style:none}
+  .bus-manual summary::-webkit-details-marker{display:none}
+  .bus-manual summary::after{content:'▾';font-size:12px;transition:transform .15s}
+  .bus-manual[open] summary::after{transform:rotate(180deg)}
+  .bus-manual-body{padding-bottom:12px}
+  .bus-manual-body .field-label{margin-top:2px}
+  .field-hint{font-size:11.5px;font-weight:700;color:var(--faint);margin-left:4px}
   .roster-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
   .roster-head .card-title{margin:0}
   .roster-count{font-size:12.5px;font-weight:800;color:var(--muted)}
@@ -409,37 +438,42 @@
         <h2 class="pane-title">학생 관리</h2>
         <span class="date-count">추가·삭제 즉시 노선 반영</span>
       </div>
-      <div class="card">
-        <h3 class="card-title">새 학생 등록</h3>
+      <div class="card" id="addCard">
+        <div class="add-head">
+          <h3 class="card-title">+ 학생 추가</h3>
+          <span class="add-sub">이름·시간·위치만 넣으면 호차는 자동 배정</span>
+        </div>
         <label class="field-label" for="addName">학생 이름</label>
         <input id="addName" class="field" type="text" placeholder="예: 김하린 (3)" autocomplete="off">
-        <label class="field-label" for="addStop">정류장</label>
-        <input id="addStop" class="field" type="text" placeholder="예: 해링턴" autocomplete="off">
-        <div class="field-grid">
-          <div>
-            <span class="field-label" id="lblAddDir">방향</span>
-            <div class="chip-row" id="addDirChips" role="group" aria-labelledby="lblAddDir"></div>
-          </div>
-          <div>
+
+        <span class="field-label" id="lblAddSlot">등·하원 시간대</span>
+        <div class="slot-chip-grid" id="addSlotChips" role="group" aria-labelledby="lblAddSlot"></div>
+
+        <label class="field-label" for="addStop">상·하차 위치 (정류장)</label>
+        <input id="addStop" class="field" type="text" placeholder="정류장 이름 — 새 정류장은 직접 입력" autocomplete="off" list="addStopList">
+        <datalist id="addStopList"></datalist>
+        <div class="stop-suggest-label" id="addStopHint"></div>
+        <div class="chip-row" id="addStopChips" role="group" aria-label="기존 정류장 선택"></div>
+
+        <label class="field-label" for="addTime">상·하차 시각 <span class="field-hint">같은 정류장은 자동 입력</span></label>
+        <input id="addTime" class="field" type="time" step="60" style="max-width:180px">
+
+        <div class="field-label" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <span>요일</span>
+          <button type="button" class="chip generic" data-act="form-days-all" id="daysAllBtn" style="min-height:44px">매일</button>
+        </div>
+        <div class="chip-row" id="addDayChips" role="group" aria-label="요일 선택"></div>
+
+        <div class="auto-preview" id="autoPreview" role="status" aria-live="polite"></div>
+
+        <details class="bus-manual" id="busManual">
+          <summary>직접 바꾸기 (고급)</summary>
+          <div class="bus-manual-body">
             <label class="field-label" for="addBus">호차</label>
             <select id="addBus" class="field"></select>
           </div>
-        </div>
-        <div class="field-grid">
-          <div>
-            <label class="field-label" for="addSlot">시간대</label>
-            <select id="addSlot" class="field"></select>
-          </div>
-          <div>
-            <label class="field-label" for="addTime">시간 (새 정류장은 필수)</label>
-            <input id="addTime" class="field" type="time" step="60">
-          </div>
-        </div>
-        <div class="field-label" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-          <span>요일</span>
-          <button type="button" class="chip generic" data-act="form-days-all" id="daysAllBtn" style="min-height:44px">월~금 전체</button>
-        </div>
-        <div class="chip-row" id="addDayChips" role="group" aria-label="요일 선택"></div>
+        </details>
+
         <button type="button" class="btn-primary" style="width:100%;margin-top:12px" data-act="add-student">노선에 추가</button>
         <p class="form-msg" id="addMsg" role="status"></p>
       </div>
@@ -489,7 +523,7 @@
           <button type="button" class="btn-ghost danger-ghost" id="resetDemoBtn" data-act="reset-demo">데모 기록 초기화</button>
         </div>
       </div>
-      <p class="app-foot">ILS 테크노관 차량 웹앱 v2.1<br>문의 043-265-5553 · 연결 가이드: ILS_테크노관_차량웹앱_연결가이드.md</p>
+      <p class="app-foot">ILS 테크노관 차량 웹앱 v2.2<br>문의 043-265-5553 · 연결 가이드: ILS_테크노관_차량웹앱_연결가이드.md</p>
     </section>
   </main>
 </div>
@@ -622,7 +656,7 @@
     resetConfirm:false,
     resetTimer:null,
     form:{
-      name:'', stop:'', dir:'등원', slotKey:'in3', bus:'1호차', time:'',
+      name:'', stop:'', dir:'', slotKey:'', bus:'auto', time:'', timeAuto:false,
       days:new Set(), search:''
     }
   };
@@ -1201,15 +1235,242 @@
   }
 
   /* ================= 학생 관리 렌더 ================= */
-  function slotPickOptions(dir) {
-    return SLOT_DEFS.filter(function (s) { return s.dir === dir; });
+  function normStopName(s) {
+    return String(s || '').toLowerCase().replace(/\s+/g, '');
+  }
+  function busCapOf(bus) {
+    const capSet = (app.settings && app.settings.capacity) || DEFAULT_CAP;
+    return Number(capSet[bus]) > 0 ? Number(capSet[bus]) : DEFAULT_CAP[bus];
+  }
+  function slotStopOptions(slotKey) {
+    const sl = SLOT_MAP[slotKey];
+    if (!sl) return [];
+    const map = {};
+    currentRows().forEach(function (r) {
+      if (r.slot !== sl.label) return;
+      const t = effectiveTime(r) || r.baseTime || '';
+      const k = normStopName(r.stop) + '|' + t;
+      if (!map[k]) map[k] = { stop:r.stop, time:t, bus:r.bus || '미지정', count:0 };
+      map[k].count++;
+    });
+    return Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) {
+      const ta = toMin(a.time), tb = toMin(b.time);
+      return ((isFinite(ta) ? ta : 9999) - (isFinite(tb) ? tb : 9999)) ||
+        (BUS_ORDER.indexOf(a.bus) - BUS_ORDER.indexOf(b.bus)) ||
+        String(a.stop).localeCompare(String(b.stop), 'ko');
+    });
+  }
+  function matchStopOptions(slotKey, stopStr) {
+    const ns = normStopName(stopStr);
+    if (!ns) return { exact: [], partial: [] };
+    const opts = slotStopOptions(slotKey);
+    const exact = opts.filter(function (o) { return normStopName(o.stop) === ns; });
+    if (exact.length) return { exact: exact, partial: [] };
+    const partial = opts.filter(function (o) {
+      const k = normStopName(o.stop);
+      return k && (k.indexOf(ns) !== -1 || ns.indexOf(k) !== -1);
+    });
+    return { exact: [], partial: partial };
+  }
+  /*
+   * 자동 호차 배정 규칙
+   *  - 4시 등원·5시 등원을 제외한 모든 시간대(2·3시 등원, 3·4·5·6시 하원) → 무조건 2호차(25인승)
+   *  - 4시 등원·5시 등원 →
+   *      1) 같은 시간대·같은 정류장(공백/대소문자 무시, 부분 일치) 기존 배정 호차가 있고
+   *         추가되는 모든 요일에 정원(1호차 11 / 2호차 25)을 넘지 않으면 그 호차에 합승
+   *      2) 매칭이 없거나 정원 초과면 → 추가 요일 기준 최대 탑승 인원 대비 여유 좌석이 더 많은 호차
+   *      3) 여유가 같으면 2호차(25인승) 우선
+   */
+  function computeAutoAssign(slotKey, daysArr, stopName) {
+    const sl = SLOT_MAP[slotKey];
+    if (!sl) return null;
+    const rows = currentRows();
+    const hasDays = Array.isArray(daysArr) && daysArr.length > 0;
+    const dlist = hasDays ? daysArr : DAYS;
+    const daysGuessed = !hasDays;
+    const info = {};
+    ['1호차', '2호차'].forEach(function (b) {
+      const cap = busCapOf(b);
+      let mx = 0, maxDay = dlist[0];
+      dlist.forEach(function (d) {
+        let n = 1; // 새로 추가되는 학생
+        rows.forEach(function (r) {
+          if (r.slot === sl.label && (r.bus || '미지정') === b &&
+              Array.isArray(r.days) && r.days.indexOf(d) !== -1) n++;
+        });
+        if (n > mx) { mx = n; maxDay = d; }
+      });
+      info[b] = { bus:b, cap:cap, max:mx, maxDay:maxDay, free:cap - mx };
+    });
+    function better(a, b) {
+      return (info[b].free - info[a].free) || (a === '2호차' ? -1 : 1);
+    }
+    function dayTxt(b) {
+      return daysLabel([info[b].maxDay]) + ' ' + info[b].max + '/' + info[b].cap + '석' +
+        (daysGuessed ? ' (요일 선택 전·월~금 기준)' : '');
+    }
+    const guessedNote = daysGuessed ? ' (요일 선택 전·월~금 기준)' : '';
+
+    // 규칙 1: 4시 등원·5시 등원 외 모든 시간대 → 무조건 2호차(25인승)
+    if (slotKey !== 'in4' && slotKey !== 'in5') {
+      return {
+        bus:'2호차', auto:true, over:false, guessed:daysGuessed, sameStop:false,
+        max:info['2호차'].max, cap:info['2호차'].cap, maxDay:info['2호차'].maxDay,
+        reason:sl.label + '은 25인승(2호차) 전용'
+      };
+    }
+
+    // 규칙 2: 같은 시간대·같은 정류장 기존 배정 호차 우선 합승
+    const ns = normStopName(stopName);
+    let matchBuses = [];
+    let matchSample = '';
+    let matchExact = false;
+    if (ns) {
+      const slotRows = rows.filter(function (r) {
+        return r.slot === sl.label && (r.bus === '1호차' || r.bus === '2호차');
+      });
+      let hits = slotRows.filter(function (r) { return normStopName(r.stop) === ns; });
+      if (hits.length) matchExact = true;
+      else {
+        hits = slotRows.filter(function (r) {
+          const k = normStopName(r.stop);
+          return k && (k.indexOf(ns) !== -1 || ns.indexOf(k) !== -1);
+        });
+      }
+      if (hits.length) {
+        matchBuses = ['1호차', '2호차'].filter(function (b) {
+          return hits.some(function (r) { return r.bus === b; });
+        }).sort(better);
+        const sample = hits.find(function (r) { return r.bus === matchBuses[0]; }) || hits[0];
+        matchSample = sample ? sample.stop : '';
+      }
+    }
+    for (let i = 0; i < matchBuses.length; i++) {
+      const b = matchBuses[i];
+      if (info[b].max <= info[b].cap) {
+        return {
+          bus:b, auto:true, over:false, guessed:daysGuessed, sameStop:true, matchExact:matchExact,
+          max:info[b].max, cap:info[b].cap, maxDay:info[b].maxDay,
+          reason:'같은 정류장(' + matchSample + ') 기존 ' + b + ' 배정 · ' + dayTxt(b)
+        };
+      }
+    }
+
+    // 규칙 3: 정원 미만인 호차 중 여유 좌석이 더 많은 호차 (동률이면 2호차)
+    const candidates = ['1호차', '2호차'].filter(function (b) {
+      return info[b].max <= info[b].cap;
+    }).sort(better);
+    if (candidates.length) {
+      const pick = candidates[0];
+      let reason;
+      if (matchBuses.length && matchBuses.indexOf(pick) === -1) {
+        reason = '같은 정류장(' + matchSample + ') ' + matchBuses[0] + '가 ' + dayTxt(matchBuses[0]) +
+          '로 정원 초과 → 여유가 더 많은 ' + pick;
+      } else if (info['1호차'].free === info['2호차'].free) {
+        reason = '여유 좌석 동일(1호차 ' + info['1호차'].free + '석 · 2호차 ' + info['2호차'].free +
+          '석) → 2호차 우선' + guessedNote;
+      } else {
+        reason = '정원 여유 1호차 ' + info['1호차'].free + '석 · 2호차 ' + info['2호차'].free +
+          '석 → ' + pick + ' 여유가 더 많음' + guessedNote;
+      }
+      return {
+        bus:pick, auto:true, over:false, guessed:daysGuessed, sameStop:false,
+        max:info[pick].max, cap:info[pick].cap, maxDay:info[pick].maxDay,
+        reason:reason
+      };
+    }
+
+    // 둘 다 정원 초과 — 그래도 여유가 더 많은 호차로 배정하고 경고 표시
+    const pick = ['1호차', '2호차'].slice().sort(better)[0];
+    return {
+      bus:pick, auto:true, over:true, guessed:daysGuessed, sameStop:false,
+      max:info[pick].max, cap:info[pick].cap, maxDay:info[pick].maxDay,
+      reason:'1호차·2호차 모두 정원 초과(' + dayTxt('1호차') + ' / ' + dayTxt('2호차') +
+        ') — ' + pick + '로 배정하니 확인이 필요해요'
+    };
+  }
+  function manualBusInfo(bus, daysArr) {
+    const sl = SLOT_MAP[app.form.slotKey];
+    const cap = busCapOf(bus);
+    const dlist = (Array.isArray(daysArr) && daysArr.length) ? daysArr : DAYS;
+    let mx = 0, maxDay = dlist[0];
+    dlist.forEach(function (d) {
+      let n = 1;
+      currentRows().forEach(function (r) {
+        if (sl && r.slot === sl.label && (r.bus || '미지정') === bus &&
+            Array.isArray(r.days) && r.days.indexOf(d) !== -1) n++;
+      });
+      if (n > mx) { mx = n; maxDay = d; }
+    });
+    return { max:mx, cap:cap, over:mx > cap, txt:daysLabel([maxDay]) + ' ' + mx + '/' + cap + '석' };
+  }
+  function syncStopSuggestions() {
+    const listEl = document.getElementById('addStopList');
+    const chipEl = document.getElementById('addStopChips');
+    const hintEl = document.getElementById('addStopHint');
+    if (listEl) {
+      const names = [];
+      currentRows().forEach(function (r) {
+        const n = String(r.stop || '').trim();
+        if (n && names.indexOf(n) === -1) names.push(n);
+      });
+      listEl.innerHTML = names.map(function (n) { return '<option value="' + esc(n) + '"></option>'; }).join('');
+    }
+    if (!chipEl) return;
+    const sl = SLOT_MAP[app.form.slotKey];
+    if (!sl) {
+      chipEl.innerHTML = '';
+      if (hintEl) hintEl.textContent = '시간대를 고르면 기존 정류장을 보여드려요';
+      return;
+    }
+    const opts = slotStopOptions(app.form.slotKey);
+    if (hintEl) hintEl.textContent = sl.label + ' 기존 정류장 ' + opts.length + '곳 — 누르면 시각이 자동 입력돼요';
+    if (!opts.length) { chipEl.innerHTML = ''; return; }
+    const ns = normStopName(app.form.stop);
+    chipEl.innerHTML = opts.map(function (o) {
+      const on = !!ns && normStopName(o.stop) === ns && (!app.form.time || app.form.time === o.time);
+      return '<button type="button" class="chip stop-chip ' + busClass(o.bus) + (on ? ' is-on' : '') + '" data-act="form-stop" data-stop="' + esc(o.stop) + '" data-time="' + esc(o.time) + '" aria-pressed="' + !!on + '">' +
+        '<span class="chip-dot" aria-hidden="true"></span>' + esc(o.stop) +
+        (o.time ? ' <span class="stop-chip-time">' + esc(timeLabel(o.time)) + '</span>' : '') +
+      '</button>';
+    }).join('');
+  }
+  function renderAutoPreview() {
+    const el = document.getElementById('autoPreview');
+    if (!el) return;
+    const sl = SLOT_MAP[app.form.slotKey];
+    const days = DAYS.filter(function (d) { return app.form.days.has(d); });
+    const res = computeAutoAssign(app.form.slotKey, days, app.form.stop);
+    if (!sl || !res) {
+      el.className = 'auto-preview';
+      el.innerHTML = '<div class="auto-preview-main"><span aria-hidden="true">✨</span> 시간대와 정류장을 고르면 호차를 자동 배정해 드려요</div>' +
+        '<div class="auto-preview-reason">4시 등원·5시 등원은 같은 정류장·정원 여유로 1호차/2호차를 나누고, 나머지 시간대는 25인승(2호차) 전용이에요.</div>';
+      return;
+    }
+    const manual = app.form.bus === '1호차' || app.form.bus === '2호차';
+    const shownBus = manual ? app.form.bus : res.bus;
+    const shownLabel = busLabel(shownBus);
+    if (!manual) {
+      el.className = 'auto-preview ' + busClass(res.bus) + (res.over ? ' is-over' : '');
+      el.innerHTML = '<div class="auto-preview-main"><span aria-hidden="true">✨</span> 자동 배정 결과: <strong>' + esc(shownLabel) + '</strong></div>' +
+        '<div class="auto-preview-reason">' + (res.over ? '<span class="auto-preview-warn">⚠ </span>' : '') + esc(res.reason) + '</div>';
+      return;
+    }
+    const mInfo = manualBusInfo(shownBus, days);
+    el.className = 'auto-preview ' + busClass(shownBus) + ' is-manual' + (mInfo.over ? ' is-over' : '');
+    el.innerHTML = '<div class="auto-preview-main"><span aria-hidden="true">✏️</span> 직접 선택: <strong>' + esc(shownLabel) + '</strong>' +
+        (mInfo.over ? ' <span class="auto-preview-warn">⚠ ' + esc(mInfo.txt) + ' 정원 초과</span>' : '') + '</div>' +
+      '<div class="auto-preview-reason">자동 추천은 ' + esc(busLabel(res.bus)) + ' — ' + esc(res.reason) + '</div>' +
+      '<button type="button" class="auto-reset-btn" data-act="form-bus-auto">자동 배정으로 되돌리기</button>';
   }
   function syncStudentForm() {
-    const dirEl = document.getElementById('addDirChips');
-    if (dirEl) {
-      dirEl.innerHTML = ['등원','하원'].map(function (d) {
-        const on = app.form.dir === d;
-        return '<button type="button" class="chip generic ' + (on ? 'is-on' : '') + '" data-act="form-dir" data-dir="' + d + '" aria-pressed="' + on + '">' + d + '</button>';
+    if (app.form.slotKey && !SLOT_MAP[app.form.slotKey]) app.form.slotKey = '';
+    if (app.form.slotKey) app.form.dir = SLOT_MAP[app.form.slotKey].dir;
+    const slotEl = document.getElementById('addSlotChips');
+    if (slotEl) {
+      slotEl.innerHTML = SLOT_DEFS.map(function (s) {
+        const on = app.form.slotKey === s.key;
+        return '<button type="button" class="chip generic ' + (on ? 'is-on' : '') + '" data-act="form-slot" data-slot="' + s.key + '" aria-pressed="' + on + '">' + esc(s.label) + '</button>';
       }).join('');
     }
     const dayEl = document.getElementById('addDayChips');
@@ -1219,30 +1480,72 @@
         return '<button type="button" class="chip generic ' + (on ? 'is-on' : '') + '" data-act="form-day" data-day="' + d + '" aria-pressed="' + on + '">' + d + '</button>';
       }).join('');
     }
-    const slotSel = document.getElementById('addSlot');
-    if (slotSel) {
-      const opts = slotPickOptions(app.form.dir);
-      if (!opts.some(function (s) { return s.key === app.form.slotKey; })) app.form.slotKey = opts[0].key;
-      slotSel.innerHTML = opts.map(function (s) {
-        return '<option value="' + s.key + '">' + esc(s.label) + '</option>';
-      }).join('');
-      slotSel.value = app.form.slotKey;
-    }
-    const busSel = document.getElementById('addBus');
-    if (busSel) {
-      const buses = ['1호차','2호차'];
-      if (buses.indexOf(app.form.bus) === -1) app.form.bus = app.form.dir === '하원' ? '2호차' : '1호차';
-      busSel.innerHTML = buses.map(function (b) {
-        return '<option value="' + b + '">' + esc(busLabel(b)) + '</option>';
-      }).join('');
-      busSel.value = app.form.bus;
-    }
     const allBtn = document.getElementById('daysAllBtn');
     if (allBtn) {
       const allOn = DAYS.every(function (d) { return app.form.days.has(d); });
       allBtn.classList.toggle('is-on', allOn);
       allBtn.setAttribute('aria-pressed', String(allOn));
     }
+    const busSel = document.getElementById('addBus');
+    if (busSel) {
+      const opts = [
+        { v:'auto', t:'자동 배정 (추천)' },
+        { v:'1호차', t:busLabel('1호차') },
+        { v:'2호차', t:busLabel('2호차') }
+      ];
+      if (!opts.some(function (o) { return o.v === app.form.bus; })) app.form.bus = 'auto';
+      busSel.innerHTML = opts.map(function (o) {
+        return '<option value="' + esc(o.v) + '">' + esc(o.t) + '</option>';
+      }).join('');
+      busSel.value = app.form.bus;
+    }
+    syncStopSuggestions();
+    renderAutoPreview();
+  }
+  function applySuggestedTime(overwrite) {
+    const tEl = document.getElementById('addTime');
+    const canFill = overwrite || app.form.timeAuto || !app.form.time;
+    if (!canFill) return;
+    const m = matchStopOptions(app.form.slotKey, app.form.stop);
+    const hits = m.exact.length ? m.exact : m.partial;
+    if (hits.length) {
+      const t = hits[0].time || '';
+      app.form.time = t;
+      app.form.timeAuto = !!t;
+      if (tEl) tEl.value = t;
+    } else if (app.form.timeAuto) {
+      app.form.time = '';
+      app.form.timeAuto = false;
+      if (tEl) tEl.value = '';
+    }
+  }
+  function setFormSlot(slotKey) {
+    if (!SLOT_MAP[slotKey] || app.form.slotKey === slotKey) return;
+    app.form.slotKey = slotKey;
+    app.form.dir = SLOT_MAP[slotKey].dir;
+    applySuggestedTime(false);
+    syncStudentForm();
+  }
+  function selectFormStop(stop, time) {
+    app.form.stop = stop;
+    const sEl = document.getElementById('addStop');
+    if (sEl) sEl.value = stop;
+    app.form.time = time || '';
+    app.form.timeAuto = !!time;
+    const tEl = document.getElementById('addTime');
+    if (tEl) tEl.value = time || '';
+    setAddMsg('', false);
+    syncStudentForm();
+  }
+  function onStopInput(value) {
+    app.form.stop = value;
+    applySuggestedTime(false);
+    syncStopSuggestions();
+    renderAutoPreview();
+  }
+  function onTimeInput(value) {
+    app.form.time = value;
+    app.form.timeAuto = false;
   }
 
   function rosterKey(r) {
@@ -1801,6 +2104,7 @@
     app.form.name = '';
     app.form.stop = '';
     app.form.time = '';
+    app.form.timeAuto = false;
     const n = document.getElementById('addName'); if (n) n.value = '';
     const s = document.getElementById('addStop'); if (s) s.value = '';
     const t = document.getElementById('addTime'); if (t) t.value = '';
@@ -1810,31 +2114,37 @@
     if (app.mode === 'cache') { setAddMsg('오프라인 캐시 상태에서는 추가할 수 없어요.', true); return; }
     const name = String(app.form.name || '').trim();
     const stop = String(app.form.stop || '').trim();
-    const sl = SLOT_MAP[app.form.slotKey] || SLOT_DEFS[1];
-    const bus = app.form.bus || '1호차';
+    const sl = SLOT_MAP[app.form.slotKey];
     const time = app.form.time || '';
     const days = DAYS.filter(function (d) { return app.form.days.has(d); });
     if (!name) { setAddMsg('학생 이름을 입력해 주세요.', true); toast('학생 이름을 입력해 주세요.'); return; }
-    if (!stop) { setAddMsg('정류장을 입력해 주세요.', true); toast('정류장을 입력해 주세요.'); return; }
+    if (!sl) { setAddMsg('시간대를 선택해 주세요.', true); toast('시간대를 선택해 주세요.'); return; }
+    if (!stop) { setAddMsg('상·하차 위치(정류장)를 입력해 주세요.', true); toast('상·하차 위치를 입력해 주세요.'); return; }
     if (!days.length) { setAddMsg('요일을 하나 이상 선택해 주세요.', true); toast('요일을 하나 이상 선택해 주세요.'); return; }
+
+    const autoRes = computeAutoAssign(app.form.slotKey, days, stop);
+    const manual = app.form.bus === '1호차' || app.form.bus === '2호차';
+    const bus = manual ? app.form.bus : autoRes.bus;
+    const ns = normStopName(stop);
     const existingStop = currentRows().some(function (r) {
-      return r.stop === stop && r.dir === sl.dir && r.slot === sl.label && (r.bus || '미지정') === bus;
+      return normStopName(r.stop) === ns && r.dir === sl.dir && r.slot === sl.label && (r.bus || '미지정') === bus;
     });
-    if (!time && !existingStop) { setAddMsg('새 정류장은 시간을 입력해 주세요.', true); toast('새 정류장은 시간을 입력해 주세요.'); return; }
+    if (!time && !existingStop) { setAddMsg('새 정류장은 상·하차 시각을 입력해 주세요.', true); toast('새 정류장은 시각을 입력해 주세요.'); return; }
 
     app.busy = true;
     setAddMsg('추가하는 중…', false);
+    const okMsg = name + ' 학생을 ' + busLabel(bus) + ' 노선에 추가했어요.';
     try {
       if (app.mode === 'live') {
         const res = await postAction({
           action:'add_student', name:name, stop:stop, dir:sl.dir, slot:sl.label, slotKey:app.form.slotKey,
-          bus:bus, time:time, days:days
+          bus:bus, busAuto:!manual, time:time, days:days
         });
         if (!res || !res.ok) throw new Error((res && res.error) || '학생 추가에 실패했어요');
         await fetchState({ silent:true });
         resetAddInputs();
-        setAddMsg((res.message || (name + ' 학생을 노선에 추가했어요.')), false);
-        toast(name + ' 학생을 노선에 추가했어요');
+        setAddMsg(okMsg, false);
+        toast(okMsg);
       } else {
         const dup = app.demoMaster.some(function (r) {
           return r.name === name && r.stop === stop && r.dir === sl.dir && r.slot === sl.label && (r.bus || '미지정') === bus;
@@ -1852,8 +2162,8 @@
         saveDemoMaster();
         resetAddInputs();
         renderAll();
-        setAddMsg(name + ' 학생을 노선에 추가했어요.', false);
-        toast(name + ' 학생을 노선에 추가했어요');
+        setAddMsg(okMsg, false);
+        toast(okMsg);
       }
     } catch (err) {
       setAddMsg('추가하지 못했어요: ' + (err.message || err), true);
@@ -1972,14 +2282,6 @@
       renderAll();
     }
   }
-  function setFormDir(dir) {
-    app.form.dir = dir;
-    const opts = slotPickOptions(dir);
-    app.form.slotKey = opts[0].key;
-    app.form.bus = dir === '하원' ? '2호차' : '1호차';
-    syncStudentForm();
-  }
-
   /* ================= 이벤트 ================= */
   async function onGlobalClick(e) {
     const t = e.target.closest('[data-act]');
@@ -2010,7 +2312,12 @@
         if (modal) closeModal(modal.id);
         break;
       }
-      case 'form-dir': setFormDir(t.getAttribute('data-dir')); break;
+      case 'form-slot': setFormSlot(t.getAttribute('data-slot')); break;
+      case 'form-stop': selectFormStop(t.getAttribute('data-stop'), t.getAttribute('data-time')); break;
+      case 'form-bus-auto':
+        app.form.bus = 'auto';
+        syncStudentForm();
+        break;
       case 'form-day': {
         const d = t.getAttribute('data-day');
         if (app.form.days.has(d)) app.form.days.delete(d); else app.form.days.add(d);
@@ -2041,13 +2348,11 @@
     const nameEl = document.getElementById('addName');
     if (nameEl) nameEl.addEventListener('input', function (e) { app.form.name = e.target.value; });
     const stopEl = document.getElementById('addStop');
-    if (stopEl) stopEl.addEventListener('input', function (e) { app.form.stop = e.target.value; });
+    if (stopEl) stopEl.addEventListener('input', function (e) { onStopInput(e.target.value); });
     const timeEl = document.getElementById('addTime');
-    if (timeEl) timeEl.addEventListener('input', function (e) { app.form.time = e.target.value; });
-    const slotEl = document.getElementById('addSlot');
-    if (slotEl) slotEl.addEventListener('change', function (e) { app.form.slotKey = e.target.value; });
+    if (timeEl) timeEl.addEventListener('input', function (e) { onTimeInput(e.target.value); });
     const busEl = document.getElementById('addBus');
-    if (busEl) busEl.addEventListener('change', function (e) { app.form.bus = e.target.value; });
+    if (busEl) busEl.addEventListener('change', function (e) { app.form.bus = e.target.value; renderAutoPreview(); });
     const searchEl = document.getElementById('rosterSearch');
     if (searchEl) searchEl.addEventListener('input', function (e) { app.form.search = e.target.value; renderRosterList(); });
     const refreshBtn = document.getElementById('refreshBtn');
@@ -2068,9 +2373,10 @@
     app.url = String(savedUrl === null ? DEFAULT_WEBAPP_URL : savedUrl).trim();
     app.pin = String(safeGet(LS.pin) || '').trim();
     app.day = defaultDay();
-    app.form.dir = '등원';
-    app.form.slotKey = 'in3';
-    app.form.bus = '1호차';
+    app.form.dir = '';
+    app.form.slotKey = '';
+    app.form.bus = 'auto';
+    app.form.timeAuto = false;
     app.form.days = new Set();
     initDemo();
     bindEvents();
