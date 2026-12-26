@@ -304,6 +304,75 @@
   .bus-manual-body{padding-bottom:12px}
   .bus-manual-body .field-label{margin-top:2px}
   .field-hint{font-size:11.5px;font-weight:700;color:var(--faint);margin-left:4px}
+  /* 정류장 객관식 선택 */
+  .stop-result-list{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+  .stop-result-head{font-size:11.5px;font-weight:800;color:var(--faint);padding:2px 2px 0}
+  .stop-result-empty{font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.55;padding:10px 12px;border-radius:12px;border:1.5px dashed var(--border);background:var(--card-soft)}
+  .stop-result{width:100%;min-height:54px;padding:8px 11px;border-radius:12px;border:1.5px solid var(--border);background:var(--card-soft);display:flex;align-items:center;gap:9px;text-align:left;min-width:0}
+  .stop-result-dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--neutral-solid)}
+  .stop-result-dot.bus1{background:var(--bus1-solid)}
+  .stop-result-dot.bus2{background:var(--bus2-solid)}
+  .stop-result-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .stop-result-name{font-size:14.5px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+  .stop-result-meta{font-size:11.8px;font-weight:700;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+  .stop-result-go{flex:none;font-size:11.5px;font-weight:800;color:var(--brand-text);background:var(--brand-soft);border-radius:999px;padding:4px 8px;line-height:1.2}
+  .picked-stop{margin-top:8px}
+  .picked-stop-row{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:12px;border:1.5px solid var(--brand);background:var(--brand-soft);color:var(--brand-text);min-width:0}
+  .picked-stop-row.is-new{border-style:dashed}
+  .picked-ico{width:22px;height:22px;flex:none;border-radius:50%;background:var(--brand);color:var(--card);display:grid;place-items:center;font-size:12px;font-weight:900;line-height:1}
+  .picked-main{flex:1;min-width:0;font-size:13px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+  .picked-main strong{font-size:14.5px;font-weight:900}
+  .picked-label{font-size:11px;font-weight:800;opacity:.8;margin-right:2px}
+  .picked-clear{flex:none;min-width:38px;min-height:38px;border-radius:10px;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:13px;font-weight:800}
+  .all-stops{margin-top:8px;border:1.5px solid var(--border);border-radius:12px;background:var(--card-soft);padding:0 10px;min-width:0}
+  .all-stops summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-size:12.5px;font-weight:800;color:var(--muted);list-style:none}
+  .all-stops summary::-webkit-details-marker{display:none}
+  .all-stops summary::after{content:'▾';font-size:12px;transition:transform .15s;flex:none}
+  .all-stops[open] summary::after{transform:rotate(180deg)}
+  .all-stops summary strong{color:var(--text);font-weight:900}
+  .all-stops-sub{font-size:11px;font-weight:700;color:var(--faint);margin-left:4px}
+  .all-stop-groups{padding:0 0 10px}
+  .all-stop-slot{margin-top:8px}
+  .all-stop-slot-title{font-size:11.5px;font-weight:800;color:var(--faint);padding:0 2px 5px}
+  .all-stop-slot-title span{font-weight:700}
+  .new-stop-btn{width:100%;margin-top:10px;border-style:dashed;color:var(--brand-text);background:var(--card-soft)}
+  .new-stop-btn.is-open{border-color:var(--brand);background:var(--brand-soft)}
+  .new-stop-box{margin-top:8px;border:1.5px dashed var(--brand);border-radius:14px;background:var(--card-soft);padding:11px 12px;display:flex;flex-direction:column;min-width:0}
+  .new-stop-title{font-size:13px;font-weight:800;line-height:1.4}
+  .new-stop-title .field-hint{display:block;margin:2px 0 0}
+  .new-stop-close{align-self:flex-start;margin-top:10px;min-height:40px;font-size:12px;padding:0 12px}
+  /* 상담용 정류장 안내 */
+  .card.counsel-box{padding:0;overflow:hidden}
+  .counsel-summary{min-height:54px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;cursor:pointer;list-style:none;position:relative}
+  .counsel-summary::-webkit-details-marker{display:none}
+  .counsel-summary::after{content:'▾';position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--muted);transition:transform .15s}
+  .counsel-box[open] .counsel-summary::after{transform:translateY(-50%) rotate(180deg)}
+  .counsel-title{font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--text)}
+  .counsel-sub{font-size:11.8px;font-weight:700;color:var(--muted);padding-right:22px}
+  .counsel-body{padding:0 14px 14px;border-top:1.5px solid var(--line)}
+  .counsel-quick{margin-top:8px}
+  .counsel-quick .chip{min-height:38px;padding:0 10px;font-size:12px;border-radius:10px}
+  .counsel-quick .chip.is-on{background:var(--primary-bg);border-color:var(--primary-bg);color:var(--primary-on)}
+  .counsel-slot-chips{margin-top:6px}
+  .counsel-slot-chips .chip{min-height:40px;padding:0 10px;font-size:12px;border-radius:10px}
+  .counsel-slot-chips .chip.is-on{background:var(--primary-bg);border-color:var(--primary-bg);color:var(--primary-on)}
+  .slot-time-row{display:flex;align-items:center;gap:8px;margin-bottom:4px;min-width:0}
+  .slot-time-label{font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
+  .slot-time-input{max-width:170px;min-height:44px;font-weight:800;text-align:center}
+  .slot-auto-hint{margin:2px 0 7px;padding:8px 10px;border-radius:10px;background:var(--ok-bg);color:var(--ok-tx);font-size:12.5px;font-weight:800;line-height:1.4}
+  .slot-auto-hint strong{font-weight:900}
+  .counsel-slot-head{font-size:12px;font-weight:800;color:var(--muted);line-height:1.45;padding:2px 2px 0;margin:0}
+  .counsel-slot-head strong{color:var(--text);font-weight:900}
+  .counsel-results{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+  .counsel-empty{font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.55;padding:10px 12px;border-radius:12px;border:1.5px dashed var(--border);background:var(--card-soft)}
+  .counsel-card{border:1.5px solid var(--border);border-radius:14px;background:var(--card-soft);padding:11px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+  .counsel-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .counsel-stop-name{font-size:15.5px;font-weight:900;letter-spacing:-.01em;overflow-wrap:anywhere}
+  .counsel-copy{min-height:44px;padding:0 12px;border-radius:12px;border:none;background:var(--primary-bg);color:var(--primary-on);font-size:12.5px;font-weight:800;white-space:nowrap;flex:none}
+  .counsel-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+  .counsel-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px;line-height:1.4}
+  .counsel-slot{font-size:11.5px;font-weight:800;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px 6px;white-space:nowrap}
+  .counsel-time{font-size:14.5px;font-weight:900;min-width:44px}
   .roster-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
   .roster-head .card-title{margin:0}
   .roster-count{font-size:12.5px;font-weight:800;color:var(--muted)}
@@ -438,31 +507,65 @@
         <h2 class="pane-title">학생 관리</h2>
         <span class="date-count">추가·삭제 즉시 노선 반영</span>
       </div>
+      <details class="card counsel-box" id="counselBox">
+        <summary class="counsel-summary">
+          <span class="counsel-title">💬 상담용 정류장 안내</span>
+          <span class="counsel-sub">학부모님께 보낼 시각·호차 안내 문자</span>
+        </summary>
+        <div class="counsel-body">
+          <label class="field-label" for="counselSearch">정류장·아파트 이름 검색</label>
+          <input id="counselSearch" class="field" type="search" placeholder="예: 해링턴, 리라, 아이원" autocomplete="off">
+          <div class="stop-suggest-label">시간대별로 보기</div>
+          <div class="chip-row counsel-slot-chips" id="counselSlotChips" role="group" aria-label="시간대 선택"></div>
+          <div class="chip-row counsel-quick" id="counselQuick" role="group" aria-label="정류장 빠른 선택"></div>
+          <div class="counsel-results" id="counselResults" aria-live="polite"></div>
+        </div>
+      </details>
       <div class="card" id="addCard">
         <div class="add-head">
           <h3 class="card-title">+ 학생 추가</h3>
-          <span class="add-sub">이름·시간·위치만 넣으면 호차는 자동 배정</span>
+          <span class="add-sub">이름·요일·시간만 고르면 정류장·호차 자동</span>
         </div>
         <label class="field-label" for="addName">학생 이름</label>
         <input id="addName" class="field" type="text" placeholder="예: 김하린 (3)" autocomplete="off">
-
-        <span class="field-label" id="lblAddSlot">등·하원 시간대</span>
-        <div class="slot-chip-grid" id="addSlotChips" role="group" aria-labelledby="lblAddSlot"></div>
-
-        <label class="field-label" for="addStop">상·하차 위치 (정류장)</label>
-        <input id="addStop" class="field" type="text" placeholder="정류장 이름 — 새 정류장은 직접 입력" autocomplete="off" list="addStopList">
-        <datalist id="addStopList"></datalist>
-        <div class="stop-suggest-label" id="addStopHint"></div>
-        <div class="chip-row" id="addStopChips" role="group" aria-label="기존 정류장 선택"></div>
-
-        <label class="field-label" for="addTime">상·하차 시각 <span class="field-hint">같은 정류장은 자동 입력</span></label>
-        <input id="addTime" class="field" type="time" step="60" style="max-width:180px">
 
         <div class="field-label" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
           <span>요일</span>
           <button type="button" class="chip generic" data-act="form-days-all" id="daysAllBtn" style="min-height:44px">매일</button>
         </div>
         <div class="chip-row" id="addDayChips" role="group" aria-label="요일 선택"></div>
+
+        <span class="field-label" id="lblAddSlot">등·하원 시간대 <span class="field-hint">시각을 넣으면 자동 선택</span></span>
+        <div class="slot-time-row">
+          <label class="slot-time-label" for="addSlotTime">상·하차 시각</label>
+          <input id="addSlotTime" class="field slot-time-input" type="time" step="60">
+        </div>
+        <div class="slot-auto-hint" id="addSlotAutoHint" role="status" aria-live="polite" hidden></div>
+        <div class="slot-chip-grid" id="addSlotChips" role="group" aria-labelledby="lblAddSlot"></div>
+
+        <label class="field-label" for="stopSearch">정류장 선택 <span class="field-hint">1탭 선택 → 시각 자동 입력</span></label>
+        <input id="stopSearch" class="field" type="search" placeholder="주소·정류장 이름 검색 (예: 해링턴, 푸르지오)" autocomplete="off" aria-controls="stopSearchResults">
+        <div class="picked-stop" id="pickedStop" aria-live="polite"></div>
+        <div class="stop-result-list" id="stopSearchResults" hidden></div>
+
+        <div id="stopPickArea">
+          <div class="stop-suggest-label" id="addStopHint"></div>
+          <div class="chip-row" id="addStopChips" role="group" aria-label="이 시간대 기존 정류장 선택"></div>
+          <details class="all-stops" id="allStopsBox">
+            <summary id="allStopsSummary">전체 정류장</summary>
+            <div class="all-stop-groups" id="allStopGroups"></div>
+          </details>
+        </div>
+
+        <button type="button" class="btn-ghost new-stop-btn" data-act="form-new-stop" id="newStopBtn">+ 새 정류장 직접 입력</button>
+        <div class="new-stop-box" id="newStopBox" hidden>
+          <div class="new-stop-title">새 정류장 직접 입력 <span class="field-hint" id="newStopNote"></span></div>
+          <label class="field-label" for="addNewStopName">정류장(주소) 이름</label>
+          <input id="addNewStopName" class="field" type="text" placeholder="예: 테크노폴리스 상가" autocomplete="off">
+          <label class="field-label" for="addNewStopTime">상·하차 시각 (필수)</label>
+          <input id="addNewStopTime" class="field" type="time" step="60" style="max-width:180px">
+          <button type="button" class="btn-ghost new-stop-close" data-act="form-new-stop-cancel">직접 입력 닫기</button>
+        </div>
 
         <div class="auto-preview" id="autoPreview" role="status" aria-live="polite"></div>
 
@@ -523,7 +626,7 @@
           <button type="button" class="btn-ghost danger-ghost" id="resetDemoBtn" data-act="reset-demo">데모 기록 초기화</button>
         </div>
       </div>
-      <p class="app-foot">ILS 테크노관 차량 웹앱 v2.2<br>문의 043-265-5553 · 연결 가이드: ILS_테크노관_차량웹앱_연결가이드.md</p>
+      <p class="app-foot">ILS 테크노관 차량 웹앱 v2.3<br>문의 043-265-5553 · 연결 가이드: ILS_테크노관_차량웹앱_연결가이드.md</p>
     </section>
   </main>
 </div>
@@ -655,8 +758,11 @@
     confirmRemoveTimer:null,
     resetConfirm:false,
     resetTimer:null,
+    counselSearch:'',
+    counselSlot:'all',
     form:{
-      name:'', stop:'', dir:'', slotKey:'', bus:'auto', time:'', timeAuto:false,
+      name:'', stop:'', dir:'', slotKey:'', bus:'auto', time:'', timeAuto:false, slotAuto:null,
+      stopMode:'pick', newStopName:'', newStopTime:'', stopSearch:'', pickSourceSlot:'',
       days:new Set(), search:''
     }
   };
@@ -1249,8 +1355,8 @@
     currentRows().forEach(function (r) {
       if (r.slot !== sl.label) return;
       const t = effectiveTime(r) || r.baseTime || '';
-      const k = normStopName(r.stop) + '|' + t;
-      if (!map[k]) map[k] = { stop:r.stop, time:t, bus:r.bus || '미지정', count:0 };
+      const k = normStopName(r.stop) + '|' + t + '|' + (r.bus || '미지정');
+      if (!map[k]) map[k] = { slotKey:slotKey, slot:sl.label, dir:sl.dir, stop:r.stop, time:t, bus:r.bus || '미지정', count:0 };
       map[k].count++;
     });
     return Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) {
@@ -1260,17 +1366,36 @@
         String(a.stop).localeCompare(String(b.stop), 'ko');
     });
   }
-  function matchStopOptions(slotKey, stopStr) {
-    const ns = normStopName(stopStr);
-    if (!ns) return { exact: [], partial: [] };
-    const opts = slotStopOptions(slotKey);
-    const exact = opts.filter(function (o) { return normStopName(o.stop) === ns; });
-    if (exact.length) return { exact: exact, partial: [] };
-    const partial = opts.filter(function (o) {
-      const k = normStopName(o.stop);
-      return k && (k.indexOf(ns) !== -1 || ns.indexOf(k) !== -1);
+  function allStopOptions() {
+    const all = [];
+    SLOT_DEFS.forEach(function (s) {
+      slotStopOptions(s.key).forEach(function (o) { all.push(o); });
     });
-    return { exact: [], partial: partial };
+    return all;
+  }
+  function searchStopOptions(keyword) {
+    const kw = normStopName(keyword);
+    if (!kw) return [];
+    const cur = app.form.slotKey;
+    return allStopOptions().filter(function (o) {
+      return normStopName(o.stop).indexOf(kw) !== -1;
+    }).sort(function (a, b) {
+      const ca = (a.slotKey === cur) ? 0 : 1, cb = (b.slotKey === cur) ? 0 : 1;
+      return (ca - cb) || (slotOrder(a.slotKey) - slotOrder(b.slotKey)) ||
+        ((toMin(a.time) || 9999) - (toMin(b.time) || 9999)) ||
+        String(a.stop).localeCompare(String(b.stop), 'ko');
+    });
+  }
+  function findSlotStopOption(slotKey, stopName, preferTime) {
+    const ns = normStopName(stopName);
+    if (!ns) return null;
+    const opts = slotStopOptions(slotKey).filter(function (o) { return normStopName(o.stop) === ns; });
+    if (!opts.length) return null;
+    if (preferTime) {
+      const same = opts.find(function (o) { return o.time === preferTime; });
+      if (same) return same;
+    }
+    return opts[0];
   }
   /*
    * 자동 호차 배정 규칙
@@ -1404,35 +1529,379 @@
     });
     return { max:mx, cap:cap, over:mx > cap, txt:daysLabel([maxDay]) + ' ' + mx + '/' + cap + '석' };
   }
-  function syncStopSuggestions() {
-    const listEl = document.getElementById('addStopList');
-    const chipEl = document.getElementById('addStopChips');
-    const hintEl = document.getElementById('addStopHint');
-    if (listEl) {
-      const names = [];
-      currentRows().forEach(function (r) {
-        const n = String(r.stop || '').trim();
-        if (n && names.indexOf(n) === -1) names.push(n);
-      });
-      listEl.innerHTML = names.map(function (n) { return '<option value="' + esc(n) + '"></option>'; }).join('');
+  function stopChipHtml(o) {
+    const inSlot = o.slotKey === app.form.slotKey;
+    const selected = app.form.stopMode !== 'new' && !!app.form.stop && inSlot &&
+      normStopName(o.stop) === normStopName(app.form.stop) && o.time === app.form.time;
+    return '<button type="button" class="chip stop-chip ' + busClass(o.bus) + (selected ? ' is-on' : '') + '" data-act="form-pick-stop" data-slot="' + esc(o.slotKey) + '" data-stop="' + esc(o.stop) + '" data-time="' + esc(o.time) + '" data-bus="' + esc(o.bus) + '" aria-pressed="' + !!selected + '">' +
+      '<span class="chip-dot" aria-hidden="true"></span>' + esc(o.stop) +
+      (o.time ? ' <span class="stop-chip-time">' + esc(timeLabel(o.time)) + '</span>' : '') +
+    '</button>';
+  }
+  function stopResultHtml(o) {
+    const isCur = o.slotKey === app.form.slotKey;
+    return '<button type="button" class="stop-result" data-act="form-pick-stop" data-slot="' + esc(o.slotKey) + '" data-stop="' + esc(o.stop) + '" data-time="' + esc(o.time) + '" data-bus="' + esc(o.bus) + '">' +
+      '<span class="stop-result-dot ' + busClass(o.bus) + '" aria-hidden="true"></span>' +
+      '<span class="stop-result-main"><span class="stop-result-name">' + esc(o.stop) + '</span>' +
+      '<span class="stop-result-meta">' + esc(o.slot) + (o.time ? ' · ' + esc(timeLabel(o.time)) : '') + ' · ' + esc(busLabel(o.bus)) + (isCur ? ' · 지금 고른 시간대' : '') + '</span></span>' +
+      '<span class="stop-result-go">선택</span>' +
+    '</button>';
+  }
+  function pickedStopHtml() {
+    const nm = String(app.form.stop || '').trim();
+    if (app.form.stopMode === 'new') {
+      if (!nm && !app.form.time) return '';
+      const src = app.form.pickSourceSlot && SLOT_MAP[app.form.pickSourceSlot]
+        ? ' · ' + esc(SLOT_MAP[app.form.pickSourceSlot].label) + ' 정류장 기준' : '';
+      return '<div class="picked-stop-row is-new"><span class="picked-ico" aria-hidden="true">✎</span>' +
+        '<span class="picked-main"><span class="picked-label">새 정류장</span> <strong>' + esc(nm || '이름 미입력') + '</strong> · ' + esc(app.form.time ? timeLabel(app.form.time) : '시각 미입력') + src + '</span>' +
+        '<button type="button" class="picked-clear" data-act="form-stop-clear" aria-label="선택 해제">✕</button></div>';
     }
-    if (!chipEl) return;
+    if (!nm) return '';
+    let opt = null;
+    if (app.form.slotKey) opt = findSlotStopOption(app.form.slotKey, nm, app.form.time);
+    return '<div class="picked-stop-row"><span class="picked-ico" aria-hidden="true">✓</span>' +
+      '<span class="picked-main"><span class="picked-label">선택한 정류장</span> <strong>' + esc(nm) + '</strong> · ' + esc(app.form.time ? timeLabel(app.form.time) : '시각 미정') +
+      (opt ? ' <span class="bus-badge mini ' + busClass(opt.bus) + '">' + esc(busLabel(opt.bus)) + '</span>' : '') +
+      '</span>' +
+      '<button type="button" class="picked-clear" data-act="form-stop-clear" aria-label="선택 해제">✕</button></div>';
+  }
+  function renderPickedStop() {
+    const el = document.getElementById('pickedStop');
+    if (el) el.innerHTML = pickedStopHtml();
+  }
+  function renderStopSection() {
     const sl = SLOT_MAP[app.form.slotKey];
-    if (!sl) {
-      chipEl.innerHTML = '';
-      if (hintEl) hintEl.textContent = '시간대를 고르면 기존 정류장을 보여드려요';
+    const searchEl = document.getElementById('stopSearch');
+    if (searchEl && document.activeElement !== searchEl && searchEl.value !== app.form.stopSearch) searchEl.value = app.form.stopSearch;
+    const mainTimeEl = document.getElementById('addSlotTime');
+    if (mainTimeEl && document.activeElement !== mainTimeEl && mainTimeEl.value !== (app.form.time || '')) mainTimeEl.value = app.form.time || '';
+    const resEl = document.getElementById('stopSearchResults');
+    const pickEl = document.getElementById('stopPickArea');
+    const hintEl = document.getElementById('addStopHint');
+    const chipEl = document.getElementById('addStopChips');
+    const allSummary = document.getElementById('allStopsSummary');
+    const allGroups = document.getElementById('allStopGroups');
+    const pickedEl = document.getElementById('pickedStop');
+    const newBox = document.getElementById('newStopBox');
+    const newNameEl = document.getElementById('addNewStopName');
+    const newTimeEl = document.getElementById('addNewStopTime');
+    const newNoteEl = document.getElementById('newStopNote');
+    const newBtn = document.getElementById('newStopBtn');
+    const kw = String(app.form.stopSearch || '').trim();
+
+    // 1) 검색 결과 (전체 정류장 — 다른 시간대 포함, 주소 키워드 자동 매칭)
+    if (resEl) {
+      if (kw) {
+        const hits = searchStopOptions(kw);
+        resEl.hidden = false;
+        resEl.innerHTML = hits.length
+          ? '<div class="stop-result-head">검색 결과 ' + hits.length + '곳 — 누르면 선택</div>' + hits.map(stopResultHtml).join('')
+          : '<div class="stop-result-empty">' + esc(kw) + ' — 찾는 정류장이 없어요. 아래 <strong>+ 새 정류장 직접 입력</strong>을 눌러 추가해 주세요.</div>';
+      } else {
+        resEl.hidden = true;
+        resEl.innerHTML = '';
+      }
+    }
+    if (pickEl) pickEl.hidden = !!kw;
+    if (pickedEl) pickedEl.hidden = !!kw;
+
+    // 2) 이 시간대 기존 정류장 — 큰 객관식 칩
+    if (chipEl) {
+      if (!sl) {
+        chipEl.innerHTML = '';
+        if (hintEl) hintEl.textContent = '시간대를 고르면 그 시간대의 정류장을 객관식으로 보여드려요';
+      } else {
+        const opts = slotStopOptions(app.form.slotKey);
+        if (hintEl) hintEl.textContent = sl.label + ' 기존 정류장 ' + opts.length + '곳 — 1탭 선택하면 시각이 자동 입력돼요';
+        chipEl.innerHTML = opts.length
+          ? opts.map(stopChipHtml).join('')
+          : '<p class="empty">이 시간대에 등록된 정류장이 없어요. 아래 전체 정류장에서 고르거나 새 정류장을 입력하세요.</p>';
+      }
+    }
+
+    // 3) 전체 정류장 (다른 시간대 포함)
+    const allOpts = allStopOptions();
+    if (allSummary) {
+      allSummary.innerHTML = '전체 정류장 <strong>(' + allOpts.length + '곳)</strong> <span class="all-stops-sub">다른 시간대 포함 · 눌러서 선택</span>';
+    }
+    if (allGroups) {
+      let html = '';
+      SLOT_DEFS.forEach(function (s) {
+        const opts = slotStopOptions(s.key);
+        if (!opts.length) return;
+        html += '<div class="all-stop-slot"><div class="all-stop-slot-title">' + esc(s.label) + ' <span>' + opts.length + '곳</span></div><div class="chip-row">' +
+          opts.map(stopChipHtml).join('') + '</div></div>';
+      });
+      allGroups.innerHTML = html || '<p class="empty">등록된 정류장이 없어요.</p>';
+    }
+
+    // 4) 선택된 정류장 요약
+    if (pickedEl) pickedEl.innerHTML = pickedStopHtml();
+
+    // 5) 새 정류장 직접 입력 상자 (버튼을 눌러야 열림)
+    const isNew = app.form.stopMode === 'new';
+    if (newBox) newBox.hidden = !isNew;
+    if (newBtn) newBtn.classList.toggle('is-open', isNew);
+    if (newNameEl && document.activeElement !== newNameEl && newNameEl.value !== (app.form.newStopName || '')) newNameEl.value = app.form.newStopName || '';
+    if (newTimeEl && document.activeElement !== newTimeEl && newTimeEl.value !== (app.form.newStopTime || '')) newTimeEl.value = app.form.newStopTime || '';
+    if (newNoteEl) {
+      if (app.form.pickSourceSlot && SLOT_MAP[app.form.pickSourceSlot]) {
+        newNoteEl.textContent = SLOT_MAP[app.form.pickSourceSlot].label + ' 정류장을 선택했어요 — 이 시간대 시각을 확인해 주세요';
+      } else {
+        newNoteEl.textContent = '이 시간대에 없는 새 주소만 입력하세요';
+      }
+    }
+
+    // 6) 상·하차 시각 입력 → 시간대 자동 선택 안내
+    const autoHintEl = document.getElementById('addSlotAutoHint');
+    if (autoHintEl) {
+      if (app.form.slotAuto && app.form.slotAuto.slotKey === app.form.slotKey && SLOT_MAP[app.form.slotKey] && app.form.time) {
+        autoHintEl.hidden = false;
+        autoHintEl.innerHTML = '⏱ ' + esc(app.form.slotAuto.timeText || app.form.time) + ' → <strong>' + esc(SLOT_MAP[app.form.slotKey].label) + '</strong> 시간대 자동 선택';
+      } else {
+        autoHintEl.hidden = true;
+        autoHintEl.innerHTML = '';
+      }
+    }
+  }
+  function onStopSearchInput(value) {
+    app.form.stopSearch = value;
+    renderStopSection();
+  }
+  function onPickStop(slotKey, stop, time, bus) {
+    if (!SLOT_MAP[slotKey]) return;
+    if (!app.form.slotKey) {
+      app.form.slotKey = slotKey;
+      app.form.dir = SLOT_MAP[slotKey].dir;
+    }
+    const sameSlot = app.form.slotKey === slotKey;
+    app.form.stopSearch = '';
+    const sEl = document.getElementById('stopSearch');
+    if (sEl) sEl.value = '';
+    app.form.stop = stop;
+    app.form.time = time || '';
+    app.form.timeAuto = !!time;
+    app.form.slotAuto = null;
+    if (sameSlot) {
+      app.form.stopMode = 'pick';
+      app.form.pickSourceSlot = '';
+      app.form.newStopName = '';
+      app.form.newStopTime = '';
+    } else {
+      // 다른 시간대 정류장 → 이 시간대에는 새 정류장으로 추가되므로 시각을 확인·수정할 수 있게 열어 둔다
+      app.form.stopMode = 'new';
+      app.form.pickSourceSlot = slotKey;
+      app.form.newStopName = stop;
+      app.form.newStopTime = time || '';
+    }
+    setAddMsg('', false);
+    syncStudentForm();
+  }
+  function clearStopPick() {
+    app.form.stop = '';
+    app.form.stopMode = 'pick';
+    app.form.pickSourceSlot = '';
+    app.form.newStopName = '';
+    app.form.newStopTime = '';
+    app.form.timeAuto = false;
+    setAddMsg('', false);
+    syncStudentForm();
+  }
+  function slotTimeDistance(slotKey, mins) {
+    const s = SLOT_MAP[slotKey];
+    if (!s || !isFinite(mins)) return null;
+    const times = slotStopOptions(slotKey).map(function (o) { return toMin(o.time); })
+      .filter(function (m) { return isFinite(m); });
+    let lo, hi;
+    if (times.length) {
+      lo = Math.min.apply(null, times);
+      hi = Math.max.apply(null, times);
+    } else {
+      const base = (s.hour + 12) * 60;
+      lo = s.dir === '등원' ? base - 50 : base + 5;
+      hi = s.dir === '등원' ? base - 5 : base + 35;
+    }
+    if (mins < lo) return lo - mins;
+    if (mins > hi) return mins - hi;
+    return 0;
+  }
+  function suggestSlotByTime(timeStr) {
+    const mins = toMin(timeStr);
+    if (!isFinite(mins)) return null;
+    let best = null;
+    SLOT_DEFS.forEach(function (s) {
+      const dist = slotTimeDistance(s.key, mins);
+      if (!best || dist < best.dist || (dist === best.dist && slotOrder(s.key) < slotOrder(best.slotKey))) {
+        best = { slotKey:s.key, slot:s.label, dist:dist };
+      }
+    });
+    return best;
+  }
+  function applyTimeSlotSuggestion(value) {
+    if (!value) { app.form.slotAuto = null; return; }
+    const sug = suggestSlotByTime(value);
+    if (!sug) return;
+    let pick = sug;
+    // 이미 손으로 고른 시간대가 있고 그 시간대의 정류장 시각과 15분 이내면 그 시간대를 유지
+    if (app.form.slotKey && app.form.slotKey !== sug.slotKey && !app.form.slotAuto) {
+      const curDist = slotTimeDistance(app.form.slotKey, toMin(value));
+      if (curDist != null && curDist <= 15) pick = { slotKey: app.form.slotKey, slot:sug.slot, dist:curDist };
+    }
+    app.form.slotAuto = { slotKey: pick.slotKey, timeText: value };
+    if (app.form.slotKey !== pick.slotKey) {
+      app.form.slotKey = pick.slotKey;
+      app.form.dir = SLOT_MAP[pick.slotKey].dir;
+    }
+  }
+  function onMainTimeInput(value) {
+    app.form.time = value;
+    app.form.timeAuto = false;
+    if (app.form.stopMode === 'pick' && app.form.stop) {
+      const opt = app.form.slotKey ? findSlotStopOption(app.form.slotKey, app.form.stop, value) : null;
+      if (!opt || opt.time !== value) {
+        // 기존 정류장을 고른 뒤 시각을 직접 바꾸면 그 시각으로 새 정류장으로 전환
+        app.form.stopMode = 'new';
+        app.form.newStopName = app.form.stop;
+        app.form.newStopTime = value;
+        app.form.pickSourceSlot = '';
+      }
+    } else if (app.form.stopMode === 'new') {
+      app.form.newStopTime = value;
+    }
+    applyTimeSlotSuggestion(value);
+    const nt = document.getElementById('addNewStopTime');
+    if (nt && document.activeElement !== nt) nt.value = app.form.newStopTime || '';
+    setAddMsg('', false);
+    syncStudentForm();
+  }
+  function onNewStopToggle() {
+    if (app.form.stopMode === 'new') {
+      const el = document.getElementById('addNewStopName');
+      if (el) { try { el.focus(); } catch (e) {} }
       return;
     }
-    const opts = slotStopOptions(app.form.slotKey);
-    if (hintEl) hintEl.textContent = sl.label + ' 기존 정류장 ' + opts.length + '곳 — 누르면 시각이 자동 입력돼요';
-    if (!opts.length) { chipEl.innerHTML = ''; return; }
-    const ns = normStopName(app.form.stop);
-    chipEl.innerHTML = opts.map(function (o) {
-      const on = !!ns && normStopName(o.stop) === ns && (!app.form.time || app.form.time === o.time);
-      return '<button type="button" class="chip stop-chip ' + busClass(o.bus) + (on ? ' is-on' : '') + '" data-act="form-stop" data-stop="' + esc(o.stop) + '" data-time="' + esc(o.time) + '" aria-pressed="' + !!on + '">' +
-        '<span class="chip-dot" aria-hidden="true"></span>' + esc(o.stop) +
-        (o.time ? ' <span class="stop-chip-time">' + esc(timeLabel(o.time)) + '</span>' : '') +
-      '</button>';
+    const kw = String(app.form.stopSearch || '').trim();
+    app.form.stopMode = 'new';
+    app.form.pickSourceSlot = '';
+    app.form.stop = kw;
+    app.form.newStopName = kw;
+    app.form.newStopTime = app.form.time || '';
+    app.form.stopSearch = '';
+    const sEl = document.getElementById('stopSearch');
+    if (sEl) sEl.value = '';
+    setAddMsg('', false);
+    syncStudentForm();
+    const el = document.getElementById('addNewStopName');
+    if (el) { try { el.focus(); } catch (e) {} }
+  }
+  function onNewStopNameInput(value) {
+    app.form.newStopName = value;
+    app.form.stop = value;
+    renderPickedStop();
+    renderAutoPreview();
+  }
+  function onNewStopTimeInput(value) {
+    app.form.newStopTime = value;
+    app.form.time = value;
+    app.form.timeAuto = false;
+    applyTimeSlotSuggestion(value);
+    const mt = document.getElementById('addSlotTime');
+    if (mt && document.activeElement !== mt) mt.value = value;
+    setAddMsg('', false);
+    syncStudentForm();
+  }
+  /* ================= 상담용 정류장 안내 ================= */
+  function counselStopMap() {
+    const map = {};
+    allStopOptions().forEach(function (o) {
+      const k = normStopName(o.stop);
+      if (!k) return;
+      if (!map[k]) map[k] = { key:k, name:o.stop, entries:[] };
+      map[k].entries.push(o);
+    });
+    Object.keys(map).forEach(function (k) {
+      map[k].entries.sort(function (a, b) {
+        return (slotOrder(a.slotKey) - slotOrder(b.slotKey)) ||
+          ((toMin(a.time) || 9999) - (toMin(b.time) || 9999)) ||
+          (BUS_ORDER.indexOf(a.bus) - BUS_ORDER.indexOf(b.bus));
+      });
+    });
+    return map;
+  }
+  function counselSlotFilter() {
+    return (app.counselSlot && app.counselSlot !== 'all' && SLOT_MAP[app.counselSlot]) ? app.counselSlot : '';
+  }
+  function counselMessage(key, slotKey) {
+    const g = counselStopMap()[key];
+    if (!g) return '';
+    const entries = (slotKey && slotKey !== 'all') ? g.entries.filter(function (e) { return e.slotKey === slotKey; }) : g.entries;
+    if (!entries.length) return '';
+    const phone = (app.settings && app.settings.phone) || '043-265-5553';
+    let msg = '[ILS 영어학원 테크노관 차량 안내]\n· 정류장: ' + g.name;
+    entries.forEach(function (e) {
+      msg += '\n· ' + e.slot + ': ' + (e.time ? timeLabel(e.time) : '미정') + ' (' + e.bus + ' · ' + busCapOf(e.bus) + '인승)';
+    });
+    msg += '\n* 출발 3분 전 정류장에서 대기 부탁드립니다. 변경 시 미리 연락 주세요! (' + phone + ')';
+    return msg;
+  }
+  function renderCounsel() {
+    const quickEl = document.getElementById('counselQuick');
+    const resEl = document.getElementById('counselResults');
+    const slotEl = document.getElementById('counselSlotChips');
+    const searchEl = document.getElementById('counselSearch');
+    if (!quickEl || !resEl) return;
+    if (searchEl && document.activeElement !== searchEl && searchEl.value !== (app.counselSearch || '')) searchEl.value = app.counselSearch || '';
+    const sf = counselSlotFilter();
+    if (slotEl) {
+      const opts = [{ k:'all', t:'전체' }].concat(SLOT_DEFS.map(function (s) { return { k:s.key, t:s.label }; }));
+      slotEl.innerHTML = opts.map(function (o) {
+        const on = (o.k === 'all') ? !sf : (sf === o.k);
+        return '<button type="button" class="chip generic' + (on ? ' is-on' : '') + '" data-act="counsel-slot" data-slot="' + o.k + '" aria-pressed="' + !!on + '">' + esc(o.t) + '</button>';
+      }).join('');
+    }
+    const map = counselStopMap();
+    const kw = normStopName(app.counselSearch);
+    const slotKeys = Object.keys(map).filter(function (k) {
+      return !sf || map[k].entries.some(function (e) { return e.slotKey === sf; });
+    });
+    slotKeys.sort(function (a, b) {
+      if (sf) {
+        const ea = map[a].entries.filter(function (e) { return e.slotKey === sf; })[0];
+        const eb = map[b].entries.filter(function (e) { return e.slotKey === sf; })[0];
+        return ((toMin(ea.time) || 9999) - (toMin(eb.time) || 9999)) ||
+          String(map[a].name).localeCompare(String(map[b].name), 'ko');
+      }
+      return map[a].name.localeCompare(map[b].name, 'ko');
+    });
+    quickEl.innerHTML = slotKeys.map(function (k) {
+      const on = !!kw && k === kw;
+      return '<button type="button" class="chip generic' + (on ? ' is-on' : '') + '" data-act="counsel-quick" data-stop="' + esc(map[k].name) + '" aria-pressed="' + !!on + '">' + esc(map[k].name) + '</button>';
+    }).join('');
+    // 시간대 칩이나 검색어로 이미 걸러졌을 땐 카드 목록만 깔끔하게 보여준다
+    quickEl.hidden = !!(sf || kw);
+    const hits = kw ? slotKeys.filter(function (k) { return k.indexOf(kw) !== -1; }) : slotKeys;
+    if (!kw && !sf) {
+      resEl.innerHTML = '<p class="counsel-empty">아파트·정류장 이름을 입력하거나 위에서 고르면 시간대별 등·하원 시각과 호차를 보여드려요. <strong>안내 문자 복사</strong>로 학부모님께 바로 보낼 수 있어요.</p>';
+      return;
+    }
+    if (!hits.length) {
+      resEl.innerHTML = '<p class="counsel-empty">' + esc(app.counselSearch || '') + ' — 찾는 정류장이 없어요. 이름 일부만 입력해 보세요. (예: 해링, 리라, 아이원)</p>';
+      return;
+    }
+    const head = sf ? '<p class="counsel-slot-head">' + esc(SLOT_MAP[sf].label) + ' 타시는 정류장 <strong>' + hits.length + '곳</strong> — \'안내 문자 복사\'로 바로 보내세요</p>' : '';
+    resEl.innerHTML = head + hits.map(function (k) {
+      const g = map[k];
+      const ents = sf ? g.entries.filter(function (e) { return e.slotKey === sf; }) : g.entries;
+      const rows = ents.map(function (e) {
+        return '<li class="counsel-row"><span class="counsel-slot">' + esc(e.slot) + '</span>' +
+          '<span class="counsel-time">' + esc(e.time ? timeLabel(e.time) : '미정') + '</span>' +
+          '<span class="bus-badge mini ' + busClass(e.bus) + '">' + esc(busLabel(e.bus)) + '</span></li>';
+      }).join('');
+      return '<article class="counsel-card">' +
+        '<div class="counsel-card-head"><span class="counsel-stop-name">' + esc(g.name) + '</span>' +
+        '<button type="button" class="counsel-copy" data-act="counsel-copy" data-key="' + esc(k) + '">안내 문자 복사</button></div>' +
+        '<ul class="counsel-rows">' + rows + '</ul></article>';
     }).join('');
   }
   function renderAutoPreview() {
@@ -1499,53 +1968,37 @@
       }).join('');
       busSel.value = app.form.bus;
     }
-    syncStopSuggestions();
+    renderStopSection();
+    renderCounsel();
     renderAutoPreview();
-  }
-  function applySuggestedTime(overwrite) {
-    const tEl = document.getElementById('addTime');
-    const canFill = overwrite || app.form.timeAuto || !app.form.time;
-    if (!canFill) return;
-    const m = matchStopOptions(app.form.slotKey, app.form.stop);
-    const hits = m.exact.length ? m.exact : m.partial;
-    if (hits.length) {
-      const t = hits[0].time || '';
-      app.form.time = t;
-      app.form.timeAuto = !!t;
-      if (tEl) tEl.value = t;
-    } else if (app.form.timeAuto) {
-      app.form.time = '';
-      app.form.timeAuto = false;
-      if (tEl) tEl.value = '';
-    }
   }
   function setFormSlot(slotKey) {
     if (!SLOT_MAP[slotKey] || app.form.slotKey === slotKey) return;
     app.form.slotKey = slotKey;
     app.form.dir = SLOT_MAP[slotKey].dir;
-    applySuggestedTime(false);
-    syncStudentForm();
-  }
-  function selectFormStop(stop, time) {
-    app.form.stop = stop;
-    const sEl = document.getElementById('addStop');
-    if (sEl) sEl.value = stop;
-    app.form.time = time || '';
-    app.form.timeAuto = !!time;
-    const tEl = document.getElementById('addTime');
-    if (tEl) tEl.value = time || '';
+    app.form.slotAuto = null;
+    app.form.stopSearch = '';
+    const sEl = document.getElementById('stopSearch');
+    if (sEl) sEl.value = '';
+    if (app.form.stop) {
+      const hit = findSlotStopOption(slotKey, app.form.stop, app.form.time);
+      if (hit) {
+        app.form.stop = hit.stop;
+        app.form.time = hit.time;
+        app.form.timeAuto = !!hit.time;
+        app.form.stopMode = 'pick';
+        app.form.pickSourceSlot = '';
+        app.form.newStopName = '';
+        app.form.newStopTime = '';
+      } else {
+        app.form.stopMode = 'new';
+        app.form.pickSourceSlot = '';
+        app.form.newStopName = app.form.stop;
+        app.form.newStopTime = app.form.time;
+      }
+    }
     setAddMsg('', false);
     syncStudentForm();
-  }
-  function onStopInput(value) {
-    app.form.stop = value;
-    applySuggestedTime(false);
-    syncStopSuggestions();
-    renderAutoPreview();
-  }
-  function onTimeInput(value) {
-    app.form.time = value;
-    app.form.timeAuto = false;
   }
 
   function rosterKey(r) {
@@ -2053,7 +2506,7 @@
     }).join('');
     openModal('noticeModal');
   }
-  async function copyText(text, btn) {
+  async function copyText(text, btn, okMsg) {
     let ok = false;
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2074,7 +2527,7 @@
       } catch (e) { ok = false; }
     }
     if (ok) {
-      toast('안내문을 복사했어요');
+      toast(okMsg || '안내문을 복사했어요');
       if (btn) {
         const old = btn.textContent;
         btn.textContent = '복사됨';
@@ -2105,9 +2558,18 @@
     app.form.stop = '';
     app.form.time = '';
     app.form.timeAuto = false;
+    app.form.slotAuto = null;
+    app.form.stopMode = 'pick';
+    app.form.newStopName = '';
+    app.form.newStopTime = '';
+    app.form.stopSearch = '';
+    app.form.pickSourceSlot = '';
     const n = document.getElementById('addName'); if (n) n.value = '';
-    const s = document.getElementById('addStop'); if (s) s.value = '';
-    const t = document.getElementById('addTime'); if (t) t.value = '';
+    const s = document.getElementById('stopSearch'); if (s) s.value = '';
+    const mt = document.getElementById('addSlotTime'); if (mt) mt.value = '';
+    const nn = document.getElementById('addNewStopName'); if (nn) nn.value = '';
+    const nt = document.getElementById('addNewStopTime'); if (nt) nt.value = '';
+    syncStudentForm();
   }
   async function addStudent() {
     if (app.busy) return;
@@ -2118,9 +2580,9 @@
     const time = app.form.time || '';
     const days = DAYS.filter(function (d) { return app.form.days.has(d); });
     if (!name) { setAddMsg('학생 이름을 입력해 주세요.', true); toast('학생 이름을 입력해 주세요.'); return; }
-    if (!sl) { setAddMsg('시간대를 선택해 주세요.', true); toast('시간대를 선택해 주세요.'); return; }
-    if (!stop) { setAddMsg('상·하차 위치(정류장)를 입력해 주세요.', true); toast('상·하차 위치를 입력해 주세요.'); return; }
     if (!days.length) { setAddMsg('요일을 하나 이상 선택해 주세요.', true); toast('요일을 하나 이상 선택해 주세요.'); return; }
+    if (!sl) { setAddMsg('등·하원 시간대를 선택해 주세요.', true); toast('시간대를 선택해 주세요.'); return; }
+    if (!stop) { setAddMsg('정류장을 선택하거나 새 정류장을 입력해 주세요.', true); toast('정류장을 선택해 주세요.'); return; }
 
     const autoRes = computeAutoAssign(app.form.slotKey, days, stop);
     const manual = app.form.bus === '1호차' || app.form.bus === '2호차';
@@ -2313,7 +2775,17 @@
         break;
       }
       case 'form-slot': setFormSlot(t.getAttribute('data-slot')); break;
-      case 'form-stop': selectFormStop(t.getAttribute('data-stop'), t.getAttribute('data-time')); break;
+      case 'form-pick-stop': onPickStop(t.getAttribute('data-slot'), t.getAttribute('data-stop'), t.getAttribute('data-time'), t.getAttribute('data-bus')); break;
+      case 'form-stop-clear': clearStopPick(); break;
+      case 'form-new-stop': onNewStopToggle(); break;
+      case 'form-new-stop-cancel': clearStopPick(); break;
+      case 'counsel-slot': app.counselSlot = t.getAttribute('data-slot') || 'all'; renderCounsel(); break;
+      case 'counsel-quick': app.counselSearch = t.getAttribute('data-stop') || ''; renderCounsel(); break;
+      case 'counsel-copy': {
+        const msg = counselMessage(t.getAttribute('data-key'), app.counselSlot);
+        if (msg) copyText(msg, t, '복사됐어요!');
+        break;
+      }
       case 'form-bus-auto':
         app.form.bus = 'auto';
         syncStudentForm();
@@ -2347,10 +2819,16 @@
     if (nt) { nt.addEventListener('input', updateTimeModal); nt.addEventListener('change', updateTimeModal); }
     const nameEl = document.getElementById('addName');
     if (nameEl) nameEl.addEventListener('input', function (e) { app.form.name = e.target.value; });
-    const stopEl = document.getElementById('addStop');
-    if (stopEl) stopEl.addEventListener('input', function (e) { onStopInput(e.target.value); });
-    const timeEl = document.getElementById('addTime');
-    if (timeEl) timeEl.addEventListener('input', function (e) { onTimeInput(e.target.value); });
+    const stopSearchEl = document.getElementById('stopSearch');
+    if (stopSearchEl) stopSearchEl.addEventListener('input', function (e) { onStopSearchInput(e.target.value); });
+    const newStopNameEl = document.getElementById('addNewStopName');
+    if (newStopNameEl) newStopNameEl.addEventListener('input', function (e) { onNewStopNameInput(e.target.value); });
+    const newStopTimeEl = document.getElementById('addNewStopTime');
+    if (newStopTimeEl) newStopTimeEl.addEventListener('input', function (e) { onNewStopTimeInput(e.target.value); });
+    const mainTimeEl = document.getElementById('addSlotTime');
+    if (mainTimeEl) mainTimeEl.addEventListener('input', function (e) { onMainTimeInput(e.target.value); });
+    const counselSearchEl = document.getElementById('counselSearch');
+    if (counselSearchEl) counselSearchEl.addEventListener('input', function (e) { app.counselSearch = e.target.value; renderCounsel(); });
     const busEl = document.getElementById('addBus');
     if (busEl) busEl.addEventListener('change', function (e) { app.form.bus = e.target.value; renderAutoPreview(); });
     const searchEl = document.getElementById('rosterSearch');
@@ -2375,9 +2853,19 @@
     app.day = defaultDay();
     app.form.dir = '';
     app.form.slotKey = '';
+    app.form.stop = '';
+    app.form.time = '';
     app.form.bus = 'auto';
     app.form.timeAuto = false;
+    app.form.slotAuto = null;
+    app.form.stopMode = 'pick';
+    app.form.newStopName = '';
+    app.form.newStopTime = '';
+    app.form.stopSearch = '';
+    app.form.pickSourceSlot = '';
     app.form.days = new Set();
+    app.counselSearch = '';
+    app.counselSlot = 'all';
     initDemo();
     bindEvents();
     syncStudentForm();
