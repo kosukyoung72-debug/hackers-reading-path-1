@@ -1,0 +1,2106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4E2380">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ILS 차량">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>ILS 테크노관 차량</title>
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#F4F1F8;
+    --card:#FFFFFF;
+    --card-soft:#F8F5FC;
+    --text:#1E1926;
+    --muted:#5B5367;
+    --faint:#746B82;
+    --border:#E3DCEF;
+    --line:#EEE9F5;
+    --shadow:0 2px 10px rgba(45,25,80,.06);
+    --brand:#4E2380;
+    --brand-soft:#F1EAFA;
+    --brand-text:#53286B;
+    --primary-bg:#4E2380;
+    --primary-on:#FFFFFF;
+    --ink-solid:#332C3E;
+    --ink-on:#FFFFFF;
+    --bus1-bg:#F1EAFA;
+    --bus1-tx:#53286B;
+    --bus1-solid:#5B2D82;
+    --bus1-on:#FFFFFF;
+    --bus2-bg:#E0F4F3;
+    --bus2-tx:#0F5E5B;
+    --bus2-solid:#0E7A75;
+    --bus2-on:#FFFFFF;
+    --neutral-bg:#ECEFF1;
+    --neutral-tx:#484A4F;
+    --neutral-solid:#59616A;
+    --neutral-on:#FFFFFF;
+    --danger-bg:#FBE3E3;
+    --danger-tx:#8A1C1C;
+    --danger-solid:#B3261E;
+    --danger-on:#FFFFFF;
+    --ok-bg:#DFF3E4;
+    --ok-tx:#0B5A2B;
+    --ok-solid:#0B6B33;
+    --ok-on:#FFFFFF;
+    --warn-bg:#FDEBC8;
+    --warn-tx:#7A4A00;
+    --board-solid:#2B2535;
+    --board-on:#FFFFFF;
+    --absent-bg:#F0EAE2;
+    --absent-tx:#6B4E2E;
+    --absent-solid:#5D5566;
+    --absent-on:#FFFFFF;
+    --toast-bg:#2B2535;
+    --toast-on:#FFFFFF;
+    --focus:#4E2380;
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141118;
+      --card:#211B2A;
+      --card-soft:#271F32;
+      --text:#F4F0F8;
+      --muted:#C3BACE;
+      --faint:#A99FB8;
+      --border:#3B3149;
+      --line:#32293E;
+      --shadow:none;
+      --brand:#D5B8F8;
+      --brand-soft:#3A2250;
+      --brand-text:#E9D9FC;
+      --primary-bg:#E5D2FF;
+      --primary-on:#251733;
+      --ink-solid:#E8E1F2;
+      --ink-on:#1D1825;
+      --bus1-bg:#3A2250;
+      --bus1-tx:#E9D9FC;
+      --bus1-solid:#7B4BB0;
+      --bus1-on:#FFFFFF;
+      --bus2-bg:#123C3A;
+      --bus2-tx:#B7F0EC;
+      --bus2-solid:#0E7A75;
+      --bus2-on:#FFFFFF;
+      --neutral-bg:#34303C;
+      --neutral-tx:#E3DFE9;
+      --neutral-solid:#5A5F68;
+      --neutral-on:#FFFFFF;
+      --danger-bg:#4A1F1F;
+      --danger-tx:#FFD5D2;
+      --danger-solid:#C84036;
+      --danger-on:#FFFFFF;
+      --ok-bg:#163F2A;
+      --ok-tx:#C6F2D5;
+      --ok-solid:#1B7A43;
+      --ok-on:#FFFFFF;
+      --warn-bg:#4A3616;
+      --warn-tx:#FFE1A6;
+      --board-solid:#EAE3F4;
+      --board-on:#1D1825;
+      --absent-bg:#3E2F24;
+      --absent-tx:#F3D9C0;
+      --absent-solid:#6A5B70;
+      --absent-on:#FFFFFF;
+      --toast-bg:#F4F0F8;
+      --toast-on:#1D1825;
+      --focus:#D5B8F8;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0;width:100%}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+    font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;
+  }
+  body.has-modal{overflow:hidden}
+  [hidden]{display:none !important}
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  button:disabled{cursor:default}
+  button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  h1,h2,h3,p{margin:0}
+  .app{width:100%;max-width:780px;margin:0 auto;padding:0 16px calc(92px + env(safe-area-inset-bottom))}
+  .app-header{padding:18px 1px 10px;display:flex;flex-direction:column;gap:10px}
+  .header-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .app-title{font-size:21px;line-height:1.25;font-weight:800;letter-spacing:-.02em}
+  .refresh-btn{width:48px;height:48px;flex:none;border-radius:14px;border:1.5px solid var(--border);background:var(--card);display:grid;place-items:center;color:var(--brand-text);box-shadow:var(--shadow)}
+  .refresh-btn svg{width:22px;height:22px}
+  .conn-badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;max-width:100%;padding:6px 10px;border-radius:999px;font-size:11.8px;font-weight:800;line-height:1.3;border:1.5px solid transparent;letter-spacing:-.01em}
+  .conn-dot{width:8px;height:8px;border-radius:50%;flex:none;background:currentColor}
+  .conn-badge.is-live{background:var(--ok-bg);color:var(--ok-tx);border-color:var(--ok-tx)}
+  .conn-badge.is-demo{background:var(--neutral-bg);color:var(--neutral-tx);border-color:var(--border)}
+  .conn-badge.is-cache{background:var(--warn-bg);color:var(--warn-tx);border-color:var(--warn-tx)}
+  .conn-badge.is-error{background:var(--danger-bg);color:var(--danger-tx);border-color:var(--danger-tx)}
+  .conn-badge.is-loading{background:var(--brand-soft);color:var(--brand-text);border-color:var(--brand)}
+  .pane{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .route-top{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .date-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:2px 2px 0}
+  .date-title{font-size:17px;font-weight:800;letter-spacing:-.01em}
+  .date-count{font-size:12.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+  .filter-card,.seat-summary,.card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .filter-card{padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+  .filter-line{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .filter-label{font-size:12px;font-weight:800;color:var(--muted);padding-left:2px}
+  .chip-row{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+  .chip{min-height:44px;min-width:44px;padding:0 13px;border-radius:12px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:13.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;letter-spacing:-.01em}
+  .chip.is-on.generic{background:var(--primary-bg);border-color:var(--primary-bg);color:var(--primary-on)}
+  .chip.bus-all.is-on{background:var(--ink-solid);border-color:var(--ink-solid);color:var(--ink-on)}
+  .chip.bus1.is-on{background:var(--bus1-solid);border-color:var(--bus1-solid);color:var(--bus1-on)}
+  .chip.bus2.is-on{background:var(--bus2-solid);border-color:var(--bus2-solid);color:var(--bus2-on)}
+  .chip.neutral.is-on{background:var(--neutral-solid);border-color:var(--neutral-solid);color:var(--neutral-on)}
+  .chip-dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--neutral-solid)}
+  .chip.bus1 .chip-dot{background:var(--bus1-solid)}
+  .chip.bus2 .chip-dot{background:var(--bus2-solid)}
+  .chip.bus1.is-on .chip-dot,.chip.bus2.is-on .chip-dot,.chip.neutral.is-on .chip-dot{background:currentColor}
+  .seat-summary{padding:12px;display:flex;flex-direction:column;gap:8px}
+  .seat-summary-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .seat-summary-title{font-size:13px;font-weight:800}
+  .seat-summary-sub{font-size:11.5px;color:var(--muted);font-weight:600}
+  .seat-row{display:flex;flex-wrap:wrap;gap:8px}
+  .seat-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--card-soft);border:1.5px solid var(--border);min-height:44px;flex:1 1 150px;min-width:0}
+  .seat-item.over{background:var(--danger-bg);border-color:var(--danger-tx)}
+  .seat-count{font-size:13px;font-weight:800;white-space:nowrap;color:var(--text)}
+  .seat-item.over .seat-count{color:var(--danger-tx)}
+  .over-badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:var(--danger-solid);color:var(--danger-on);font-size:11.5px;font-weight:800;line-height:1.2;white-space:nowrap}
+  .bus-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:800;line-height:1.25;white-space:nowrap;border:1.5px solid transparent;letter-spacing:-.01em}
+  .bus-badge.bus1{background:var(--bus1-bg);color:var(--bus1-tx)}
+  .bus-badge.bus2{background:var(--bus2-bg);color:var(--bus2-tx)}
+  .bus-badge.neutral{background:var(--neutral-bg);color:var(--neutral-tx)}
+  .bus-badge.mini{font-size:10.8px;padding:3px 7px}
+  .slot-section{display:flex;flex-direction:column;gap:10px;margin-top:2px}
+  .slot-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 2px 0}
+  .slot-title{font-size:16px;font-weight:800;letter-spacing:-.01em}
+  .slot-meta{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+  .bus-group{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .bus-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px}
+  .bus-head-left{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+  .seat-status{font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap}
+  .seat-status.over{display:inline-flex;align-items:center;gap:6px;color:var(--danger-tx)}
+  .stop-list{display:flex;flex-direction:column;gap:8px}
+  .stop-card{padding:12px;display:flex;flex-direction:column;gap:9px;min-width:0}
+  .stop-card.is-clear{background:var(--card-soft);border-style:dashed;box-shadow:none}
+  .stop-top{display:flex;align-items:flex-start;gap:9px;min-width:0}
+  .stop-time{flex:none;min-width:44px;font-size:19px;font-weight:800;line-height:1.25;letter-spacing:-.02em;padding-top:2px;color:var(--text)}
+  .stop-card.is-clear .stop-time,.stop-card.is-clear .stop-name{color:var(--muted)}
+  .stop-main{flex:1;min-width:0}
+  .stop-name-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .stop-name{font-size:15.5px;font-weight:800;line-height:1.35;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+  .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:1.25;white-space:nowrap;border:1.5px solid transparent}
+  .badge.ok{background:var(--ok-bg);color:var(--ok-tx);border-color:var(--ok-tx)}
+  .badge.warn{background:var(--warn-bg);color:var(--warn-tx)}
+  .badge.danger{background:var(--danger-bg);color:var(--danger-tx)}
+  .badge.green{background:var(--ok-bg);color:var(--ok-tx)}
+  .badge.mini{font-size:10.8px;padding:2px 6px}
+  .stop-note{margin-top:4px;font-size:12px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+  .change-btn{flex:none;min-height:44px;padding:0 10px;border-radius:12px;border:1.5px solid var(--border);background:var(--card-soft);color:var(--brand-text);font-size:12.5px;font-weight:800;white-space:nowrap}
+  .students{display:flex;flex-direction:column;gap:4px;border-top:1.5px solid var(--line);padding-top:8px}
+  .student{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .student-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;min-width:0}
+  .student-info{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0}
+  .student-name{font-size:14.5px;font-weight:800;color:var(--text);overflow-wrap:anywhere}
+  .student.is-absent .student-name{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px}
+  .days-tag{font-size:11px;color:var(--muted);background:var(--card-soft);padding:2px 6px;border-radius:6px;white-space:nowrap;border:1px solid var(--line);font-weight:700}
+  .state-btns{display:flex;gap:6px;flex:none}
+  .state-btn{min-height:44px;min-width:58px;padding:0 10px;border-radius:12px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:13.5px;font-weight:800;white-space:nowrap}
+  .state-btn.board.is-on{background:var(--ok-solid);border-color:var(--ok-solid);color:var(--ok-on)}
+  .state-btn.absent.is-on{background:var(--danger-solid);border-color:var(--danger-solid);color:var(--danger-on)}
+  .reason-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:2px 0 4px 2px}
+  .reason-label{font-size:11.5px;font-weight:800;color:var(--muted);margin-right:1px}
+  .reason-chip{min-height:44px;padding:0 10px;border-radius:999px;border:1.5px solid var(--border);background:var(--card-soft);color:var(--text);font-size:12.5px;font-weight:800;white-space:nowrap}
+  .reason-chip.is-on{background:var(--warn-bg);border-color:var(--warn-tx);color:var(--warn-tx)}
+  .stop-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1.5px solid var(--line);padding-top:8px}
+  .stop-loginfo{font-size:12px;color:var(--muted);font-weight:700;min-width:0;overflow-wrap:anywhere}
+  .stop-logbtns{display:flex;gap:6px;flex:none}
+  .log-btn{min-height:44px;min-width:56px;padding:0 10px;border-radius:12px;border:1.5px solid var(--border);background:var(--card-soft);color:var(--text);font-size:13px;font-weight:800}
+  .log-btn.depart.is-on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-text)}
+  .log-btn.arrive.is-on{background:var(--bus2-bg);border-color:var(--bus2-solid);color:var(--bus2-tx)}
+  .log-btn:disabled{cursor:default;opacity:1}
+  .residual-wrap{padding-top:2px}
+  .residual-btn{width:100%;min-height:56px;border-radius:16px;border:2px solid var(--ok-tx);background:var(--ok-bg);color:var(--ok-tx);display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px;font-weight:800;font-size:14px;text-align:left;letter-spacing:-.01em}
+  .residual-btn .res-ico{width:26px;height:26px;border-radius:50%;background:var(--ok-tx);color:var(--ok-bg);display:grid;place-items:center;font-size:15px;font-weight:900;flex:none;line-height:1}
+  .residual-btn .res-text{display:flex;flex-direction:column;line-height:1.28;min-width:0}
+  .residual-btn small{font-size:11.5px;font-weight:700}
+  .residual-btn.is-done{background:var(--ok-solid);border-color:var(--ok-solid);color:var(--ok-on);cursor:default}
+  .residual-btn.is-done .res-ico{background:var(--ok-on);color:var(--ok-solid)}
+  .empty-card{text-align:center;padding:28px 16px}
+  .empty-title{font-weight:800;margin-bottom:4px;font-size:15px}
+  .empty-sub{color:var(--muted);font-size:12.5px;line-height:1.5}
+  .empty{padding:18px 8px;text-align:center;color:var(--muted);font-size:13px}
+  /* 승인 대기 */
+  .pane-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 2px 0}
+  .pane-title{font-size:18px;font-weight:800;letter-spacing:-.01em}
+  .count-pill{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:2px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand-text);font-size:12px;font-weight:800;white-space:nowrap}
+  .count-pill.warn{background:var(--warn-bg);color:var(--warn-tx)}
+  .pane-desc{font-size:12.5px;color:var(--muted);line-height:1.55;padding:0 2px}
+  .req-list{display:flex;flex-direction:column;gap:10px}
+  .req-card{padding:13px;display:flex;flex-direction:column;gap:8px}
+  .req-card.is-pending{border-color:var(--warn-tx)}
+  .req-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .req-name{font-size:15.5px;font-weight:800}
+  .req-meta{font-size:12.5px;color:var(--muted);line-height:1.45;font-weight:600}
+  .req-time-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15px;font-weight:800}
+  .req-diff{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:var(--warn-bg);color:var(--warn-tx);font-size:11.5px;font-weight:800;white-space:nowrap}
+  .req-notice{background:var(--card-soft);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12.5px;line-height:1.55;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
+  .req-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .btn-primary,.btn-ghost,.btn-approve,.btn-reject,.btn-copy{min-height:44px;border-radius:12px;padding:0 14px;font-weight:800;font-size:13.5px;border:1.5px solid transparent;display:inline-flex;align-items:center;justify-content:center;text-align:center;letter-spacing:-.01em}
+  .btn-primary{background:var(--primary-bg);color:var(--primary-on)}
+  .btn-ghost{background:var(--card-soft);color:var(--text);border-color:var(--border)}
+  .btn-approve{background:var(--ok-solid);color:var(--ok-on);flex:1 1 72px}
+  .btn-reject{background:var(--danger-bg);color:var(--danger-tx);border-color:var(--danger-tx);flex:1 1 72px}
+  .btn-copy{background:var(--brand-soft);color:var(--brand-text);border-color:var(--brand);flex:1 1 110px}
+  .btn-copy.small{min-height:44px;padding:0 12px;font-size:12.5px;flex:none}
+  .btn-primary:disabled,.btn-approve:disabled,.btn-reject:disabled,.btn-copy:disabled,.btn-ghost:disabled{opacity:.55}
+  .section-label{font-size:12.5px;font-weight:800;color:var(--muted);padding:4px 2px 0}
+  /* 학생 관리 */
+  .card{padding:14px}
+  .card-title{font-size:15px;font-weight:800;margin-bottom:8px}
+  .field-label{display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin:9px 0 4px}
+  .field{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--border);background:var(--card);color:var(--text);padding:0 12px;font-size:15px;font-weight:600}
+  .field::placeholder{color:var(--faint);opacity:1}
+  select.field{appearance:auto}
+  input[type="time"].field{text-align:center}
+  .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}
+  .field-grid > div{min-width:0}
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .btn-row .btn-primary{flex:1 1 160px}
+  .btn-row .btn-ghost{flex:0 1 auto}
+  .form-msg{min-height:18px;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .form-msg.is-error{color:var(--danger-tx)}
+  .roster-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .roster-head .card-title{margin:0}
+  .roster-count{font-size:12.5px;font-weight:800;color:var(--muted)}
+  .roster-list{margin-top:4px}
+  .roster-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1.5px solid var(--line);min-width:0}
+  .roster-item:last-child{border-bottom:none;padding-bottom:0}
+  .roster-main{min-width:0;flex:1}
+  .roster-name-line{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+  .roster-name{font-weight:800;font-size:14px}
+  .roster-sub{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45;overflow-wrap:anywhere;font-weight:600}
+  .remove-btn{min-height:44px;min-width:56px;padding:0 10px;border-radius:12px;border:1.5px solid var(--border);background:var(--card-soft);color:var(--danger-tx);font-weight:800;font-size:12.5px;white-space:nowrap;flex:none}
+  .remove-btn.is-confirm{background:var(--danger-solid);border-color:var(--danger-solid);color:var(--danger-on)}
+  /* 설정 */
+  .conn-status{font-size:13px;font-weight:700;line-height:1.55;color:var(--muted);margin-bottom:4px;overflow-wrap:anywhere}
+  .conn-status.is-live{color:var(--ok-tx)}
+  .conn-status.is-error{color:var(--danger-tx)}
+  .guide-box{margin-top:12px;background:var(--card-soft);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:12.5px;line-height:1.65;color:var(--muted);font-weight:600}
+  .guide-box ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+  .guide-box strong{color:var(--text)}
+  .cap-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .cap-row:last-child{border-bottom:none;padding-bottom:0}
+  .cap-val{font-size:13.5px;font-weight:800;white-space:nowrap}
+  .help-text{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:6px}
+  .danger-ghost{color:var(--danger-tx);border-color:var(--danger-tx)}
+  .app-foot{font-size:11.5px;color:var(--muted);text-align:center;padding:6px 4px 0;line-height:1.5}
+  /* 하단 탭 */
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);border-top:1.5px solid var(--border);padding:5px 8px calc(5px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+  .tabbar-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;max-width:760px}
+  .tab-btn{position:relative;min-height:58px;border:none;background:transparent;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font-size:11.5px;font-weight:800;padding:4px 2px;letter-spacing:-.01em}
+  .tab-btn.is-on{color:var(--brand-text);background:var(--brand-soft)}
+  .tab-btn svg{width:22px;height:22px}
+  .tab-badge{position:absolute;top:5px;left:calc(50% + 7px);min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--danger-solid);color:var(--danger-on);font-size:10.5px;font-weight:800;display:grid;place-items:center;line-height:1}
+  /* 모달 */
+  .modal{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(20,15,30,.5)}
+  .modal-panel{position:relative;width:min(100%,540px);max-height:90vh;overflow-y:auto;background:var(--card);border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.2);display:flex;flex-direction:column;gap:10px;transform:translateY(14px);opacity:0;transition:transform .18s ease,opacity .18s ease}
+  .modal.is-open .modal-panel{transform:none;opacity:1}
+  @media (min-width:640px){.modal{align-items:center;padding:20px}.modal-panel{border-radius:22px;padding-bottom:18px}}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .modal-title{font-size:17px;font-weight:800;letter-spacing:-.01em}
+  .modal-close{width:44px;height:44px;flex:none;border-radius:12px;border:1.5px solid var(--border);background:var(--card-soft);display:grid;place-items:center;color:var(--text)}
+  .modal-close svg{width:20px;height:20px}
+  .modal-sub{font-size:12.5px;color:var(--muted);line-height:1.55;font-weight:600}
+  .modal-actions{display:flex;gap:8px;margin-top:4px}
+  .modal-actions .btn-ghost{min-width:84px;flex:0 0 auto}
+  .modal-actions .btn-primary{flex:1}
+  .time-stop-info{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .time-stop-name{font-weight:800;font-size:14px}
+  .time-current{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card-soft);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+  .time-current span{font-size:12.5px;color:var(--muted);font-weight:800}
+  .time-current strong{font-size:20px;font-weight:800}
+  .time-input{font-size:20px;font-weight:800;text-align:center}
+  .diff-box{padding:10px 12px;border-radius:12px;background:var(--card-soft);border:1.5px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:3px;line-height:1.45;font-weight:600}
+  .diff-box strong{font-size:13.5px;color:var(--text);font-weight:800}
+  .diff-box.is-pending{background:var(--warn-bg);border-color:var(--warn-tx);color:var(--warn-tx)}
+  .diff-box.is-pending strong{color:var(--warn-tx)}
+  .diff-box.is-immediate{background:var(--ok-bg);border-color:var(--ok-tx);color:var(--ok-tx)}
+  .diff-box.is-immediate strong{color:var(--ok-tx)}
+  .notice-preview{display:flex;flex-direction:column;gap:6px}
+  .preview-head{font-size:12.5px;font-weight:800;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+  .preview-item{background:var(--card-soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.55;color:var(--text)}
+  .preview-name{font-weight:800;font-size:12px;margin-bottom:2px}
+  .notice-list{display:flex;flex-direction:column;gap:8px}
+  .notice-item{background:var(--card-soft);border:1.5px solid var(--border);border-radius:14px;padding:11px;display:flex;flex-direction:column;gap:7px}
+  .notice-item-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .notice-name{font-size:13px;font-weight:800}
+  .notice-text{margin:0;font-size:13px;line-height:1.6;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
+  .toast{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translate(-50%,10px);z-index:200;max-width:calc(100vw - 32px);background:var(--toast-bg);color:var(--toast-on);padding:11px 15px;border-radius:14px;font-size:13px;font-weight:800;line-height:1.4;box-shadow:0 6px 20px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;text-align:center}
+  .toast.is-show{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:360px){
+    .field-grid{grid-template-columns:1fr}
+    .state-btn{min-width:52px;padding:0 8px}
+    .stop-top{gap:7px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="app-header">
+    <div class="header-row">
+      <h1 class="app-title">ILS 테크노관 차량</h1>
+      <button type="button" class="refresh-btn" id="refreshBtn" aria-label="새로고침" title="새로고침">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="conn-badge is-demo" id="connBadge" role="status"><span class="conn-dot"></span><span class="conn-text">데모/오프라인 모드 — 내장 36개 정류장</span></div>
+  </header>
+
+  <main>
+    <!-- 오늘 노선 -->
+    <section class="pane" id="pane-route" aria-label="오늘 노선">
+      <div class="route-top">
+        <div class="date-row">
+          <h2 class="date-title" id="routeDate">오늘 노선</h2>
+          <span class="date-count" id="routeCount"></span>
+        </div>
+        <div class="filter-card">
+          <div class="filter-line">
+            <span class="filter-label" id="lblDay">요일</span>
+            <div class="chip-row" id="dayChips" role="group" aria-labelledby="lblDay"></div>
+          </div>
+          <div class="filter-line">
+            <span class="filter-label" id="lblDir">등원 · 하원</span>
+            <div class="chip-row" id="dirChips" role="group" aria-labelledby="lblDir"></div>
+          </div>
+          <div class="filter-line">
+            <span class="filter-label" id="lblBus">호차</span>
+            <div class="chip-row" id="busChips" role="group" aria-labelledby="lblBus"></div>
+          </div>
+        </div>
+        <div class="seat-summary" id="seatSummary" aria-live="polite"></div>
+      </div>
+      <div id="routeList"></div>
+    </section>
+
+    <!-- 원장 승인 대기 -->
+    <section class="pane" id="pane-approvals" hidden aria-label="원장 승인 대기">
+      <div class="pane-head">
+        <h2 class="pane-title">원장 승인 대기</h2>
+        <span class="count-pill warn" id="approvalCount">0건</span>
+      </div>
+      <p class="pane-desc">3분 이상 시간 변경 요청이 여기에 쌓입니다. <strong>승인</strong>하면 노선에 확정 반영되고, 학부모 안내문은 자동으로 만들어집니다.</p>
+      <div class="req-list" id="approvalList"></div>
+    </section>
+
+    <!-- 학생 관리 -->
+    <section class="pane" id="pane-students" hidden aria-label="학생 관리">
+      <div class="pane-head">
+        <h2 class="pane-title">학생 관리</h2>
+        <span class="date-count">추가·삭제 즉시 노선 반영</span>
+      </div>
+      <div class="card">
+        <h3 class="card-title">새 학생 등록</h3>
+        <label class="field-label" for="addName">학생 이름</label>
+        <input id="addName" class="field" type="text" placeholder="예: 김하린 (3)" autocomplete="off">
+        <label class="field-label" for="addStop">정류장</label>
+        <input id="addStop" class="field" type="text" placeholder="예: 해링턴" autocomplete="off">
+        <div class="field-grid">
+          <div>
+            <span class="field-label" id="lblAddDir">방향</span>
+            <div class="chip-row" id="addDirChips" role="group" aria-labelledby="lblAddDir"></div>
+          </div>
+          <div>
+            <label class="field-label" for="addBus">호차</label>
+            <select id="addBus" class="field"></select>
+          </div>
+        </div>
+        <div class="field-grid">
+          <div>
+            <label class="field-label" for="addSlot">시간대</label>
+            <select id="addSlot" class="field"></select>
+          </div>
+          <div>
+            <label class="field-label" for="addTime">시간 (새 정류장은 필수)</label>
+            <input id="addTime" class="field" type="time" step="60">
+          </div>
+        </div>
+        <div class="field-label" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <span>요일</span>
+          <button type="button" class="chip generic" data-act="form-days-all" id="daysAllBtn" style="min-height:44px">월~금 전체</button>
+        </div>
+        <div class="chip-row" id="addDayChips" role="group" aria-label="요일 선택"></div>
+        <button type="button" class="btn-primary" style="width:100%;margin-top:12px" data-act="add-student">노선에 추가</button>
+        <p class="form-msg" id="addMsg" role="status"></p>
+      </div>
+      <div class="card">
+        <div class="roster-head">
+          <h3 class="card-title">등록된 학생 <span class="roster-count" id="rosterCount"></span></h3>
+        </div>
+        <label class="field-label" for="rosterSearch" style="margin-top:0">찾기</label>
+        <input id="rosterSearch" class="field" type="search" placeholder="이름 또는 정류장 검색" autocomplete="off">
+        <div class="roster-list" id="rosterList"></div>
+      </div>
+    </section>
+
+    <!-- 설정 -->
+    <section class="pane" id="pane-settings" hidden aria-label="설정">
+      <div class="pane-head">
+        <h2 class="pane-title">설정</h2>
+      </div>
+      <div class="card">
+        <h3 class="card-title">구글 시트 실시간 연결</h3>
+        <p class="conn-status" id="settingsConnStatus"></p>
+        <label class="field-label" for="webappUrl">Apps Script 웹 앱 URL</label>
+        <input id="webappUrl" class="field" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <label class="field-label" for="pinInput">동승자 PIN (시트 설정에서 정한 경우만)</label>
+        <input id="pinInput" class="field" type="text" inputmode="numeric" placeholder="비워 두어도 됩니다" autocomplete="off">
+        <div class="btn-row">
+          <button type="button" class="btn-primary" data-act="connect">연결하고 불러오기</button>
+          <button type="button" class="btn-ghost" data-act="disconnect">연결 해제</button>
+        </div>
+        <div class="guide-box">
+          <ol>
+            <li><strong>구글 시트</strong> <code>ILS_테크노관_차량노선_DB</code> → 확장 프로그램 → Apps Script</li>
+            <li><code>Code.gs</code> 붙여넣기 → <strong>배포</strong> → 새 배포 → <strong>웹 앱</strong> (실행 계정: 나, 액세스: 모든 사용자)</li>
+            <li>나온 <strong>/exec</strong> 주소를 위 칸에 붙여넣고 <strong>연결하고 불러오기</strong></li>
+          </ol>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="card-title">차량 정원</h3>
+        <div id="capacityView"></div>
+        <p class="help-text">정원은 구글 시트 <strong>설정</strong> 탭의 <code>1호차_정원</code>·<code>2호차_정원</code>을 바꾸면 앱에 자동 반영됩니다.</p>
+      </div>
+      <div class="card">
+        <h3 class="card-title">데모 · 오프라인 데이터</h3>
+        <p class="help-text" id="demoDataInfo"></p>
+        <div class="btn-row">
+          <button type="button" class="btn-ghost danger-ghost" id="resetDemoBtn" data-act="reset-demo">데모 기록 초기화</button>
+        </div>
+      </div>
+      <p class="app-foot">ILS 테크노관 차량 웹앱 v2.1<br>문의 043-265-5553 · 연결 가이드: ILS_테크노관_차량웹앱_연결가이드.md</p>
+    </section>
+  </main>
+</div>
+
+<nav class="tabbar" aria-label="주요 화면">
+  <div class="tabbar-inner" role="tablist">
+    <button type="button" class="tab-btn is-on" role="tab" data-act="tab" data-tab="route" aria-selected="true" aria-controls="pane-route">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16V6.5C4 5.1 5.1 4 6.5 4h11C18.9 4 20 5.1 20 6.5V16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 11h16M8 18v2M16 18v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="14" r="1.2" fill="currentColor"/><circle cx="16" cy="14" r="1.2" fill="currentColor"/></svg>
+      <span>오늘 노선</span>
+    </button>
+    <button type="button" class="tab-btn" role="tab" data-act="tab" data-tab="approvals" aria-selected="false" aria-controls="pane-approvals">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 12 2.6 2.6L16.5 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>승인 대기</span>
+      <span class="tab-badge" id="approvalTabBadge" hidden>0</span>
+    </button>
+    <button type="button" class="tab-btn" role="tab" data-act="tab" data-tab="students" aria-selected="false" aria-controls="pane-students">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M19 8v6M16 11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>학생 관리</span>
+    </button>
+    <button type="button" class="tab-btn" role="tab" data-act="tab" data-tab="settings" aria-selected="false" aria-controls="pane-settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4v6M9 14v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>설정</span>
+    </button>
+  </div>
+</nav>
+
+<!-- 시간 변경 모달 -->
+<div class="modal" id="timeModal" hidden>
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="timeTitle">
+    <div class="modal-head">
+      <h2 class="modal-title" id="timeTitle">정류장 시각 변경</h2>
+      <button type="button" class="modal-close" data-act="close-modal" aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="time-stop-info" id="timeStopInfo"></div>
+    <div class="time-current"><span>기존 시간</span><strong id="timeBaseLabel">--</strong></div>
+    <label class="field-label" for="newTimeInput">변경 시간</label>
+    <input id="newTimeInput" class="field time-input" type="time" step="60">
+    <div id="diffBox" class="diff-box" role="status"></div>
+    <div id="noticePreview" class="notice-preview" hidden></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" data-act="close-modal">취소</button>
+      <button type="button" class="btn-primary" id="timeSubmitBtn" data-act="time-submit">원장 승인 요청</button>
+    </div>
+  </div>
+</div>
+
+<!-- 안내문 모달 -->
+<div class="modal" id="noticeModal" hidden>
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+    <div class="modal-head">
+      <h2 class="modal-title" id="noticeTitle">학부모 안내문</h2>
+      <button type="button" class="modal-close" data-act="close-modal" aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <p class="modal-sub" id="noticeSub"></p>
+    <div class="notice-list" id="noticeList"></div>
+    <button type="button" class="btn-primary" data-act="close-modal">확인</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================= 기본 데이터 ================= */
+  const DAYS = ['월','화','수','목','금'];
+  const DOW = { '월':1, '화':2, '수':3, '목':4, '금':5 };
+  const WEEK_KO = ['일','월','화','수','목','금','토'];
+  const BUS_ORDER = ['1호차','2호차','미지정'];
+  const SLOT_DEFS = [
+    { key:'in2', label:'2시 등원', dir:'등원', hour:2 },
+    { key:'in3', label:'3시 등원', dir:'등원', hour:3 },
+    { key:'out3', label:'3시 하원', dir:'하원', hour:3 },
+    { key:'in4', label:'4시 등원', dir:'등원', hour:4 },
+    { key:'out4', label:'4시 하원', dir:'하원', hour:4 },
+    { key:'in5', label:'5시 등원', dir:'등원', hour:5 },
+    { key:'out5', label:'5시 하원', dir:'하원', hour:5 },
+    { key:'out6', label:'6시 하원', dir:'하원', hour:6 }
+  ];
+  const SLOT_MAP = {};
+  const SLOT_BY_LABEL = {};
+  SLOT_DEFS.forEach(function (s) { SLOT_MAP[s.key] = s; SLOT_BY_LABEL[s.label] = s.key; });
+  const DEFAULT_CAP = { '1호차':11, '2호차':25 };
+  const REASONS = ['직접 등·하원','결석','개인 사정'];
+  const SRC_STOPS = [{"id":"in2-1","slot":"in2","time":"13:50","stop":"우방","bus":"1호차","busEditable":true,"riders":[{"n":"윤동규","d":["월","화","수","목","금"]}]},{"id":"in3-1","slot":"in3","time":"14:30","stop":"내곡초","bus":"1호차","busEditable":true,"riders":[{"n":"이다연","d":["월","화"]}]},{"id":"in3-2","slot":"in3","time":"14:45","stop":"해링턴","bus":"1호차","busEditable":true,"riders":[{"n":"오하윤","d":["월","화","수","목","금"]},{"n":"오세윤","d":["월","화","수","목","금"]}]},{"id":"in3-3","slot":"in3","time":"14:50","stop":"지웰푸르지오 후문","bus":"1호차","busEditable":true,"riders":[{"n":"민유진","d":["화","목"]}]},{"id":"out3-1","slot":"out3","stop":"우방","bus":"2호차","busEditable":true,"riders":[{"n":"윤동규","d":["월","화","수","목","금"]}],"time":"15:08","note":"예상 시각(현장 확인 필요)"},{"id":"in4-a1","slot":"in4","time":"15:30","stop":"송절동 리라","bus":"1호차","busEditable":false,"note":"동명이인 2명","riders":[{"n":"김하린 (1)","d":["월","수"]},{"n":"김하린 (2)","d":["월","수"]}]},{"id":"in4-a2","slot":"in4","time":"15:40","stop":"아이원","bus":"1호차","busEditable":false,"riders":[{"n":"길서연","d":["금"]}]},{"id":"in4-a3","slot":"in4","time":"15:45","stop":"리드인 독서","bus":"1호차","busEditable":false,"riders":[{"n":"오하린","d":["화","목"]}]},{"id":"in4-a4","slot":"in4","time":"15:50","stop":"내곡초","bus":"1호차","busEditable":false,"riders":[{"n":"이다연","d":["월","수","금"]}]},{"id":"in4-a5","slot":"in4","time":"15:55","stop":"해링턴","bus":"1호차","busEditable":false,"riders":[{"n":"최해나","d":["월","화","수","목","금"]},{"n":"김시윤","d":["월","화","수","목","금"]}]},{"id":"in4-b1","slot":"in4","time":"15:15","stop":"365어린이집","bus":"2호차","busEditable":false,"riders":[{"n":"전하윤","d":["화","목"]},{"n":"박주호","d":["화","목"]}]},{"id":"in4-b2","slot":"in4","time":"15:25","stop":"봉덕유치원","bus":"2호차","busEditable":false,"riders":[{"n":"박서준","d":["화","목","금"]}]},{"id":"in4-b3","slot":"in4","time":"15:37","stop":"하이닉스어린이집","bus":"2호차","busEditable":false,"riders":[{"n":"박연우","d":["월","화","수","목","금"]},{"n":"손정연","d":["월","수","금"]}]},{"id":"in4-b4","slot":"in4","time":"15:50","stop":"삼천리자전거","bus":"2호차","busEditable":false,"riders":[{"n":"이서준","d":["월","화","수","목","금"]}]},{"id":"out4-1","slot":"out4","stop":"우미린상가","bus":"2호차","busEditable":true,"riders":[{"n":"민유진","d":["화"]}],"time":"16:07","note":"예상 시각(현장 확인 필요)"},{"id":"out4-2","slot":"out4","stop":"지웰푸르지오 정류장","bus":"2호차","busEditable":true,"riders":[{"n":"민유진","d":["목"]}],"time":"16:12","note":"예상 시각(현장 확인 필요)"},{"id":"out4-3","slot":"out4","stop":"해링턴","bus":"2호차","busEditable":true,"riders":[{"n":"오하윤","d":["월","화","수","목","금"]},{"n":"오세윤","d":["월","화","수","목","금"]}],"time":"16:18","note":"예상 시각(현장 확인 필요)"},{"id":"in5-a1","slot":"in5","time":"16:22","stop":"우미린","bus":"1호차","busEditable":false,"riders":[{"n":"김영훈","d":["월","화","수","목","금"]},{"n":"김시우","d":["월","화","수","목","금"]},{"n":"김지우","d":["월","화","수","목","금"]}]},{"id":"in5-a2","slot":"in5","time":"16:30","stop":"내곡초(병설유치원)","bus":"1호차","busEditable":false,"riders":[{"n":"박지우","d":["월","수","금"]}]},{"id":"in5-a3","slot":"in5","time":"16:50","stop":"힐데스하임","bus":"1호차","busEditable":false,"riders":[{"n":"오하임","d":["화","목"]}]},{"id":"in5-a4","slot":"in5","time":"16:52","stop":"헤링턴 정문","bus":"1호차","busEditable":false,"riders":[{"n":"정새롬","d":["화","목"]}]},{"id":"in5-a5","slot":"in5","time":"16:55","stop":"우미린","bus":"1호차","busEditable":false,"riders":[{"n":"이서희","d":["월","화","수","목","금"]},{"n":"민유진","d":["수","금"]}]},{"id":"in5-b1","slot":"in5","time":"16:36","stop":"365어린이집","bus":"2호차","busEditable":false,"riders":[{"n":"박주호","d":["월","수","금"]},{"n":"김이한","d":["월","수"]},{"n":"이유나","d":["월","수","목"]},{"n":"이아윤","d":["월","수","목"]}]},{"id":"in5-b2","slot":"in5","time":"16:41","stop":"봉덕유치원","bus":"2호차","busEditable":false,"riders":[{"n":"김윤슬","d":["월","화","수","목","금"]}]},{"id":"in5-b3","slot":"in5","time":"16:48","stop":"신봉 우림","bus":"2호차","busEditable":false,"riders":[{"n":"김서우","d":["화","수","목","금"]}]},{"id":"out5-1","slot":"out5","stop":"우미린","bus":"2호차","busEditable":true,"riders":[{"n":"이채은","d":["월","수"]},{"n":"김하린","d":["월","수"]}],"time":"17:07","note":"예상 시각(현장 확인 필요)"},{"id":"out5-2","slot":"out5","stop":"우미린","bus":"2호차","busEditable":true,"riders":[{"n":"이다연","d":["월","수","금"]},{"n":"최민권","d":["금"]}],"time":"17:07","note":"예상 시각(현장 확인 필요)"},{"id":"out5-3","slot":"out5","stop":"푸르지오","bus":"2호차","busEditable":true,"riders":[{"n":"박연우","d":["월","화","수","목","금"]},{"n":"길서연","d":["금"]}],"time":"17:12","note":"예상 시각(현장 확인 필요)"},{"id":"out5-4","slot":"out5","stop":"우방2차","bus":"2호차","busEditable":true,"riders":[{"n":"김하린","d":["월","수"]}],"time":"17:18","note":"예상 시각(현장 확인 필요)"},{"id":"out5-5","slot":"out5","stop":"해링턴","bus":"2호차","busEditable":true,"riders":[{"n":"최해나","d":["월","화","수","목","금"]},{"n":"김시윤","d":["월","화","수","목","금"]}],"time":"17:23","note":"예상 시각(현장 확인 필요)"},{"id":"out5-6","slot":"out5","stop":"헤링턴 중문","bus":"2호차","busEditable":true,"riders":[{"n":"김지오","d":["금"]}],"time":"17:26","note":"예상 시각(현장 확인 필요)"},{"id":"out6-1","slot":"out6","stop":"힐데스하임","bus":"2호차","busEditable":true,"riders":[{"n":"오하임","d":["화","목"]}],"time":"18:07","note":"예상 시각(현장 확인 필요)"},{"id":"out6-2","slot":"out6","stop":"헤링턴 정문","bus":"2호차","busEditable":true,"riders":[{"n":"정새롬","d":["화","목"]}],"time":"18:12","note":"예상 시각(현장 확인 필요)"},{"id":"out6-3","slot":"out6","stop":"헤링턴 중문","bus":"2호차","busEditable":true,"riders":[{"n":"김윤슬","d":["월","화","수","목","금"]},{"n":"김아윤","d":["월"]},{"n":"정채희","d":["월"]}],"time":"18:15","note":"예상 시각(현장 확인 필요)"},{"id":"out6-4","slot":"out6","stop":"지웰푸르지오","bus":"2호차","busEditable":true,"riders":[{"n":"민유진","d":["수","금"]}],"time":"18:20","note":"예상 시각(현장 확인 필요)"},{"id":"out6-5","slot":"out6","stop":"신봉 우림","bus":"2호차","busEditable":true,"riders":[{"n":"김서우","d":["화","수","목","금"]}],"time":"18:25","note":"예상 시각(현장 확인 필요)"}];
+
+  const LS = {
+    url:'ils_tb_webapp_url',
+    pin:'ils_tb_pin',
+    cache:'ils_tb_cache_v2',
+    demoMaster:'ils_tb_demo_master_v2',
+    demoReqs:'ils_tb_demo_requests_v2',
+    demoLogPrefix:'ils_tb_demo_log_'
+  };
+  /* 기본 Apps Script 웹 앱 주소 — 매장에 붙여 넣지 않아도 처음부터 실시간 연결 */
+  const DEFAULT_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyeYWcjKgoaD7xTg4J_2HSOWgbk-nMoELL0ujzUczGbQWa64nV74ZaBsmgtzoxRhnYJqQ/exec';
+
+  /* ================= 상태 ================= */
+  const app = {
+    tab:'route',
+    day:defaultDay(),
+    dir:'전체',
+    bus:'전체',
+    mode:'demo',
+    url:'',
+    pin:'',
+    loading:false,
+    busy:false,
+    error:'',
+    settings:defaultSettings(),
+    masterRows:[],
+    logs:[],
+    approvals:[],
+    lastSync:null,
+    syncDate:'',
+    demoMaster:null,
+    demoReqs:[],
+    model:null,
+    timeCtx:null,
+    noticeCtx:[],
+    confirmRemoveKey:null,
+    confirmRemoveTimer:null,
+    resetConfirm:false,
+    resetTimer:null,
+    form:{
+      name:'', stop:'', dir:'등원', slotKey:'in3', bus:'1호차', time:'',
+      days:new Set(), search:''
+    }
+  };
+
+  /* ================= 작은 도우미 ================= */
+  function pad2(n) { return String(n).padStart(2,'0'); }
+  function ymd(d) { return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()); }
+  function dateForDay(dayName) {
+    const now = new Date();
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const diff = (DOW[dayName] - d.getDay() + 7) % 7;
+    d.setDate(d.getDate() + diff);
+    return d;
+  }
+  function dateLabelKo(d) { return (d.getMonth()+1) + '월 ' + d.getDate() + '일 ' + WEEK_KO[d.getDay()] + '요일'; }
+  function defaultDay() {
+    const w = new Date().getDay();
+    return (w >= 1 && w <= 5) ? DAYS[w-1] : '월';
+  }
+  function fmtClock(d) { return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function nowStampLocal() {
+    const d = new Date();
+    return ymd(d) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function dowKo(dateStr) {
+    const m = String(dateStr || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return '';
+    return WEEK_KO[new Date(Date.UTC(+m[1], +m[2]-1, +m[3])).getUTCDay()];
+  }
+  function toMin(t) {
+    const m = String(t || '').match(/^(\d{1,2}):(\d{2})/);
+    if (!m) return NaN;
+    return parseInt(m[1],10) * 60 + parseInt(m[2],10);
+  }
+  function timeLabel(t) {
+    if (!t) return '미정';
+    const m = String(t).match(/^(\d{1,2}):(\d{2})/);
+    if (!m) return String(t);
+    let h = parseInt(m[1],10);
+    if (h > 12) h -= 12;
+    return h + ':' + m[2];
+  }
+  function noticeTime(t) {
+    const m = String(t || '').match(/^(\d{1,2}):(\d{2})/);
+    if (!m) return String(t || '');
+    return pad2(m[1]) + ':' + m[2];
+  }
+  function daysLabel(days) {
+    const arr = Array.isArray(days) ? days : [];
+    const sorted = DAYS.filter(function (d) { return arr.indexOf(d) !== -1; });
+    if (sorted.length === 5) return '매일';
+    return sorted.join('·');
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+    });
+  }
+  function busClass(bus) {
+    if (bus === '1호차') return 'bus1';
+    if (bus === '2호차') return 'bus2';
+    return 'neutral';
+  }
+  function busLabel(bus) {
+    return (app.settings && app.settings.busLabels && app.settings.busLabels[bus]) || bus || '미지정';
+  }
+  function busLabelsFrom(cap) {
+    return {
+      '1호차':'1호차 (' + cap['1호차'] + '인승)',
+      '2호차':'2호차 (' + cap['2호차'] + '인승)',
+      '미지정':'미지정'
+    };
+  }
+  function defaultSettings() {
+    const cap = Object.assign({}, DEFAULT_CAP);
+    return {
+      academy:'ILS 테크노관', phone:'043-265-5553', thresholdMin:3,
+      pinRequired:false, capacity:cap, busLabels:busLabelsFrom(cap)
+    };
+  }
+  function normalizeSettings(s) {
+    s = s || {};
+    const cap = {
+      '1호차': Number(s.capacity && s.capacity['1호차']) > 0 ? Number(s.capacity['1호차']) : DEFAULT_CAP['1호차'],
+      '2호차': Number(s.capacity && s.capacity['2호차']) > 0 ? Number(s.capacity['2호차']) : DEFAULT_CAP['2호차']
+    };
+    const threshold = Number(s.thresholdMin) > 0 ? Number(s.thresholdMin) : 3;
+    return {
+      academy: s.academy || 'ILS 테크노관',
+      phone: s.phone || '043-265-5553',
+      thresholdMin: threshold,
+      pinRequired: !!s.pinRequired,
+      capacity: cap,
+      busLabels: busLabelsFrom(cap)
+    };
+  }
+  function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function safeSet(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
+  function safeRemove(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function safeParse(s) { if (!s) return null; try { return JSON.parse(s); } catch (e) { return null; } }
+
+  /* ================= 토스트 ================= */
+  let toastTimer = null;
+  function toast(msg, ms) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = String(msg == null ? '' : msg);
+    el.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-show'); }, ms || 2400);
+  }
+
+  /* ================= 데모 저장소 ================= */
+  function seedRows() {
+    const rows = [];
+    SRC_STOPS.forEach(function (s) {
+      const sl = SLOT_MAP[s.slot];
+      s.riders.forEach(function (r) {
+        rows.push({
+          id:s.id, dir:sl.dir, slot:sl.label, bus:s.bus, baseTime:s.time || '', newTime:s.time || '',
+          diff:0, stop:s.stop, name:r.n, days:r.d.slice(), note:s.note || '', status:'정상'
+        });
+      });
+    });
+    return rows;
+  }
+  function initDemo() {
+    const savedMaster = safeParse(safeGet(LS.demoMaster));
+    app.demoMaster = (Array.isArray(savedMaster) && savedMaster.length) ? savedMaster : seedRows();
+    const savedReqs = safeParse(safeGet(LS.demoReqs));
+    app.demoReqs = Array.isArray(savedReqs) ? savedReqs : [];
+  }
+  function saveDemoMaster() { safeSet(LS.demoMaster, JSON.stringify(app.demoMaster)); }
+  function saveDemoReqs() { safeSet(LS.demoReqs, JSON.stringify(app.demoReqs)); }
+  function demoLogKey(date) { return LS.demoLogPrefix + date; }
+  function loadDemoLogs(date) {
+    const arr = safeParse(safeGet(demoLogKey(date)));
+    return Array.isArray(arr) ? arr : [];
+  }
+  function saveDemoLogs(date, logs) { safeSet(demoLogKey(date), JSON.stringify(logs)); }
+
+  function getDayDate() { return dateForDay(app.day); }
+  function getSelectedDateStr() { return ymd(getDayDate()); }
+  function currentRows() { return app.mode === 'demo' ? app.demoMaster : app.masterRows; }
+  function currentLogs() { return app.mode === 'demo' ? loadDemoLogs(getSelectedDateStr()) : app.logs; }
+  function currentApprovals() { return app.mode === 'demo' ? app.demoReqs : app.approvals; }
+
+  /* ================= 모델 ================= */
+  function slotKeyOf(row) {
+    if (SLOT_BY_LABEL[row.slot]) return SLOT_BY_LABEL[row.slot];
+    const m = String(row.slot || '').match(/(\d+)\s*시/);
+    const h = m ? parseInt(m[1],10) : 4;
+    return (row.dir === '하원' ? 'out' : 'in') + h;
+  }
+  function slotOrder(key) {
+    for (let i = 0; i < SLOT_DEFS.length; i++) if (SLOT_DEFS[i].key === key) return i;
+    return 99;
+  }
+  function effectiveTime(row) {
+    return row.status === '승인대기' ? (row.baseTime || '') : (row.newTime || row.baseTime || '');
+  }
+  function stopGroupKey(r) { return [r.id, r.dir, r.slot, r.bus || '미지정', r.stop].join('|'); }
+  function sectionKey(dir, slot, bus) { return [dir, slot, bus || '미지정'].join('|'); }
+  function studentLogKey(dir, slot, bus, stop, name) { return [dir, slot, bus || '미지정', stop, name].join('|'); }
+  function stopLogKey(dir, slot, bus, stop) { return [dir, slot, bus || '미지정', stop].join('|'); }
+
+  function buildModel() {
+    const rows = currentRows();
+    const logs = currentLogs();
+    const logState = {}, stopLog = {}, residual = {};
+    logs.forEach(function (l) {
+      const st = String(l.status || '').trim();
+      const name = String(l.name || '').trim();
+      const dk = String(l.dir || ''), sl = String(l.slot || '');
+      const b = String(l.bus || '') || '미지정';
+      const sp = String(l.stop || '').trim();
+      if (st === '잔류확인완료') {
+        residual[sectionKey(dk, sl, b)] = { time: l.time || '', actor: l.actor || '' };
+        return;
+      }
+      if (name === '전체' || name === '') {
+        if (st === '출발' || st === '도착') {
+          const k = stopLogKey(dk, sl, b, sp);
+          stopLog[k] = stopLog[k] || {};
+          stopLog[k][st] = l.time || '';
+        }
+        return;
+      }
+      if (st === '탑승' || st === '예정' || st.indexOf('안 탐') === 0) {
+        let state = 'planned', reason = '';
+        if (st === '탑승') state = 'boarded';
+        else if (st.indexOf('안 탐') === 0) {
+          state = 'absent';
+          const m = st.match(/\(([^)]+)\)/);
+          reason = m ? m[1] : '';
+        }
+        logState[studentLogKey(dk, sl, b, sp, name)] = { state: state, reason: reason };
+      }
+    });
+
+    const uidMap = {};
+    const stopMap = {};
+    const groups = [];
+    const groupByKey = {};
+    let uidSeq = 0;
+
+    rows.forEach(function (r) {
+      if (!Array.isArray(r.days) || r.days.indexOf(app.day) === -1) return;
+      if (app.dir !== '전체' && r.dir !== app.dir) return;
+      const bus = r.bus || '미지정';
+      if (app.bus !== '전체' && bus !== app.bus) return;
+
+      const gkey = stopGroupKey(r);
+      let g = groupByKey[gkey];
+      if (!g) {
+        g = {
+          key:gkey, id:r.id, dir:r.dir, slot:r.slot, slotKey:slotKeyOf(r), bus:bus,
+          stop:r.stop, note:r.note || '', baseTime:r.baseTime || '', newTime:r.newTime || '',
+          status:r.status || '정상', rows:[]
+        };
+        groupByKey[gkey] = g;
+        stopMap[gkey] = g;
+        groups.push(g);
+      }
+      if (r.note && !g.note) g.note = r.note;
+      if (r.status === '승인대기') g.status = '승인대기';
+
+      const ls = logState[studentLogKey(r.dir, r.slot, bus, r.stop, r.name)] || { state:'planned', reason:'' };
+      const uid = 'u' + (uidSeq++);
+      const ro = {
+        uid:uid, raw:r, id:r.id, dir:r.dir, slot:r.slot, slotKey:slotKeyOf(r), bus:bus,
+        stop:r.stop, name:r.name, days:r.days, note:r.note || '', status:r.status || '정상',
+        baseTime:r.baseTime || '', newTime:r.newTime || '',
+        state:ls.state, reason:ls.reason
+      };
+      uidMap[uid] = ro;
+      g.rows.push(ro);
+    });
+
+    function displayMinutes(g) {
+      const t = effectiveTime(g.rows[0]);
+      return t ? toMin(t) : ((SLOT_MAP[g.slotKey] || { hour:4 }).hour * 60);
+    }
+    groups.sort(function (a,b) {
+      return (slotOrder(a.slotKey) - slotOrder(b.slotKey)) ||
+        (BUS_ORDER.indexOf(a.bus) - BUS_ORDER.indexOf(b.bus)) ||
+        (displayMinutes(a) - displayMinutes(b)) ||
+        a.stop.localeCompare(b.stop, 'ko');
+    });
+
+    const sections = [];
+    const secMap = {};
+    groups.forEach(function (g) {
+      const sk = sectionKey(g.dir, g.slot, g.bus);
+      let sec = secMap[sk];
+      if (!sec) {
+        sec = {
+          key:sk, dir:g.dir, slot:g.slot, slotKey:g.slotKey, bus:g.bus, stops:[],
+          active:0, planned:0, boarded:0, absent:0,
+          capacity: app.settings.capacity[g.bus] || null,
+          residual: residual[sk] || null
+        };
+        secMap[sk] = sec;
+        sections.push(sec);
+      }
+      sec.stops.push(g);
+    });
+
+    sections.forEach(function (sec) {
+      sec.stops.forEach(function (g) {
+        g.planned = 0; g.boarded = 0; g.absent = 0;
+        g.rows.forEach(function (r) {
+          if (r.state === 'planned') g.planned++;
+          else if (r.state === 'boarded') g.boarded++;
+          else g.absent++;
+        });
+        g.active = g.planned + g.boarded;
+        const k = stopLogKey(g.dir, g.slot, g.bus, g.stop);
+        g.log = stopLog[k] || {};
+        g.clear = g.planned === 0;
+        sec.planned += g.planned; sec.boarded += g.boarded; sec.absent += g.absent;
+      });
+      sec.active = sec.planned + sec.boarded;
+      sec.over = !!(sec.capacity && sec.active > sec.capacity);
+    });
+
+    const summaryBuses = app.bus === '전체' ? ['1호차','2호차'] : [app.bus];
+    const seatSummary = summaryBuses.map(function (bus) {
+      let max = 0;
+      sections.forEach(function (s) { if (s.bus === bus && s.active > max) max = s.active; });
+      const cap = app.settings.capacity[bus] || null;
+      return { bus:bus, max:max, cap:cap, over:!!(cap && max > cap) };
+    });
+
+    app.model = { groups:groups, sections:sections, uidMap:uidMap, stopMap:stopMap, seatSummary:seatSummary };
+    return app.model;
+  }
+
+  /* ================= 연결 상태 ================= */
+  function connectionInfo() {
+    if (app.loading) return { cls:'is-loading', text:'연결 확인 중…' };
+    if (app.mode === 'live') return { cls:'is-live', text:'실시간 연동됨' };
+    if (app.mode === 'cache') {
+      return { cls:'is-cache', text:'오프라인 캐시 — ' + (app.lastSync ? fmtClock(app.lastSync) : '--:--') + ' 동기화' };
+    }
+    if (app.url && app.error) return { cls:'is-error', text:'연결 오류 — 데모 데이터 표시' };
+    return { cls:'is-demo', text:'데모/오프라인 모드 — 내장 36개 정류장' };
+  }
+  function renderHeader() {
+    const info = connectionInfo();
+    const badge = document.getElementById('connBadge');
+    badge.className = 'conn-badge ' + info.cls;
+    badge.innerHTML = '<span class="conn-dot"></span><span class="conn-text">' + esc(info.text) + '</span>';
+    badge.title = app.error ? String(app.error) : info.text;
+  }
+  function updateTabBadge() {
+    const n = currentApprovals().filter(function (r) { return r.status === '대기'; }).length;
+    const tb = document.getElementById('approvalTabBadge');
+    if (n > 0) { tb.hidden = false; tb.textContent = n > 99 ? '99+' : String(n); }
+    else tb.hidden = true;
+  }
+
+  /* ================= 오늘 노선 렌더 ================= */
+  function renderRoute() {
+    const model = buildModel();
+    const date = getDayDate();
+    document.getElementById('routeDate').textContent = dateLabelKo(date) + ' 노선';
+
+    let totalStudents = 0, totalPlanned = 0, totalBoarded = 0, totalAbsent = 0;
+    model.sections.forEach(function (s) { totalPlanned += s.planned; totalBoarded += s.boarded; totalAbsent += s.absent; });
+    totalStudents = totalPlanned + totalBoarded + totalAbsent;
+    document.getElementById('routeCount').textContent = totalStudents ? ('학생 ' + totalStudents + '명') : '';
+
+    renderDayChips();
+    renderDirChips();
+    renderBusChips();
+
+    const summaryEl = document.getElementById('seatSummary');
+    summaryEl.innerHTML =
+      '<div class="seat-summary-head"><span class="seat-summary-title">좌석 현황</span><span class="seat-summary-sub">시간대 최대 · 안 탐 제외</span></div>' +
+      '<div class="seat-row">' +
+      model.seatSummary.map(function (s) {
+        const capTxt = s.cap ? (s.max + ' / ' + s.cap + '명') : (s.max + '명');
+        return '<div class="seat-item ' + (s.over ? 'over' : '') + '">' +
+          '<span class="bus-badge ' + busClass(s.bus) + '">' + esc(busLabel(s.bus)) + '</span>' +
+          (s.over ? '<span class="over-badge">정원 초과</span>' : '') +
+          '<span class="seat-count">' + esc(capTxt) + '</span>' +
+          '</div>';
+      }).join('') +
+      '</div>';
+
+    const listEl = document.getElementById('routeList');
+    if (!model.sections.length) {
+      listEl.innerHTML = '<div class="card empty-card"><p class="empty-title">선택한 요일·조건에 해당하는 학생이 없어요.</p><p class="empty-sub">다른 요일이나 방향·호차를 골라 보세요.</p></div>';
+      return;
+    }
+
+    // 같은 시간대(방향+시간대)는 제목 한 번 아래에 호차별 섹션을 묶어 표시
+    const blocks = [];
+    const blockMap = {};
+    model.sections.forEach(function (sec) {
+      const bk = sec.dir + '|' + sec.slot;
+      let b = blockMap[bk];
+      if (!b) { b = { key:bk, dir:sec.dir, slot:sec.slot, sections:[] }; blockMap[bk] = b; blocks.push(b); }
+      b.sections.push(sec);
+    });
+
+    let html = '';
+    blocks.forEach(function (block) {
+      let stopsCount = 0, activeCount = 0;
+      block.sections.forEach(function (sec) { stopsCount += sec.stops.length; activeCount += sec.active; });
+      html += '<section class="slot-section" aria-label="' + esc(block.slot) + '">';
+      html += '<div class="slot-head"><h2 class="slot-title">' + esc(block.slot) + '</h2><span class="slot-meta">' + stopsCount + '곳 · ' + activeCount + '명</span></div>';
+
+      block.sections.forEach(function (sec) {
+        const cap = sec.capacity;
+        const seatTxt = cap ? (sec.active + ' / ' + cap + '명') : (sec.active + '명');
+        html += '<div class="bus-group" data-section="' + esc(sec.key) + '">';
+        html += '<div class="bus-head"><div class="bus-head-left">' +
+          '<span class="bus-badge ' + busClass(sec.bus) + '">' + esc(busLabel(sec.bus)) + '</span>' +
+          '<span class="seat-status ' + (sec.over ? 'over' : '') + '">' +
+          (sec.over ? '<span class="over-badge">정원 초과</span>' : '') +
+          '<span>' + esc(seatTxt) + '</span></span>' +
+          '</div></div>';
+
+        html += '<div class="stop-list">';
+        sec.stops.forEach(function (g) { html += stopCardHtml(g); });
+        html += '</div>';
+
+        // 하차 후 잔류 확인 — 각 시간대·호차 섹션 하단
+        if (sec.residual) {
+          html += '<div class="residual-wrap"><button type="button" class="residual-btn is-done" disabled>' +
+            '<span class="res-ico" aria-hidden="true">✓</span>' +
+            '<span class="res-text"><strong>잔류 확인 완료 · ' + esc(timeLabel(sec.residual.time)) + '</strong><small>차 안 남은 아이 없음</small></span>' +
+            '</button></div>';
+        } else {
+          html += '<div class="residual-wrap"><button type="button" class="residual-btn" data-act="residual" data-dir="' + esc(sec.dir) + '" data-slot="' + esc(sec.slot) + '" data-bus="' + esc(sec.bus) + '" aria-label="하차 후 잔류 확인, 차 안 남은 아이 없음">' +
+            '<span class="res-ico" aria-hidden="true">✓</span>' +
+            '<span class="res-text"><strong>하차 후 잔류 확인</strong><small>(차 안 남은 아이 없음)</small></span>' +
+            '</button></div>';
+        }
+        html += '</div>';
+      });
+      html += '</section>';
+    });
+    listEl.innerHTML = html;
+  }
+
+  function renderDayChips() {
+    const el = document.getElementById('dayChips');
+    el.innerHTML = DAYS.map(function (d) {
+      const on = app.day === d;
+      return '<button type="button" class="chip generic ' + (on ? 'is-on' : '') + '" data-act="day" data-day="' + d + '" aria-pressed="' + on + '">' + d + '</button>';
+    }).join('');
+  }
+  function renderDirChips() {
+    const el = document.getElementById('dirChips');
+    el.innerHTML = ['전체','등원','하원'].map(function (d) {
+      const on = app.dir === d;
+      return '<button type="button" class="chip generic ' + (on ? 'is-on' : '') + '" data-act="dir" data-dir="' + d + '" aria-pressed="' + on + '">' + d + '</button>';
+    }).join('');
+  }
+  function renderBusChips() {
+    const el = document.getElementById('busChips');
+    const rows = currentRows();
+    const hasNeutral = rows.some(function (r) { return (r.bus || '미지정') === '미지정'; });
+    const buses = ['전체','1호차','2호차'];
+    if (hasNeutral) buses.push('미지정');
+    el.innerHTML = buses.map(function (b) {
+      const on = app.bus === b;
+      if (b === '전체') {
+        return '<button type="button" class="chip bus-all ' + (on ? 'is-on' : '') + '" data-act="bus" data-bus="전체" aria-pressed="' + on + '">전체</button>';
+      }
+      const cls = busClass(b);
+      return '<button type="button" class="chip ' + cls + ' ' + (on ? 'is-on' : '') + '" data-act="bus" data-bus="' + esc(b) + '" aria-pressed="' + on + '">' +
+        '<span class="chip-dot" aria-hidden="true"></span>' + esc(busLabel(b)) + '</button>';
+    }).join('');
+  }
+
+  function stopCardHtml(g) {
+    const r0 = g.rows[0];
+    const t = effectiveTime(r0);
+    const pendingTo = r0.status === '승인대기' ? (r0.newTime || '') : '';
+    const badges = [];
+    if (g.clear) badges.push('<span class="badge ok">통과 가능</span>');
+    if (pendingTo) badges.push('<span class="badge warn">승인 대기 → ' + esc(timeLabel(pendingTo)) + '</span>');
+    if (r0.status === '변경확정' && !pendingTo) badges.push('<span class="badge green">변경 확정</span>');
+
+    let studentsHtml = '';
+    g.rows.forEach(function (r) {
+      const isBoard = r.state === 'boarded';
+      const isAbsent = r.state === 'absent';
+      let reasonHtml = '';
+      if (isAbsent) {
+        reasonHtml = '<div class="reason-row" role="group" aria-label="' + esc(r.name) + ' 안 탐 사유">' +
+          '<span class="reason-label">사유</span>' +
+          REASONS.map(function (x) {
+            const on = r.reason === x;
+            return '<button type="button" class="reason-chip ' + (on ? 'is-on' : '') + '" data-act="reason" data-uid="' + r.uid + '" data-reason="' + esc(x) + '" aria-pressed="' + on + '">' + esc(x) + '</button>';
+          }).join('') +
+          '</div>';
+      }
+      studentsHtml += '<div class="student ' + (isAbsent ? 'is-absent' : '') + ' ' + (isBoard ? 'is-board' : '') + '">' +
+        '<div class="student-row">' +
+        '<div class="student-info"><span class="student-name">' + esc(r.name) + '</span>' +
+        '<span class="days-tag">' + esc(daysLabel(r.days)) + '</span></div>' +
+        '<div class="state-btns">' +
+        '<button type="button" class="state-btn board ' + (isBoard ? 'is-on' : '') + '" data-act="student-state" data-uid="' + r.uid + '" data-state="탑승" aria-pressed="' + isBoard + '">탑승</button>' +
+        '<button type="button" class="state-btn absent ' + (isAbsent ? 'is-on' : '') + '" data-act="student-state" data-uid="' + r.uid + '" data-state="안 탐" aria-pressed="' + isAbsent + '">안 탐</button>' +
+        '</div></div>' + reasonHtml + '</div>';
+    });
+
+    const depart = g.log && g.log['출발'] ? '출발 ' + timeLabel(g.log['출발']) : '';
+    const arrive = g.log && g.log['도착'] ? '도착 ' + timeLabel(g.log['도착']) : '';
+    const logInfo = [depart, arrive].filter(Boolean).join(' · ') || '<span>출발 전</span>';
+    const depDisabled = g.log && g.log['출발'] ? ' disabled' : '';
+    const arrDisabled = g.log && g.log['도착'] ? ' disabled' : '';
+
+    return '<article class="card stop-card ' + (g.clear ? 'is-clear' : '') + '">' +
+      '<div class="stop-top">' +
+        '<div class="stop-time">' + esc(t ? timeLabel(t) : '미정') + '</div>' +
+        '<div class="stop-main">' +
+          '<div class="stop-name-line"><h3 class="stop-name">' + esc(g.stop) + '</h3>' + badges.join('') + '</div>' +
+          (g.note ? '<p class="stop-note">' + esc(g.note) + '</p>' : '') +
+        '</div>' +
+        '<button type="button" class="change-btn" data-act="time-change" data-gkey="' + esc(g.key) + '">시간 변경</button>' +
+      '</div>' +
+      '<div class="students">' + studentsHtml + '</div>' +
+      '<div class="stop-foot">' +
+        '<div class="stop-loginfo">' + logInfo + '</div>' +
+        '<div class="stop-logbtns">' +
+          '<button type="button" class="log-btn depart ' + (g.log && g.log['출발'] ? 'is-on' : '') + '" data-act="stop-log" data-status="출발" data-gkey="' + esc(g.key) + '" aria-pressed="' + !!(g.log && g.log['출발']) + '"' + depDisabled + '>출발</button>' +
+          '<button type="button" class="log-btn arrive ' + (g.log && g.log['도착'] ? 'is-on' : '') + '" data-act="stop-log" data-status="도착" data-gkey="' + esc(g.key) + '" aria-pressed="' + !!(g.log && g.log['도착']) + '"' + arrDisabled + '>도착</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  /* ================= 승인 대기 렌더 ================= */
+  function requestBus(req) {
+    const rows = currentRows();
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i];
+      if (r.name === req.name && r.stop === req.stop && r.dir === req.dir &&
+          (r.baseTime || '') === (req.baseTime || '') && r.slot === (req.slot || r.slot)) {
+        return r.bus || '미지정';
+      }
+    }
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i];
+      if (r.name === req.name && r.stop === req.stop && r.dir === req.dir) return r.bus || '미지정';
+    }
+    return '';
+  }
+
+  function renderApprovals() {
+    const reqs = currentApprovals().slice();
+    const pending = reqs.filter(function (r) { return r.status === '대기'; })
+      .sort(function (a,b) { return String(b.at || '').localeCompare(String(a.at || '')); });
+    const done = reqs.filter(function (r) { return r.status !== '대기'; })
+      .sort(function (a,b) { return String(b.at || '').localeCompare(String(a.at || '')); });
+
+    document.getElementById('approvalCount').textContent = pending.length + '건';
+    const listEl = document.getElementById('approvalList');
+    if (!reqs.length) {
+      listEl.innerHTML = '<div class="card empty-card"><p class="empty-title">대기 중인 승인 요청이 없어요.</p><p class="empty-sub">정류장에서 시간을 3분 이상 바꾸면 여기에 쌓이고, 학부모 안내문이 자동으로 만들어집니다.</p></div>';
+      return;
+    }
+    let html = '';
+    if (pending.length) {
+      html += '<div class="section-label">승인 대기 ' + pending.length + '건</div>';
+      html += pending.map(function (r) { return requestCardHtml(r, true); }).join('');
+    } else {
+      html += '<div class="card empty-card"><p class="empty-title">대기 중인 승인 요청이 없어요.</p><p class="empty-sub">새 요청이 들어오면 이곳에 바로 표시됩니다.</p></div>';
+    }
+    if (done.length) {
+      html += '<div class="section-label">처리 완료 ' + done.length + '건</div>';
+      html += done.map(function (r) { return requestCardHtml(r, false); }).join('');
+    }
+    listEl.innerHTML = html;
+  }
+
+  function requestCardHtml(r, isPending) {
+    const bus = requestBus(r);
+    const base = r.baseTime || '';
+    const diffVal = r.diff == null || r.diff === '' ? (base && r.newTime ? Math.abs(toMin(r.newTime) - toMin(base)) : null) : Number(r.diff);
+    const diffTxt = base ? (diffVal + '분 변경') : '신규 시간 설정';
+    const timeTxt = base ? (timeLabel(base) + ' → ' + timeLabel(r.newTime)) : ('미정 → ' + timeLabel(r.newTime));
+    const notice = r.notice || buildNotice(r.name, r.stop, r.dir, base, r.newTime, diffVal);
+    const statusCls = r.status === '승인' ? 'green' : (r.status === '반려' ? 'danger' : 'warn');
+    const statusLabel = r.status === '대기' ? '대기' : r.status;
+    const idAttr = esc(r.id);
+
+    let actions = '';
+    if (isPending) {
+      actions = '<div class="req-actions">' +
+        '<button type="button" class="btn-approve" data-act="approve" data-reqid="' + idAttr + '"' + (app.busy ? ' disabled' : '') + '>승인</button>' +
+        '<button type="button" class="btn-reject" data-act="reject" data-reqid="' + idAttr + '"' + (app.busy ? ' disabled' : '') + '>반려</button>' +
+        '<button type="button" class="btn-copy" data-act="copy-notice" data-reqid="' + idAttr + '">안내문 복사</button>' +
+        '</div>';
+    } else {
+      actions = '<div class="req-actions"><button type="button" class="btn-copy" data-act="copy-notice" data-reqid="' + idAttr + '">안내문 복사</button></div>';
+    }
+
+    return '<article class="card req-card ' + (isPending ? 'is-pending' : '') + '">' +
+      '<div class="req-top"><span class="req-name">' + esc(r.name) + '</span>' +
+        '<span class="badge ' + statusCls + '">' + esc(statusLabel) + '</span></div>' +
+      '<div class="req-meta">' + esc(r.stop) + ' · ' + esc(r.dir) +
+        (bus ? ' <span class="bus-badge mini ' + busClass(bus) + '">' + esc(busLabel(bus)) + '</span>' : '') +
+      '</div>' +
+      '<div class="req-time-line">' + esc(timeTxt) + ' <span class="req-diff">' + esc(diffTxt) + '</span></div>' +
+      '<div class="req-meta">요청 ' + esc(r.at || '') + (r.id ? ' · ' + esc(r.id) : '') + '</div>' +
+      '<div class="req-notice">' + esc(notice) + '</div>' +
+      actions +
+    '</article>';
+  }
+
+  /* ================= 학생 관리 렌더 ================= */
+  function slotPickOptions(dir) {
+    return SLOT_DEFS.filter(function (s) { return s.dir === dir; });
+  }
+  function syncStudentForm() {
+    const dirEl = document.getElementById('addDirChips');
+    if (dirEl) {
+      dirEl.innerHTML = ['등원','하원'].map(function (d) {
+        const on = app.form.dir === d;
+        return '<button type="button" class="chip generic ' + (on ? 'is-on' : '') + '" data-act="form-dir" data-dir="' + d + '" aria-pressed="' + on + '">' + d + '</button>';
+      }).join('');
+    }
+    const dayEl = document.getElementById('addDayChips');
+    if (dayEl) {
+      dayEl.innerHTML = DAYS.map(function (d) {
+        const on = app.form.days.has(d);
+        return '<button type="button" class="chip generic ' + (on ? 'is-on' : '') + '" data-act="form-day" data-day="' + d + '" aria-pressed="' + on + '">' + d + '</button>';
+      }).join('');
+    }
+    const slotSel = document.getElementById('addSlot');
+    if (slotSel) {
+      const opts = slotPickOptions(app.form.dir);
+      if (!opts.some(function (s) { return s.key === app.form.slotKey; })) app.form.slotKey = opts[0].key;
+      slotSel.innerHTML = opts.map(function (s) {
+        return '<option value="' + s.key + '">' + esc(s.label) + '</option>';
+      }).join('');
+      slotSel.value = app.form.slotKey;
+    }
+    const busSel = document.getElementById('addBus');
+    if (busSel) {
+      const buses = ['1호차','2호차'];
+      if (buses.indexOf(app.form.bus) === -1) app.form.bus = app.form.dir === '하원' ? '2호차' : '1호차';
+      busSel.innerHTML = buses.map(function (b) {
+        return '<option value="' + b + '">' + esc(busLabel(b)) + '</option>';
+      }).join('');
+      busSel.value = app.form.bus;
+    }
+    const allBtn = document.getElementById('daysAllBtn');
+    if (allBtn) {
+      const allOn = DAYS.every(function (d) { return app.form.days.has(d); });
+      allBtn.classList.toggle('is-on', allOn);
+      allBtn.setAttribute('aria-pressed', String(allOn));
+    }
+  }
+
+  function rosterKey(r) {
+    return [r.id, r.dir, r.slot, (r.bus || '미지정'), r.stop, r.name].join('|');
+  }
+  function sortRowsForRoster(rows) {
+    return rows.slice().sort(function (a,b) {
+      return (slotOrder(slotKeyOf(a)) - slotOrder(slotKeyOf(b))) ||
+        (BUS_ORDER.indexOf(a.bus || '미지정') - BUS_ORDER.indexOf(b.bus || '미지정')) ||
+        String(a.stop).localeCompare(String(b.stop), 'ko') ||
+        String(a.name).localeCompare(String(b.name), 'ko');
+    });
+  }
+  function renderRosterList() {
+    const listEl = document.getElementById('rosterList');
+    if (!listEl) return;
+    const q = String(app.form.search || '').trim().toLowerCase();
+    let rows = sortRowsForRoster(currentRows());
+    if (q) {
+      rows = rows.filter(function (r) {
+        return String(r.name || '').toLowerCase().indexOf(q) !== -1 ||
+          String(r.stop || '').toLowerCase().indexOf(q) !== -1 ||
+          String(r.slot || '').toLowerCase().indexOf(q) !== -1;
+      });
+    }
+    document.getElementById('rosterCount').textContent = rows.length + '명';
+    if (!rows.length) {
+      listEl.innerHTML = '<p class="empty">검색 결과가 없어요.</p>';
+      return;
+    }
+    listEl.innerHTML = rows.map(function (r) {
+      const key = rosterKey(r);
+      const confirming = app.confirmRemoveKey === key;
+      const t = effectiveTime(r);
+      const bus = r.bus || '미지정';
+      const pending = r.status === '승인대기';
+      return '<div class="roster-item">' +
+        '<div class="roster-main">' +
+          '<div class="roster-name-line"><span class="roster-name">' + esc(r.name) + '</span>' +
+          '<span class="bus-badge mini ' + busClass(bus) + '">' + esc(busLabel(bus)) + '</span>' +
+          (pending ? '<span class="badge warn mini">승인 대기</span>' : '') + '</div>' +
+          '<div class="roster-sub">' + esc(r.slot) + ' · ' + esc(r.stop) + ' · ' + esc(daysLabel(r.days)) +
+            (t ? ' · ' + esc(timeLabel(t)) : '') + '</div>' +
+        '</div>' +
+        '<button type="button" class="remove-btn ' + (confirming ? 'is-confirm' : '') + '" data-act="remove-student" data-key="' + esc(key) + '">' + (confirming ? '정말 빼기' : '빼기') + '</button>' +
+      '</div>';
+    }).join('');
+  }
+
+  /* ================= 설정 렌더 ================= */
+  function updateSettingsUI() {
+    const urlEl = document.getElementById('webappUrl');
+    const pinEl = document.getElementById('pinInput');
+    if (urlEl && document.activeElement !== urlEl) urlEl.value = app.url || '';
+    if (pinEl && document.activeElement !== pinEl) pinEl.value = app.pin || '';
+
+    const info = connectionInfo();
+    const st = document.getElementById('settingsConnStatus');
+    st.className = 'conn-status ' + (info.cls === 'is-live' ? 'is-live' : (info.cls === 'is-error' ? 'is-error' : ''));
+    if (app.mode === 'live') {
+      st.textContent = '실시간 연동됨 · 마지막 동기화 ' + (app.lastSync ? fmtClock(app.lastSync) : '--:--') + ' (구글 시트와 연결되어 있습니다)';
+    } else if (app.mode === 'cache') {
+      st.textContent = '연결에 실패해 마지막 캐시를 보여드리고 있어요.' + (app.error ? ' (' + app.error + ')' : '');
+    } else if (app.url && app.error) {
+      st.textContent = '연결하지 못했어요: ' + app.error + ' — 지금은 데모 데이터를 보여드립니다.';
+    } else {
+      st.textContent = '아직 연결하지 않았어요. 아래에 Apps Script 웹 앱 URL을 붙여넣으면 구글 시트와 실시간으로 연결됩니다.';
+    }
+
+    const cap = app.settings.capacity;
+    const capEl = document.getElementById('capacityView');
+    capEl.innerHTML = ['1호차','2호차'].map(function (b) {
+      return '<div class="cap-row"><span class="bus-badge ' + busClass(b) + '">' + esc(busLabel(b)) + '</span>' +
+        '<span class="cap-val">정원 ' + cap[b] + '명</span></div>';
+    }).join('');
+
+    const demoRows = Array.isArray(app.demoMaster) ? app.demoMaster : [];
+    const demoStopCount = new Set(demoRows.map(function (r) { return r.id; })).size || 36;
+    document.getElementById('demoDataInfo').textContent =
+      '기본 내장 ' + demoStopCount + '개 정류장 · ' + demoRows.length + '명. 연결하지 않아도 이 기기에서 탑승·안 탐·시간변경 요청을 연습할 수 있고, 기록은 이 기기에만 저장됩니다.';
+
+    const resetBtn = document.getElementById('resetDemoBtn');
+    if (resetBtn && !app.resetConfirm) resetBtn.textContent = '데모 기록 초기화';
+  }
+
+  function renderAll() {
+    renderHeader();
+    document.querySelectorAll('.tabbar .tab-btn').forEach(function (btn) {
+      const on = btn.getAttribute('data-tab') === app.tab;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    ['route','approvals','students','settings'].forEach(function (t) {
+      document.getElementById('pane-' + t).hidden = (t !== app.tab);
+    });
+    updateTabBadge();
+    if (app.tab === 'route') renderRoute();
+    else if (app.tab === 'approvals') renderApprovals();
+    else if (app.tab === 'students') { syncStudentForm(); renderRosterList(); }
+    else if (app.tab === 'settings') updateSettingsUI();
+  }
+
+  /* ================= 서버 연동 ================= */
+  async function fetchState(opts) {
+    opts = opts || {};
+    if (!app.url) { return; }
+    if (!opts.silent) { app.loading = true; renderHeader(); }
+    const date = getSelectedDateStr();
+    const sep = app.url.indexOf('?') === -1 ? '?' : '&';
+    const url = app.url + sep + 'date=' + encodeURIComponent(date) + '&_=' + Date.now();
+    try {
+      const res = await fetch(url, { method:'GET', cache:'no-store', redirect:'follow' });
+      const data = await res.json();
+      if (!data || data.ok === false) throw new Error((data && data.error) || '서버 응답 오류');
+      applyServerData(data, date);
+      app.mode = 'live';
+      app.error = '';
+      app.lastSync = new Date();
+      app.syncDate = date;
+      safeSet(LS.cache, JSON.stringify({ savedAt: Date.now(), date: date, data: data }));
+    } catch (err) {
+      const cached = safeParse(safeGet(LS.cache));
+      if (cached && cached.data && cached.data.master) {
+        applyServerData(cached.data, cached.date || date);
+        app.mode = 'cache';
+        app.error = err && err.message ? err.message : String(err);
+        app.lastSync = new Date(cached.savedAt || Date.now());
+        app.syncDate = cached.date || date;
+      } else {
+        app.mode = 'demo';
+        app.error = err && err.message ? err.message : String(err);
+        app.masterRows = []; app.logs = []; app.approvals = [];
+        initDemo();
+      }
+    } finally {
+      app.loading = false;
+      renderAll();
+    }
+  }
+  function applyServerData(data, date) {
+    app.settings = normalizeSettings(data.settings);
+    app.masterRows = Array.isArray(data.master) ? data.master.map(normalizeServerRow) : [];
+    app.logs = Array.isArray(data.logsToday) ? data.logsToday : [];
+    app.approvals = Array.isArray(data.approvals) ? data.approvals : [];
+    app.syncDate = date || data.date || '';
+  }
+  function normalizeServerRow(r) {
+    return {
+      id: String(r.id || ''), dir: r.dir || '', slot: r.slot || '', bus: r.bus || '미지정',
+      baseTime: r.baseTime || '', newTime: r.newTime || '',
+      diff: Number(r.diff) || 0, stop: r.stop || '', name: r.name || '',
+      days: Array.isArray(r.days) ? r.days : String(r.days || '').split(/[,·\s]+/).filter(Boolean),
+      note: r.note || '', status: r.status || '정상'
+    };
+  }
+  async function postAction(payload) {
+    if (!app.url) throw new Error('웹앱 URL이 설정되지 않았어요.');
+    const body = Object.assign({}, payload);
+    if (app.pin) body.pin = app.pin;
+    const res = await fetch(app.url, {
+      method:'POST', redirect:'follow',
+      headers:{ 'Content-Type':'text/plain;charset=utf-8' },
+      body: JSON.stringify(body)
+    });
+    const text = await res.text();
+    let data = null;
+    try { data = JSON.parse(text); } catch (e) { throw new Error('서버 응답을 읽지 못했어요'); }
+    return data;
+  }
+
+  /* ================= 기록 ================= */
+  async function logEvent(entry) {
+    const date = getSelectedDateStr();
+    if (app.mode === 'demo') {
+      const logs = loadDemoLogs(date);
+      const rec = {
+        date: date, dow: dowKo(date), dir: entry.dir || '', slot: entry.slot || '',
+        bus: entry.bus || '미지정', stop: entry.stop || '', name: entry.name || '전체',
+        status: entry.status, time: fmtClock(new Date()), actor: '동승자'
+      };
+      logs.push(rec);
+      saveDemoLogs(date, logs);
+      return rec;
+    }
+    if (app.mode === 'cache') throw new Error('오프라인 캐시 상태에서는 기록할 수 없어요.');
+    const res = await postAction(Object.assign({ action:'log', date:date, actor:'동승자' }, entry));
+    if (!res || !res.ok) throw new Error((res && res.error) || '기록에 실패했어요');
+    if (res.entry) app.logs.push(res.entry);
+    return res.entry;
+  }
+
+  async function onStudentState(uid, targetState) {
+    const r = app.model && app.model.uidMap[uid];
+    if (!r) return;
+    if (app.mode === 'cache') { toast('오프라인 캐시 상태에서는 기록할 수 없어요.'); return; }
+    let status, msg;
+    if (targetState === '탑승') {
+      if (r.state === 'boarded') { status = '예정'; msg = r.name + ' · 예정으로 되돌렸어요'; }
+      else { status = '탑승'; msg = r.name + ' · 탑승 처리했어요'; }
+    } else {
+      if (r.state === 'absent') { status = '예정'; msg = r.name + ' · 예정으로 되돌렸어요'; }
+      else { status = '안 탐'; msg = r.name + ' · 안 탐 처리 — 사유를 고르면 함께 기록돼요'; }
+    }
+    try {
+      await logEvent({ dir:r.dir, slot:r.slot, bus:r.bus, stop:r.stop, name:r.name, status:status });
+      renderAll();
+      toast(msg);
+    } catch (err) { toast('기록에 실패했어요: ' + (err.message || err)); }
+  }
+
+  async function onReason(uid, reason) {
+    const r = app.model && app.model.uidMap[uid];
+    if (!r || r.state !== 'absent') return;
+    if (app.mode === 'cache') { toast('오프라인 캐시 상태에서는 기록할 수 없어요.'); return; }
+    const same = r.reason === reason;
+    const status = same ? '안 탐' : ('안 탐(' + reason + ')');
+    try {
+      await logEvent({ dir:r.dir, slot:r.slot, bus:r.bus, stop:r.stop, name:r.name, status:status });
+      renderAll();
+      toast(same ? '사유를 지웠어요' : (r.name + ' · 사유: ' + reason));
+    } catch (err) { toast('기록에 실패했어요: ' + (err.message || err)); }
+  }
+
+  async function onStopLog(gkey, status) {
+    const g = app.model && app.model.stopMap[gkey];
+    if (!g) return;
+    if (app.mode === 'cache') { toast('오프라인 캐시 상태에서는 기록할 수 없어요.'); return; }
+    if (g.log && g.log[status]) return;
+    try {
+      await logEvent({ dir:g.dir, slot:g.slot, bus:g.bus, stop:g.stop, name:'전체', status:status });
+      renderAll();
+      toast(g.stop + ' · ' + status + ' 기록');
+    } catch (err) { toast('기록에 실패했어요: ' + (err.message || err)); }
+  }
+
+  async function onResidual(dir, slot, bus) {
+    if (app.mode === 'cache') { toast('오프라인 캐시 상태에서는 기록할 수 없어요.'); return; }
+    const sec = app.model && app.model.sections.find(function (s) { return s.key === sectionKey(dir, slot, bus); });
+    if (sec && sec.residual) return;
+    try {
+      await logEvent({ dir:dir, slot:slot, bus:bus, stop:'차량 전체', name:'전체', status:'잔류확인완료' });
+      renderAll();
+      toast(slot + ' · ' + busLabel(bus) + ' 잔류 확인 완료');
+    } catch (err) { toast('기록에 실패했어요: ' + (err.message || err)); }
+  }
+
+  /* ================= 시간 변경 ================= */
+  function buildNotice(name, stop, dir, baseTime, newTime, diffMin) {
+    if (!baseTime) {
+      return '[ILS 테크노관] ' + name + ' 학생 ' + stop + ' 차량 ' + dir + ' 시간이 미정에서 ' +
+        noticeTime(newTime) + '(신규 설정)으로 조정되었습니다. 확인 부탁드립니다. (문의: 043-265-5553)';
+    }
+    return '[ILS 테크노관] ' + name + ' 학생 ' + stop + ' 차량 ' + dir + ' 시간이 기존 ' +
+      noticeTime(baseTime) + '에서 ' + noticeTime(newTime) + '(' + diffMin + '분 변경)으로 조정되었습니다. ' +
+      '확인 부탁드립니다. (문의: 043-265-5553)';
+  }
+
+  function openTimeModal(gkey) {
+    const g = app.model && app.model.stopMap[gkey];
+    if (!g) return;
+    const allRows = currentRows().filter(function (r) {
+      return String(r.id) === String(g.id) && r.dir === g.dir && r.slot === g.slot &&
+        (r.bus || '미지정') === g.bus && r.stop === g.stop;
+    });
+    app.timeCtx = { gkey:gkey, group:g, allRows: allRows, needApproval:false, diff:null };
+    document.getElementById('timeStopInfo').innerHTML =
+      '<span class="bus-badge ' + busClass(g.bus) + '">' + esc(busLabel(g.bus)) + '</span>' +
+      '<span class="time-stop-name">' + esc(g.slot) + ' · ' + esc(g.stop) + '</span>';
+    document.getElementById('timeBaseLabel').textContent = g.baseTime ? timeLabel(g.baseTime) : '미정';
+    const input = document.getElementById('newTimeInput');
+    input.value = (g.status === '승인대기' && g.newTime) ? g.newTime : (g.baseTime || '');
+    updateTimeModal();
+    openModal('timeModal');
+    setTimeout(function () { try { input.focus(); } catch (e) {} }, 60);
+  }
+
+  function updateTimeModal() {
+    const ctx = app.timeCtx;
+    if (!ctx) return;
+    const g = ctx.group;
+    const base = g.baseTime || '';
+    const val = document.getElementById('newTimeInput').value || '';
+    const box = document.getElementById('diffBox');
+    const btn = document.getElementById('timeSubmitBtn');
+    const preview = document.getElementById('noticePreview');
+    const threshold = app.settings.thresholdMin || 3;
+
+    if (!val) {
+      ctx.needApproval = false; ctx.diff = null;
+      box.className = 'diff-box';
+      box.innerHTML = '<strong>변경할 시간을 선택해 주세요.</strong>';
+      btn.disabled = true; btn.textContent = '원장 승인 요청'; preview.hidden = true; preview.innerHTML = '';
+      return;
+    }
+    if (!base) {
+      ctx.needApproval = true; ctx.diff = null;
+      box.className = 'diff-box is-pending';
+      box.innerHTML = '<strong>기존 시간 미정 → 신규 시간 설정</strong><span>원장 승인 후 확정되고, 학부모 안내문이 자동 생성됩니다.</span>';
+      btn.disabled = false; btn.textContent = '원장 승인 요청';
+      renderNoticePreview(ctx, base, val, null); preview.hidden = false;
+      return;
+    }
+    const diff = Math.abs(toMin(val) - toMin(base));
+    ctx.diff = diff;
+    if (!isFinite(diff) || diff === 0) {
+      ctx.needApproval = false;
+      box.className = 'diff-box';
+      box.innerHTML = '<strong>기존 시간과 같아요.</strong><span>시간을 바꿔 주세요.</span>';
+      btn.disabled = true; btn.textContent = '바로 변경'; preview.hidden = true; preview.innerHTML = '';
+      return;
+    }
+    ctx.needApproval = diff >= threshold;
+    if (ctx.needApproval) {
+      box.className = 'diff-box is-pending';
+      box.innerHTML = '<strong>' + diff + '분 변경 · 원장 승인 필요</strong><span>' + threshold + '분 이상 변경은 원장 승인 후 확정되고, 학부모 안내문이 자동 생성됩니다. 임의로 바꾸지 마세요.</span>';
+      btn.disabled = false; btn.textContent = '원장 승인 요청';
+      renderNoticePreview(ctx, base, val, diff); preview.hidden = false;
+    } else {
+      box.className = 'diff-box is-immediate';
+      box.innerHTML = '<strong>' + diff + '분 변경 · 바로 반영</strong><span>' + threshold + '분 미만 변경은 승인 없이 즉시 반영됩니다.</span>';
+      btn.disabled = false; btn.textContent = '바로 변경'; preview.hidden = true; preview.innerHTML = '';
+    }
+  }
+
+  function renderNoticePreview(ctx, base, newT, diff) {
+    const preview = document.getElementById('noticePreview');
+    const g = ctx.group;
+    const list = (ctx.allRows.length ? ctx.allRows : [ctx.group.rows[0]]).map(function (r) { return r.name; });
+    preview.innerHTML = '<div class="preview-head"><span>학부모 안내문 미리보기</span><span>' + list.length + '건</span></div>' +
+      list.map(function (name) {
+        return '<div class="preview-item"><div class="preview-name">' + esc(name) + '</div><p>' +
+          esc(buildNotice(name, g.stop, g.dir, base, newT, diff)) + '</p></div>';
+      }).join('');
+  }
+
+  function demoRequestTimeChange(g, allRows, newT) {
+    const base = g.baseTime || '';
+    const threshold = app.settings.thresholdMin || 3;
+    const diff = base ? Math.abs(toMin(newT) - toMin(base)) : null;
+    if (base && diff < threshold) {
+      const rows = app.demoMaster.filter(function (r) {
+        return String(r.id) === String(g.id) && r.dir === g.dir && r.slot === g.slot &&
+          (r.bus || '미지정') === g.bus && r.stop === g.stop;
+      });
+      rows.forEach(function (r) {
+        if (diff === 0) { r.newTime = r.baseTime; r.status = '정상'; }
+        else { r.baseTime = newT; r.newTime = newT; r.status = '변경확정'; }
+      });
+      saveDemoMaster();
+      return { ok:true, mode: diff === 0 ? 'none' : 'immediate', diffMin:diff, requests:[] };
+    }
+    const at = nowStampLocal();
+    const stamp = at.replace(/[-: ]/g, '');
+    const reqs = [];
+    allRows.forEach(function (row, i) {
+      let existing = null;
+      for (let k = 0; k < app.demoReqs.length; k++) {
+        const q = app.demoReqs[k];
+        if (q.status === '대기' && q.name === row.name && q.stop === g.stop && q.dir === g.dir) { existing = q; break; }
+      }
+      const id = existing ? existing.id : ('REQ-' + stamp + (allRows.length > 1 ? '-' + (i+1) : '') + '-' + Math.floor(Math.random()*90+10));
+      const notice = buildNotice(row.name, g.stop, g.dir, base, newT, diff);
+      const rec = { id:id, at:at, name:row.name, stop:g.stop, dir:g.dir, baseTime:base, newTime:newT, diff:diff, status:'대기', notice:notice };
+      if (existing) Object.assign(existing, rec);
+      else app.demoReqs.push(rec);
+      reqs.push(existing || rec);
+    });
+    const targets = app.demoMaster.filter(function (r) {
+      return String(r.id) === String(g.id) && r.dir === g.dir && r.slot === g.slot &&
+        (r.bus || '미지정') === g.bus && r.stop === g.stop;
+    });
+    targets.forEach(function (r) { r.newTime = newT; r.status = '승인대기'; });
+    saveDemoReqs(); saveDemoMaster();
+    return { ok:true, mode:'pending', diffMin:diff, requests:reqs };
+  }
+
+  async function submitTimeChange() {
+    updateTimeModal();
+    const ctx = app.timeCtx;
+    if (!ctx) return;
+    const btn = document.getElementById('timeSubmitBtn');
+    if (btn.disabled || app.busy) return;
+    if (app.mode === 'cache') { toast('오프라인 캐시 상태에서는 변경할 수 없어요.'); return; }
+    const g = ctx.group;
+    const newT = document.getElementById('newTimeInput').value;
+    const base = g.baseTime || '';
+    const diff = base ? Math.abs(toMin(newT) - toMin(base)) : null;
+    app.busy = true; btn.disabled = true;
+    try {
+      if (app.mode === 'live') {
+        const res = await postAction({
+          action:'request_time_change', stopId:g.id, stop:g.stop, dir:g.dir, slot:g.slot,
+          bus:g.bus, baseTime:base, newTime:newT
+        });
+        if (!res || !res.ok) throw new Error((res && res.error) || '시간 변경 요청에 실패했어요');
+        closeModal('timeModal');
+        await fetchState({ silent:true });
+        if (res.mode === 'pending') {
+          openNoticeModal('원장 승인 요청 완료',
+            '학부모 안내문이 자동으로 만들어졌어요. 복사해서 학부모님께 보내세요.',
+            (res.requests || []).map(function (r) { return { name:r.name, text:r.notice, id:r.id }; }));
+        } else {
+          toast(res.message || '변경 시간이 바로 반영됐어요.');
+        }
+      } else {
+        const res = demoRequestTimeChange(g, ctx.allRows, newT);
+        closeModal('timeModal');
+        renderAll();
+        if (res.mode === 'pending') {
+          openNoticeModal('원장 승인 요청 완료',
+            '학부모 안내문이 자동으로 만들어졌어요. 복사해서 학부모님께 보내세요.',
+            res.requests.map(function (r) { return { name:r.name, text:r.notice, id:r.id }; }));
+        } else if (res.mode === 'none') {
+          toast('기존 시간과 같아요.');
+        } else {
+          toast(app.settings.thresholdMin + '분 미만이라 바로 반영했어요.');
+        }
+      }
+    } catch (err) {
+      toast('시간 변경에 실패했어요: ' + (err.message || err));
+    } finally {
+      app.busy = false;
+    }
+  }
+
+  /* ================= 승인 / 반려 ================= */
+  function demoDecide(reqId, approve) {
+    const req = app.demoReqs.find(function (r) { return r.id === reqId; });
+    if (!req) return { ok:false, error:'요청을 찾지 못했어요.' };
+    if (req.status !== '대기') return { ok:true, already:true, status:req.status, request:req };
+    req.status = approve ? '승인' : '반려';
+    let rows = app.demoMaster.filter(function (r) {
+      return r.name === req.name && r.stop === req.stop && r.dir === req.dir && r.status === '승인대기' && r.newTime === req.newTime;
+    });
+    if (!rows.length) {
+      rows = app.demoMaster.filter(function (r) {
+        return r.name === req.name && r.stop === req.stop && r.dir === req.dir && (r.baseTime || '') === (req.baseTime || '');
+      });
+    }
+    rows.forEach(function (r) {
+      if (approve) { r.baseTime = req.newTime; r.newTime = req.newTime; r.status = '변경확정'; }
+      else { r.newTime = r.baseTime || ''; r.status = '정상'; }
+    });
+    saveDemoReqs(); saveDemoMaster();
+    return { ok:true, status:req.status, request:req };
+  }
+
+  async function handleApprove(reqId, approve) {
+    if (app.busy) return;
+    if (app.mode === 'cache') { toast('오프라인 캐시 상태에서는 처리할 수 없어요.'); return; }
+    app.busy = true;
+    if (app.tab === 'approvals') renderApprovals();
+    try {
+      if (app.mode === 'live') {
+        const res = await postAction({ action: approve ? 'approve' : 'reject', requestId:reqId });
+        if (!res || !res.ok) throw new Error((res && res.error) || '처리에 실패했어요');
+        await fetchState({ silent:true });
+        toast(res.message || (approve ? '승인 완료 · 시간이 확정됐어요' : '반려했어요'));
+      } else {
+        const res = demoDecide(reqId, approve);
+        if (!res.ok) throw new Error(res.error || '처리에 실패했어요');
+        app.busy = false;
+        renderAll();
+        toast(approve ? '승인 완료 · 시간이 확정됐어요' : '반려했어요');
+      }
+    } catch (err) {
+      app.busy = false;
+      if (app.tab === 'approvals') renderApprovals();
+      toast('처리에 실패했어요: ' + (err.message || err));
+      return;
+    }
+    app.busy = false;
+  }
+
+  /* ================= 안내문 복사 / 모달 ================= */
+  function openModal(id) {
+    const el = document.getElementById(id);
+    el.hidden = false;
+    document.body.classList.add('has-modal');
+    requestAnimationFrame(function () { el.classList.add('is-open'); });
+  }
+  function closeModal(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('is-open');
+    el.hidden = true;
+    if (id === 'timeModal') app.timeCtx = null;
+    if (id === 'noticeModal') app.noticeCtx = [];
+    if (!document.querySelector('.modal:not([hidden])')) document.body.classList.remove('has-modal');
+  }
+  function closeAllModals() {
+    ['timeModal','noticeModal'].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el && !el.hidden) closeModal(id);
+    });
+  }
+  function openNoticeModal(title, subtitle, items) {
+    app.noticeCtx = (items || []).map(function (it) { return { name: it.name || '', text: it.text || '', id: it.id || '' }; });
+    document.getElementById('noticeTitle').textContent = title || '학부모 안내문';
+    document.getElementById('noticeSub').textContent = subtitle || '';
+    document.getElementById('noticeList').innerHTML = app.noticeCtx.map(function (it, i) {
+      return '<div class="notice-item"><div class="notice-item-head"><span class="notice-name">' + esc(it.name || '안내문') + '</span>' +
+        '<button type="button" class="btn-copy small" data-act="notice-copy" data-idx="' + i + '">복사</button></div>' +
+        '<p class="notice-text" tabindex="0">' + esc(it.text) + '</p></div>';
+    }).join('');
+    openModal('noticeModal');
+  }
+  async function copyText(text, btn) {
+    let ok = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    } catch (e) {}
+    if (!ok) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) { ok = false; }
+    }
+    if (ok) {
+      toast('안내문을 복사했어요');
+      if (btn) {
+        const old = btn.textContent;
+        btn.textContent = '복사됨';
+        setTimeout(function () { if (btn && document.body.contains(btn)) btn.textContent = old; }, 1500);
+      }
+    } else {
+      openNoticeModal('학부모 안내문', '자동 복사가 막혀 있어요. 아래 글을 길게 눌러 전체 선택한 뒤 복사해 주세요.', [{ name:'안내문', text:text }]);
+    }
+  }
+  function onCopyRequestNotice(reqId, btn) {
+    const r = currentApprovals().find(function (x) { return x.id === reqId; });
+    if (!r) return;
+    const base = r.baseTime || '';
+    const diff = r.diff == null || r.diff === '' ? (base && r.newTime ? Math.abs(toMin(r.newTime) - toMin(base)) : null) : Number(r.diff);
+    const text = r.notice || buildNotice(r.name, r.stop, r.dir, base, r.newTime, diff);
+    copyText(text, btn);
+  }
+
+  /* ================= 학생 추가 / 삭제 ================= */
+  function setAddMsg(msg, isError) {
+    const el = document.getElementById('addMsg');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.classList.toggle('is-error', !!isError);
+  }
+  function resetAddInputs() {
+    app.form.name = '';
+    app.form.stop = '';
+    app.form.time = '';
+    const n = document.getElementById('addName'); if (n) n.value = '';
+    const s = document.getElementById('addStop'); if (s) s.value = '';
+    const t = document.getElementById('addTime'); if (t) t.value = '';
+  }
+  async function addStudent() {
+    if (app.busy) return;
+    if (app.mode === 'cache') { setAddMsg('오프라인 캐시 상태에서는 추가할 수 없어요.', true); return; }
+    const name = String(app.form.name || '').trim();
+    const stop = String(app.form.stop || '').trim();
+    const sl = SLOT_MAP[app.form.slotKey] || SLOT_DEFS[1];
+    const bus = app.form.bus || '1호차';
+    const time = app.form.time || '';
+    const days = DAYS.filter(function (d) { return app.form.days.has(d); });
+    if (!name) { setAddMsg('학생 이름을 입력해 주세요.', true); toast('학생 이름을 입력해 주세요.'); return; }
+    if (!stop) { setAddMsg('정류장을 입력해 주세요.', true); toast('정류장을 입력해 주세요.'); return; }
+    if (!days.length) { setAddMsg('요일을 하나 이상 선택해 주세요.', true); toast('요일을 하나 이상 선택해 주세요.'); return; }
+    const existingStop = currentRows().some(function (r) {
+      return r.stop === stop && r.dir === sl.dir && r.slot === sl.label && (r.bus || '미지정') === bus;
+    });
+    if (!time && !existingStop) { setAddMsg('새 정류장은 시간을 입력해 주세요.', true); toast('새 정류장은 시간을 입력해 주세요.'); return; }
+
+    app.busy = true;
+    setAddMsg('추가하는 중…', false);
+    try {
+      if (app.mode === 'live') {
+        const res = await postAction({
+          action:'add_student', name:name, stop:stop, dir:sl.dir, slot:sl.label, slotKey:app.form.slotKey,
+          bus:bus, time:time, days:days
+        });
+        if (!res || !res.ok) throw new Error((res && res.error) || '학생 추가에 실패했어요');
+        await fetchState({ silent:true });
+        resetAddInputs();
+        setAddMsg((res.message || (name + ' 학생을 노선에 추가했어요.')), false);
+        toast(name + ' 학생을 노선에 추가했어요');
+      } else {
+        const dup = app.demoMaster.some(function (r) {
+          return r.name === name && r.stop === stop && r.dir === sl.dir && r.slot === sl.label && (r.bus || '미지정') === bus;
+        });
+        if (dup) throw new Error(name + ' 학생은 이미 같은 노선에 등록되어 있습니다.');
+        const same = app.demoMaster.find(function (r) {
+          return r.stop === stop && r.dir === sl.dir && r.slot === sl.label && (r.bus || '미지정') === bus;
+        });
+        const id = same ? same.id : ('c-' + Date.now());
+        const baseTime = same ? (same.baseTime || '') : time;
+        app.demoMaster.push({
+          id:id, dir:sl.dir, slot:sl.label, bus:bus, baseTime:baseTime, newTime:baseTime,
+          diff:0, stop:stop, name:name, days:days, note:'', status:'정상'
+        });
+        saveDemoMaster();
+        resetAddInputs();
+        renderAll();
+        setAddMsg(name + ' 학생을 노선에 추가했어요.', false);
+        toast(name + ' 학생을 노선에 추가했어요');
+      }
+    } catch (err) {
+      setAddMsg('추가하지 못했어요: ' + (err.message || err), true);
+      toast('추가하지 못했어요: ' + (err.message || err));
+    } finally {
+      app.busy = false;
+    }
+  }
+
+  async function onRemoveClick(btn) {
+    const key = btn.getAttribute('data-key');
+    if (!key) return;
+    if (app.confirmRemoveKey !== key) {
+      app.confirmRemoveKey = key;
+      renderRosterList();
+      clearTimeout(app.confirmRemoveTimer);
+      app.confirmRemoveTimer = setTimeout(function () {
+        app.confirmRemoveKey = null;
+        if (app.tab === 'students') renderRosterList();
+      }, 4000);
+      return;
+    }
+    clearTimeout(app.confirmRemoveTimer);
+    app.confirmRemoveKey = null;
+    if (app.busy) return;
+    if (app.mode === 'cache') { toast('오프라인 캐시 상태에서는 뺄 수 없어요.'); renderRosterList(); return; }
+    const row = currentRows().find(function (r) { return rosterKey(r) === key; });
+    if (!row) { renderRosterList(); return; }
+    app.busy = true;
+    try {
+      if (app.mode === 'live') {
+        const res = await postAction({
+          action:'remove_student', name:row.name, stop:row.stop, dir:row.dir, slot:row.slot, bus:row.bus || '미지정', id:row.id
+        });
+        if (!res || !res.ok) throw new Error((res && res.error) || '학생 삭제에 실패했어요');
+        await fetchState({ silent:true });
+        toast(row.name + ' 학생을 노선에서 뺐어요');
+      } else {
+        const idx = app.demoMaster.findIndex(function (r) { return rosterKey(r) === key; });
+        if (idx >= 0) app.demoMaster.splice(idx, 1);
+        app.demoReqs.forEach(function (q) {
+          if (q.status === '대기' && q.name === row.name && q.stop === row.stop && q.dir === row.dir) q.status = '반려';
+        });
+        saveDemoMaster(); saveDemoReqs();
+        app.busy = false;
+        renderAll();
+        toast(row.name + ' 학생을 노선에서 뺐어요');
+      }
+    } catch (err) {
+      app.busy = false;
+      renderRosterList();
+      toast('빼지 못했어요: ' + (err.message || err));
+      return;
+    }
+    app.busy = false;
+  }
+
+  /* ================= 설정 동작 ================= */
+  async function connectFromSettings() {
+    const urlEl = document.getElementById('webappUrl');
+    const pinEl = document.getElementById('pinInput');
+    let url = String(urlEl.value || '').trim();
+    if (!url) { toast('Apps Script 웹 앱 URL을 붙여넣어 주세요.'); urlEl.focus(); return; }
+    if (!/^https:\/\//i.test(url)) { toast('https:// 로 시작하는 주소를 붙여넣어 주세요.'); urlEl.focus(); return; }
+    app.url = url;
+    app.pin = String(pinEl.value || '').trim();
+    safeSet(LS.url, app.url);
+    safeSet(LS.pin, app.pin);
+    await fetchState({ silent:false });
+    if (app.mode === 'live') toast('실시간 연동됐어요!');
+    else if (app.mode === 'cache') toast('연결에 실패해 마지막 캐시를 보여드려요.');
+    else toast('연결에 실패했어요: ' + (app.error || '주소를 확인해 주세요'));
+  }
+  function disconnectFromSettings() {
+    app.url = ''; app.pin = ''; app.error = ''; app.lastSync = null;
+    safeSet(LS.url, ''); safeRemove(LS.pin);
+    app.mode = 'demo';
+    app.masterRows = []; app.logs = []; app.approvals = [];
+    initDemo();
+    renderAll();
+    toast('연결을 해제하고 데모 데이터로 돌아왔어요');
+  }
+  function resetDemoData() {
+    if (!app.resetConfirm) {
+      app.resetConfirm = true;
+      const btn = document.getElementById('resetDemoBtn');
+      if (btn) btn.textContent = '한 번 더 누르면 초기화';
+      clearTimeout(app.resetTimer);
+      app.resetTimer = setTimeout(function () { app.resetConfirm = false; updateSettingsUI(); }, 4000);
+      return;
+    }
+    app.resetConfirm = false;
+    safeRemove(LS.demoMaster); safeRemove(LS.demoReqs);
+    try {
+      const keys = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i) || '';
+        if (k.indexOf(LS.demoLogPrefix) === 0) keys.push(k);
+      }
+      keys.forEach(safeRemove);
+    } catch (e) {}
+    initDemo();
+    renderAll();
+    toast('데모 기록을 초기화했어요');
+  }
+
+  /* ================= 필터 / 탭 ================= */
+  function setDay(day) {
+    if (DAYS.indexOf(day) === -1 || app.day === day) return;
+    app.day = day;
+    if (app.url) {
+      app.logs = [];
+      renderAll();
+      fetchState({ silent:false });
+    } else {
+      renderAll();
+    }
+  }
+  function setFormDir(dir) {
+    app.form.dir = dir;
+    const opts = slotPickOptions(dir);
+    app.form.slotKey = opts[0].key;
+    app.form.bus = dir === '하원' ? '2호차' : '1호차';
+    syncStudentForm();
+  }
+
+  /* ================= 이벤트 ================= */
+  async function onGlobalClick(e) {
+    const t = e.target.closest('[data-act]');
+    if (!t) return;
+    const act = t.getAttribute('data-act');
+    switch (act) {
+      case 'tab': app.tab = t.getAttribute('data-tab'); renderAll(); window.scrollTo(0,0); break;
+      case 'day': setDay(t.getAttribute('data-day')); break;
+      case 'dir': app.dir = t.getAttribute('data-dir'); renderAll(); break;
+      case 'bus': app.bus = t.getAttribute('data-bus'); renderAll(); break;
+      case 'student-state': await onStudentState(t.getAttribute('data-uid'), t.getAttribute('data-state')); break;
+      case 'reason': await onReason(t.getAttribute('data-uid'), t.getAttribute('data-reason')); break;
+      case 'stop-log': await onStopLog(t.getAttribute('data-gkey'), t.getAttribute('data-status')); break;
+      case 'time-change': openTimeModal(t.getAttribute('data-gkey')); break;
+      case 'time-submit': await submitTimeChange(); break;
+      case 'residual': await onResidual(t.getAttribute('data-dir'), t.getAttribute('data-slot'), t.getAttribute('data-bus')); break;
+      case 'approve': await handleApprove(t.getAttribute('data-reqid'), true); break;
+      case 'reject': await handleApprove(t.getAttribute('data-reqid'), false); break;
+      case 'copy-notice': onCopyRequestNotice(t.getAttribute('data-reqid'), t); break;
+      case 'notice-copy': {
+        const idx = parseInt(t.getAttribute('data-idx'), 10);
+        const it = app.noticeCtx && app.noticeCtx[idx];
+        if (it) copyText(it.text, t);
+        break;
+      }
+      case 'close-modal': {
+        const modal = t.closest('.modal');
+        if (modal) closeModal(modal.id);
+        break;
+      }
+      case 'form-dir': setFormDir(t.getAttribute('data-dir')); break;
+      case 'form-day': {
+        const d = t.getAttribute('data-day');
+        if (app.form.days.has(d)) app.form.days.delete(d); else app.form.days.add(d);
+        syncStudentForm();
+        break;
+      }
+      case 'form-days-all': {
+        const allOn = DAYS.every(function (d) { return app.form.days.has(d); });
+        app.form.days = allOn ? new Set() : new Set(DAYS);
+        syncStudentForm();
+        break;
+      }
+      case 'add-student': await addStudent(); break;
+      case 'remove-student': await onRemoveClick(t); break;
+      case 'connect': await connectFromSettings(); break;
+      case 'disconnect': disconnectFromSettings(); break;
+      case 'reset-demo': resetDemoData(); break;
+      default: break;
+    }
+  }
+
+  function bindEvents() {
+    document.addEventListener('click', onGlobalClick);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAllModals(); });
+
+    const nt = document.getElementById('newTimeInput');
+    if (nt) { nt.addEventListener('input', updateTimeModal); nt.addEventListener('change', updateTimeModal); }
+    const nameEl = document.getElementById('addName');
+    if (nameEl) nameEl.addEventListener('input', function (e) { app.form.name = e.target.value; });
+    const stopEl = document.getElementById('addStop');
+    if (stopEl) stopEl.addEventListener('input', function (e) { app.form.stop = e.target.value; });
+    const timeEl = document.getElementById('addTime');
+    if (timeEl) timeEl.addEventListener('input', function (e) { app.form.time = e.target.value; });
+    const slotEl = document.getElementById('addSlot');
+    if (slotEl) slotEl.addEventListener('change', function (e) { app.form.slotKey = e.target.value; });
+    const busEl = document.getElementById('addBus');
+    if (busEl) busEl.addEventListener('change', function (e) { app.form.bus = e.target.value; });
+    const searchEl = document.getElementById('rosterSearch');
+    if (searchEl) searchEl.addEventListener('input', function (e) { app.form.search = e.target.value; renderRosterList(); });
+    const refreshBtn = document.getElementById('refreshBtn');
+    if (refreshBtn) refreshBtn.addEventListener('click', async function () {
+      if (app.url) await fetchState({ silent:false });
+      else { renderAll(); toast('데모 데이터를 새로 고쳤어요'); }
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && app.url && app.mode === 'live' && !document.querySelector('.modal:not([hidden])')) {
+        fetchState({ silent:true });
+      }
+    });
+  }
+
+  /* ================= 시작 ================= */
+  function init() {
+    const savedUrl = safeGet(LS.url);
+    app.url = String(savedUrl === null ? DEFAULT_WEBAPP_URL : savedUrl).trim();
+    app.pin = String(safeGet(LS.pin) || '').trim();
+    app.day = defaultDay();
+    app.form.dir = '등원';
+    app.form.slotKey = 'in3';
+    app.form.bus = '1호차';
+    app.form.days = new Set();
+    initDemo();
+    bindEvents();
+    syncStudentForm();
+    renderAll();
+
+    if (app.url) {
+      app.loading = true;
+      renderHeader();
+      fetchState({ silent:false });
+    }
+    setInterval(function () {
+      if (!app.url || app.mode !== 'live' || app.busy) return;
+      if (document.visibilityState !== 'visible') return;
+      if (document.querySelector('.modal:not([hidden])')) return;
+      const ae = document.activeElement;
+      if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) return;
+      fetchState({ silent:true });
+    }, 30000);
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>

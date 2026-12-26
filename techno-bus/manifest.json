@@ -1,0 +1,17 @@
+{
+  "name": "ILS 테크노관 차량",
+  "short_name": "ILS차량",
+  "description": "ILS 테크노관 차량 노선 · 탑승/안 탐 · 3분 이상 시간변경 승인 · 학부모 안내문",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F1F8",
+  "theme_color": "#4E2380",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
