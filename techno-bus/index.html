@@ -440,6 +440,35 @@
   }
   .birth-inline{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
   .edit-birth-line{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+  /* v2.7 등원 시작일 → 오늘 노선 자동 반영 */
+  .start-date-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .start-date-input{width:168px;flex:0 0 auto;min-height:44px;font-weight:800}
+  .start-preview{font-size:12.5px;font-weight:800;color:var(--brand-text);line-height:1.4}
+  .start-preview:empty{display:none}
+  .start-quick{margin-top:6px}
+  .start-quick .chip{min-height:38px;padding:0 10px;font-size:12px;border-radius:10px;font-weight:800}
+  .start-quick .chip.is-on{background:var(--primary-bg);border-color:var(--primary-bg);color:var(--primary-on)}
+  .start-chip{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;background:#DDF4F1;color:#0B5E58;border:1px solid #9ADFD8;font-size:10.5px;font-weight:900;line-height:1.35;white-space:nowrap}
+  @media (prefers-color-scheme: dark){ .start-chip{background:#123C3A;color:#B7F0EC;border-color:#1E6B66} }
+  .pending-box{border:1.5px solid #9ADFD8;background:#EEF9F8;border-radius:14px;padding:0 12px;color:#0B5E58;min-width:0}
+  .pending-summary{min-height:46px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;cursor:pointer;list-style:none;padding:8px 0}
+  .pending-summary::-webkit-details-marker{display:none}
+  .pending-summary::after{content:'▾';margin-left:auto;font-size:12px;transition:transform .15s}
+  .pending-box[open] .pending-summary::after{transform:rotate(180deg)}
+  .pending-title{font-size:13px;font-weight:900}
+  .pending-title strong{font-weight:900}
+  .pending-sub{font-size:11.5px;font-weight:700;opacity:.9}
+  .pending-list{border-top:1px dashed #9ADFD8;padding:4px 0 10px;display:flex;flex-direction:column;gap:6px}
+  .pending-item{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:12.5px;font-weight:800;line-height:1.4}
+  .pending-name{font-weight:900;color:#0B4A45}
+  .pending-date{font-size:11px;font-weight:900;background:#FFFFFF;border:1px solid #9ADFD8;border-radius:999px;padding:1px 7px;white-space:nowrap}
+  .pending-meta{font-weight:700;opacity:.9;overflow-wrap:anywhere}
+  @media (prefers-color-scheme: dark){
+    .pending-box{background:#123230;border-color:#1E6B66;color:#B7F0EC}
+    .pending-list{border-top-color:#1E6B66}
+    .pending-name{color:#D9FBFA}
+    .pending-date{background:#0E2725;border-color:#1E6B66}
+  }
   .withdraw-main{min-width:0;display:flex;flex-direction:column;gap:2px}
   .withdraw-list{display:flex;flex-direction:column;gap:6px;max-height:42vh;overflow-y:auto;margin-top:2px;padding-right:2px}
   .withdraw-item{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:52px;padding:8px 11px;border-radius:12px;border:1.5px solid var(--border);background:var(--card-soft);color:var(--text);text-align:left}
@@ -592,6 +621,13 @@
         </div>
         <div class="soon-banner" id="soonBanner" role="status" aria-live="polite" hidden></div>
         <div class="seat-summary" id="seatSummary" aria-live="polite"></div>
+        <details class="pending-box" id="pendingBox" hidden>
+          <summary class="pending-summary">
+            <span class="pending-title">🕒 탑승 예정 <strong id="pendingCount">0</strong>명</span>
+            <span class="pending-sub">시작일 전 — 오늘 노선·좌석 수에서 자동 제외</span>
+          </summary>
+          <div class="pending-list" id="pendingList"></div>
+        </details>
       </div>
       <div id="routeList"></div>
     </section>
@@ -644,6 +680,13 @@
           <span class="birth-preview" id="addBirthPreview" role="status" aria-live="polite"></span>
         </div>
         <div class="grade-chips" id="addGradeChips" role="group" aria-label="학년으로 출생연도 빠른 선택"></div>
+
+        <label class="field-label" for="addStartDate">등원 시작일 <span class="field-hint">(선택 · 비우면 바로 탑승)</span></label>
+        <div class="start-date-row">
+          <input id="addStartDate" class="field start-date-input" type="date" autocomplete="off">
+          <span class="start-preview" id="addStartPreview" role="status" aria-live="polite"></span>
+        </div>
+        <div class="chip-row start-quick" id="addStartChips" role="group" aria-label="등원 시작일 빠른 선택"></div>
 
         <span class="field-label" id="lblAddMode">요일 설정</span>
         <div class="chip-row mode-chips" id="addModeChips" role="group" aria-labelledby="lblAddMode"></div>
@@ -756,7 +799,7 @@
           <button type="button" class="btn-ghost danger-ghost" id="resetDemoBtn" data-act="reset-demo">데모 기록 초기화</button>
         </div>
       </div>
-      <p class="app-foot">ILS 테크노관 차량 웹앱 v2.6.1<br>문의 043-265-5553 · 연결 가이드: ILS_테크노관_차량웹앱_연결가이드.md</p>
+      <p class="app-foot">ILS 테크노관 차량 웹앱 v2.7<br>문의 043-265-5553 · 연결 가이드: ILS_테크노관_차량웹앱_연결가이드.md</p>
     </section>
   </main>
 </div>
@@ -843,6 +886,13 @@
       <span class="birth-preview" id="editBirthPreview" role="status" aria-live="polite"></span>
     </div>
     <div class="grade-chips" id="editGradeChips" role="group" aria-label="학년으로 출생연도 빠른 선택"></div>
+
+    <label class="field-label" for="editStartDate">등원 시작일 <span class="field-hint">(선택 · 비우면 바로 탑승)</span></label>
+    <div class="start-date-row">
+      <input id="editStartDate" class="field start-date-input" type="date" autocomplete="off">
+      <span class="start-preview" id="editStartPreview" role="status" aria-live="polite"></span>
+    </div>
+    <div class="chip-row start-quick" id="editStartChips" role="group" aria-label="등원 시작일 빠른 선택"></div>
 
     <span class="field-label" id="lblEditMode">요일 설정</span>
     <div class="chip-row mode-chips" id="editModeChips" role="group" aria-labelledby="lblEditMode"></div>
@@ -932,6 +982,12 @@
       <span class="birth-preview" id="routeBirthPreview" role="status" aria-live="polite"></span>
     </div>
     <div class="grade-chips" id="routeGradeChips" role="group" aria-label="학년으로 출생연도 빠른 선택"></div>
+    <label class="field-label" for="routeStartDate">등원 시작일 <span class="field-hint">(선택 · 비우면 바로 탑승)</span></label>
+    <div class="start-date-row">
+      <input id="routeStartDate" class="field start-date-input" type="date" autocomplete="off">
+      <span class="start-preview" id="routeStartPreview" role="status" aria-live="polite"></span>
+    </div>
+    <div class="chip-row start-quick" id="routeStartChips" role="group" aria-label="등원 시작일 빠른 선택"></div>
     <label class="field-label" for="routeSlotName">새 시간대(노선) 이름</label>
     <input id="routeSlotName" class="field" type="text" placeholder="예: 7시 하원, 4시 30분 등원" autocomplete="off">
     <span class="field-label">등원 / 하원</span>
@@ -1067,7 +1123,7 @@
     route:null,
     withdraw:{ search:'', pick:'' },
     form:{
-      name:'', birthYear:'', stop:'', dir:'', slotKey:'', bus:'auto', time:'', timeAuto:false, slotAuto:null,
+      name:'', birthYear:'', startDate:'', stop:'', dir:'', slotKey:'', bus:'auto', time:'', timeAuto:false, slotAuto:null,
       stopMode:'pick', newStopName:'', newStopTime:'', stopSearch:'', pickSourceSlot:'',
       autoTime:null, timeDirty:false,
       mode:'same', subject:'', pdDays:{}, pdOpen:{},
@@ -1132,14 +1188,31 @@
 
   /* ================= v2.6 출생연도 → 매년 자동 학년·나이 ================= */
   const BIRTH_TAG_PATTERN = '\\[출생\\s*:\\s*((?:19|20)\\d{2})\\s*\\]';
-  function parseBirthNote(note) {
+  /* v2.7 등원 시작일 — note의 [시작:YYYY-MM-DD] 태그 (구버전 /exec 호환용) */
+  const START_TAG_PATTERN = '\\[시작\\s*:\\s*((?:19|20)\\d{2}-\\d{2}-\\d{2})\\s*\\]';
+  function normStartDate(v) {
+    const m = String(v == null ? '' : v).trim().match(/^((?:19|20)\d{2})-(\d{2})-(\d{2})$/);
+    if (!m) return '';
+    const y = parseInt(m[1], 10), mo = parseInt(m[2], 10), d = parseInt(m[3], 10);
+    const dt = new Date(y, mo - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return '';
+    return m[1] + '-' + m[2] + '-' + m[3];
+  }
+  /* note 안의 [출생:YYYY] · [시작:YYYY-MM-DD] 태그를 모두 떼어 내고 값으로 돌려준다 (화면에는 원문 비노출) */
+  function parseNoteTags(note) {
     const raw = String(note == null ? '' : note);
-    let by = '';
+    let by = '', sd = '';
     let m;
-    const re = new RegExp(BIRTH_TAG_PATTERN, 'g');
-    while ((m = re.exec(raw))) by = m[1];
-    const clean = raw.replace(new RegExp(BIRTH_TAG_PATTERN, 'g'), ' ').replace(/\s+/g, ' ').trim();
-    return { note: clean, birthYear: by };
+    const reB = new RegExp(BIRTH_TAG_PATTERN, 'g');
+    while ((m = reB.exec(raw))) by = m[1];
+    const reS = new RegExp(START_TAG_PATTERN, 'g');
+    while ((m = reS.exec(raw))) sd = normStartDate(m[1]);
+    const clean = raw.replace(new RegExp(BIRTH_TAG_PATTERN, 'g'), ' ').replace(new RegExp(START_TAG_PATTERN, 'g'), ' ').replace(/\s+/g, ' ').trim();
+    return { note: clean, birthYear: by, startDate: sd };
+  }
+  function parseBirthNote(note) {
+    const p = parseNoteTags(note);
+    return { note: p.note, birthYear: p.birthYear };
   }
   function normBirthYear(v) {
     const m = String(v == null ? '' : v).match(/(?:19|20)\d{2}/);
@@ -1149,11 +1222,19 @@
     if (y < 1990 || y > cy) return '';
     return String(y);
   }
-  function withBirthTag(note, birthYear) {
-    const clean = parseBirthNote(note).note;
+  /* 구버전 /exec(Code_v26) 호환 — 출생·시작 태그를 note에 함께 실어 보낸다 */
+  function withNoteTags(note, birthYear, startDate) {
+    const clean = parseNoteTags(note).note;
     const by = normBirthYear(birthYear);
-    if (!by) return clean;
-    return clean ? (clean + ' [출생:' + by + ']') : ('[출생:' + by + ']');
+    const sd = normStartDate(startDate);
+    let out = clean;
+    if (by) out = out ? (out + ' [출생:' + by + ']') : ('[출생:' + by + ']');
+    if (sd) out = out ? (out + ' [시작:' + sd + ']') : ('[시작:' + sd + ']');
+    return out;
+  }
+  function withBirthTag(note, birthYear) {
+    const p = parseNoteTags(note);
+    return withNoteTags(p.note, birthYear, p.startDate);
   }
   function birthInfoOf(birthYear, now) {
     const by = normBirthYear(birthYear);
@@ -1247,6 +1328,101 @@
       syncRouteForm();
     }
   }
+  /* ================= v2.7 등원 시작일 → 오늘 노선 자동 반영 ================= */
+  function todayYmd() { return ymd(new Date()); }
+  function parseYmd(s) {
+    const m = String(s == null ? '' : s).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return null;
+    const y = parseInt(m[1], 10), mo = parseInt(m[2], 10), d = parseInt(m[3], 10);
+    const dt = new Date(y, mo - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+  function mdLabel(s) {
+    const d = parseYmd(normStartDate(s));
+    return d ? ((d.getMonth() + 1) + '/' + d.getDate()) : '';
+  }
+  function mdDowLabel(s) {
+    const d = parseYmd(normStartDate(s));
+    return d ? ((d.getMonth() + 1) + '/' + d.getDate() + '(' + WEEK_KO[d.getDay()] + ')') : '';
+  }
+  function nextMondayYmd(base) {
+    const d = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+    const diff = ((1 - d.getDay() + 7) % 7) || 7;
+    d.setDate(d.getDate() + diff);
+    return ymd(d);
+  }
+  function startQuickDefs(now) {
+    const t = now || new Date();
+    const base = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+    const tm = new Date(base.getFullYear(), base.getMonth(), base.getDate() + 1);
+    return [
+      { key:'today', label:'오늘부터', date: ymd(base) },
+      { key:'tomorrow', label:'내일부터', date: ymd(tm) },
+      { key:'nextmon', label:'다음 주 월요일', date: nextMondayYmd(base) },
+      { key:'clear', label:'비움(바로 탑승)', date:'' }
+    ];
+  }
+  function startQuickChipsHtml(kind, startDate) {
+    const cur = normStartDate(startDate);
+    return startQuickDefs().map(function (d) {
+      const on = d.key === 'clear' ? !cur : !!(cur && cur === d.date);
+      return '<button type="button" class="chip generic' + (on ? ' is-on' : '') + '" data-act="start-quick" data-kind="' + kind + '" data-preset="' + d.key + '" aria-pressed="' + !!on + '">' + esc(d.label) + '</button>';
+    }).join('');
+  }
+  function startPreviewText(startDate) {
+    const sd = normStartDate(startDate);
+    if (!sd) return '비움 · 바로 탑승';
+    if (todayYmd() < sd) return mdDowLabel(sd) + '부터 · 그 전까지 오늘 노선 자동 제외';
+    return mdDowLabel(sd) + '부터 · 바로 탑승 중';
+  }
+  function syncStartField(kind, startDate) {
+    const map = {
+      add:['addStartDate','addStartPreview','addStartChips'],
+      edit:['editStartDate','editStartPreview','editStartChips'],
+      route:['routeStartDate','routeStartPreview','routeStartChips']
+    }[kind];
+    if (!map) return;
+    const sd = normStartDate(startDate);
+    const inp = document.getElementById(map[0]);
+    if (inp && document.activeElement !== inp && inp.value !== sd) inp.value = sd;
+    const pv = document.getElementById(map[1]);
+    if (pv) pv.textContent = startPreviewText(sd);
+    const ch = document.getElementById(map[2]);
+    if (ch) ch.innerHTML = startQuickChipsHtml(kind, sd);
+  }
+  function onStartDateInput(kind, value) {
+    const sd = normStartDate(value);
+    if (kind === 'add') {
+      app.form.startDate = sd;
+      syncStartField('add', sd);
+    } else if (kind === 'edit' && app.edit) {
+      app.edit.startDate = sd;
+      syncStartField('edit', sd);
+    } else if (kind === 'route' && app.route) {
+      app.route.startDate = sd;
+      syncStartField('route', sd);
+    }
+  }
+  function applyStartQuick(kind, preset) {
+    const def = startQuickDefs().find(function (d) { return d.key === preset; });
+    if (!def) return;
+    if (kind === 'add') { app.form.startDate = def.date; syncStudentForm(); }
+    else if (kind === 'edit' && app.edit) { app.edit.startDate = def.date; syncEditForm(); }
+    else if (kind === 'route' && app.route) { app.route.startDate = def.date; syncRouteForm(); }
+  }
+  function isPendingStart(row, dateStr) {
+    const sd = normStartDate(row && row.startDate);
+    return !!(sd && dateStr && dateStr < sd);
+  }
+  function isUpcomingStart(startDate) {
+    const sd = normStartDate(startDate);
+    return !!(sd && todayYmd() < sd);
+  }
+  function startChipHtml(startDate) {
+    if (!isUpcomingStart(startDate)) return '';
+    return '<span class="start-chip">' + esc(mdLabel(startDate)) + '부터 탑승 예정</span>';
+  }
   function busClass(bus) {
     if (bus === '1호차') return 'bus1';
     if (bus === '2호차') return 'bus2';
@@ -1309,7 +1485,7 @@
       s.riders.forEach(function (r) {
         rows.push({
           id:s.id, dir:sl.dir, slot:sl.label, bus:s.bus, baseTime:s.time || '', newTime:s.time || '',
-          diff:0, stop:s.stop, name:r.n, days:r.d.slice(), note:s.note || '', status:'정상'
+          diff:0, stop:s.stop, name:r.n, days:r.d.slice(), note:s.note || '', birthYear:'', startDate:'', status:'정상'
         });
       });
     });
@@ -1319,8 +1495,8 @@
     const savedMaster = safeParse(safeGet(LS.demoMaster));
     const base = (Array.isArray(savedMaster) && savedMaster.length) ? savedMaster : seedRows();
     app.demoMaster = base.map(function (r) {
-      const pn = parseBirthNote(r.note || '');
-      return Object.assign({}, r, { note: pn.note, birthYear: normBirthYear(r.birthYear) || pn.birthYear });
+      const pn = parseNoteTags(r.note || '');
+      return Object.assign({}, r, { note: pn.note, birthYear: normBirthYear(r.birthYear) || pn.birthYear, startDate: normStartDate(r.startDate) || pn.startDate });
     });
     const savedReqs = safeParse(safeGet(LS.demoReqs));
     app.demoReqs = Array.isArray(savedReqs) ? savedReqs : [];
@@ -1362,6 +1538,7 @@
   function buildModel() {
     const rows = currentRows();
     const logs = currentLogs();
+    const viewDate = getSelectedDateStr();
     const logState = {}, stopLog = {}, residual = {};
     logs.forEach(function (l) {
       const st = String(l.status || '').trim();
@@ -1404,6 +1581,8 @@
       if (app.dir !== '전체' && r.dir !== app.dir) return;
       const bus = r.bus || '미지정';
       if (app.bus !== '전체' && bus !== app.bus) return;
+      /* v2.7 등원 시작일 전이면 오늘 노선 명단·좌석 수에서 자동 제외 (시작일부터 자동 포함) */
+      if (isPendingStart(r, viewDate)) return;
 
       const gkey = stopGroupKey(r);
       let g = groupByKey[gkey];
@@ -1424,7 +1603,7 @@
       const uid = 'u' + (uidSeq++);
       const ro = {
         uid:uid, raw:r, id:r.id, dir:r.dir, slot:r.slot, slotKey:slotKeyOf(r), bus:bus,
-        stop:r.stop, name:r.name, days:r.days, note:r.note || '', birthYear:r.birthYear || '', status:r.status || '정상',
+        stop:r.stop, name:r.name, days:r.days, note:r.note || '', birthYear:r.birthYear || '', startDate:r.startDate || '', status:r.status || '정상',
         baseTime:r.baseTime || '', newTime:r.newTime || '',
         state:ls.state, reason:ls.reason
       };
@@ -1519,6 +1698,7 @@
   function daySeatAlerts() {
     const rows = currentRows();
     const logs = currentLogs();
+    const viewDate = getSelectedDateStr();
     const logState = {};
     logs.forEach(function (l) {
       const st = String(l.status || '').trim();
@@ -1531,6 +1711,7 @@
     const counts = {};
     rows.forEach(function (r) {
       if (!Array.isArray(r.days) || r.days.indexOf(app.day) === -1) return;
+      if (isPendingStart(r, viewDate)) return;
       const bus = r.bus || '미지정';
       const key = [r.dir, r.slot, bus].join('|');
       const ls = logState[studentLogKey(r.dir, r.slot, bus, r.stop, r.name)];
@@ -1549,6 +1730,57 @@
       return (slotOrder(a.slotKey) - slotOrder(b.slotKey)) || (BUS_ORDER.indexOf(a.bus) - BUS_ORDER.indexOf(b.bus));
     });
     return alerts;
+  }
+  /* v2.7 탑승 예정(등원 시작일 전) — 선택한 요일·날짜 기준으로 오늘 노선에서 빠진 학생 목록 */
+  function pendingRowsForView() {
+    const viewDate = getSelectedDateStr();
+    const out = [];
+    currentRows().forEach(function (r) {
+      if (!Array.isArray(r.days) || r.days.indexOf(app.day) === -1) return;
+      if (app.dir !== '전체' && r.dir !== app.dir) return;
+      const bus = r.bus || '미지정';
+      if (app.bus !== '전체' && bus !== app.bus) return;
+      if (!isPendingStart(r, viewDate)) return;
+      out.push(r);
+    });
+    return out;
+  }
+  function renderPendingBox() {
+    const box = document.getElementById('pendingBox');
+    if (!box) return 0;
+    const listEl = document.getElementById('pendingList');
+    const countEl = document.getElementById('pendingCount');
+    const rows = pendingRowsForView();
+    if (!rows.length) {
+      box.hidden = true;
+      box.open = false;
+      if (listEl) listEl.innerHTML = '';
+      if (countEl) countEl.textContent = '0';
+      return 0;
+    }
+    const map = {}; const list = [];
+    rows.forEach(function (r) {
+      const nm = String(r.name || '').trim();
+      if (!map[nm]) { map[nm] = { name:nm, items:[] }; list.push(map[nm]); }
+      map[nm].items.push(r);
+    });
+    list.sort(function (a, b) { return String(a.name).localeCompare(String(b.name), 'ko'); });
+    if (countEl) countEl.textContent = String(list.length);
+    if (listEl) listEl.innerHTML = list.map(function (g) {
+      const dates = [], metas = [];
+      g.items.forEach(function (r) {
+        const dl = mdLabel(r.startDate) + '부터';
+        if (dl && dates.indexOf(dl) === -1) dates.push(dl);
+        const m = [r.slot, r.stop].filter(Boolean).join(' · ');
+        if (m && metas.indexOf(m) === -1) metas.push(m);
+      });
+      const metaTxt = metas.slice(0, 3).join(' / ') + (metas.length > 3 ? ' 외 ' + (metas.length - 3) + '건' : '');
+      return '<div class="pending-item"><span class="pending-name">' + esc(g.name) + '</span>' +
+        dates.map(function (d) { return '<span class="pending-date">' + esc(d) + '</span>'; }).join('') +
+        '<span class="pending-meta">' + esc(metaTxt) + '</span></div>';
+    }).join('');
+    box.hidden = false;
+    return list.length;
   }
   function renderRoute() {
     const model = buildModel();
@@ -1590,9 +1822,15 @@
       } else { bannerEl.hidden = true; bannerEl.innerHTML = ''; }
     }
 
+    const pendingCount = renderPendingBox();
+
     const listEl = document.getElementById('routeList');
     if (!model.sections.length) {
-      listEl.innerHTML = '<div class="card empty-card"><p class="empty-title">선택한 요일·조건에 해당하는 학생이 없어요.</p><p class="empty-sub">다른 요일이나 방향·호차를 골라 보세요.</p></div>';
+      if (pendingCount) {
+        listEl.innerHTML = '<div class="card empty-card"><p class="empty-title">아직 탑승 시작 전인 학생 ' + pendingCount + '명뿐이에요.</p><p class="empty-sub">위 <strong>탑승 예정</strong>을 펼쳐 시작일을 확인하세요. 시작일이 되면 오늘 노선에 자동으로 나옵니다.</p></div>';
+      } else {
+        listEl.innerHTML = '<div class="card empty-card"><p class="empty-title">선택한 요일·조건에 해당하는 학생이 없어요.</p><p class="empty-sub">다른 요일이나 방향·호차를 골라 보세요.</p></div>';
+      }
       return;
     }
 
@@ -3264,7 +3502,7 @@
       const existOpt = findSlotStopOptionForBus(state.slotKey, stop, bus);
       if (existOpt && existOpt.time) time = existOpt.time;
       if (!time && !stopExistsFor(state.slotKey, stop, bus, ex)) return { ok:false, error:'새 정류장은 상·하차 시각을 입력해 주세요.' };
-      return { ok:true, manual:manualBus, rows:[{ dir:sl.dir, slot:sl.label, slotKey:state.slotKey, stop:stop, time:time, bus:bus, days:days, note:state.subject || '', birthYear:normBirthYear(state.birthYear) }], days:days };
+      return { ok:true, manual:manualBus, rows:[{ dir:sl.dir, slot:sl.label, slotKey:state.slotKey, stop:stop, time:time, bus:bus, days:days, note:state.subject || '', birthYear:normBirthYear(state.birthYear), startDate:normStartDate(state.startDate) }], days:days };
     }
     const activeDays = DAYS.filter(function (d) { return state.pdDays && state.pdDays[d] && state.pdDays[d].length; });
     if (!activeDays.length) return { ok:false, error:'요일별 스케줄을 하나 이상 입력해 주세요.' };
@@ -3303,7 +3541,7 @@
         extras.push({ id:'__new__', dir:sl.dir, slot:sl.label, bus:bus, stop:stop, name:'__new__', days:[d], baseTime:time, newTime:time });
       }
     }
-    rows.forEach(function (g) { g.note = g.subj.join('/'); delete g.subj; g.birthYear = normBirthYear(state.birthYear); });
+    rows.forEach(function (g) { g.note = g.subj.join('/'); delete g.subj; g.birthYear = normBirthYear(state.birthYear); g.startDate = normStartDate(state.startDate); });
     return { ok:true, manual:manualBus, rows:rows, days:activeDays };
   }
   function syncStudentForm() {
@@ -3362,6 +3600,7 @@
     const subjEl = document.getElementById('addSubjectChips');
     if (subjEl) subjEl.innerHTML = subjectChipsHtml(app.form.subject, 'form-subject');
     syncBirthField('add', app.form.birthYear);
+    syncStartField('add', app.form.startDate);
     renderStopSection();
     renderCounsel();
     renderAutoPreview();
@@ -3498,6 +3737,7 @@
     app.edit = {
       oldRows: oldRows, oldSigs: oldSigs, primaryKey: key,
       name: row.name, mode: mode, birthYear: normBirthYear(row.birthYear) || normBirthYear((oldRows.find(function (r) { return normBirthYear(r.birthYear); }) || {}).birthYear),
+      startDate: normStartDate(row.startDate) || normStartDate((oldRows.find(function (r) { return normStartDate(r.startDate); }) || {}).startDate),
       category: stopCategory(stop),
       dir: dir, slotKey: slotKey, stop: stop, time: time, subject: subjectFromNote(row.note || ''), days: daysUnion, slotAuto: null,
       autoTime: null, timeDirty: !!time,
@@ -3666,6 +3906,7 @@
       busSel.value = e.bus;
     }
     syncBirthField('edit', e.birthYear);
+    syncStartField('edit', e.startDate);
     renderEditPreview();
     renderEditAutoTimeBox();
   }
@@ -3862,10 +4103,11 @@
       } else { hintEl.hidden = true; hintEl.innerHTML = ''; }
     }
     syncBirthField('route', r.birthYear);
+    syncStartField('route', r.startDate);
     renderRouteAutoTimeBox();
   }
   function openRouteModal() {
-    app.route = { name:'', birthYear:'', slotName:'', dir:'등원', stop:'', time:'', days:new Set(DAYS), bus:'auto', subject:'', autoTime:null, timeDirty:false };
+    app.route = { name:'', birthYear:'', startDate:'', slotName:'', dir:'등원', stop:'', time:'', days:new Set(DAYS), bus:'auto', subject:'', autoTime:null, timeDirty:false };
     cancelAutoRec('route');
     setRouteMsg('', false);
     [['routeName',''], ['routeBirthYear',''], ['routeSlotName',''], ['routeStop',''], ['routeTime','']].forEach(function (p) {
@@ -3921,7 +4163,7 @@
       // ---- 3분 이하(또는 기존 정류장 없음): 자동 반영 — 신규 노선 행 생성 ----
       const autoTxt = (rule && rule.diff > 0) ? '기존 시각(' + timeLabel(rule.opt.time) + ')과 ' + rule.diff + '분 차이 — 3분 이하라 자동 반영했어요.' : '';
       if (app.mode === 'live') {
-        const res = await postAction({ action:'add_student', name:name, stop:stop, dir:r.dir, slot:slotName, slotKey:'', bus:(r.bus === 'auto' ? '' : r.bus), busAuto:(r.bus === 'auto'), time:time, days:days, note:withBirthTag(r.subject || '', r.birthYear), birthYear:normBirthYear(r.birthYear) || '' });
+        const res = await postAction({ action:'add_student', name:name, stop:stop, dir:r.dir, slot:slotName, slotKey:'', bus:(r.bus === 'auto' ? '' : r.bus), busAuto:(r.bus === 'auto'), time:time, days:days, note:withNoteTags(r.subject || '', r.birthYear, r.startDate), birthYear:normBirthYear(r.birthYear) || '', startDate:normStartDate(r.startDate) || '' });
         if (!res || !res.ok) throw new Error((res && res.error) || '신규 노선 저장에 실패했어요');
         if (rule && rule.diff > 0 && rule.diff <= 3) {
           try { await postAction({ action:'request_time_change', stop: rule.opt.stop, dir: rule.opt.dir, slot: rule.opt.slot, bus: rule.opt.bus, newTime: time }); } catch (eTC) {}
@@ -3940,7 +4182,7 @@
           return x.name === name && normStopName(x.stop) === normStopName(stop) && x.dir === r.dir && x.slot === slotName && (x.bus || '미지정') === bus;
         });
         if (dup) throw new Error(name + ' 학생은 이미 같은 노선에 등록되어 있습니다.');
-        app.demoMaster.push({ id:'c-' + Date.now(), dir:r.dir, slot:slotName, bus:bus, baseTime:time, newTime:time, diff:0, stop:stop, name:name, days:days, note:r.subject || '', birthYear:normBirthYear(r.birthYear) || '', status:'정상' });
+        app.demoMaster.push({ id:'c-' + Date.now(), dir:r.dir, slot:slotName, bus:bus, baseTime:time, newTime:time, diff:0, stop:stop, name:name, days:days, note:r.subject || '', birthYear:normBirthYear(r.birthYear) || '', startDate:normStartDate(r.startDate) || '', status:'정상' });
         saveDemoMaster();
       }
       closeModal('routeModal');
@@ -4000,7 +4242,7 @@
           '<div class="roster-name-line"><span class="roster-name">' + esc(r.name) + '</span>' +
           '<span class="bus-badge mini ' + busClass(bus) + '">' + esc(busLabel(bus)) + '</span>' +
           (pending ? '<span class="badge warn mini">승인 대기</span>' : '') +
-          birthBadgeLineHtml(r.birthYear) + '</div>' +
+          birthBadgeLineHtml(r.birthYear) + startChipHtml(r.startDate) + '</div>' +
           '<div class="roster-sub">' + esc(r.slot) + ' · ' + esc(r.stop) + ' · ' + esc(daysLabel(r.days)) +
             (t ? ' · ' + esc(timeLabel(t)) : '') + '</div>' +
         '</div>' +
@@ -4201,14 +4443,15 @@
     app.syncDate = date || data.date || '';
   }
   function normalizeServerRow(r) {
-    const pn = parseBirthNote(r.note || '');
+    const pn = parseNoteTags(r.note || '');
     const by = normBirthYear(r.birthYear) || pn.birthYear;
+    const sd = normStartDate(r.startDate) || pn.startDate;
     return {
       id: String(r.id || ''), dir: r.dir || '', slot: r.slot || '', bus: r.bus || '미지정',
       baseTime: r.baseTime || '', newTime: r.newTime || '',
       diff: Number(r.diff) || 0, stop: r.stop || '', name: r.name || '',
       days: Array.isArray(r.days) ? r.days : String(r.days || '').split(/[,·\s]+/).filter(Boolean),
-      note: pn.note, birthYear: by, status: r.status || '정상'
+      note: pn.note, birthYear: by, startDate: sd, status: r.status || '정상'
     };
   }
   async function postAction(payload) {
@@ -4614,14 +4857,14 @@
   }
   /* ================= 학생 수정 저장 (라이브 호환) ================= */
   function liveAddPayload(name, r) {
-    return { action:'add_student', name:name, stop:r.stop, dir:r.dir, slot:r.slot, slotKey:r.slotKey || '', bus:r.bus, busAuto:true, time:r.time || '', days:r.days, note:withBirthTag(r.note || '', r.birthYear), birthYear:normBirthYear(r.birthYear) || '' };
+    return { action:'add_student', name:name, stop:r.stop, dir:r.dir, slot:r.slot, slotKey:r.slotKey || '', bus:r.bus, busAuto:true, time:r.time || '', days:r.days, note:withNoteTags(r.note || '', r.birthYear, r.startDate), birthYear:normBirthYear(r.birthYear) || '', startDate:normStartDate(r.startDate) || '' };
   }
   function liveOldPayload(o) {
     return { action:'remove_student', name:o.name, stop:o.stop, dir:o.dir, slot:o.slot, bus:o.bus || '미지정', id:o.id || '' };
   }
   function oldRowAsNew(o) {
     const t = effectiveTime(o) || o.baseTime || o.newTime || '';
-    return { name:o.name, stop:o.stop, dir:o.dir, slot:o.slot, bus:o.bus || '미지정', time:t, days:(o.days || []).slice(), note:o.note || '', birthYear:normBirthYear(o.birthYear) || '' };
+    return { name:o.name, stop:o.stop, dir:o.dir, slot:o.slot, bus:o.bus || '미지정', time:t, days:(o.days || []).slice(), note:o.note || '', birthYear:normBirthYear(o.birthYear) || '', startDate:normStartDate(o.startDate) || '' };
   }
   async function liveTwoStepSingle(o, n) {
     const dupBlocked = o.name === n.name && o.stop === n.stop && o.dir === n.dir && o.slot === n.slot && (o.bus || '미지정') === n.bus;
@@ -4690,7 +4933,7 @@
   async function applyLiveStudentChange(oldRows, newRows) {
     if (oldRows.length === 1 && newRows.length === 1) {
       const o = oldRows[0], n = newRows[0];
-      const res = await postAction({ action:'update_student', old:{ name:o.name, stop:o.stop, dir:o.dir, slot:o.slot, bus:o.bus || '미지정', id:o.id || '' }, name:n.name, stop:n.stop, dir:n.dir, slot:n.slot, slotKey:n.slotKey, bus:n.bus, time:n.time, days:n.days, note:withBirthTag(n.note || '', n.birthYear), birthYear:normBirthYear(n.birthYear) || '' });
+      const res = await postAction({ action:'update_student', old:{ name:o.name, stop:o.stop, dir:o.dir, slot:o.slot, bus:o.bus || '미지정', id:o.id || '' }, name:n.name, stop:n.stop, dir:n.dir, slot:n.slot, slotKey:n.slotKey, bus:n.bus, time:n.time, days:n.days, note:withNoteTags(n.note || '', n.birthYear, n.startDate), birthYear:normBirthYear(n.birthYear) || '', startDate:normStartDate(n.startDate) || '' });
       if (res && res.ok) return { mode:'update' };
       if (!res || !/알 수 없는 action/.test((res && res.error) || '')) throw new Error((res && res.error) || '학생 수정에 실패했어요');
       return await liveTwoStepSingle(o, n);
@@ -4698,7 +4941,7 @@
     const res2 = await postAction({
       action:'replace_student', oldName: oldRows[0].name,
       oldRows: oldRows.map(function (o) { return { id:o.id || '', name:o.name, stop:o.stop, dir:o.dir, slot:o.slot, bus:o.bus || '미지정' }; }),
-      newRows: newRows.map(function (n) { return { name:n.name, stop:n.stop, dir:n.dir, slot:n.slot, bus:n.bus, time:n.time, days:n.days, note:withBirthTag(n.note || '', n.birthYear), birthYear:normBirthYear(n.birthYear) || '' }; })
+      newRows: newRows.map(function (n) { return { name:n.name, stop:n.stop, dir:n.dir, slot:n.slot, bus:n.bus, time:n.time, days:n.days, note:withNoteTags(n.note || '', n.birthYear, n.startDate), birthYear:normBirthYear(n.birthYear) || '', startDate:normStartDate(n.startDate) || '' }; })
     });
     if (res2 && res2.ok) return { mode:'replace' };
     if (res2 && res2.error && !/알 수 없는 action/.test(res2.error)) throw new Error(res2.error);
@@ -4713,7 +4956,7 @@
       });
       const id = same ? same.id : ('c-' + Date.now() + '-' + Math.floor(Math.random() * 1000));
       const baseTime = same ? (same.baseTime || '') : n.time;
-      app.demoMaster.push({ id:id, dir:n.dir, slot:n.slot, bus:n.bus, baseTime:baseTime, newTime:baseTime, diff:0, stop:n.stop, name:n.name, days:n.days.slice(), note:n.note || '', birthYear:n.birthYear || '', status:'정상' });
+      app.demoMaster.push({ id:id, dir:n.dir, slot:n.slot, bus:n.bus, baseTime:baseTime, newTime:baseTime, diff:0, stop:n.stop, name:n.name, days:n.days.slice(), note:n.note || '', birthYear:n.birthYear || '', startDate:n.startDate || '', status:'정상' });
     });
     saveDemoMaster();
   }
@@ -4727,11 +4970,11 @@
     if (!plan.ok) { setEditMsg(plan.error, true); toast(plan.error); return; }
     const oldRows = e.oldRows;
     const newRows = plan.rows.map(function (r) {
-      return { name:name, stop:r.stop, dir:r.dir, slot:r.slot, slotKey:r.slotKey, bus:r.bus, time:r.time, days:r.days.slice(), note:r.note || legacyNoteForStop(oldRows, r.stop) || '', birthYear: normBirthYear(r.birthYear) || '' };
+      return { name:name, stop:r.stop, dir:r.dir, slot:r.slot, slotKey:r.slotKey, bus:r.bus, time:r.time, days:r.days.slice(), note:r.note || legacyNoteForStop(oldRows, r.stop) || '', birthYear: normBirthYear(r.birthYear) || '', startDate: normStartDate(r.startDate) || '' };
     });
-    // 변경 내용이 없는지 비교 (요일별 "이름|정류장|방향|시간대|호차|시각|메모|출생연도|요일" 집합)
-    const oldFlat = []; oldRows.forEach(function (r) { (r.days || []).forEach(function (d) { oldFlat.push([r.name, r.stop, r.dir, r.slot, r.bus || '미지정', effectiveTime(r) || r.baseTime || '', r.note || '', r.birthYear || '', d].join('|')); }); });
-    const newFlat = []; newRows.forEach(function (r) { r.days.forEach(function (d) { newFlat.push([r.name, r.stop, r.dir, r.slot, r.bus || '미지정', r.time || '', r.note || '', r.birthYear || '', d].join('|')); }); });
+    // 변경 내용이 없는지 비교 (요일별 "이름|정류장|방향|시간대|호차|시각|메모|출생연도|시작일|요일" 집합)
+    const oldFlat = []; oldRows.forEach(function (r) { (r.days || []).forEach(function (d) { oldFlat.push([r.name, r.stop, r.dir, r.slot, r.bus || '미지정', effectiveTime(r) || r.baseTime || '', r.note || '', r.birthYear || '', r.startDate || '', d].join('|')); }); });
+    const newFlat = []; newRows.forEach(function (r) { r.days.forEach(function (d) { newFlat.push([r.name, r.stop, r.dir, r.slot, r.bus || '미지정', r.time || '', r.note || '', r.birthYear || '', r.startDate || '', d].join('|')); }); });
     oldFlat.sort(); newFlat.sort();
     if (oldFlat.join('~') === newFlat.join('~')) { closeEditModal(); toast('변경된 내용이 없어요'); return; }
     app.busy = true;
@@ -4759,6 +5002,7 @@
   function resetAddInputs() {
     app.form.name = '';
     app.form.birthYear = '';
+    app.form.startDate = '';
     app.form.stop = '';
     app.form.time = '';
     app.form.timeAuto = false;
@@ -4777,6 +5021,7 @@
     app.form.pdOpen = {};
     const n = document.getElementById('addName'); if (n) n.value = '';
     const by = document.getElementById('addBirthYear'); if (by) by.value = '';
+    const sd = document.getElementById('addStartDate'); if (sd) sd.value = '';
     const s = document.getElementById('stopSearch'); if (s) s.value = '';
     const mt = document.getElementById('addSlotTime'); if (mt) mt.value = '';
     const nn = document.getElementById('addNewStopName'); if (nn) nn.value = '';
@@ -4799,7 +5044,7 @@
       if (app.mode === 'live') {
         for (let i = 0; i < plan.rows.length; i++) {
           const r = plan.rows[i];
-          const res = await postAction({ action:'add_student', name:name, stop:r.stop, dir:r.dir, slot:r.slot, slotKey:r.slotKey, bus:r.bus, busAuto:!plan.manual, time:r.time, days:r.days, note:withBirthTag(r.note || '', r.birthYear), birthYear:normBirthYear(r.birthYear) || '' });
+          const res = await postAction({ action:'add_student', name:name, stop:r.stop, dir:r.dir, slot:r.slot, slotKey:r.slotKey, bus:r.bus, busAuto:!plan.manual, time:r.time, days:r.days, note:withNoteTags(r.note || '', r.birthYear, r.startDate), birthYear:normBirthYear(r.birthYear) || '', startDate:normStartDate(r.startDate) || '' });
           if (!res || !res.ok) throw new Error((res && res.error) || '학생 추가에 실패했어요');
           added.push({ name:name, stop:r.stop, dir:r.dir, slot:r.slot, bus:r.bus, id:(res.student && res.student.id) || '' });
         }
@@ -4818,7 +5063,7 @@
           });
           const id = same ? same.id : ('c-' + Date.now() + '-' + Math.floor(Math.random() * 1000));
           const baseTime = same ? (same.baseTime || '') : r.time;
-          app.demoMaster.push({ id:id, dir:r.dir, slot:r.slot, bus:r.bus, baseTime:baseTime, newTime:baseTime, diff:0, stop:r.stop, name:name, days:r.days.slice(), note:r.note || '', birthYear:r.birthYear || '', status:'정상' });
+          app.demoMaster.push({ id:id, dir:r.dir, slot:r.slot, bus:r.bus, baseTime:baseTime, newTime:baseTime, diff:0, stop:r.stop, name:name, days:r.days.slice(), note:r.note || '', birthYear:r.birthYear || '', startDate:r.startDate || '', status:'정상' });
         });
         saveDemoMaster();
       }
@@ -5012,6 +5257,7 @@
       case 'withdraw-pick': toggleWithdrawPick(t.getAttribute('data-name')); break;
       case 'withdraw-cancel': if (app.withdraw) { app.withdraw.pick = ''; setWithdrawMsg(''); renderWithdrawList(); } break;
       case 'withdraw-confirm': await confirmWithdraw(); break;
+      case 'start-quick': applyStartQuick(t.getAttribute('data-kind'), t.getAttribute('data-preset')); break;
       case 'add-grade': toggleGradeChip('form', t.getAttribute('data-by')); break;
       case 'edit-grade': toggleGradeChip('edit', t.getAttribute('data-by')); break;
       case 'route-grade': toggleGradeChip('route', t.getAttribute('data-by')); break;
@@ -5113,6 +5359,9 @@
       app.form.birthYear = v;
       syncBirthField('add', v);
     });
+    const addStartEl = document.getElementById('addStartDate');
+    if (addStartEl) addStartEl.addEventListener('input', function (e) { onStartDateInput('add', e.target.value); });
+    if (addStartEl) addStartEl.addEventListener('change', function (e) { onStartDateInput('add', e.target.value); });
     const stopSearchEl = document.getElementById('stopSearch');
     if (stopSearchEl) stopSearchEl.addEventListener('input', function (e) { onStopSearchInput(e.target.value); });
     const newStopNameEl = document.getElementById('addNewStopName');
@@ -5135,6 +5384,9 @@
       if (app.edit) app.edit.birthYear = v;
       syncBirthField('edit', v);
     });
+    const editStartEl = document.getElementById('editStartDate');
+    if (editStartEl) editStartEl.addEventListener('input', function (e) { onStartDateInput('edit', e.target.value); });
+    if (editStartEl) editStartEl.addEventListener('change', function (e) { onStartDateInput('edit', e.target.value); });
     const editTimeEl = document.getElementById('editTime');
     if (editTimeEl) editTimeEl.addEventListener('input', function (e) { onEditTimeInput(e.target.value); });
     const editEtcTimeEl = document.getElementById('editEtcTime');
@@ -5153,6 +5405,9 @@
       if (app.route) app.route.birthYear = v;
       syncBirthField('route', v);
     });
+    const routeStartEl = document.getElementById('routeStartDate');
+    if (routeStartEl) routeStartEl.addEventListener('input', function (e) { onStartDateInput('route', e.target.value); });
+    if (routeStartEl) routeStartEl.addEventListener('change', function (e) { onStartDateInput('route', e.target.value); });
     const routeSlotEl = document.getElementById('routeSlotName');
     if (routeSlotEl) routeSlotEl.addEventListener('input', function (e) { if (app.route) { app.route.slotName = e.target.value; debounceAutoRec('route', runRouteAutoRec, 200); } });
     const routeStopEl = document.getElementById('routeStop');
@@ -5202,6 +5457,7 @@
     app.day = defaultDay();
     app.form.dir = '';
     app.form.birthYear = '';
+    app.form.startDate = '';
     app.withdraw = { search:'', pick:'' };
     app.form.slotKey = '';
     app.form.stop = '';
