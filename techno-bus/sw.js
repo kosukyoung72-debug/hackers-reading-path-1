@@ -1,5 +1,5 @@
 /* ILS 테크노관 차량 웹앱 — 오프라인 캐시 서비스워커 */
-const CACHE = 'ils-techno-bus-v2-4';
+const CACHE = 'ils-techno-bus-v2-5';
 const ASSETS = ['./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 self.addEventListener('install', function (event) {
   event.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));

@@ -341,6 +341,20 @@
   .new-stop-title{font-size:13px;font-weight:800;line-height:1.4}
   .new-stop-title .field-hint{display:block;margin:2px 0 0}
   .new-stop-close{align-self:flex-start;margin-top:10px;min-height:40px;font-size:12px;padding:0 12px}
+  /* v2.5 새 정류장 예상 시각 자동 추천 */
+  .auto-time-box{margin-top:8px;padding:9px 10px;border-radius:12px;border:1.5px solid var(--brand);background:var(--brand-soft);color:var(--brand-text);display:flex;flex-direction:column;gap:6px;min-width:0}
+  .auto-time-box[hidden]{display:none}
+  .auto-time-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .auto-time-badge{display:inline-flex;align-items:center;gap:4px;min-height:26px;padding:3px 9px;border-radius:999px;background:var(--warn-bg);color:var(--warn-tx);font-size:11.5px;font-weight:900;line-height:1.3}
+  .auto-time-basis{font-size:12.5px;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+  .auto-time-basis strong{font-size:15px;font-weight:900}
+  .auto-time-detail{font-weight:700;font-size:11.5px;opacity:.92}
+  .auto-time-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .auto-time-adj-btn{min-height:38px;min-width:48px;padding:0 9px;border-radius:10px;border:1.5px solid var(--brand);background:var(--card);color:var(--brand-text);font-size:12.5px;font-weight:900;white-space:nowrap}
+  .auto-time-apply-btn{min-height:38px;padding:0 11px;border-radius:10px;border:1.5px solid var(--brand);background:var(--brand);color:var(--card);font-size:12.5px;font-weight:900;line-height:1.25;text-align:center}
+  .auto-time-chip-basis{font-size:11px;font-weight:700;line-height:1.4;opacity:.9;overflow-wrap:anywhere}
+  .est-badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;background:var(--warn-bg);color:var(--warn-tx);font-size:10.5px;font-weight:900;line-height:1.3;white-space:nowrap;vertical-align:middle}
+  .auto-preview-est{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:3px;font-size:11.5px;font-weight:800;line-height:1.4;opacity:.95}
   /* 상담용 정류장 안내 */
   .card.counsel-box{padding:0;overflow:hidden}
   .counsel-summary{min-height:54px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;cursor:pointer;list-style:none;position:relative}
@@ -625,6 +639,7 @@
           <input id="addNewStopName" class="field" type="text" placeholder="예: 테크노폴리스 상가" autocomplete="off">
           <label class="field-label" for="addNewStopTime">상·하차 시각 (필수)</label>
           <input id="addNewStopTime" class="field" type="time" step="60" style="max-width:180px">
+          <div id="addAutoTimeBox" class="auto-time-box" hidden></div>
           <button type="button" class="btn-ghost new-stop-close" data-act="form-new-stop-cancel">직접 입력 닫기</button>
         </div>
 
@@ -696,7 +711,7 @@
           <button type="button" class="btn-ghost danger-ghost" id="resetDemoBtn" data-act="reset-demo">데모 기록 초기화</button>
         </div>
       </div>
-      <p class="app-foot">ILS 테크노관 차량 웹앱 v2.4<br>문의 043-265-5553 · 연결 가이드: ILS_테크노관_차량웹앱_연결가이드.md</p>
+      <p class="app-foot">ILS 테크노관 차량 웹앱 v2.5<br>문의 043-265-5553 · 연결 가이드: ILS_테크노관_차량웹앱_연결가이드.md</p>
     </section>
   </main>
 </div>
@@ -798,6 +813,7 @@
         <input id="editStopInput" class="field" type="text" placeholder="예: 테크노폴리스 상가" autocomplete="off">
         <label class="field-label" for="editEtcTime">상·하차 시각 (필수)</label>
         <input id="editEtcTime" class="field" type="time" step="60" style="max-width:180px">
+        <div id="editAutoTimeBox" class="auto-time-box" hidden></div>
       </div>
 
       <span class="field-label">등원 / 하원</span>
@@ -869,6 +885,7 @@
     <label class="field-label" for="routeTime">상·하차 시각</label>
     <input id="routeTime" class="field" type="time" step="60" style="max-width:180px">
     <div class="slot-auto-hint" id="routeTimeHint" role="status" aria-live="polite" hidden></div>
+    <div id="routeAutoTimeBox" class="auto-time-box" hidden></div>
     <div class="field-label" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
       <span>요일</span>
       <button type="button" class="chip generic" data-act="route-days-all" id="routeDaysAllBtn" style="min-height:44px">매일</button>
@@ -960,6 +977,7 @@
     form:{
       name:'', stop:'', dir:'', slotKey:'', bus:'auto', time:'', timeAuto:false, slotAuto:null,
       stopMode:'pick', newStopName:'', newStopTime:'', stopSearch:'', pickSourceSlot:'',
+      autoTime:null, timeDirty:false,
       mode:'same', subject:'', pdDays:{}, pdOpen:{},
       days:new Set(), search:''
     }
@@ -1664,6 +1682,502 @@
       return normStopName(r.stop) === ns && r.dir === sl.dir && r.slot === sl.label && (r.bus || '미지정') === bus;
     });
   }
+  /* ================= 새 정류장 예상 시각 자동 추천 (v2.5) =================
+   * - 입력한 새 정류장 이름(2글자 이상)과 기존 36개 정류장의 핵심 키워드가 겹치면 같은 구역 시각 기준
+   * - 키워드가 없으면 그 시간대의 첫 정류장(등원 −3분) / 막차(하원 +3분) 기준
+   * - 사용자가 시각을 직접 고친 경우(autoTime.applied=false)에는 덮어쓰지 않고 '자동 추천 적용' 칩만 표시 */
+  const STOP_ZONE_ALIASES = [
+    { key:'해링턴', label:'해링턴', words:['해링턴','헤링턴'] },
+    { key:'우미린', label:'우미린', words:['우미린'] },
+    { key:'지웰푸르지오', label:'지웰푸르지오', words:['지웰','푸르지오'] },
+    { key:'리라', label:'송절동 리라', words:['리라'] },
+    { key:'아이원', label:'아이원', words:['아이원'] },
+    { key:'내곡초', label:'내곡초', words:['내곡초','내곡'] },
+    { key:'신봉우림', label:'신봉 우림', words:['신봉','우림'] },
+    { key:'힐데스하임', label:'힐데스하임', words:['힐데스하임'] },
+    { key:'우방', label:'우방', words:['우방'] },
+    { key:'삼천리', label:'삼천리', words:['삼천리'] },
+    { key:'봉덕', label:'봉덕', words:['봉덕'] },
+    { key:'365', label:'365어린이집', words:['365','삼육오'] },
+    { key:'하이닉스', label:'하이닉스', words:['하이닉스'] },
+    { key:'리드인', label:'리드인', words:['리드인'] }
+  ];
+  const autoRecTimers = {};
+  function debounceAutoRec(key, fn, ms) {
+    if (autoRecTimers[key]) clearTimeout(autoRecTimers[key]);
+    autoRecTimers[key] = setTimeout(function () { autoRecTimers[key] = null; fn(); }, ms == null ? 200 : ms);
+  }
+  function cancelAutoRec(key) {
+    if (autoRecTimers[key]) { clearTimeout(autoRecTimers[key]); autoRecTimers[key] = null; }
+  }
+  function minToHHMM(mins) {
+    let m = Math.round(mins);
+    m = ((m % 1440) + 1440) % 1440;
+    return pad2(Math.floor(m / 60)) + ':' + pad2(m % 60);
+  }
+  function shiftHHMM(t, delta) {
+    const m = toMin(t);
+    if (!isFinite(m)) return '';
+    return minToHHMM(m + delta);
+  }
+  function roundMeanMins(list) {
+    if (!list.length) return NaN;
+    let s = 0;
+    list.forEach(function (m) { s += m; });
+    return Math.round(s / list.length);
+  }
+  function clockMinOfHour(h, mi) {
+    let hh = Number(h) || 0;
+    if (hh < 12) hh += 12;
+    return hh * 60 + (Number(mi) || 0);
+  }
+  function slotNominalMin(sl) { return clockMinOfHour(sl.hour, 0); }
+  function zoneOfStopName(name) {
+    const ns = normStopName(name);
+    for (let i = 0; i < STOP_ZONE_ALIASES.length; i++) {
+      const z = STOP_ZONE_ALIASES[i];
+      for (let j = 0; j < z.words.length; j++) {
+        if (ns.indexOf(normStopName(z.words[j])) !== -1) return z;
+      }
+    }
+    return null;
+  }
+  function recShiftText(deltaMin) {
+    const a = Math.abs(deltaMin);
+    if (!a) return '';
+    const h = Math.floor(a / 60), m = a % 60;
+    const t = ((h ? h + '시간' : '') + (m ? (h ? ' ' : '') + m + '분' : ''));
+    return deltaMin > 0 ? '+' + t : '−' + t;
+  }
+  function slotKeyByLooseLabel(label) {
+    const k = Object.keys(SLOT_BY_LABEL).find(function (lb) {
+      return normStopName(lb) === normStopName(label);
+    });
+    return k ? SLOT_BY_LABEL[k] : '';
+  }
+  function recTargetForSlotKey(slotKey) {
+    const sl = SLOT_MAP[slotKey];
+    if (!sl) return null;
+    const nominal = slotNominalMin(sl);
+    const opts = slotStopOptions(slotKey);
+    return {
+      custom:false, slotKey:slotKey, label:sl.label, dir:sl.dir, nominal:nominal,
+      sourceSlotKey:slotKey, sourceLabel:sl.label, shift:0,
+      stops: opts.filter(function (o) { return isFinite(toMin(o.time)); }).map(function (o) {
+        return { stop:o.stop, time:o.time, min:toMin(o.time) };
+      })
+    };
+  }
+  function recTargetForRoute(route) {
+    if (!route) return null;
+    const rawLabel = String(route.slotName || '').trim();
+    const dirInLabel = /하원/.test(rawLabel) ? '하원' : (/등원/.test(rawLabel) ? '등원' : '');
+    const exactKey = rawLabel ? slotKeyByLooseLabel(rawLabel) : '';
+    if (exactKey) {
+      const t = recTargetForSlotKey(exactKey);
+      if (t) { if (dirInLabel) t.dir = dirInLabel; return t; }
+    }
+    const dir = dirInLabel || (route.dir === '하원' ? '하원' : '등원');
+    const m = rawLabel.match(/(\d{1,2})\s*시(?:\s*(\d{1,2})\s*분)?/);
+    if (!m) return null;
+    const nominal = clockMinOfHour(parseInt(m[1], 10), m[2] ? parseInt(m[2], 10) : 0);
+    let best = null;
+    SLOT_DEFS.forEach(function (s) {
+      if (s.dir !== dir) return;
+      const d = Math.abs(slotNominalMin(s) - nominal);
+      if (!best || d < best.d || (d === best.d && slotOrder(s.key) < slotOrder(best.key))) best = { key:s.key, d:d, sl:s };
+    });
+    if (!best) return null;
+    const shift = nominal - slotNominalMin(best.sl);
+    const opts = slotStopOptions(best.key);
+    return {
+      custom:true, slotKey:best.key, label:rawLabel, dir:dir, nominal:nominal,
+      sourceSlotKey:best.key, sourceLabel:best.sl.label, shift:shift,
+      stops: opts.filter(function (o) { return isFinite(toMin(o.time)); }).map(function (o) {
+        return { stop:o.stop, time:minToHHMM(toMin(o.time) + shift), min:toMin(o.time) + shift };
+      })
+    };
+  }
+  function recNextDeparture(target) {
+    if (!target) return null;
+    const later = SLOT_DEFS.filter(function (s) {
+      return s.dir === target.dir && slotNominalMin(s) > target.nominal;
+    }).sort(function (a, b) { return slotNominalMin(a) - slotNominalMin(b); });
+    for (let i = 0; i < later.length; i++) {
+      const mins = slotStopOptions(later[i].key).map(function (o) { return toMin(o.time); }).filter(isFinite);
+      if (mins.length) return { min:Math.min.apply(null, mins), label:later[i].label, key:later[i].key };
+    }
+    return null;
+  }
+  function recWidestGap(stops) {
+    const mins = [];
+    stops.forEach(function (s) { if (isFinite(s.min) && mins.indexOf(s.min) === -1) mins.push(s.min); });
+    mins.sort(function (a, b) { return a - b; });
+    let best = null;
+    for (let i = 1; i < mins.length; i++) {
+      const d = mins[i] - mins[i - 1];
+      if (!best || d > best.d) best = { a:mins[i - 1], b:mins[i], d:d };
+    }
+    return best;
+  }
+  function recTargetLabel(target) {
+    if (target.custom && target.sourceLabel && target.sourceLabel !== target.label) {
+      return target.label + ' (' + target.sourceLabel + ' ' + recShiftText(target.shift) + ' 기준)';
+    }
+    return target.label;
+  }
+  function recGenericEstimate(target) {
+    const stops = (target.stops || []).filter(function (s) { return isFinite(s.min); }).slice().sort(function (a, b) { return a.min - b.min; });
+    const baseLabel = recTargetLabel(target);
+    if (!stops.length) {
+      const t = target.dir === '등원' ? target.nominal - 50 : target.nominal + 30;
+      return { time:minToHHMM(t), kind:'generic', basis:baseLabel + ' 기존 정류장 없음 · ' + (target.dir === '등원' ? '50분 전' : '30분 후') + ' 예상' };
+    }
+    const first = stops[0], last = stops[stops.length - 1];
+    if (target.dir === '등원') {
+      let t = first.min - 3;
+      let note = '';
+      const limit = target.nominal - 10;
+      if (t > limit) { t = limit; note = ' · 정각 10분 전으로 조정'; }
+      const margin = target.nominal - last.min;
+      if (margin < 5) {
+        const gap = recWidestGap(stops);
+        if (gap) { t = roundMeanMins([gap.a, gap.b]); note = ' · 도착 여유 5분 미달 → 가장 넓은 간격(' + minToHHMM(gap.a) + '~' + minToHHMM(gap.b) + ') 중간'; }
+      }
+      return { time:minToHHMM(t), kind:'generic', basis:baseLabel + ' 기존 첫 정류장 ' + first.time + ' −3분' + note };
+    }
+    let t = last.min + 3;
+    let basis = baseLabel + ' 기존 막차 ' + last.time + ' +3분';
+    const nextDep = recNextDeparture(target);
+    if (nextDep && t > nextDep.min) {
+      const gap = recWidestGap(stops);
+      if (gap) {
+        t = roundMeanMins([gap.a, gap.b]);
+        basis = baseLabel + ' 기존 막차 ' + last.time + ' +3분 → 다음 노선(' + nextDep.label + ' ' + minToHHMM(nextDep.min) + ') 초과 · 가장 여유 있는 간격(' + minToHHMM(gap.a) + '~' + minToHHMM(gap.b) + ') 중간';
+      }
+    }
+    return { time:minToHHMM(t), kind:'generic', basis:basis };
+  }
+  function computeStopTimeRec(name, target) {
+    if (!target) return null;
+    const ns = normStopName(name);
+    if (ns.length < 2) return null;
+    const all = allStopOptions().filter(function (o) { return isFinite(toMin(o.time)); });
+    let matched = [];
+    let matchLabel = '';
+    const zone = zoneOfStopName(ns);
+    if (zone) {
+      matched = all.filter(function (o) { const z = zoneOfStopName(o.stop); return z && z.key === zone.key; });
+      matchLabel = zone.label;
+    }
+    if (!matched.length) {
+      matched = all.filter(function (o) {
+        const on = normStopName(o.stop);
+        return on.length >= 2 && ns.length >= 2 && (ns.indexOf(on) !== -1 || on.indexOf(ns) !== -1);
+      });
+      if (matched.length) matchLabel = matched[0].stop;
+    }
+    if (matched.length) {
+      const sameDir = matched.filter(function (o) { return o.dir === target.dir; });
+      if (sameDir.length) {
+        const bySlot = {};
+        sameDir.forEach(function (o) {
+          const sl = SLOT_MAP[o.slotKey];
+          if (!sl) return;
+          if (!bySlot[o.slotKey]) bySlot[o.slotKey] = { slotKey:o.slotKey, sl:sl, nominal:slotNominalMin(sl), opts:[] };
+          bySlot[o.slotKey].opts.push(o);
+        });
+        const groups = Object.keys(bySlot).map(function (k) { return bySlot[k]; });
+        groups.sort(function (a, b) {
+          return (Math.abs(a.nominal - target.nominal) - Math.abs(b.nominal - target.nominal)) || (slotOrder(a.slotKey) - slotOrder(b.slotKey));
+        });
+        if (groups.length) {
+          const g = groups[0];
+          const times = [];
+          g.opts.forEach(function (o) { const m = toMin(o.time); if (times.indexOf(m) === -1) times.push(m); });
+          times.sort(function (a, b) { return a - b; });
+          const base = roundMeanMins(times);
+          const shift = target.nominal - g.nominal;
+          const recMin = base + shift;
+          const timeTxts = times.map(minToHHMM);
+          let basis;
+          if (shift === 0) {
+            basis = matchLabel + ' 인근 기존 시각 기준';
+            if (timeTxts.length > 1) basis += ' (평균 ' + minToHHMM(recMin) + ' · ' + g.sl.label + ' ' + timeTxts.join('·') + ')';
+          } else {
+            basis = matchLabel + ' ' + g.sl.label + ' ' + timeTxts.join('·') + ' 기준 → ' + target.label + ' ' + recShiftText(shift) + ' 환산';
+          }
+          return { time:minToHHMM(recMin), kind:'match', matchName:matchLabel, sourceSlotKey:g.slotKey, basis:basis };
+        }
+      }
+      const stopMins = (target.stops || []).map(function (s) { return s.min; }).filter(isFinite);
+      if (stopMins.length) {
+        const avg = roundMeanMins(stopMins);
+        return { time:minToHHMM(avg), kind:'match', matchName:matchLabel,
+          basis:matchLabel + ' 인근 기존 시각은 ' + target.dir + ' 노선에 없어 ' + target.label + ' 평균 ' + minToHHMM(avg) + ' 기준' };
+      }
+    }
+    return recGenericEstimate(target);
+  }
+  function autoTimeBoxInnerHtml(auto, ctx) {
+    if (!auto) return '';
+    const applied = !!auto.applied;
+    const adj = auto.adj || 0;
+    const timeNow = ctx.time || '';
+    let scopeAttrs = ' data-scope="' + esc(ctx.scope) + '"';
+    if (ctx.scope === 'pd') scopeAttrs += ' data-kind="' + esc(ctx.kind) + '" data-day="' + esc(ctx.day) + '" data-idx="' + esc(String(ctx.idx)) + '"';
+    if (!applied) {
+      // 사용자가 시각을 직접 지정한 상태 → 덮어쓰지 않고 작은 '자동 추천 적용' 칩만 제안
+      let compact = '<div class="auto-time-tools">';
+      if (timeNow !== auto.time) compact += '<button type="button" class="auto-time-apply-btn" data-act="auto-time-apply"' + scopeAttrs + '>자동 추천: ' + esc(auto.time) + ' 적용</button>';
+      compact += '<span class="auto-time-chip-basis">✨ ' + esc(auto.basis) + '</span></div>';
+      return compact;
+    }
+    const badgeTxt = '⏱ 예상 시각' + (adj ? ' (' + (adj > 0 ? '+' : '−') + Math.abs(adj) + '분 조정)' : '') + ' · 현장 확인 권장';
+    let h = '<div class="auto-time-head"><span class="auto-time-badge">' + esc(badgeTxt) + '</span></div>';
+    if (auto.kind === 'match') {
+      h += '<div class="auto-time-basis">✨ ' + esc(auto.basis) + ' 자동 입력: <strong>' + esc(auto.time) + '</strong></div>';
+    } else {
+      h += '<div class="auto-time-basis">✨ 예상 시각 자동 입력: <strong>' + esc(auto.time) + '</strong> <span class="auto-time-detail">(' + esc(auto.basis) + ' · 현장 확인 권장)</span></div>';
+    }
+    let tools = '';
+    [-3, -1, 1, 3].forEach(function (d) {
+      tools += '<button type="button" class="auto-time-adj-btn" data-act="auto-time-adj"' + scopeAttrs + ' data-delta="' + d + '" aria-label="' + (d > 0 ? '플러스 ' : '마이너스 ') + Math.abs(d) + '분 조정">' + (d > 0 ? '+' : '−') + Math.abs(d) + '분</button>';
+    });
+    h += '<div class="auto-time-tools">' + tools + '</div>';
+    return h;
+  }
+  function autoTimeEstimateBadge() { return '<span class="est-badge">예상 시각(현장 확인)</span>'; }
+  function renderAddAutoTimeBox() {
+    const el = document.getElementById('addAutoTimeBox');
+    if (!el) return;
+    const auto = app.form.autoTime;
+    if (app.form.stopMode !== 'new' || !auto) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    el.innerHTML = autoTimeBoxInnerHtml(auto, { scope:'form', time: app.form.newStopTime || app.form.time || '' });
+  }
+  function applyFormAutoRec(rec) {
+    app.form.time = rec.time;
+    app.form.newStopTime = rec.time;
+    app.form.timeAuto = true;
+    app.form.timeDirty = false;
+    app.form.autoTime = Object.assign({}, rec, { applied:true, adj:0 });
+    const mt = document.getElementById('addSlotTime'); if (mt) mt.value = rec.time;
+    const nt = document.getElementById('addNewStopTime'); if (nt) nt.value = rec.time;
+    setAddMsg('', false);
+    renderStopSection();
+    renderAutoPreview();
+  }
+  function runFormAutoRec() {
+    if (app.form.stopMode !== 'new') return;
+    const name = String(app.form.newStopName || '').trim();
+    const target = app.form.slotKey ? recTargetForSlotKey(app.form.slotKey) : null;
+    if (name.length < 2 || !target) {
+      if (app.form.autoTime) { app.form.autoTime = null; renderStopSection(); renderAutoPreview(); }
+      return;
+    }
+    const rec = computeStopTimeRec(name, target);
+    if (!rec) { if (app.form.autoTime) { app.form.autoTime = null; renderStopSection(); renderAutoPreview(); } return; }
+    const cur = app.form.newStopTime || app.form.time || '';
+    if (!app.form.timeDirty || !cur || cur === rec.time) {
+      applyFormAutoRec(rec);
+    } else {
+      app.form.autoTime = Object.assign({}, rec, { applied:false, adj:0 });
+      renderStopSection();
+      renderAutoPreview();
+    }
+  }
+  function pdAutoBoxHtml(kind, day, idx, e) {
+    if (!e || !e.autoTime) return '';
+    return autoTimeBoxInnerHtml(e.autoTime, { scope:'pd', kind:kind, day:day, idx:idx, time:e.time || '' });
+  }
+  function updatePdAutoBox(kind, day, idx) {
+    const root = document.getElementById(kind === 'edit' ? 'editPerDayList' : 'perDayList');
+    if (!root) return;
+    const box = root.querySelector('.auto-time-box[data-pd-auto="1"][data-day="' + day + '"][data-idx="' + idx + '"]');
+    if (!box) return;
+    const st = pdContext(kind);
+    const e = st && st.pdDays && st.pdDays[day] ? st.pdDays[day][parseInt(idx, 10)] : null;
+    if (!e || !e.autoTime) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = autoTimeBoxInnerHtml(e.autoTime, { scope:'pd', kind:kind, day:day, idx:idx, time:e.time || '' });
+  }
+  function setPdTimeInput(kind, day, idx, value) {
+    const root = document.getElementById(kind === 'edit' ? 'editPerDayList' : 'perDayList');
+    if (!root) return;
+    const inp = root.querySelector('[data-pd-field="time"][data-day="' + day + '"][data-idx="' + idx + '"]');
+    if (inp) inp.value = value || '';
+  }
+  function applyPdAutoRec(kind, day, idx, rec) {
+    const st = pdContext(kind);
+    if (!st || !st.pdDays || !st.pdDays[day]) return;
+    const e = st.pdDays[day][parseInt(idx, 10)];
+    if (!e) return;
+    e.time = rec.time;
+    e.timeDirty = false;
+    e.slotAuto = null;
+    e.autoTime = Object.assign({}, rec, { applied:true, adj:0 });
+    setPdTimeInput(kind, day, idx, rec.time);
+    updatePdSummary(kind, day);
+    renderPdPreviewOnly(kind);
+    updatePdAutoBox(kind, day, idx);
+  }
+  function runPdAutoRec(kind, day, idx) {
+    const st = pdContext(kind);
+    if (!st || !st.pdDays || !st.pdDays[day]) return;
+    const e = st.pdDays[day][parseInt(idx, 10)];
+    if (!e || e.stopMode !== 'etc') return;
+    const name = String(e.stop || '').trim();
+    const target = e.slotKey ? recTargetForSlotKey(e.slotKey) : null;
+    if (name.length < 2 || !target) {
+      if (e.autoTime) { e.autoTime = null; updatePdAutoBox(kind, day, idx); updatePdSummary(kind, day); renderPdPreviewOnly(kind); }
+      return;
+    }
+    const rec = computeStopTimeRec(name, target);
+    if (!rec) { if (e.autoTime) { e.autoTime = null; updatePdAutoBox(kind, day, idx); } return; }
+    const cur = e.time || '';
+    if (!e.timeDirty || !cur || cur === rec.time) {
+      applyPdAutoRec(kind, day, idx, rec);
+    } else {
+      e.autoTime = Object.assign({}, rec, { applied:false, adj:0 });
+      updatePdAutoBox(kind, day, idx);
+      updatePdSummary(kind, day);
+      renderPdPreviewOnly(kind);
+    }
+  }
+  function renderEditAutoTimeBox() {
+    const el = document.getElementById('editAutoTimeBox');
+    if (!el) return;
+    const e = app.edit;
+    if (!e || e.category !== 'etc' || !e.autoTime) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    el.innerHTML = autoTimeBoxInnerHtml(e.autoTime, { scope:'edit', time: e.time || '' });
+  }
+  function applyEditAutoRec(rec) {
+    const e = app.edit;
+    if (!e) return;
+    e.time = rec.time;
+    e.timeDirty = false;
+    e.slotAuto = null;
+    e.autoTime = Object.assign({}, rec, { applied:true, adj:0 });
+    const tt = document.getElementById('editTime'); if (tt) tt.value = rec.time;
+    const et = document.getElementById('editEtcTime'); if (et) et.value = rec.time;
+    setEditMsg('', false);
+    syncEditForm();
+  }
+  function runEditAutoRec() {
+    const e = app.edit;
+    if (!e || e.category !== 'etc') return;
+    const name = String(e.stop || '').trim();
+    const target = e.slotKey ? recTargetForSlotKey(e.slotKey) : null;
+    if (name.length < 2 || !target) {
+      if (e.autoTime) { e.autoTime = null; renderEditAutoTimeBox(); renderEditPreview(); }
+      return;
+    }
+    const rec = computeStopTimeRec(name, target);
+    if (!rec) { if (e.autoTime) { e.autoTime = null; renderEditAutoTimeBox(); } return; }
+    const cur = e.time || '';
+    if (!e.timeDirty || !cur || cur === rec.time) {
+      applyEditAutoRec(rec);
+    } else {
+      e.autoTime = Object.assign({}, rec, { applied:false, adj:0 });
+      renderEditAutoTimeBox();
+      renderEditPreview();
+    }
+  }
+  function renderRouteAutoTimeBox() {
+    const el = document.getElementById('routeAutoTimeBox');
+    if (!el) return;
+    const r = app.route;
+    if (!r || !r.autoTime) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    el.innerHTML = autoTimeBoxInnerHtml(r.autoTime, { scope:'route', time: r.time || '' });
+  }
+  function applyRouteAutoRec(rec) {
+    const r = app.route;
+    if (!r) return;
+    r.time = rec.time;
+    r.timeDirty = false;
+    r.autoTime = Object.assign({}, rec, { applied:true, adj:0 });
+    const rt = document.getElementById('routeTime'); if (rt) rt.value = rec.time;
+    setRouteMsg('', false);
+    syncRouteForm();
+  }
+  function runRouteAutoRec() {
+    const r = app.route;
+    if (!r) return;
+    const name = String(r.stop || '').trim();
+    const target = recTargetForRoute(r);
+    if (name.length < 2 || !target) {
+      if (r.autoTime) { r.autoTime = null; renderRouteAutoTimeBox(); }
+      return;
+    }
+    const rec = computeStopTimeRec(name, target);
+    if (!rec) { if (r.autoTime) { r.autoTime = null; renderRouteAutoTimeBox(); } return; }
+    const cur = r.time || '';
+    if (!r.timeDirty || !cur || cur === rec.time) {
+      applyRouteAutoRec(rec);
+    } else {
+      r.autoTime = Object.assign({}, rec, { applied:false, adj:0 });
+      syncRouteForm();
+    }
+  }
+  function onAutoTimeApply(btn) {
+    const scope = btn.getAttribute('data-scope');
+    if (scope === 'form') {
+      if (app.form.autoTime) applyFormAutoRec(app.form.autoTime);
+    } else if (scope === 'edit') {
+      if (app.edit && app.edit.autoTime) applyEditAutoRec(app.edit.autoTime);
+    } else if (scope === 'route') {
+      if (app.route && app.route.autoTime) applyRouteAutoRec(app.route.autoTime);
+    } else if (scope === 'pd') {
+      const kind = btn.getAttribute('data-kind') === 'edit' ? 'edit' : 'add';
+      const day = btn.getAttribute('data-day'), idx = btn.getAttribute('data-idx');
+      const st = pdContext(kind);
+      const e = st && st.pdDays && st.pdDays[day] ? st.pdDays[day][parseInt(idx, 10)] : null;
+      if (e && e.autoTime) applyPdAutoRec(kind, day, idx, e.autoTime);
+    }
+  }
+  function onAutoTimeAdj(btn) {
+    const scope = btn.getAttribute('data-scope');
+    const delta = parseInt(btn.getAttribute('data-delta'), 10);
+    if (!isFinite(delta)) return;
+    if (scope === 'form') {
+      if (!app.form.autoTime) return;
+      const nt = shiftHHMM(app.form.newStopTime || app.form.time || app.form.autoTime.time, delta);
+      if (!nt) return;
+      app.form.time = nt; app.form.newStopTime = nt; app.form.timeDirty = true;
+      app.form.autoTime.applied = true; app.form.autoTime.adj = (app.form.autoTime.adj || 0) + delta;
+      const mt = document.getElementById('addSlotTime'); if (mt) mt.value = nt;
+      const nti = document.getElementById('addNewStopTime'); if (nti) nti.value = nt;
+      renderStopSection(); renderAutoPreview();
+    } else if (scope === 'edit') {
+      const e = app.edit; if (!e || !e.autoTime) return;
+      const nt = shiftHHMM(e.time || e.autoTime.time, delta); if (!nt) return;
+      e.time = nt; e.timeDirty = true; e.autoTime.applied = true; e.autoTime.adj = (e.autoTime.adj || 0) + delta;
+      const tt = document.getElementById('editTime'); if (tt) tt.value = nt;
+      const et = document.getElementById('editEtcTime'); if (et) et.value = nt;
+      syncEditForm();
+    } else if (scope === 'route') {
+      const r = app.route; if (!r || !r.autoTime) return;
+      const nt = shiftHHMM(r.time || r.autoTime.time, delta); if (!nt) return;
+      r.time = nt; r.timeDirty = true; r.autoTime.applied = true; r.autoTime.adj = (r.autoTime.adj || 0) + delta;
+      const rt = document.getElementById('routeTime'); if (rt) rt.value = nt;
+      syncRouteForm();
+    } else if (scope === 'pd') {
+      const kind = btn.getAttribute('data-kind') === 'edit' ? 'edit' : 'add';
+      const day = btn.getAttribute('data-day'), idx = btn.getAttribute('data-idx');
+      const st = pdContext(kind);
+      const e = st && st.pdDays && st.pdDays[day] ? st.pdDays[day][parseInt(idx, 10)] : null;
+      if (!e || !e.autoTime) return;
+      const nt = shiftHHMM(e.time || e.autoTime.time, delta); if (!nt) return;
+      e.time = nt; e.timeDirty = true; e.autoTime.applied = true; e.autoTime.adj = (e.autoTime.adj || 0) + delta;
+      setPdTimeInput(kind, day, idx, nt);
+      updatePdSummary(kind, day);
+      renderPdPreviewOnly(kind);
+      updatePdAutoBox(kind, day, idx);
+    }
+  }
   function suggestSlotByDir(dir, timeStr) {
     const mins = toMin(timeStr);
     if (!isFinite(mins)) return null;
@@ -1958,6 +2472,7 @@
         autoHintEl.innerHTML = '';
       }
     }
+    renderAddAutoTimeBox();
   }
   function onStopSearchInput(value) {
     app.form.stopSearch = value;
@@ -1977,20 +2492,25 @@
     app.form.time = time || '';
     app.form.timeAuto = !!time;
     app.form.slotAuto = null;
+    cancelAutoRec('form');
+    app.form.autoTime = null;
     if (sameSlot) {
       app.form.stopMode = 'pick';
       app.form.pickSourceSlot = '';
       app.form.newStopName = '';
       app.form.newStopTime = '';
+      app.form.timeDirty = false;
     } else {
       // 다른 시간대 정류장 → 이 시간대에는 새 정류장으로 추가되므로 시각을 확인·수정할 수 있게 열어 둔다
       app.form.stopMode = 'new';
       app.form.pickSourceSlot = slotKey;
       app.form.newStopName = stop;
       app.form.newStopTime = time || '';
+      app.form.timeDirty = !!app.form.newStopTime;
     }
     setAddMsg('', false);
     syncStudentForm();
+    if (app.form.stopMode === 'new') runFormAutoRec();
   }
   function clearStopPick() {
     app.form.stop = '';
@@ -1999,6 +2519,9 @@
     app.form.newStopName = '';
     app.form.newStopTime = '';
     app.form.timeAuto = false;
+    app.form.autoTime = null;
+    app.form.timeDirty = false;
+    cancelAutoRec('form');
     setAddMsg('', false);
     syncStudentForm();
   }
@@ -2051,6 +2574,8 @@
   function onMainTimeInput(value) {
     app.form.time = value;
     app.form.timeAuto = false;
+    app.form.timeDirty = true;
+    if (app.form.autoTime) { app.form.autoTime.applied = false; app.form.autoTime.adj = 0; }
     if (app.form.stopMode === 'pick' && app.form.stop) {
       const opt = app.form.slotKey ? findSlotStopOption(app.form.slotKey, app.form.stop, value) : null;
       if (!opt || opt.time !== value) {
@@ -2068,6 +2593,7 @@
     if (nt && document.activeElement !== nt) nt.value = app.form.newStopTime || '';
     setAddMsg('', false);
     syncStudentForm();
+    if (app.form.stopMode === 'new' && app.form.time) runFormAutoRec();
   }
   function onNewStopToggle() {
     if (app.form.stopMode === 'new') {
@@ -2081,11 +2607,14 @@
     app.form.stop = kw;
     app.form.newStopName = kw;
     app.form.newStopTime = app.form.time || '';
+    app.form.autoTime = null;
+    app.form.timeDirty = !!app.form.newStopTime;
     app.form.stopSearch = '';
     const sEl = document.getElementById('stopSearch');
     if (sEl) sEl.value = '';
     setAddMsg('', false);
     syncStudentForm();
+    if (String(app.form.newStopName || '').trim().length >= 2) runFormAutoRec();
     const el = document.getElementById('addNewStopName');
     if (el) { try { el.focus(); } catch (e) {} }
   }
@@ -2094,21 +2623,25 @@
     app.form.stop = value;
     renderPickedStop();
     renderAutoPreview();
+    debounceAutoRec('form', runFormAutoRec, 200);
   }
   function onNewStopTimeInput(value) {
     app.form.newStopTime = value;
     app.form.time = value;
     app.form.timeAuto = false;
+    app.form.timeDirty = true;
+    if (app.form.autoTime) { app.form.autoTime.applied = false; app.form.autoTime.adj = 0; }
     applyTimeSlotSuggestion(value);
     const mt = document.getElementById('addSlotTime');
     if (mt && document.activeElement !== mt) mt.value = value;
     setAddMsg('', false);
     syncStudentForm();
+    if (app.form.stopMode === 'new' && app.form.time) runFormAutoRec();
   }
   /* ================= 요일별로 다르게 (통합 운행) ================= */
   function pdContext(kind) { return kind === 'edit' ? app.edit : app.form; }
   function newPdEntry(dir) {
-    return { dir: dir === '하원' ? '하원' : '등원', slotKey:'', stop:'', time:'', stopMode:'pick', subject:'', slotAuto:null };
+    return { dir: dir === '하원' ? '하원' : '등원', slotKey:'', stop:'', time:'', stopMode:'pick', subject:'', slotAuto:null, autoTime:null, timeDirty:false };
   }
   function pdEntrySummary(e) {
     if (!e) return '';
@@ -2153,6 +2686,7 @@
         '<input class="field" type="text" placeholder="예: 테크노폴리스 상가" autocomplete="off" data-pd-field="stop" data-kind="' + kind + '" data-day="' + esc(day) + '" data-idx="' + idx + '" value="' + esc(e.stop || '') + '">' +
         '<label class="field-label">상·하차 시각 (필수)</label>' +
         '<input class="field" type="time" step="60" style="max-width:180px" data-pd-field="time" data-kind="' + kind + '" data-day="' + esc(day) + '" data-idx="' + idx + '" value="' + esc(e.time || '') + '">' +
+        '<div class="auto-time-box" data-pd-auto="1" data-kind="' + kind + '" data-day="' + esc(day) + '" data-idx="' + idx + '"' + (e.autoTime ? '' : ' hidden') + '>' + pdAutoBoxHtml(kind, day, idx, e) + '</div>' +
         '<button type="button" class="btn-ghost new-stop-close" data-act="pd-etc-cancel" data-kind="' + kind + '" data-day="' + esc(day) + '" data-idx="' + idx + '">직접 입력 닫기</button></div>';
     }
     h += '<div class="stop-suggest-label">과목/메모</div><div class="chip-row subject-chips">' + SUBJECTS.map(function (sub) {
@@ -2226,6 +2760,7 @@
     if (act === 'del') {
       list.splice(idx, 1);
     } else if (act === 'dir') {
+      cancelAutoRec('pd|' + kind + '|' + day + '|' + idx);
       e.dir = val === '하원' ? '하원' : '등원';
       if (e.slotKey && SLOT_MAP[e.slotKey] && SLOT_MAP[e.slotKey].dir !== e.dir) {
         e.slotKey = ''; e.slotAuto = null;
@@ -2233,6 +2768,7 @@
       }
     } else if (act === 'slot') {
       if (!SLOT_MAP[val]) return;
+      cancelAutoRec('pd|' + kind + '|' + day + '|' + idx);
       e.slotKey = val; e.dir = SLOT_MAP[val].dir; e.slotAuto = null;
       if (e.stopMode !== 'etc') {
         const hit = findSlotStopOption(val, e.stop, e.time);
@@ -2240,7 +2776,8 @@
         else { e.stop = ''; e.time = ''; }
       }
     } else if (act === 'stop') {
-      e.stop = val.stop || ''; e.time = val.time || ''; e.stopMode = 'pick'; e.slotAuto = null;
+      cancelAutoRec('pd|' + kind + '|' + day + '|' + idx);
+      e.stop = val.stop || ''; e.time = val.time || ''; e.stopMode = 'pick'; e.slotAuto = null; e.autoTime = null; e.timeDirty = false;
     } else if (act === 'etc') {
       if (e.stopMode === 'etc') {
         const root = document.getElementById(kind === 'edit' ? 'editPerDayList' : 'perDayList');
@@ -2248,14 +2785,18 @@
         if (inp) { try { inp.focus(); } catch (er) {} }
         return;
       }
-      e.stopMode = 'etc'; e.stop = ''; e.time = ''; e.slotAuto = null;
+      e.stopMode = 'etc'; e.stop = ''; e.time = ''; e.slotAuto = null; e.autoTime = null; e.timeDirty = false;
       st.pdOpen[day] = true;
     } else if (act === 'etc-cancel') {
-      e.stopMode = 'pick'; e.stop = ''; e.time = ''; e.slotAuto = null;
+      cancelAutoRec('pd|' + kind + '|' + day + '|' + idx);
+      e.stopMode = 'pick'; e.stop = ''; e.time = ''; e.slotAuto = null; e.autoTime = null; e.timeDirty = false;
     } else if (act === 'subject') {
       e.subject = e.subject === val ? '' : (val || '');
     }
     refreshPd(kind, act === 'etc' ? { focusField:'stop', day:day, idx:idx } : null);
+    if ((act === 'slot' || act === 'dir') && e.stopMode === 'etc') {
+      if (e.autoTime || String(e.stop || '').trim().length >= 2) runPdAutoRec(kind, day, idx);
+    }
   }
   function onPdField(kind, day, idx, field, value) {
     const st = pdContext(kind);
@@ -2267,12 +2808,16 @@
       e.stop = value;
       updatePdSummary(kind, day);
       renderPdPreviewOnly(kind);
+      debounceAutoRec('pd|' + kind + '|' + day + '|' + idx, function () { runPdAutoRec(kind, day, idx); }, 200);
       return;
     }
     if (field === 'time') {
       e.time = value;
+      e.timeDirty = true;
+      if (e.autoTime) { e.autoTime.applied = false; e.autoTime.adj = 0; }
       applyDirTimeSuggestion(e, value);
       refreshPd(kind, { focusField:'time', day:day, idx:idx });
+      if (value) runPdAutoRec(kind, day, idx);
     }
   }
   function bindPdToggles() {
@@ -2454,7 +2999,7 @@
         soonTxt = ' <span class="soon-badge">⚠ 마감 임박 · 잔여 ' + it.res.free + '석</span>';
       }
       html += '<div class="pd-preview-line"><span class="pd-preview-day">' + esc(it.day) + '</span> <span>' + esc(sl.label) + ' · ' + esc(s.stop) +
-        (s.time ? ' ' + esc(timeLabel(s.time)) : '') + ' <span class="pd-preview-arrow">→</span> <strong>' + esc(busLabel(it.bus)) + '</strong></span>' +
+        (s.time ? ' ' + esc(timeLabel(s.time)) : '') + ((s.autoTime && s.autoTime.applied) ? ' ' + autoTimeEstimateBadge() : '') + ' <span class="pd-preview-arrow">→</span> <strong>' + esc(busLabel(it.bus)) + '</strong></span>' +
         (s.subject ? ' <span class="pd-subj">' + esc(s.subject) + '</span>' : '') + soonTxt +
         '<span class="pd-preview-reason">' + (it.manual ? '자동 추천: ' + esc(busLabel(it.res.bus)) + ' — ' : '') + (it.res.over ? '⚠ ' : '') + esc(it.res.reason) + '</span></div>';
     });
@@ -2480,7 +3025,8 @@
     const manual = app.form.bus === '1호차' || app.form.bus === '2호차';
     const out = autoPreviewResult(res, manual, app.form.bus, app.form.slotKey, days, null, 'form-bus-auto');
     el.className = out.cls;
-    el.innerHTML = out.html;
+    el.innerHTML = out.html + ((app.form.stopMode === 'new' && app.form.autoTime && app.form.autoTime.applied)
+      ? '<div class="auto-preview-est">' + autoTimeEstimateBadge() + ' <span>새 정류장 시각은 자동 추천값이에요 — 저장 전에 현장에서 확인해 주세요</span></div>' : '');
   }
   /*
    * 저장 계획 계산 — 같은 곳 모드(1세트) / 요일별로 다르게 모드(요일별 행 분리)
@@ -2620,7 +3166,7 @@
         app.form.pdDays[d] = app.form.pdDays[d] || [];
         if (app.form.pdDays[d].length) return;
         if (app.form.days.has(d) && app.form.slotKey && app.form.stop) {
-          app.form.pdDays[d].push({ dir:app.form.dir || SLOT_MAP[app.form.slotKey].dir, slotKey:app.form.slotKey, stop:app.form.stop, time:app.form.time || '', stopMode: app.form.stopMode === 'new' ? 'etc' : 'pick', subject: app.form.subject || '', slotAuto:null });
+          app.form.pdDays[d].push({ dir:app.form.dir || SLOT_MAP[app.form.slotKey].dir, slotKey:app.form.slotKey, stop:app.form.stop, time:app.form.time || '', stopMode: app.form.stopMode === 'new' ? 'etc' : 'pick', subject: app.form.subject || '', slotAuto:null, autoTime: app.form.autoTime ? Object.assign({}, app.form.autoTime) : null, timeDirty: !!app.form.timeDirty });
         }
       });
     } else {
@@ -2636,6 +3182,8 @@
         app.form.stopMode = first.stopMode === 'etc' ? 'new' : 'pick';
         app.form.newStopName = app.form.stopMode === 'new' ? app.form.stop : '';
         app.form.newStopTime = app.form.stopMode === 'new' ? app.form.time : '';
+        app.form.autoTime = first.autoTime ? Object.assign({}, first.autoTime) : null;
+        app.form.timeDirty = first.timeDirty != null ? !!first.timeDirty : !!first.time;
         if (first.subject) app.form.subject = first.subject;
       }
     }
@@ -2660,15 +3208,21 @@
         app.form.pickSourceSlot = '';
         app.form.newStopName = '';
         app.form.newStopTime = '';
+        app.form.autoTime = null;
+        app.form.timeDirty = false;
       } else {
         app.form.stopMode = 'new';
         app.form.pickSourceSlot = '';
         app.form.newStopName = app.form.stop;
         app.form.newStopTime = app.form.time;
+        app.form.autoTime = null;
+        app.form.timeDirty = !!app.form.newStopTime;
       }
     }
+    cancelAutoRec('form');
     setAddMsg('', false);
     syncStudentForm();
+    if (app.form.stopMode === 'new' && String(app.form.newStopName || '').trim().length >= 2) runFormAutoRec();
   }
 
   /* ================= 기존 학생 수정 ================= */
@@ -2730,6 +3284,7 @@
       name: row.name, mode: mode,
       category: stopCategory(stop),
       dir: dir, slotKey: slotKey, stop: stop, time: time, subject: subjectFromNote(row.note || ''), days: daysUnion, slotAuto: null,
+      autoTime: null, timeDirty: !!time,
       pdDays: pdDays, pdOpen: pdOpen,
       bus: 'auto'
     };
@@ -2769,7 +3324,8 @@
     const manual = e.bus === '1호차' || e.bus === '2호차';
     const out = autoPreviewResult(res, manual, e.bus, e.slotKey, days, e.oldSigs, 'edit-bus-auto');
     el.className = out.cls;
-    el.innerHTML = out.html;
+    el.innerHTML = out.html + ((e.category === 'etc' && e.autoTime && e.autoTime.applied)
+      ? '<div class="auto-preview-est">' + autoTimeEstimateBadge() + ' <span>새 정류장 시각은 자동 추천값이에요 — 저장 전에 현장에서 확인해 주세요</span></div>' : '');
   }
   function syncEditForm() {
     const e = app.edit;
@@ -2894,6 +3450,7 @@
       busSel.value = e.bus;
     }
     renderEditPreview();
+    renderEditAutoTimeBox();
   }
   function switchEditMode(mode) {
     const e = app.edit;
@@ -2929,11 +3486,18 @@
     const e = app.edit;
     if (!e || ['apt','kid','etc'].indexOf(cat) === -1) return;
     e.category = cat;
+    if (cat === 'etc') {
+      e.autoTime = null;
+      e.timeDirty = !!e.time;
+      cancelAutoRec('edit');
+    }
     if (cat !== 'etc') {
       const opt = e.slotKey ? findSlotStopOption(e.slotKey, e.stop, e.time) : null;
       if (!opt || stopCategory(opt.stop) !== cat) e.stop = '';
       else e.time = opt.time;
       e.slotAuto = null;
+      e.autoTime = null;
+      cancelAutoRec('edit');
     }
     setEditMsg('', false);
     syncEditForm();
@@ -2963,6 +3527,7 @@
     }
     setEditMsg('', false);
     syncEditForm();
+    if (e.category === 'etc' && e.autoTime) runEditAutoRec();
   }
   function onEditSlot(slotKey) {
     const e = app.edit;
@@ -2974,11 +3539,14 @@
     }
     setEditMsg('', false);
     syncEditForm();
+    if (e.category === 'etc' && e.autoTime) runEditAutoRec();
   }
   function onEditTimeInput(value) {
     const e = app.edit;
     if (!e) return;
     e.time = value;
+    e.timeDirty = true;
+    if (e.autoTime) { e.autoTime.applied = false; e.autoTime.adj = 0; }
     if (value) {
       const sug = suggestSlotByDir(e.dir, value);
       if (sug) {
@@ -2994,12 +3562,14 @@
     if (other && document.activeElement !== other) other.value = e.time || '';
     setEditMsg('', false);
     syncEditForm();
+    if (e.category === 'etc' && e.time) runEditAutoRec();
   }
   function onEditStopInput(value) {
     const e = app.edit;
     if (!e) return;
     e.stop = value;
     renderEditPreview();
+    debounceAutoRec('edit', runEditAutoRec, 200);
   }
 
   /* ================= 신규 노선 추가 + 3분 변동 승인 룰 ================= */
@@ -3074,9 +3644,11 @@
         hintEl.innerHTML = '✓ 기존 정류장(' + esc(rule.opt.slot) + ' ' + esc(timeLabel(rule.opt.time)) + ')와 같은 시각이에요';
       } else { hintEl.hidden = true; hintEl.innerHTML = ''; }
     }
+    renderRouteAutoTimeBox();
   }
   function openRouteModal() {
-    app.route = { name:'', slotName:'', dir:'등원', stop:'', time:'', days:new Set(DAYS), bus:'auto', subject:'' };
+    app.route = { name:'', slotName:'', dir:'등원', stop:'', time:'', days:new Set(DAYS), bus:'auto', subject:'', autoTime:null, timeDirty:false };
+    cancelAutoRec('route');
     setRouteMsg('', false);
     [['routeName',''], ['routeSlotName',''], ['routeStop',''], ['routeTime','']].forEach(function (p) {
       const el = document.getElementById(p[0]); if (el) el.value = p[1];
@@ -3882,6 +4454,9 @@
     app.form.newStopTime = '';
     app.form.stopSearch = '';
     app.form.pickSourceSlot = '';
+    app.form.autoTime = null;
+    app.form.timeDirty = false;
+    cancelAutoRec('form');
     app.form.mode = 'same';
     app.form.subject = '';
     app.form.pdDays = {};
@@ -4103,6 +4678,8 @@
       case 'form-slot': setFormSlot(t.getAttribute('data-slot')); break;
       case 'form-pick-stop': onPickStop(t.getAttribute('data-slot'), t.getAttribute('data-stop'), t.getAttribute('data-time'), t.getAttribute('data-bus')); break;
       case 'form-stop-clear': clearStopPick(); break;
+      case 'auto-time-apply': onAutoTimeApply(t); break;
+      case 'auto-time-adj': onAutoTimeAdj(t); break;
       case 'form-new-stop': onNewStopToggle(); break;
       case 'form-new-stop-cancel': clearStopPick(); break;
       case 'form-mode': switchFormMode(t.getAttribute('data-mode')); break;
@@ -4116,8 +4693,8 @@
       case 'pd-etc-cancel': onPdAction(t.getAttribute('data-kind') === 'edit' ? 'edit' : 'add', 'etc-cancel', t.getAttribute('data-day'), t.getAttribute('data-idx')); break;
       case 'pd-subject': onPdAction(t.getAttribute('data-kind') === 'edit' ? 'edit' : 'add', 'subject', t.getAttribute('data-day'), t.getAttribute('data-idx'), t.getAttribute('data-subject')); break;
       case 'open-route-modal': openRouteModal(); break;
-      case 'route-dir': if (app.route) { app.route.dir = t.getAttribute('data-dir') === '하원' ? '하원' : '등원'; syncRouteForm(); } break;
-      case 'route-pick-stop': if (app.route) { app.route.stop = t.getAttribute('data-stop') || ''; const rs = document.getElementById('routeStop'); if (rs) rs.value = app.route.stop; syncRouteForm(); } break;
+      case 'route-dir': if (app.route) { app.route.dir = t.getAttribute('data-dir') === '하원' ? '하원' : '등원'; syncRouteForm(); if (String(app.route.stop || '').trim().length >= 2) runRouteAutoRec(); } break;
+      case 'route-pick-stop': if (app.route) { app.route.stop = t.getAttribute('data-stop') || ''; const rs = document.getElementById('routeStop'); if (rs) rs.value = app.route.stop; syncRouteForm(); if (String(app.route.stop || '').trim().length >= 2) runRouteAutoRec(); } break;
       case 'route-bus': if (app.route) { app.route.bus = t.getAttribute('data-bus') || 'auto'; syncRouteForm(); } break;
       case 'route-subject': if (app.route) { const sv = t.getAttribute('data-subject') || ''; app.route.subject = app.route.subject === sv ? '' : sv; syncRouteForm(); } break;
       case 'route-day': if (app.route) { const dd = t.getAttribute('data-day'); if (app.route.days.has(dd)) app.route.days.delete(dd); else app.route.days.add(dd); syncRouteForm(); } break;
@@ -4234,11 +4811,11 @@
     const routeNameEl = document.getElementById('routeName');
     if (routeNameEl) routeNameEl.addEventListener('input', function (e) { if (app.route) app.route.name = e.target.value; });
     const routeSlotEl = document.getElementById('routeSlotName');
-    if (routeSlotEl) routeSlotEl.addEventListener('input', function (e) { if (app.route) app.route.slotName = e.target.value; });
+    if (routeSlotEl) routeSlotEl.addEventListener('input', function (e) { if (app.route) { app.route.slotName = e.target.value; debounceAutoRec('route', runRouteAutoRec, 200); } });
     const routeStopEl = document.getElementById('routeStop');
-    if (routeStopEl) routeStopEl.addEventListener('input', function (e) { if (app.route) { app.route.stop = e.target.value; syncRouteForm(); } });
+    if (routeStopEl) routeStopEl.addEventListener('input', function (e) { if (app.route) { app.route.stop = e.target.value; syncRouteForm(); debounceAutoRec('route', runRouteAutoRec, 200); } });
     const routeTimeEl = document.getElementById('routeTime');
-    if (routeTimeEl) routeTimeEl.addEventListener('input', function (e) { if (app.route) { app.route.time = e.target.value; syncRouteForm(); } });
+    if (routeTimeEl) routeTimeEl.addEventListener('input', function (e) { if (app.route) { app.route.time = e.target.value; app.route.timeDirty = true; if (app.route.autoTime) { app.route.autoTime.applied = false; app.route.autoTime.adj = 0; } syncRouteForm(); } });
     document.addEventListener('input', function (e) {
       const t = e.target;
       if (!t || !t.getAttribute) return;
@@ -4279,6 +4856,8 @@
     app.form.newStopTime = '';
     app.form.stopSearch = '';
     app.form.pickSourceSlot = '';
+    app.form.autoTime = null;
+    app.form.timeDirty = false;
     app.form.mode = 'same';
     app.form.subject = '';
     app.form.pdDays = {};
