@@ -1,5 +1,5 @@
 /* ILS 상담 스케줄표 — 서비스워커 (네트워크 우선 · 오프라인 캐시) */
-const CACHE = 'ils-sangdam-v3';
+const CACHE = 'ils-sangdam-v4';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.png'];
 self.addEventListener('install', function (event) {
   event.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));

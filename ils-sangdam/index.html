@@ -187,6 +187,28 @@ textarea{resize:vertical;min-height:64px}
 .i-rec span{font-weight:600;color:var(--sub);font-size:11px;margin-right:2px}
 .list .i-rec{font-size:13.5px}
 
+/* v1.3 테크노 차량 등록 연동 */
+.car{margin-top:14px;background:linear-gradient(180deg,#F1EAFA 0%,#E7DCF6 100%);border:1.5px solid #C9B6E8;border-radius:14px;padding:12px}
+.car.car-geum{background:#F8F6FC;border-color:var(--line)}
+.car-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.car-head b{font-size:14.5px;font-weight:800;color:var(--acc-ink);letter-spacing:-.2px}
+.car-kind{font-size:11.5px;font-weight:700;color:#fff;background:var(--brand);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.car-kind.is-ok{background:var(--r-ok)}
+.car-desc{font-size:12.5px;color:#4A3D75;line-height:1.5;margin:0 0 9px;font-weight:600}
+.car.car-geum .car-desc{color:var(--sub)}
+.car-send{display:flex;align-items:center;justify-content:center;width:100%;height:48px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-weight:800;font-size:14.5px}
+.car-send:active{background:var(--brand2)}
+.car-send:disabled{background:#B9B2D0}
+.car-link{display:flex;align-items:center;justify-content:center;width:100%;height:46px;border:1.5px solid var(--brand2);border-radius:12px;background:#fff;color:var(--brand);font-weight:800;font-size:14.5px;text-decoration:none}
+.save-offer{max-width:1500px;margin:10px auto 0;padding:0 16px}
+.save-offer-box{background:linear-gradient(180deg,#F1EAFA 0%,#E7DCF6 100%);border:1.5px solid var(--brand2);border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 14px rgba(91,75,138,.14)}
+.save-offer-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.save-offer-title{font-size:14.5px;font-weight:900;color:var(--acc-ink);line-height:1.4}
+.save-offer-sub{font-size:12px;font-weight:600;color:var(--sub);margin-top:2px;word-break:break-word}
+.save-offer-x{flex:none;width:32px;height:32px;border:0;border-radius:10px;background:rgba(91,75,138,.12);color:var(--acc-ink);font-size:13px;font-weight:800}
+.save-offer .car-send{height:46px;font-size:14px}
+.save-offer .car-link{height:42px;font-size:13.5px;background:transparent}
+
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#2B2438;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:20;max-width:90vw}
 </style>
 </head>
@@ -208,6 +230,19 @@ textarea{resize:vertical;min-height:64px}
     </div>
   </header>
   <div class="notice" id="notice" role="alert" hidden><div class="notice-box" id="noticeBox"></div></div>
+  <div class="save-offer" id="saveOffer" hidden>
+    <div class="save-offer-box">
+      <div class="save-offer-top">
+        <div>
+          <div class="save-offer-title" id="saveOfferTitle"></div>
+          <div class="save-offer-sub" id="saveOfferSub"></div>
+        </div>
+        <button type="button" class="save-offer-x" id="saveOfferClose" aria-label="닫기">✕</button>
+      </div>
+      <button type="button" class="car-send" id="saveOfferSend">🚌 테크노 차량 등록으로 보내기</button>
+      <a class="car-link" id="saveOfferGeum" href="../geumcheon-bus/" target="_blank" rel="noopener" hidden>금천동 차량 앱 열기 →</a>
+    </div>
+  </div>
   <main id="board"></main>
 </div>
 
@@ -249,6 +284,12 @@ textarea{resize:vertical;min-height:64px}
       </div>
       <div class="hc-foot"><span>문구는 직접 고쳐도 됩니다</span><button type="button" class="hc-again" id="hcAgain">↻ 다시 만들기</button></div>
     </section>
+    <section class="car" id="carBox" aria-label="테크노 차량 등록">
+      <div class="car-head"><b>🚌 테크노 차량</b><span class="car-kind" id="carKind"></span></div>
+      <p class="car-desc" id="carDesc"></p>
+      <button type="button" class="car-send" id="carSend">🚌 테크노 차량 등록으로 보내기</button>
+      <a class="car-link" id="carGeumcheon" href="../geumcheon-bus/" target="_blank" rel="noopener" hidden>금천동 차량 앱 열기 →</a>
+    </section>
     <div class="err" id="formErr"></div>
     <div class="acts">
       <button type="button" class="b-del" id="delBtn">삭제</button>
@@ -272,6 +313,8 @@ const BRANCHES = [
 ];
 const BRANCH_KEY = 'ils_sangdam_branch';  // 마지막으로 고른 관 기억
 const HC_KIND = { '예정': '방문 전 리마인드', '완료': '상담 후 감사 인사', '등록': '등록 감사', '보류': '부담 없는 후속 안내' };
+const TECHNO_BUS_PATH = '../techno-bus/';
+const GEUMCHEON_BUS_PATH = '../geumcheon-bus/';
 const DOW = ['일','월','화','수','목','금','토'];
 const $ = id => document.getElementById(id);
 const wide = window.matchMedia('(min-width: 900px)');
@@ -284,7 +327,7 @@ const monday = d => addDays(d, -((d.getDay()+6)%7));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function firstWorkday(){ const t = new Date(); return t.getDay() === 0 ? addDays(t,1) : addDays(t,0); }
 
-const state = { anchor: monday(firstWorkday()), sel: ymd(firstWorkday()), items: [], view: 'month', month: new Date(firstWorkday().getFullYear(), firstWorkday().getMonth(), 1), editing: null, result: '예정', branch: savedBranch(), busy: false };
+const state = { anchor: monday(firstWorkday()), sel: ymd(firstWorkday()), items: [], view: 'month', month: new Date(firstWorkday().getFullYear(), firstWorkday().getMonth(), 1), editing: null, result: '예정', branch: savedBranch(), busy: false, lastSaved: null };
 
 const NEED_V2_MSG = 'Apps Script를 Code.gs v2(비밀번호 없음)로 업데이트한 뒤 다시 열어 주세요.';
 
@@ -567,8 +610,68 @@ function applyBranchChips(){
 function formView(){
   return {
     date: $('f_date').value, time: $('f_time').value, name: $('f_name').value, age: $('f_age').value,
+    school: $('f_school').value, phone: $('f_phone').value,
     note: parseNote($('f_note').value).body, rec: $('f_rec').value, result: state.result, branch: state.branch
   };
+}
+/* ───────── v1.3 상담 → 테크노 차량 등록 연동 ───────── */
+function carPayloadFromForm(){
+  const body = parseNote($('f_note').value).body;
+  const rec = tagClean($('f_rec').value).slice(0, 40);
+  const note = [body, rec ? ('희망반 ' + rec) : ''].filter(Boolean).join(' · ');
+  return {
+    name: $('f_name').value.trim(), phone: $('f_phone').value.trim(), age: $('f_age').value.trim(),
+    school: $('f_school').value.trim(), note: note
+  };
+}
+function carSendUrl(p){
+  const q = new URLSearchParams();
+  q.set('add', '1');
+  q.set('name', String((p && p.name) || '').trim());
+  q.set('phone', String((p && p.phone) || '').trim());
+  q.set('age', String((p && p.age) || '').trim());
+  q.set('school', String((p && p.school) || '').trim());
+  q.set('note', String((p && p.note) || '').trim());
+  return TECHNO_BUS_PATH + '?' + q.toString();
+}
+function updateCarBox(){
+  if (!$('carBox')) return;
+  const v = formView();
+  const isTech = state.branch === '테크노관';
+  $('carBox').classList.toggle('car-geum', !isTech);
+  $('carSend').hidden = !isTech;
+  $('carGeumcheon').hidden = isTech;
+  if (isTech) {
+    const hasName = !!String(v.name || '').trim();
+    let kind = '상담 → 차량';
+    let desc = '이름·연락처·나이·학교·비고를 그대로 넘겨 차량 노선에 넣어요. 정류장·요일만 확인하면 끝!';
+    if (v.result === '등록') { kind = '등록 완료'; desc = '등록 완료! 바로 차량 노선에 넣을까요?'; }
+    else if (state.editing) { kind = '상담 저장됨'; desc = '상담 정보가 저장되어 있어요. 바로 차량 노선에 넣을까요?'; }
+    if (!hasName) desc = '이름을 입력하면 차량 앱으로 보낼 수 있어요.';
+    $('carKind').textContent = kind;
+    $('carKind').classList.toggle('is-ok', v.result === '등록' || !!state.editing);
+    $('carDesc').textContent = desc;
+    $('carSend').disabled = !hasName;
+  } else {
+    $('carKind').textContent = '금천동';
+    $('carKind').classList.remove('is-ok');
+    $('carDesc').textContent = '금천동 차량은 금천동 차량 앱에서 관리해요. (상담 자동 입력은 테크노관 기준이에요)';
+  }
+}
+function showSaveOffer(p){
+  state.lastSaved = p;
+  const isTech = p.branch === '테크노관';
+  $('saveOffer').hidden = false;
+  $('saveOfferTitle').textContent = isTech
+    ? (p.result === '등록' ? '등록 완료! 바로 차량 노선에 넣을까요?' : '상담을 저장했어요. 바로 차량 노선에 넣을까요?')
+    : '상담을 저장했어요';
+  const who = [p.name, p.age, p.school].filter(Boolean).join(' · ');
+  $('saveOfferSub').textContent = isTech
+    ? ([who, p.phone].filter(Boolean).join(' · ') || '테크노관 상담')
+    : '금천동 차량은 금천동 차량 앱에서 관리해요.';
+  $('saveOfferSend').hidden = !isTech;
+  $('saveOfferGeum').hidden = isTech;
+  try { $('saveOffer').scrollIntoView({ behavior:'smooth', block:'start' }); } catch(e){}
 }
 function fitHcText(){
   if (!$('dlg').open) return;
@@ -588,16 +691,25 @@ function refreshHappyCall(reset){
   fitHcText();
   updateSmsHref();
 }
-function setResult(r){ state.result = r; $('seg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.r === r)); refreshHappyCall(true); }
-function setBranch(k){ state.branch = branchInfo(k).key; applyBranchChips(); refreshHappyCall(true); }
+function setResult(r){ state.result = r; $('seg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.r === r)); refreshHappyCall(true); updateCarBox(); }
+function setBranch(k){ state.branch = branchInfo(k).key; applyBranchChips(); refreshHappyCall(true); updateCarBox(); }
 $('seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setResult(b.dataset.r); });
 $('branchSeg').addEventListener('click', e => {
   const b = e.target.closest('button[data-branch]'); if (!b) return;
   setBranch(b.dataset.branch);
   try { localStorage.setItem(BRANCH_KEY, state.branch); } catch(err){}
 });
-['f_date','f_time','f_name','f_age','f_note','f_rec'].forEach(id => $(id).addEventListener('input', () => refreshHappyCall(false)));
-$('f_phone').addEventListener('input', updateSmsHref);
+['f_date','f_time','f_name','f_age','f_note','f_rec','f_school'].forEach(id => $(id).addEventListener('input', () => { refreshHappyCall(false); updateCarBox(); }));
+$('f_phone').addEventListener('input', () => { updateSmsHref(); updateCarBox(); });
+$('carSend').addEventListener('click', () => {
+  const payload = carPayloadFromForm();
+  if (!payload.name) { $('formErr').textContent = '이름을 먼저 입력해 주세요.'; return; }
+  location.href = carSendUrl(payload);
+});
+$('saveOfferSend').addEventListener('click', () => {
+  if (state.lastSaved) location.href = carSendUrl(state.lastSaved);
+});
+$('saveOfferClose').addEventListener('click', () => { $('saveOffer').hidden = true; });
 $('hcText').addEventListener('input', () => { hcTouched = true; fitHcText(); updateSmsHref(); });
 $('hcAgain').addEventListener('click', () => refreshHappyCall(true));
 $('hcCopy').addEventListener('click', async () => {
@@ -623,6 +735,7 @@ function openForm(it){
   state.branch = branchInfo(pn.branch || savedBranch()).key;
   applyBranchChips();
   setResult(it.result || '예정');  // 내부에서 해피콜 문구도 다시 만든다
+  updateCarBox();
   $('formErr').textContent = '';
   $('delBtn').hidden = !it.id; $('delBtn').textContent = '삭제'; $('delBtn').dataset.armed = '';
   $('dlg').showModal();
@@ -640,7 +753,8 @@ $('saveBtn').addEventListener('click', async () => {
   };
   if (!item.date || !item.time || !item.name) { $('formErr').textContent = '날짜, 시간, 이름은 꼭 입력해 주세요.'; return; }
   if (parseYmd(item.date).getDay() === 0) { $('formErr').textContent = '일요일은 상담 일정이 없습니다. 월–토 중에서 골라 주세요.'; return; }
-  await run(() => api('save', { item, silent: silentGet() }), '저장했습니다');
+  const offer = Object.assign({ result: state.result, branch: state.branch }, carPayloadFromForm());
+  await run(() => api('save', { item, silent: silentGet() }), '저장했습니다', offer);
 });
 
 $('delBtn').addEventListener('click', async () => {
@@ -649,9 +763,9 @@ $('delBtn').addEventListener('click', async () => {
   await run(() => api('delete', { id: state.editing, silent: silentGet() }), '삭제했습니다');
 });
 
-async function run(fn, done){
+async function run(fn, done, savedOffer){
   state.busy = true; $('saveBtn').disabled = true; $('delBtn').disabled = true; $('formErr').textContent = '';
-  try { await fn(); $('dlg').close(); toast(done); await load(); }
+  try { const res = await fn(); $('dlg').close(); toast(done); await load(); if (savedOffer) showSaveOffer(savedOffer); return res; }
   catch(e){
     if (e.message === 'AUTH' || e.message === 'LOCKED') { $('dlg').close(); await load(); }
     else $('formErr').textContent = message(e);
