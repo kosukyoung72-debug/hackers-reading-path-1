@@ -258,11 +258,15 @@ function message(e){
   if (m === 'FULL') return '그날은 이미 ' + MAX_PER_DAY + '건이 찼습니다.';
   if (m === 'INVALID') return '날짜, 시간, 이름은 꼭 입력해 주세요.';
   if (m === 'NOT_FOUND') return '이미 지워진 상담입니다. 목록을 새로 불러왔습니다.';
+  if (m === 'SERVER') return '서버 오류로 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.';
   return '연결에 문제가 있습니다. 잠시 후 다시 시도해 주세요.';
 }
-function showNotice(on){
-  $('notice').hidden = !on;
-  if (on) $('noticeBox').innerHTML = esc(NEED_V2_MSG) + '<small>지금 서버가 이전 버전(비밀번호 필요)으로 응답하고 있습니다. 업데이트가 끝나면 20초 안에 자동으로 달력이 채워집니다.</small>';
+function showNotice(kind){
+  const el = $('notice');
+  el.hidden = !kind;
+  if (!kind) return;
+  if (kind === 'auth') $('noticeBox').innerHTML = esc(NEED_V2_MSG) + '<small>지금 서버가 이전 버전(비밀번호 필요)으로 응답하고 있습니다. 업데이트가 끝나면 20초 안에 자동으로 달력이 채워집니다.</small>';
+  else $('noticeBox').innerHTML = '서버에서 상담 목록을 불러오지 못했습니다. 잠시 후 자동으로 다시 시도합니다.' + '<small>계속 이 안내가 보이면 Apps Script의 Code.gs와 시트 설정을 확인해 주세요.</small>';
 }
 
 /* ───────── 불러오기 ───────── */
@@ -273,15 +277,19 @@ async function load(){
     const ws = addDays(state.anchor, -7), we = addDays(state.anchor, 20);
     const r = await api('list', { from: ymd(ms < ws ? ms : ws), to: ymd(me > we ? me : we) });
     state.items = (r.items || []).map(x => { if (x.result === '미등록') x.result = '완료'; if (!x.result) x.result = '예정'; return x; });
-    showNotice(false);
+    showNotice('');
     const n = new Date();
     $('sync').textContent = pad(n.getHours()) + ':' + pad(n.getMinutes()) + ' 동기화';
     render(); drawn = true;
   } catch(e){
     if (e.message === 'AUTH' || e.message === 'LOCKED') {
-      showNotice(true);
+      showNotice('auth');
       $('sync').textContent = '업데이트 필요';
+    } else if (e.message === 'SERVER') {
+      showNotice('server');
+      $('sync').textContent = '서버 오류';
     } else {
+      showNotice('');
       $('sync').textContent = '연결 끊김';
     }
     if (!drawn) { render(); drawn = true; }
