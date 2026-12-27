@@ -1,0 +1,1549 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#4E2380">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ILS 금천 차량">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>ILS 금천동 차량</title>
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#F4F1F8;
+    --card:#FFFFFF;
+    --card-soft:#F8F5FC;
+    --text:#1E1926;
+    --muted:#5B5367;
+    --faint:#746B82;
+    --border:#E3DCEF;
+    --line:#EEE9F5;
+    --shadow:0 2px 10px rgba(45,25,80,.06);
+    --brand:#4E2380;
+    --brand-soft:#F1EAFA;
+    --brand-text:#53286B;
+    --primary-bg:#4E2380;
+    --primary-on:#FFFFFF;
+    --danger-bg:#FBE3E3;
+    --danger-tx:#8A1C1C;
+    --danger-solid:#B3261E;
+    --danger-on:#FFFFFF;
+    --ok-bg:#DFF3E4;
+    --ok-tx:#0B5A2B;
+    --ok-solid:#0B6B33;
+    --ok-on:#FFFFFF;
+    --warn-bg:#FDEBC8;
+    --warn-tx:#7A4A00;
+    --warn-solid:#B26A00;
+    --warn-on:#FFFFFF;
+    --absent-bg:#F0EAE2;
+    --absent-tx:#6B4E2E;
+    --absent-solid:#5D5566;
+    --absent-on:#FFFFFF;
+    --toast-bg:#2B2535;
+    --toast-on:#FFFFFF;
+    --focus:#4E2380;
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141118;
+      --card:#211B2A;
+      --card-soft:#271F32;
+      --text:#F4F0F8;
+      --muted:#C3BACE;
+      --faint:#A99FB8;
+      --border:#3B3149;
+      --line:#32293E;
+      --shadow:none;
+      --brand:#D5B8F8;
+      --brand-soft:#3A2250;
+      --brand-text:#E9D9FC;
+      --primary-bg:#E5D2FF;
+      --primary-on:#251733;
+      --danger-bg:#4A1F1F;
+      --danger-tx:#FFD5D2;
+      --danger-solid:#C84036;
+      --danger-on:#FFFFFF;
+      --ok-bg:#163F2A;
+      --ok-tx:#C6F2D5;
+      --ok-solid:#1B7A43;
+      --ok-on:#FFFFFF;
+      --warn-bg:#4A3616;
+      --warn-tx:#FFE1A6;
+      --warn-solid:#8A5A00;
+      --warn-on:#FFFFFF;
+      --absent-bg:#3E2F24;
+      --absent-tx:#F3D9C0;
+      --absent-solid:#6A5B70;
+      --absent-on:#FFFFFF;
+      --toast-bg:#F4F0F8;
+      --toast-on:#1D1825;
+      --focus:#D5B8F8;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0;width:100%}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+    font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;
+  }
+  body.has-modal{overflow:hidden}
+  [hidden]{display:none !important}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  button:disabled{cursor:default}
+  a{color:inherit;text-decoration:none}
+  button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  h1,h2,h3,p{margin:0}
+  .app{width:100%;max-width:780px;margin:0 auto;padding:0 16px calc(92px + env(safe-area-inset-bottom))}
+  .app-header{padding:16px 1px 10px;display:flex;flex-direction:column;gap:10px}
+  .header-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .app-title{font-size:21px;line-height:1.25;font-weight:800;letter-spacing:-.02em}
+  .refresh-btn{width:48px;height:48px;flex:none;border-radius:14px;border:1.5px solid var(--border);background:var(--card);display:grid;place-items:center;color:var(--brand-text);box-shadow:var(--shadow)}
+  .refresh-btn svg{width:22px;height:22px}
+  .conn-badge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;max-width:100%;padding:6px 10px;border-radius:999px;font-size:11.8px;font-weight:800;line-height:1.3;border:1.5px solid transparent;letter-spacing:-.01em}
+  .conn-dot{width:8px;height:8px;border-radius:50%;flex:none;background:currentColor}
+  .conn-badge.is-live{background:var(--ok-bg);color:var(--ok-tx);border-color:var(--ok-tx)}
+  .conn-badge.is-demo{background:var(--neutral-bg,#ECEFF1);color:var(--neutral-tx,#484A4F);border-color:var(--border)}
+  /* 상단 연락처 바 */
+  .contact-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}
+  .contact-btn{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:50px;padding:6px 11px;border-radius:13px;border:1.5px solid var(--border);background:var(--card);box-shadow:var(--shadow);min-width:0}
+  .contact-btn:active{background:var(--brand-soft)}
+  .c-role{font-size:11.5px;font-weight:800;color:var(--muted);line-height:1.25}
+  .c-num{font-size:15px;font-weight:900;color:var(--brand-text);letter-spacing:.01em;line-height:1.25;white-space:nowrap}
+  .pane{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .route-top{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .date-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:2px 2px 0}
+  .date-title{font-size:17px;font-weight:800;letter-spacing:-.01em}
+  .date-count{font-size:12.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+  .src-banner{display:flex;align-items:center;gap:6px;align-self:flex-start;max-width:100%;padding:5px 10px;border-radius:999px;background:var(--warn-bg);color:var(--warn-tx);font-size:11.5px;font-weight:800;line-height:1.35}
+  .filter-card,.card,.summary-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .filter-card{padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+  .filter-line{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .filter-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .filter-label{font-size:12px;font-weight:800;color:var(--muted);padding-left:2px}
+  .link-btn{min-height:36px;padding:0 8px;border-radius:10px;border:1.5px solid var(--border);background:var(--card-soft);color:var(--brand-text);font-size:11.8px;font-weight:800;white-space:nowrap}
+  .chip-row{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+  .chip-row.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .chip{min-height:44px;min-width:44px;padding:0 13px;border-radius:12px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:13.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;letter-spacing:-.01em;flex:none}
+  .chip.is-on{background:var(--primary-bg);border-color:var(--primary-bg);color:var(--primary-on)}
+  .chip.small{min-height:38px;padding:0 10px;font-size:12px;border-radius:10px}
+  .summary-card{padding:11px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+  .summary-main{font-size:14px;font-weight:800}
+  .summary-main strong{font-weight:900}
+  .summary-sub{font-size:12px;color:var(--muted);font-weight:700}
+  .pending-box{border:1.5px solid #9ADFD8;background:#EEF9F8;border-radius:14px;padding:0 12px;color:#0B5E58;min-width:0}
+  .pending-summary{min-height:46px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;cursor:pointer;list-style:none;padding:8px 0}
+  .pending-summary::-webkit-details-marker{display:none}
+  .pending-summary::after{content:'▾';margin-left:auto;font-size:12px}
+  .pending-title{font-size:13px;font-weight:900}
+  .pending-sub{font-size:11.5px;font-weight:700;opacity:.9}
+  .pending-list{border-top:1px dashed #9ADFD8;padding:6px 0 10px;display:flex;flex-direction:column;gap:6px}
+  .pending-item{font-size:12.5px;font-weight:800;line-height:1.4}
+  @media (prefers-color-scheme: dark){
+    .pending-box{background:#123230;border-color:#1E6B66;color:#B7F0EC}
+    .pending-list{border-top-color:#1E6B66}
+  }
+  /* 시간대 섹션 */
+  .slot-sec{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .slot-sum{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px;padding:4px 6px 4px 2px;cursor:pointer;list-style:none;border-radius:12px}
+  .slot-sum::-webkit-details-marker{display:none}
+  .slot-sum-left{display:flex;align-items:baseline;gap:8px;min-width:0;flex-wrap:wrap}
+  .slot-title{font-size:17px;font-weight:900;letter-spacing:-.01em}
+  .slot-count{font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap}
+  .slot-arrow{flex:none;font-size:12px;color:var(--muted);transition:transform .15s}
+  .slot-sec[open] > .slot-sum .slot-arrow{transform:rotate(180deg)}
+  .slot-body{display:flex;flex-direction:column;gap:8px}
+  .stop-card{padding:12px;background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;min-width:0}
+  .stop-top{display:flex;align-items:flex-start;gap:9px;min-width:0}
+  .stop-time{flex:none;min-width:46px;font-size:19px;font-weight:900;line-height:1.25;letter-spacing:-.02em;padding-top:1px}
+  .stop-time.is-text{font-size:13px;font-weight:900;padding:4px 7px;border-radius:8px;background:var(--brand-soft);color:var(--brand-text);min-width:0;white-space:nowrap;margin-top:1px}
+  .stop-main{flex:1;min-width:0}
+  .stop-name{font-size:15.5px;font-weight:800;line-height:1.35;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+  .stop-meta{font-size:11.8px;font-weight:700;color:var(--muted);margin-top:1px}
+  .stop-n{flex:none;font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap;padding-top:3px}
+  .students{display:flex;flex-direction:column;gap:0;border-top:1.5px solid var(--line);padding-top:2px}
+  .student{display:flex;flex-direction:column;gap:6px;padding:9px 0;border-bottom:1.5px solid var(--line);min-width:0}
+  .student:last-child{border-bottom:none;padding-bottom:0}
+  .student-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+  .student-info{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0;flex:1}
+  .student-name{font-size:18px;font-weight:900;color:var(--text);letter-spacing:-.01em;overflow-wrap:anywhere;line-height:1.25}
+  .student.is-absent .student-name{color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px}
+  .days-tag{font-size:11.5px;font-weight:800;color:var(--muted);background:var(--card-soft);padding:2px 6px;border-radius:6px;white-space:nowrap;border:1px solid var(--line)}
+  .days-tag.is-none{background:var(--warn-bg);color:var(--warn-tx);border-color:transparent}
+  .name-memo{font-size:12.5px;font-weight:900;color:var(--warn-tx);background:var(--warn-bg);padding:2px 7px;border-radius:8px;line-height:1.35}
+  .state-btn{min-height:46px;min-width:82px;padding:0 12px;border-radius:12px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:14px;font-weight:900;white-space:nowrap;flex:none}
+  .state-btn.absent.is-on{background:var(--absent-solid);border-color:var(--absent-solid);color:var(--absent-on)}
+  .memo-box{display:flex;gap:6px;padding:8px 10px;border-radius:11px;background:var(--warn-bg);color:var(--warn-tx);font-size:12.8px;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+  .memo-box .memo-ico{flex:none}
+  .phone-row{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+  .tel-btn{flex:1 1 120px;min-height:46px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:4px 10px;border-radius:12px;border:1.5px solid var(--border);background:var(--card-soft);min-width:0}
+  .tel-btn:active{background:var(--brand-soft)}
+  .tel-btn.is-ref{border-style:dashed}
+  .tel-role{font-size:10.8px;font-weight:800;color:var(--muted);line-height:1.3;white-space:nowrap}
+  .tel-num{font-size:15px;font-weight:900;color:var(--brand-text);letter-spacing:.01em;line-height:1.3;white-space:nowrap}
+  .phone-none{font-size:12px;font-weight:700;color:var(--muted);line-height:1.45;padding:2px 2px 0}
+  .reason-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:1px 0 2px}
+  .reason-label{font-size:11.5px;font-weight:800;color:var(--muted);width:100%;margin:0}
+  .reason-chip{min-height:42px;padding:0 11px;border-radius:999px;border:1.5px solid var(--border);background:var(--card-soft);color:var(--text);font-size:12.8px;font-weight:800;white-space:nowrap}
+  .reason-chip.is-on{background:var(--absent-solid);border-color:var(--absent-solid);color:var(--absent-on)}
+  .empty-card{text-align:center;padding:24px 16px;background:var(--card);border:1.5px dashed var(--border);border-radius:var(--radius)}
+  .empty-title{font-weight:800;margin-bottom:4px;font-size:14.5px}
+  .empty-sub{color:var(--muted);font-size:12.5px;line-height:1.5}
+  .pane-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 2px 0}
+  .pane-title{font-size:18px;font-weight:800;letter-spacing:-.01em}
+  .count-pill{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:2px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand-text);font-size:12px;font-weight:800;white-space:nowrap}
+  .pane-desc{font-size:12.5px;color:var(--muted);line-height:1.55;padding:0 2px}
+  .btn-primary,.btn-ghost,.btn-danger{min-height:46px;border-radius:12px;padding:0 14px;font-weight:800;font-size:13.5px;border:1.5px solid transparent;display:inline-flex;align-items:center;justify-content:center;text-align:center;letter-spacing:-.01em}
+  .btn-primary{background:var(--primary-bg);color:var(--primary-on)}
+  .btn-ghost{background:var(--card-soft);color:var(--text);border-color:var(--border)}
+  .btn-danger{background:var(--danger-solid);color:var(--danger-on)}
+  .btn-ghost.danger-ghost{color:var(--danger-tx);border-color:var(--danger-tx);background:var(--card)}
+  .btn-ghost.warn-ghost{color:var(--warn-tx);border-color:var(--warn-tx);background:var(--card)}
+  .btn-primary:disabled,.btn-ghost:disabled{opacity:.55}
+  .card{padding:14px}
+  .card-title{font-size:15px;font-weight:800;margin-bottom:8px}
+  .field-label{display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin:9px 0 4px}
+  .field{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--border);background:var(--card);color:var(--text);padding:0 12px;font-size:15px;font-weight:600}
+  textarea.field{min-height:64px;padding:9px 12px;line-height:1.45;resize:vertical}
+  .field::placeholder{color:var(--faint);opacity:1}
+  select.field{appearance:auto}
+  .field-hint{font-size:11.5px;font-weight:700;color:var(--faint);margin-left:4px}
+  .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}
+  .field-grid > div{min-width:0}
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .btn-row .btn-primary{flex:1 1 160px}
+  .btn-row .btn-ghost{flex:0 1 auto}
+  .student-quick-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .student-quick-row .btn-ghost{width:100%;border-style:dashed;color:var(--brand-text)}
+  /* 정류장 안내 */
+  .counsel-quick{margin-top:8px}
+  .counsel-quick .chip{min-height:38px;padding:0 10px;font-size:12px;border-radius:10px}
+  .counsel-slot-chips{margin-top:6px}
+  .counsel-slot-chips .chip{min-height:40px;padding:0 10px;font-size:12px;border-radius:10px}
+  .counsel-slot-head{font-size:12px;font-weight:800;color:var(--muted);line-height:1.45;padding:2px 2px 0;margin:8px 0 0}
+  .counsel-slot-head strong{color:var(--text);font-weight:900}
+  .counsel-results{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+  .counsel-empty{font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.55;padding:10px 12px;border-radius:12px;border:1.5px dashed var(--border);background:var(--card-soft)}
+  .counsel-card{border:1.5px solid var(--border);border-radius:14px;background:var(--card-soft);padding:11px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+  .counsel-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .counsel-stop-name{font-size:16px;font-weight:900;letter-spacing:-.01em;overflow-wrap:anywhere}
+  .counsel-copy{min-height:46px;padding:0 13px;border-radius:12px;border:none;background:var(--primary-bg);color:var(--primary-on);font-size:13px;font-weight:800;white-space:nowrap;flex:none}
+  .counsel-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+  .counsel-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px;line-height:1.4}
+  .counsel-slot{font-size:11.5px;font-weight:800;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px 7px;white-space:nowrap}
+  .counsel-time{font-size:14px;font-weight:900}
+  .counsel-time.is-text{font-size:12.8px;font-weight:800}
+  .counsel-n{font-size:12px;font-weight:800;color:var(--brand-text);background:var(--brand-soft);border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .counsel-days{font-size:11.5px;font-weight:700;color:var(--muted)}
+  /* 학생 관리 */
+  .roster-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .roster-head .card-title{margin:0}
+  .roster-count{font-size:12.5px;font-weight:800;color:var(--muted)}
+  .roster-list{margin-top:4px}
+  .roster-item{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1.5px solid var(--line);min-width:0}
+  .roster-item:last-child{border-bottom:none;padding-bottom:0}
+  .roster-main{min-width:0;flex:1}
+  .roster-name-line{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+  .roster-name{font-weight:900;font-size:15px}
+  .roster-sub{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45;overflow-wrap:anywhere;font-weight:600}
+  .roster-actions{display:flex;gap:6px;flex:none;flex-direction:column}
+  .edit-btn{min-height:44px;min-width:52px;padding:0 10px;border-radius:12px;border:1.5px solid var(--brand);background:var(--brand-soft);color:var(--brand-text);font-weight:800;font-size:12.5px;white-space:nowrap}
+  .remove-btn{min-height:44px;min-width:52px;padding:0 10px;border-radius:12px;border:1.5px solid var(--border);background:var(--card-soft);color:var(--danger-tx);font-weight:800;font-size:12.5px;white-space:nowrap}
+  .need-badge{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;background:var(--warn-bg);color:var(--warn-tx);font-size:11px;font-weight:900;line-height:1.35;white-space:normal}
+  .anim-badge{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;background:var(--neutral-bg,#ECEFF1);color:var(--neutral-tx,#484A4F);font-size:11px;font-weight:900;line-height:1.35;white-space:nowrap}
+  .start-chip{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;background:#DDF4F1;color:#0B5E58;border:1px solid #9ADFD8;font-size:10.5px;font-weight:900;line-height:1.35;white-space:nowrap}
+  @media (prefers-color-scheme: dark){ .start-chip{background:#123C3A;color:#B7F0EC;border-color:#1E6B66} }
+  .hw-box{border:1.5px dashed var(--warn-tx);background:var(--warn-bg);border-radius:14px;padding:11px 12px;color:var(--warn-tx);font-size:12.5px;font-weight:700;line-height:1.55;display:flex;flex-direction:column;gap:5px}
+  .hw-box strong{font-weight:900}
+  .hw-item{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+  .hw-name{font-weight:900}
+  .withdraw-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .withdraw-item:last-child{border-bottom:none}
+  .withdraw-main{min-width:0}
+  /* 설정 */
+  .conn-status{font-size:13px;font-weight:700;line-height:1.55;color:var(--muted);margin-bottom:4px;overflow-wrap:anywhere}
+  .conn-status.is-live{color:var(--ok-tx)}
+  .conn-status.is-error{color:var(--danger-tx)}
+  .guide-box{margin-top:12px;background:var(--card-soft);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:12.5px;line-height:1.65;color:var(--muted);font-weight:600}
+  .guide-box ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+  .guide-box strong{color:var(--text)}
+  .help-text{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:6px}
+  .app-foot{font-size:11.5px;color:var(--muted);text-align:center;padding:6px 4px 0;line-height:1.5}
+  /* 하단 탭 */
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);border-top:1.5px solid var(--border);padding:5px 8px calc(5px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+  .tabbar-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;max-width:760px}
+  .tab-btn{position:relative;min-height:58px;border:none;background:transparent;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font-size:11.5px;font-weight:800;padding:4px 2px;letter-spacing:-.01em}
+  .tab-btn.is-on{color:var(--brand-text);background:var(--brand-soft)}
+  .tab-btn svg{width:22px;height:22px}
+  /* 모달 */
+  .modal{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(20,15,30,.5)}
+  .modal-panel{position:relative;width:min(100%,540px);max-height:90vh;overflow-y:auto;background:var(--card);border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.2);display:flex;flex-direction:column;gap:10px;transform:translateY(14px);opacity:0;transition:transform .18s ease,opacity .18s ease}
+  .modal.is-open .modal-panel{transform:none;opacity:1}
+  @media (min-width:640px){.modal{align-items:center;padding:20px}.modal-panel{border-radius:22px;padding-bottom:18px}}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .modal-title{font-size:17px;font-weight:800;letter-spacing:-.01em}
+  .modal-close{width:44px;height:44px;flex:none;border-radius:12px;border:1.5px solid var(--border);background:var(--card-soft);display:grid;place-items:center;color:var(--text);font-size:18px;font-weight:800}
+  .modal-sub{font-size:12.5px;color:var(--muted);line-height:1.55;font-weight:600}
+  .modal-actions{display:flex;gap:8px;margin-top:4px}
+  .modal-actions .btn-ghost{min-width:84px;flex:0 0 auto}
+  .modal-actions .btn-primary,.modal-actions .btn-danger{flex:1}
+  .toast{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translate(-50%,10px);z-index:200;max-width:calc(100vw - 32px);background:var(--toast-bg);color:var(--toast-on);padding:11px 15px;border-radius:14px;font-size:13px;font-weight:800;line-height:1.4;box-shadow:0 6px 20px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;text-align:center}
+  .toast.is-show{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:360px){
+    .field-grid{grid-template-columns:1fr}
+    .stop-top{gap:7px}
+  }
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important;scroll-behavior:auto !important} }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="app-header">
+    <div class="header-row">
+      <h1 class="app-title">ILS 금천동 차량</h1>
+      <button type="button" class="refresh-btn" id="refreshBtn" aria-label="새로고침" title="새로고침">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="conn-badge is-demo" id="connBadge" role="status"><span class="conn-dot"></span><span class="conn-text" id="connText">오프라인 모드</span></div>
+    <div class="contact-bar" id="contactBar" aria-label="원터치 연락처"></div>
+  </header>
+
+  <main>
+    <!-- 오늘 노선 -->
+    <section class="pane" id="pane-route" aria-label="오늘 노선">
+      <div class="route-top">
+        <div class="date-row">
+          <h2 class="date-title" id="routeDate">오늘 노선</h2>
+          <span class="date-count" id="routeCount"></span>
+        </div>
+        <div class="src-banner" id="srcBanner">ⓘ 월요일 원본 기준 (화~금 변동분 추후 보완)</div>
+        <div class="filter-card">
+          <div class="filter-line">
+            <span class="filter-label" id="lblDay">요일</span>
+            <div class="chip-row" id="dayChips" role="group" aria-labelledby="lblDay"></div>
+          </div>
+          <div class="filter-line">
+            <span class="filter-label" id="lblDir">등원 · 하원</span>
+            <div class="chip-row" id="dirChips" role="group" aria-labelledby="lblDir"></div>
+          </div>
+          <div class="filter-line">
+            <div class="filter-head">
+              <span class="filter-label" id="lblSlot">시간대</span>
+              <button type="button" class="link-btn" id="toggleAllBtn" data-act="toggle-all">전체 접기</button>
+            </div>
+            <div class="chip-row scroll" id="slotChips" role="group" aria-labelledby="lblSlot"></div>
+          </div>
+        </div>
+        <div class="summary-card" id="routeSummary" aria-live="polite"></div>
+        <details class="pending-box" id="pendingBox" hidden>
+          <summary class="pending-summary">
+            <span class="pending-title">🕒 탑승 예정 <strong id="pendingCount">0</strong>명</span>
+            <span class="pending-sub">등원 시작일 전 — 오늘 노선에서 자동 제외</span>
+          </summary>
+          <div class="pending-list" id="pendingList"></div>
+        </details>
+      </div>
+      <div id="routeList"></div>
+    </section>
+
+    <!-- 정류장 안내 -->
+    <section class="pane" id="pane-stops" hidden aria-label="정류장 안내">
+      <div class="pane-head">
+        <h2 class="pane-title">정류장 안내</h2>
+        <span class="count-pill" id="stopCount">0곳</span>
+      </div>
+      <p class="pane-desc">아파트·정류장 이름으로 검색해 시간대별 등·하원 시각을 확인하고, <strong>안내 문자 복사</strong>로 학부모님께 바로 보내세요.</p>
+      <div class="card">
+        <label class="field-label" for="stopSearch" style="margin-top:0">정류장·아파트 이름 검색</label>
+        <input id="stopSearch" class="field" type="search" placeholder="예: 우미린, 부영, 뉴타운, 한라, 힐데스, 동주초" autocomplete="off" enterkeyhint="search">
+        <div class="stop-suggest-label">시간대별로 보기</div>
+        <div class="chip-row counsel-slot-chips" id="stopSlotChips" role="group" aria-label="시간대 선택"></div>
+        <div class="chip-row counsel-quick" id="stopQuick" role="group" aria-label="정류장 빠른 선택"></div>
+        <p class="counsel-slot-head" id="stopHead"></p>
+        <div class="counsel-results" id="stopResults" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 학생 관리 -->
+    <section class="pane" id="pane-students" hidden aria-label="학생 관리">
+      <div class="pane-head">
+        <h2 class="pane-title">학생 관리</h2>
+        <span class="date-count" id="rosterCount"></span>
+      </div>
+      <div class="student-quick-row">
+        <button type="button" class="btn-ghost" data-act="open-add" id="addStudentBtn">+ 학생 추가</button>
+        <button type="button" class="btn-ghost" data-act="scroll-withdrawn" id="scrollWithdrawnBtn">− 퇴원생 보관</button>
+      </div>
+      <div class="card" id="rosterCard">
+        <div class="roster-head">
+          <h3 class="card-title">노선 명단 <span class="roster-count" id="rosterCount2"></span></h3>
+        </div>
+        <input id="rosterSearch" class="field" type="search" placeholder="이름 · 정류장 · 연락처 검색" autocomplete="off">
+        <div class="chip-row" id="rosterDirChips" style="margin-top:8px" role="group" aria-label="등원/하원"></div>
+        <div class="roster-list" id="rosterList"></div>
+      </div>
+      <div class="card" id="withdrawnCard">
+        <h3 class="card-title">퇴원생 보관 <span class="roster-count" id="withdrawnCount"></span></h3>
+        <div id="withdrawnList"></div>
+      </div>
+      <div class="hw-box" id="hwBox"></div>
+      <details class="card" id="notesBox">
+        <summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:800;font-size:14px;list-style:none">📝 원본에 있던 블록·손글씨 메모 <span class="slot-arrow" style="margin-left:auto">▾</span></summary>
+        <div id="blockNotes" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"></div>
+      </details>
+    </section>
+
+    <!-- 설정 -->
+    <section class="pane" id="pane-settings" hidden aria-label="설정">
+      <div class="pane-head">
+        <h2 class="pane-title">설정</h2>
+      </div>
+      <div class="card">
+        <h3 class="card-title">데이터 백업 (JSON)</h3>
+        <p class="help-text" style="margin-top:0">학생 추가·수정·퇴원과 안 탐 기록은 이 휴대폰(브라우저)에 저장됩니다. 기기를 바꾸거나 다른 분께 넘길 때 내보내기→불러오기를 쓰세요.</p>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" data-act="export-json" id="exportBtn">JSON 내보내기</button>
+          <label class="btn-ghost" style="cursor:pointer" for="importFile">JSON 불러오기</label>
+          <input id="importFile" type="file" accept="application/json,.json" hidden>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-ghost danger-ghost" data-act="reset-demo" id="resetBtn">기본 데이터(월요일 원본)로 되돌리기</button>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-ghost warn-ghost" data-act="clear-skips" id="clearSkipsBtn">안 탐 기록 모두 비우기</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="card-title">구글 시트 실시간 연결 <span class="field-hint">(선택 · 추후)</span></h3>
+        <p class="conn-status" id="sheetStatus">아직 연결하지 않았습니다 — 지금은 내장 월요일 원본으로 동작합니다.</p>
+        <label class="field-label" for="webappUrl">Apps Script 웹 앱 URL</label>
+        <input id="webappUrl" class="field" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <label class="field-label" for="pinInput">동승자 PIN (시트 설정에서 정한 경우만)</label>
+        <input id="pinInput" class="field" type="text" inputmode="numeric" placeholder="비워 두어도 됩니다" autocomplete="off">
+        <div class="btn-row">
+          <button type="button" class="btn-primary" data-act="save-sheets" id="saveSheetsBtn">저장</button>
+          <button type="button" class="btn-ghost" data-act="connect-sheets" id="connectSheetsBtn">연결하고 불러오기</button>
+          <button type="button" class="btn-ghost danger-ghost" data-act="disconnect-sheets" id="disconnectSheetsBtn">연결 해제</button>
+        </div>
+        <div class="guide-box">
+          <ol>
+            <li><strong>구글 시트</strong> <code>ILS_금천동_차량노선_DB</code> → 확장 프로그램 → Apps Script</li>
+            <li>배포 → 새 배포 → <strong>웹 앱</strong> (실행 계정: 나, 액세스: 모든 사용자)</li>
+            <li>나온 <strong>/exec</strong> 주소를 위 칸에 붙여넣고 <strong>연결하고 불러오기</strong></li>
+            <li>앱은 <code>GET ?pin=…</code> 응답의 <code>{ok:true, rows:[…]}</code>를 그대로 노선 데이터로 받습니다. (응답 형식 예시는 <code>index.html</code> 주석 참고)</li>
+          </ol>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="card-title">원본 정보</h3>
+        <p class="help-text" style="margin-top:0" id="sourceInfo"></p>
+      </div>
+      <p class="app-foot">ILS 금천동 차량 웹앱 v1.0<br>원본: 금천동 ILS어학원(222-0579) 월요일 운행표 2장 (2026.12.07)</p>
+    </section>
+  </main>
+</div>
+
+<nav class="tabbar" aria-label="주요 화면">
+  <div class="tabbar-inner" role="tablist">
+    <button type="button" class="tab-btn is-on" role="tab" data-act="tab" data-tab="route" aria-selected="true" aria-controls="pane-route">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16V6.5C4 5.1 5.1 4 6.5 4h11C18.9 4 20 5.1 20 6.5V16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 11h16M8 18v2M16 18v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="14" r="1.2" fill="currentColor"/><circle cx="16" cy="14" r="1.2" fill="currentColor"/></svg>
+      <span>오늘 노선</span>
+    </button>
+    <button type="button" class="tab-btn" role="tab" data-act="tab" data-tab="stops" aria-selected="false" aria-controls="pane-stops">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.3 6-10.2A6 6 0 0 0 6 10.8C6 15.7 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10.5" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span>정류장 안내</span>
+    </button>
+    <button type="button" class="tab-btn" role="tab" data-act="tab" data-tab="students" aria-selected="false" aria-controls="pane-students">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M19 8v6M16 11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>학생 관리</span>
+    </button>
+    <button type="button" class="tab-btn" role="tab" data-act="tab" data-tab="settings" aria-selected="false" aria-controls="pane-settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4v6M9 14v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>설정</span>
+    </button>
+  </div>
+</nav>
+
+<!-- 학생 추가/수정 모달 -->
+<div class="modal" id="editModal" hidden role="dialog" aria-modal="true" aria-labelledby="editTitle">
+  <div class="modal-backdrop" data-act="modal-close"></div>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h2 class="modal-title" id="editTitle">학생 추가</h2>
+      <button type="button" class="modal-close" data-act="modal-close" aria-label="닫기">✕</button>
+    </div>
+    <p class="modal-sub" id="editSub"></p>
+    <label class="field-label" for="fName">학생 이름 <span class="field-hint">필수</span></label>
+    <input id="fName" class="field" type="text" placeholder="예: 김하린" autocomplete="off">
+    <label class="field-label" for="fNameMemo">이름 옆 메모 <span class="field-hint">예: 전화오면 / 2:52 나와있기 / 유치원</span></label>
+    <input id="fNameMemo" class="field" type="text" placeholder="없으면 비워 두세요" autocomplete="off">
+    <span class="field-label" id="fDirLbl">등원 · 하원</span>
+    <div class="chip-row" id="fDirChips" role="group" aria-labelledby="fDirLbl"></div>
+    <div class="field-grid">
+      <div>
+        <label class="field-label" for="fSlot">수업시간(슬롯)</label>
+        <select id="fSlot" class="field"></select>
+      </div>
+      <div>
+        <label class="field-label" for="fBoard">탑승시간</label>
+        <input id="fBoard" class="field" type="text" placeholder="예: 2:00 / 끝나는대로" autocomplete="off">
+      </div>
+    </div>
+    <label class="field-label" for="fStop">승차위치(정류장)</label>
+    <input id="fStop" class="field" type="text" list="stopDatalist" placeholder="예: 우미린2단지-하나투어" autocomplete="off">
+    <datalist id="stopDatalist"></datalist>
+    <div class="field-label" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <span>요일</span>
+      <button type="button" class="chip small" data-act="form-days-all" id="fDaysAll" style="min-height:38px">매일</button>
+    </div>
+    <div class="chip-row" id="fDays" role="group" aria-label="요일 선택"></div>
+    <div class="field-grid">
+      <div>
+        <label class="field-label" for="fPPhone">부모님 연락처</label>
+        <input id="fPPhone" class="field" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="off">
+      </div>
+      <div>
+        <label class="field-label" for="fSPhone">학생 연락처</label>
+        <input id="fSPhone" class="field" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="off">
+      </div>
+    </div>
+    <div class="field-grid">
+      <div>
+        <label class="field-label" for="fPLabel">부모님 표기 <span class="field-hint">예: 아) 엄) 할)</span></label>
+        <input id="fPLabel" class="field" type="text" placeholder="선택" autocomplete="off">
+      </div>
+      <div>
+        <label class="field-label" for="fSLabel">학생 표기</label>
+        <input id="fSLabel" class="field" type="text" placeholder="선택" autocomplete="off">
+      </div>
+    </div>
+    <label class="field-label" for="fMemo">특이사항 메모 <span class="field-hint">강조 배지로 표시</span></label>
+    <textarea id="fMemo" class="field" placeholder="예: (금천교회가기전-모퉁이내려주기)"></textarea>
+    <label class="field-label" for="fNeed">확인 필요 메모 <span class="field-hint">예: 요일 미표기(원본)</span></label>
+    <input id="fNeed" class="field" type="text" placeholder="없으면 비워 두세요" autocomplete="off">
+    <label class="field-label" for="fStartDate">등원 시작일 <span class="field-hint">비우면 바로 탑승</span></label>
+    <input id="fStartDate" class="field" type="date" autocomplete="off" style="max-width:200px">
+    <div class="chip-row" id="fStartChips" style="margin-top:6px" role="group" aria-label="등원 시작일 빠른 선택"></div>
+    <div class="form-msg" id="editMsg" style="min-height:16px;font-size:12.5px;font-weight:700;color:var(--danger-tx)"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" data-act="modal-close">취소</button>
+      <button type="button" class="btn-primary" data-act="form-save" id="editSaveBtn">노선에 추가</button>
+    </div>
+  </div>
+</div>
+
+<!-- 퇴원 확인 모달 -->
+<div class="modal" id="withdrawModal" hidden role="dialog" aria-modal="true" aria-labelledby="withdrawTitle">
+  <div class="modal-backdrop" data-act="modal-close"></div>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h2 class="modal-title" id="withdrawTitle">퇴원 처리</h2>
+      <button type="button" class="modal-close" data-act="modal-close" aria-label="닫기">✕</button>
+    </div>
+    <p class="modal-sub" id="withdrawSub"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" data-act="modal-close">취소</button>
+      <button type="button" class="btn-danger" data-act="withdraw-confirm" id="withdrawConfirmBtn">퇴원 처리</button>
+    </div>
+  </div>
+</div>
+
+<!-- 복사 실패 시 직접 복사 모달 -->
+<div class="modal" id="noticeModal" hidden role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+  <div class="modal-backdrop" data-act="modal-close"></div>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h2 class="modal-title" id="noticeTitle">안내 문자</h2>
+      <button type="button" class="modal-close" data-act="modal-close" aria-label="닫기">✕</button>
+    </div>
+    <p class="modal-sub">자동 복사가 막혀 있어요. 아래 글을 길게 눌러 전체 선택한 뒤 복사해 주세요.</p>
+    <div class="notice-item" style="background:var(--card-soft);border:1.5px solid var(--border);border-radius:14px;padding:11px">
+      <p id="noticeText" style="margin:0;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere"></p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================================
+   ILS 금천동 차량 웹앱 v1.0  —  단일 파일(index.html) 오프라인 PWA
+   -------------------------------------------------------------------------
+   ▸ 데이터 원본: 금천동 ILS어학원(222-0579) 월요일 차량 운행표 2장(2026.12.07)을
+     전수 추출한 DATA(아래 {"sourceInfo":"금천동 ILS어학원(222-0579) 월요일 차량 운행표 2장(2026.12.07)을 전수 추출. 앞장 2:45 등원~4:05 등원 / 뒷장 4:05 하원~9:00 하원. 총 94행 = 고정 노선 91행 + 손글씨 당일 메모로 제외 3행(윤하율·김이준 2행). 화~금 변동분은 아직 미반영(월요일 원본 기준).","contacts":[{"role":"ILS어학원","short":"학원","phone":"043-222-0579","tel":"0432220579"},{"role":"데스크선생님","short":"데스크","phone":"010-4029-1423","tel":"01040291423"},{"role":"차량선생님","short":"차량쌤","phone":"010-8846-9163","tel":"01088469163"},{"role":"큰차량기사님","short":"큰차량","phone":"010-4606-2250","tel":"01046062250"},{"role":"작은차량기사님","short":"작은차량","phone":"010-9750-0191","tel":"01097500191"}],"slotOrder":[["2:45","등원"],["3:20","등원"],["3:20","하원"],["4:05","등원"],["4:05","하원"],["4:50","등원"],["4:50","하원"],["5:30","등원"],["5:30","하원"],["6:20","등원"],["6:20","하원"],["7:00","등원"],["7:05","하원"],["8:00","하원"],["9:00","하원"]],"slotChips":["2:45","3:20","4:05","4:50","5:30","6:20","7:00","7:05"],"rows":[{"id":"g001","slot":"2:45","dir":"등원","board":"2:00","name":"안다인","nameMemo":"","stop":"힐데스정문-아씨마켓","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-9015-9659","pLabel":"","sPhone":"010-9038-9659","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g002","slot":"2:45","dir":"등원","board":"2:10","name":"윤하율","nameMemo":"","stop":"뉴타운-GS25","dayRaw":"월목금","days":[1,4,5],"pPhone":"010-8785-6548","pLabel":"","sPhone":"010-7246-6548","sLabel":"","memo":"","src":"앞장","kind":"표","need":"손글씨 \"12/7 X 보강\" — 고정 노선 제외","excluded":true,"hw":"12/7 X 보강"},{"id":"g003","slot":"2:45","dir":"등원","board":"2:10","name":"윤하은","nameMemo":"","stop":"뉴타운-GS25","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-8785-6548","pLabel":"","sPhone":"010-4388-6548","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g004","slot":"2:45","dir":"등원","board":"2:15","name":"이서은","nameMemo":"","stop":"부영10단지입구","dayRaw":"월금","days":[1,5],"pPhone":"010-9154-1040","pLabel":"","sPhone":"010-4025-1040","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g005","slot":"2:45","dir":"등원","board":"2:18","name":"김도준","nameMemo":"","stop":"부영8단지입구-마트","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-7712-3647","pLabel":"","sPhone":"010-5957-3647","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g006","slot":"2:45","dir":"등원","board":"2:18","name":"이재이","nameMemo":"","stop":"부영8단지입구-마트","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-8477-7011","pLabel":"아)","sPhone":"010-3030-6284","sLabel":"엄)","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g007","slot":"2:45","dir":"등원","board":"2:20","name":"안수현","nameMemo":"","stop":"동주초건너-금빛도서관","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-2426-5937","pLabel":"","sPhone":"010-4175-5937","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g008","slot":"2:45","dir":"등원","board":"2:25~ 끝나는대로","name":"구시안","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-5106-1126","pLabel":"","sPhone":"010-3728-7711","sLabel":"","memo":"(2:18쯤 돌봄교실:043-299-0592) 전화드린후 시안이 영어학원 차량인데 내려보내주세요 말씀^^","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g009","slot":"2:45","dir":"등원","board":"끝나는대로","name":"배수연","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-7488-5272","pLabel":"","sPhone":"010-8688-5272","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g010","slot":"2:45","dir":"등원","board":"끝나는대로","name":"김유빈","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"월화","days":[1,2],"pPhone":"010-3063-2141","pLabel":"","sPhone":"010-4903-2141","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g011","slot":"2:45","dir":"등원","board":"끝나는대로","name":"강승연","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"월화","days":[1,2],"pPhone":"010-9135-8237","pLabel":"","sPhone":"010-5135-8237","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g012","slot":"2:45","dir":"등원","board":"끝나는대로","name":"안수민","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"월화","days":[1,2],"pPhone":"010-8423-9894","pLabel":"","sPhone":"010-8951-9894","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g013","slot":"2:45","dir":"등원","board":"끝나는대로","name":"한서연","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"월화","days":[1,2],"pPhone":"010-3654-7985","pLabel":"","sPhone":"010-3424-7985","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g014","slot":"2:45","dir":"등원","board":"끝나는대로","name":"김서진","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"월화","days":[1,2],"pPhone":"010-6361-6122","pLabel":"","sPhone":"010-6242-6122","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g015","slot":"3:20","dir":"등원","board":"2:46","name":"박성규","nameMemo":"","stop":"용담초옆-주유소","dayRaw":"월~목","days":[1,2,3,4],"pPhone":"010-9086-8201","pLabel":"","sPhone":"010-9074-8201","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g016","slot":"3:20","dir":"등원","board":"2:48","name":"천서윤","nameMemo":"","stop":"우성@입구-세안약국","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-3549-3216","pLabel":"할)","sPhone":"010-7626-3276","sLabel":"","memo":"(금천교회가기전-모퉁이내려주기)","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g017","slot":"3:20","dir":"등원","board":"2:52","name":"정서준","nameMemo":"","stop":"금천교회","dayRaw":"월","days":[1],"pPhone":"010-5452-1496","pLabel":"","sPhone":"010-5381-4603","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g018","slot":"3:20","dir":"등원","board":"2:52","name":"마지윤","nameMemo":"","stop":"금천교회","dayRaw":"월화수","days":[1,2,3],"pPhone":"010-4788-1820","pLabel":"","sPhone":"010-4001-1806","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g019","slot":"3:20","dir":"등원","board":"2:52","name":"남유희","nameMemo":"2:52 나와있기","stop":"금천초옆-푸르넷공부방","dayRaw":"월목금","days":[1,4,5],"pPhone":"010-4631-7778","pLabel":"","sPhone":"010-7629-1671","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g020","slot":"3:20","dir":"등원","board":"2:55","name":"송유정","nameMemo":"","stop":"뉴타운-GS25","dayRaw":"월목금","days":[1,4,5],"pPhone":"010-9914-1530","pLabel":"","sPhone":"010-5828-9756","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g021","slot":"3:20","dir":"등원","board":"3:05","name":"방서훈","nameMemo":"전화오면","stop":"동주초위-버스정류장","dayRaw":"월~목","days":[1,2,3,4],"pPhone":"010-5434-8371","pLabel":"","sPhone":"010-5432-0504","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g022","slot":"3:20","dir":"등원","board":"3:10","name":"김이준","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-4598-2563","pLabel":"","sPhone":"010-2234-0704","sLabel":"","memo":"","src":"앞장","kind":"표","need":"손글씨 \"12/7 X 결석\" — 고정 노선 제외","excluded":true,"hw":"12/7 X 결석"},{"id":"g023","slot":"3:20","dir":"등원","board":"3:10","name":"김도현","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-6327-4817","pLabel":"","sPhone":"010-9648-7382","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g024","slot":"3:20","dir":"등원","board":"3:10","name":"김나연","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-7164-4011","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"앞장","kind":"표","need":"학생 연락처 빈칸(원본)","excluded":false,"hw":""},{"id":"g025","slot":"3:20","dir":"등원","board":"3:12","name":"김혜운","nameMemo":"","stop":"주성고건너-GS25","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-6361-6122","pLabel":"","sPhone":"010-6247-6122","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g026","slot":"3:20","dir":"하원","board":"","name":"배수연","nameMemo":"","stop":"우미린2단지-두드림교습소","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"앞장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g027","slot":"3:20","dir":"하원","board":"","name":"김서진","nameMemo":"","stop":"주성고건너-GS25","dayRaw":"월화","days":[1,2],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"앞장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g028","slot":"3:20","dir":"하원","board":"","name":"강승연","nameMemo":"","stop":"주성고건너-GS25","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"앞장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g029","slot":"3:20","dir":"하원","board":"","name":"이재이","nameMemo":"","stop":"옆건물-하늘그림들여보내주기","dayRaw":"월수금","days":[1,3,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"옆건물-미술","src":"앞장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g030","slot":"3:20","dir":"하원","board":"","name":"안수현","nameMemo":"","stop":"부영7단지-GS25","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"앞장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g031","slot":"3:20","dir":"하원","board":"","name":"윤하율","nameMemo":"","stop":"뉴타운-GS25","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"앞장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g032","slot":"3:20","dir":"하원","board":"","name":"윤하은","nameMemo":"","stop":"뉴타운-GS25","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"앞장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g033","slot":"4:05","dir":"등원","board":"3:48","name":"신윤우","nameMemo":"","stop":"한라정류장-GS25","dayRaw":"월수금","days":[1,3,5],"pPhone":"010-8350-2104","pLabel":"","sPhone":"010-7774-2534","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g034","slot":"4:05","dir":"등원","board":"3:52","name":"조예린","nameMemo":"","stop":"테니스장","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-6774-8218","pLabel":"","sPhone":"010-5950-8218","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g035","slot":"4:05","dir":"등원","board":"3:55","name":"김민재","nameMemo":"","stop":"동주초위-버스정류장","dayRaw":"월수","days":[1,3],"pPhone":"010-3770-9420","pLabel":"","sPhone":"010-7119-9420","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g036","slot":"4:05","dir":"등원","board":"3:55","name":"김준구","nameMemo":"","stop":"동주초위-버스정류장","dayRaw":"월수금","days":[1,3,5],"pPhone":"010-8827-1133","pLabel":"","sPhone":"010-7109-4851","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g037","slot":"4:05","dir":"등원","board":"3:57","name":"김하랑","nameMemo":"","stop":"부영1단지-입구","dayRaw":"월~목","days":[1,2,3,4],"pPhone":"010-8448-9036","pLabel":"","sPhone":"010-2217-9036","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g038","slot":"4:05","dir":"등원","board":"3:59","name":"황시연","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-8374-0065","pLabel":"","sPhone":"010-8105-1124","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g039","slot":"4:05","dir":"등원","board":"3:59","name":"정소연","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-9293-6842","pLabel":"","sPhone":"010-7121-6842","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g040","slot":"4:05","dir":"하원","board":"","name":"김나연","nameMemo":"","stop":"우미린2단지-두드림교습소","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g041","slot":"4:05","dir":"하원","board":"","name":"김도현","nameMemo":"","stop":"우미린2단지-두드림교습소","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g042","slot":"4:05","dir":"하원","board":"","name":"김혜운","nameMemo":"","stop":"우미린2단지-두드림교습소","dayRaw":"월화","days":[1,2],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g043","slot":"4:05","dir":"하원","board":"","name":"김도준","nameMemo":"","stop":"부영8단지마트-건너주기","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"●등원(4:22 박 윤 팔도하이퍼월~목)","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g044","slot":"4:05","dir":"하원","board":"","name":"최은서","nameMemo":"","stop":"뉴타운-GS25","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g045","slot":"4:05","dir":"하원","board":"","name":"송유정","nameMemo":"","stop":"뉴타운-GS25","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g046","slot":"4:05","dir":"하원","board":"","name":"남유희","nameMemo":"","stop":"뉴타운-GS25","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g047","slot":"4:05","dir":"하원","board":"","name":"마지윤","nameMemo":"","stop":"뉴타운-GS25","dayRaw":"월수목","days":[1,3,4],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g048","slot":"4:05","dir":"하원","board":"","name":"김예빈","nameMemo":"","stop":"뉴타운지나-유치원","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g049","slot":"4:50","dir":"등원","board":"4:22","name":"박 윤","nameMemo":"","stop":"팔도하이퍼","dayRaw":"월~목","days":[1,2,3,4],"pPhone":"010-4611-6410","pLabel":"","sPhone":"010-4559-6410","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g050","slot":"4:50","dir":"등원","board":"","name":"뉴타운","nameMemo":"","stop":"","dayRaw":"","days":[],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"메모","need":"이름·연락처·승차위치 없음 — 주황색 메모 행(뉴타운 픽업)으로 판독","excluded":false,"hw":""},{"id":"g051","slot":"4:50","dir":"등원","board":"","name":"김예빈","nameMemo":"유치원","stop":"","dayRaw":"","days":[],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"메모","need":"승차위치·연락처·요일 없음 — 4:05 하원 김예빈(뉴타운지나-유치원·매일)과 같은 학생으로 보임","excluded":false,"hw":""},{"id":"g052","slot":"4:50","dir":"등원","board":"4:25","name":"박태윤","nameMemo":"","stop":"동솔밭","dayRaw":"월수금","days":[1,3,5],"pPhone":"010-7928-1343","pLabel":"","sPhone":"010-7937-1343","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g053","slot":"4:50","dir":"등원","board":"4:28","name":"이수혁","nameMemo":"","stop":"용성초-개구쟁이","dayRaw":"월~목","days":[1,2,3,4],"pPhone":"010-8694-8547","pLabel":"","sPhone":"010-7512-3817","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g054","slot":"4:50","dir":"등원","board":"4:33","name":"임유진","nameMemo":"","stop":"한라정류장-GS25","dayRaw":"월","days":[1],"pPhone":"010-8191-6260","pLabel":"","sPhone":"010-7473-6260","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g055","slot":"4:50","dir":"등원","board":"4:33","name":"정서윤","nameMemo":"","stop":"한라정류장-GS25","dayRaw":"월~목","days":[1,2,3,4],"pPhone":"010-2008-8797","pLabel":"","sPhone":"010-2008-4576","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g056","slot":"4:50","dir":"등원","board":"4:35","name":"방시우","nameMemo":"","stop":"동주초위-버스정류장","dayRaw":"월~목","days":[1,2,3,4],"pPhone":"010-5434-8371","pLabel":"","sPhone":"010-9450-4671","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g057","slot":"4:50","dir":"등원","board":"4:42","name":"선우성","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"월화목","days":[1,2,4],"pPhone":"010-4441-5159","pLabel":"","sPhone":"010-4438-2940","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g058","slot":"4:50","dir":"하원","board":"","name":"황시연","nameMemo":"","stop":"우미린2단지-두드림교습소","dayRaw":"월~목","days":[1,2,3,4],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g059","slot":"4:50","dir":"하원","board":"","name":"김이준","nameMemo":"","stop":"우미린2단지-두드림교습소","dayRaw":"월","days":[1],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"손글씨 \"12/7 X\" — 고정 노선 제외","excluded":true,"hw":"12/7 X (결석)"},{"id":"g060","slot":"4:50","dir":"하원","board":"","name":"오윤서","nameMemo":"","stop":"부영9단지-입구","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g061","slot":"4:50","dir":"하원","board":"","name":"이서은","nameMemo":"","stop":"부영9단지-입구","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g062","slot":"4:50","dir":"하원","board":"","name":"조예린","nameMemo":"","stop":"부영8단지-입구","dayRaw":"월화수금","days":[1,2,3,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g063","slot":"4:50","dir":"하원","board":"","name":"박하윤","nameMemo":"","stop":"부영8단지-입구","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g064","slot":"4:50","dir":"하원","board":"","name":"김여은","nameMemo":"","stop":"한라-GS25","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g065","slot":"4:50","dir":"하원","board":"","name":"최하은","nameMemo":"","stop":"한라-GS25","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g066","slot":"4:50","dir":"하원","board":"","name":"백소연","nameMemo":"","stop":"한라-GS25","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g067","slot":"4:50","dir":"하원","board":"","name":"정서준","nameMemo":"","stop":"뉴타운-GS25","dayRaw":"월수목금","days":[1,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g068","slot":"5:30","dir":"등원","board":"5:08","name":"이서은","nameMemo":"","stop":"행복어린이집","dayRaw":"월","days":[1],"pPhone":"010-4691-9795","pLabel":"","sPhone":"010-3731-1646","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g069","slot":"5:30","dir":"등원","board":"","name":"정서준","nameMemo":"뉴타운","stop":"","dayRaw":"","days":[],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"메모","need":"승차위치·연락처·요일 없음 — 주황색 메모 행(뉴타운 픽업)으로 판독","excluded":false,"hw":""},{"id":"g070","slot":"5:30","dir":"등원","board":"5:10","name":"박건하","nameMemo":"","stop":"뉴타운-GS25","dayRaw":"월~목","days":[1,2,3,4],"pPhone":"010-2339-2578","pLabel":"","sPhone":"010-3219-2578","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g071","slot":"5:30","dir":"등원","board":"5:10","name":"김지후","nameMemo":"","stop":"뉴타운-GS25","dayRaw":"월수금","days":[1,3,5],"pPhone":"010-6345-5323","pLabel":"","sPhone":"010-2024-3606","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g072","slot":"5:30","dir":"등원","board":"5:15","name":"임하은","nameMemo":"","stop":"한라정류장-GS25","dayRaw":"월수금","days":[1,3,5],"pPhone":"010-9406-0631","pLabel":"","sPhone":"010-4807-0833","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g073","slot":"5:30","dir":"등원","board":"5:20","name":"허은재","nameMemo":"","stop":"부영9단지-입구","dayRaw":"월수금","days":[1,3,5],"pPhone":"010-6203-7424","pLabel":"","sPhone":"010-7285-7424","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g074","slot":"5:30","dir":"등원","board":"5:28","name":"임규향","nameMemo":"","stop":"우미린1단지-버스정류장","dayRaw":"월수금","days":[1,3,5],"pPhone":"010-8436-6000","pLabel":"","sPhone":"010-5603-3048","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g075","slot":"5:30","dir":"등원","board":"5:28","name":"이민율","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"월수금","days":[1,3,5],"pPhone":"010-2889-1028","pLabel":"","sPhone":"010-4104-9818","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g076","slot":"5:30","dir":"등원","board":"5:25","name":"김동혁","nameMemo":"","stop":"대림@-입구","dayRaw":"월수금","days":[1,3,5],"pPhone":"010-2239-6232","pLabel":"","sPhone":"010-6445-0978","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g077","slot":"5:30","dir":"하원","board":"","name":"김하랑","nameMemo":"","stop":"부영1단-입구","dayRaw":"월수금","days":[1,3,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g078","slot":"5:30","dir":"하원","board":"","name":"방시우","nameMemo":"","stop":"금천중-건너","dayRaw":"월수","days":[1,3],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g079","slot":"5:30","dir":"하원","board":"","name":"정서윤","nameMemo":"","stop":"한라-GS25","dayRaw":"월수금","days":[1,3,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g080","slot":"5:30","dir":"하원","board":"","name":"이수혁","nameMemo":"","stop":"한라-GS25","dayRaw":"월수","days":[1,3],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g081","slot":"5:30","dir":"하원","board":"","name":"박 윤","nameMemo":"","stop":"팔도하이퍼","dayRaw":"월~목","days":[1,2,3,4],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g082","slot":"5:30","dir":"하원","board":"","name":"이서진","nameMemo":"","stop":"행복어린이집","dayRaw":"월수금","days":[1,3,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g083","slot":"6:20","dir":"등원","board":"5:52","name":"이다은","nameMemo":"","stop":"금천우미린-하니부동산","dayRaw":"월수","days":[1,3],"pPhone":"010-2848-8567","pLabel":"","sPhone":"010-5760-8567","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g084","slot":"6:20","dir":"등원","board":"5:52","name":"송호정","nameMemo":"","stop":"금천우미린-GS25","dayRaw":"","days":[],"pPhone":"010-9914-1530","pLabel":"","sPhone":"010-9599-9756","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"요일 미표기(원본 빈칸) — 7:05 하원은 월수금","excluded":false,"hw":""},{"id":"g085","slot":"6:20","dir":"등원","board":"6:00","name":"김주원","nameMemo":"","stop":"힐데스-215동앞","dayRaw":"월화수금","days":[1,2,3,5],"pPhone":"010-4002-2755","pLabel":"","sPhone":"010-3250-4523","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g086","slot":"6:20","dir":"하원","board":"","name":"선우성","nameMemo":"","stop":"우미린2단지-두드림교습소","dayRaw":"월화목","days":[1,2,4],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g087","slot":"6:20","dir":"하원","board":"","name":"임유진","nameMemo":"","stop":"한라정류장-GS25","dayRaw":"월수금","days":[1,3,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g088","slot":"6:20","dir":"하원","board":"","name":"김아윤","nameMemo":"","stop":"LH@도로옆-정류장","dayRaw":"월수금","days":[1,3,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g089","slot":"6:20","dir":"하원","board":"","name":"박태윤","nameMemo":"","stop":"동솔밭","dayRaw":"","days":[],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록) · 요일 미표기(원본 빈칸)","excluded":false,"hw":""},{"id":"g090","slot":"7:05","dir":"하원","board":"","name":"임규향","nameMemo":"","stop":"우미린1단지-버스정류장","dayRaw":"월수금","days":[1,3,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g091","slot":"7:05","dir":"하원","board":"","name":"우승진","nameMemo":"","stop":"킨더하임아래-CU","dayRaw":"월수","days":[1,3],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g092","slot":"7:05","dir":"하원","board":"","name":"김주원","nameMemo":"","stop":"힐데스-215동앞","dayRaw":"월수금","days":[1,3,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g093","slot":"7:05","dir":"하원","board":"","name":"송호정","nameMemo":"","stop":"뉴타운-GS25","dayRaw":"월수금","days":[1,3,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g094","slot":"7:05","dir":"하원","board":"","name":"임하은","nameMemo":"","stop":"한라정류장","dayRaw":"월수금","days":[1,3,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록) · 5:15 등원은 \"한라정류장-GS25\"로 표기","excluded":false,"hw":""}],"notes":[{"where":"3:20 하원 왼쪽 여백","src":"앞장","text":"옆건물-미술","kind":"인쇄 메모","note":"이재이(옆건물-하늘그림들여보내주기·월수금) 행에 적용되는 메모로 판독"},{"where":"4:50 하원 블록","src":"뒷장","text":"●등원(5:08 이서은 행복어린이집월)","kind":"인쇄 메모","note":"4:50 하원 이서은(부영9단지-입구)이 5:08 등원 이서은(행복어린이집·월)과 같은 학생임을 표시"},{"where":"4:50 하원 블록 아래","src":"뒷장","text":"●등원(박건하)","kind":"손글씨 메모","note":"5:30 등원 5:10 박건하(뉴타운-GS25·월~목) 행이 이미 있음 → 중복 등록 안 함"},{"where":"4:50 하원 블록 아래","src":"뒷장","text":"●등원(김지후)","kind":"손글씨 메모","note":"5:30 등원 5:10 김지후(뉴타운-GS25·월수금) 행이 이미 있음 → 중복 등록 안 함"},{"where":"2:45 등원 윤하율 옆","src":"앞장","text":"12/7 X 보강","kind":"손글씨 메모","note":"윤하율(2:10·뉴타운-GS25·월목금) 12/7 보강 → 고정 노선에서 제외 (윤하은 줄까지 묶는 괄호로 보이나 계획대로 윤하율에만 적용)"},{"where":"3:10 등원 김이준 옆","src":"앞장","text":"12/7 X 결석","kind":"손글씨 메모","note":"김이준(3:10·우미린2단지-하나투어·매일) 12/7 결석 → 고정 노선에서 제외"},{"where":"4:50 하원 김이준 옆","src":"뒷장","text":"12/7 X","kind":"손글씨 메모","note":"김이준(우미린2단지-두드림교습소·월) 12/7 제외 → 고정 노선에서 제외"}]} 자리) → 최초 실행 시 localStorage(LS_DB)에 복사.
+   ▸ 추후 구글 시트 연동 계약(설정 탭):
+       GET <webappUrl>?pin=<pin>  →  { ok:true, rows:[ { id?, slot, dir, board, name,
+           nameMemo?, stop, dayRaw?, days:[1..5], pPhone?, pLabel?, sPhone?, sLabel?,
+           memo?, need?, startDate?, status?, excluded? } ] }
+     응답의 rows 가 배열이면 노선 데이터 전체를 교체한다.
+   ========================================================================= */
+(function () {
+  'use strict';
+  var DATA = {"sourceInfo":"금천동 ILS어학원(222-0579) 월요일 차량 운행표 2장(2026.12.07)을 전수 추출. 앞장 2:45 등원~4:05 등원 / 뒷장 4:05 하원~9:00 하원. 총 94행 = 고정 노선 91행 + 손글씨 당일 메모로 제외 3행(윤하율·김이준 2행). 화~금 변동분은 아직 미반영(월요일 원본 기준).","contacts":[{"role":"ILS어학원","short":"학원","phone":"043-222-0579","tel":"0432220579"},{"role":"데스크선생님","short":"데스크","phone":"010-4029-1423","tel":"01040291423"},{"role":"차량선생님","short":"차량쌤","phone":"010-8846-9163","tel":"01088469163"},{"role":"큰차량기사님","short":"큰차량","phone":"010-4606-2250","tel":"01046062250"},{"role":"작은차량기사님","short":"작은차량","phone":"010-9750-0191","tel":"01097500191"}],"slotOrder":[["2:45","등원"],["3:20","등원"],["3:20","하원"],["4:05","등원"],["4:05","하원"],["4:50","등원"],["4:50","하원"],["5:30","등원"],["5:30","하원"],["6:20","등원"],["6:20","하원"],["7:00","등원"],["7:05","하원"],["8:00","하원"],["9:00","하원"]],"slotChips":["2:45","3:20","4:05","4:50","5:30","6:20","7:00","7:05"],"rows":[{"id":"g001","slot":"2:45","dir":"등원","board":"2:00","name":"안다인","nameMemo":"","stop":"힐데스정문-아씨마켓","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-9015-9659","pLabel":"","sPhone":"010-9038-9659","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g002","slot":"2:45","dir":"등원","board":"2:10","name":"윤하율","nameMemo":"","stop":"뉴타운-GS25","dayRaw":"월목금","days":[1,4,5],"pPhone":"010-8785-6548","pLabel":"","sPhone":"010-7246-6548","sLabel":"","memo":"","src":"앞장","kind":"표","need":"손글씨 \"12/7 X 보강\" — 고정 노선 제외","excluded":true,"hw":"12/7 X 보강"},{"id":"g003","slot":"2:45","dir":"등원","board":"2:10","name":"윤하은","nameMemo":"","stop":"뉴타운-GS25","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-8785-6548","pLabel":"","sPhone":"010-4388-6548","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g004","slot":"2:45","dir":"등원","board":"2:15","name":"이서은","nameMemo":"","stop":"부영10단지입구","dayRaw":"월금","days":[1,5],"pPhone":"010-9154-1040","pLabel":"","sPhone":"010-4025-1040","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g005","slot":"2:45","dir":"등원","board":"2:18","name":"김도준","nameMemo":"","stop":"부영8단지입구-마트","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-7712-3647","pLabel":"","sPhone":"010-5957-3647","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g006","slot":"2:45","dir":"등원","board":"2:18","name":"이재이","nameMemo":"","stop":"부영8단지입구-마트","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-8477-7011","pLabel":"아)","sPhone":"010-3030-6284","sLabel":"엄)","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g007","slot":"2:45","dir":"등원","board":"2:20","name":"안수현","nameMemo":"","stop":"동주초건너-금빛도서관","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-2426-5937","pLabel":"","sPhone":"010-4175-5937","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g008","slot":"2:45","dir":"등원","board":"2:25~ 끝나는대로","name":"구시안","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-5106-1126","pLabel":"","sPhone":"010-3728-7711","sLabel":"","memo":"(2:18쯤 돌봄교실:043-299-0592) 전화드린후 시안이 영어학원 차량인데 내려보내주세요 말씀^^","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g009","slot":"2:45","dir":"등원","board":"끝나는대로","name":"배수연","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-7488-5272","pLabel":"","sPhone":"010-8688-5272","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g010","slot":"2:45","dir":"등원","board":"끝나는대로","name":"김유빈","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"월화","days":[1,2],"pPhone":"010-3063-2141","pLabel":"","sPhone":"010-4903-2141","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g011","slot":"2:45","dir":"등원","board":"끝나는대로","name":"강승연","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"월화","days":[1,2],"pPhone":"010-9135-8237","pLabel":"","sPhone":"010-5135-8237","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g012","slot":"2:45","dir":"등원","board":"끝나는대로","name":"안수민","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"월화","days":[1,2],"pPhone":"010-8423-9894","pLabel":"","sPhone":"010-8951-9894","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g013","slot":"2:45","dir":"등원","board":"끝나는대로","name":"한서연","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"월화","days":[1,2],"pPhone":"010-3654-7985","pLabel":"","sPhone":"010-3424-7985","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g014","slot":"2:45","dir":"등원","board":"끝나는대로","name":"김서진","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"월화","days":[1,2],"pPhone":"010-6361-6122","pLabel":"","sPhone":"010-6242-6122","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g015","slot":"3:20","dir":"등원","board":"2:46","name":"박성규","nameMemo":"","stop":"용담초옆-주유소","dayRaw":"월~목","days":[1,2,3,4],"pPhone":"010-9086-8201","pLabel":"","sPhone":"010-9074-8201","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g016","slot":"3:20","dir":"등원","board":"2:48","name":"천서윤","nameMemo":"","stop":"우성@입구-세안약국","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-3549-3216","pLabel":"할)","sPhone":"010-7626-3276","sLabel":"","memo":"(금천교회가기전-모퉁이내려주기)","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g017","slot":"3:20","dir":"등원","board":"2:52","name":"정서준","nameMemo":"","stop":"금천교회","dayRaw":"월","days":[1],"pPhone":"010-5452-1496","pLabel":"","sPhone":"010-5381-4603","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g018","slot":"3:20","dir":"등원","board":"2:52","name":"마지윤","nameMemo":"","stop":"금천교회","dayRaw":"월화수","days":[1,2,3],"pPhone":"010-4788-1820","pLabel":"","sPhone":"010-4001-1806","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g019","slot":"3:20","dir":"등원","board":"2:52","name":"남유희","nameMemo":"2:52 나와있기","stop":"금천초옆-푸르넷공부방","dayRaw":"월목금","days":[1,4,5],"pPhone":"010-4631-7778","pLabel":"","sPhone":"010-7629-1671","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g020","slot":"3:20","dir":"등원","board":"2:55","name":"송유정","nameMemo":"","stop":"뉴타운-GS25","dayRaw":"월목금","days":[1,4,5],"pPhone":"010-9914-1530","pLabel":"","sPhone":"010-5828-9756","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g021","slot":"3:20","dir":"등원","board":"3:05","name":"방서훈","nameMemo":"전화오면","stop":"동주초위-버스정류장","dayRaw":"월~목","days":[1,2,3,4],"pPhone":"010-5434-8371","pLabel":"","sPhone":"010-5432-0504","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g022","slot":"3:20","dir":"등원","board":"3:10","name":"김이준","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-4598-2563","pLabel":"","sPhone":"010-2234-0704","sLabel":"","memo":"","src":"앞장","kind":"표","need":"손글씨 \"12/7 X 결석\" — 고정 노선 제외","excluded":true,"hw":"12/7 X 결석"},{"id":"g023","slot":"3:20","dir":"등원","board":"3:10","name":"김도현","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-6327-4817","pLabel":"","sPhone":"010-9648-7382","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g024","slot":"3:20","dir":"등원","board":"3:10","name":"김나연","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-7164-4011","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"앞장","kind":"표","need":"학생 연락처 빈칸(원본)","excluded":false,"hw":""},{"id":"g025","slot":"3:20","dir":"등원","board":"3:12","name":"김혜운","nameMemo":"","stop":"주성고건너-GS25","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-6361-6122","pLabel":"","sPhone":"010-6247-6122","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g026","slot":"3:20","dir":"하원","board":"","name":"배수연","nameMemo":"","stop":"우미린2단지-두드림교습소","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"앞장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g027","slot":"3:20","dir":"하원","board":"","name":"김서진","nameMemo":"","stop":"주성고건너-GS25","dayRaw":"월화","days":[1,2],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"앞장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g028","slot":"3:20","dir":"하원","board":"","name":"강승연","nameMemo":"","stop":"주성고건너-GS25","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"앞장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g029","slot":"3:20","dir":"하원","board":"","name":"이재이","nameMemo":"","stop":"옆건물-하늘그림들여보내주기","dayRaw":"월수금","days":[1,3,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"옆건물-미술","src":"앞장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g030","slot":"3:20","dir":"하원","board":"","name":"안수현","nameMemo":"","stop":"부영7단지-GS25","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"앞장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g031","slot":"3:20","dir":"하원","board":"","name":"윤하율","nameMemo":"","stop":"뉴타운-GS25","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"앞장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g032","slot":"3:20","dir":"하원","board":"","name":"윤하은","nameMemo":"","stop":"뉴타운-GS25","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"앞장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g033","slot":"4:05","dir":"등원","board":"3:48","name":"신윤우","nameMemo":"","stop":"한라정류장-GS25","dayRaw":"월수금","days":[1,3,5],"pPhone":"010-8350-2104","pLabel":"","sPhone":"010-7774-2534","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g034","slot":"4:05","dir":"등원","board":"3:52","name":"조예린","nameMemo":"","stop":"테니스장","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-6774-8218","pLabel":"","sPhone":"010-5950-8218","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g035","slot":"4:05","dir":"등원","board":"3:55","name":"김민재","nameMemo":"","stop":"동주초위-버스정류장","dayRaw":"월수","days":[1,3],"pPhone":"010-3770-9420","pLabel":"","sPhone":"010-7119-9420","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g036","slot":"4:05","dir":"등원","board":"3:55","name":"김준구","nameMemo":"","stop":"동주초위-버스정류장","dayRaw":"월수금","days":[1,3,5],"pPhone":"010-8827-1133","pLabel":"","sPhone":"010-7109-4851","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g037","slot":"4:05","dir":"등원","board":"3:57","name":"김하랑","nameMemo":"","stop":"부영1단지-입구","dayRaw":"월~목","days":[1,2,3,4],"pPhone":"010-8448-9036","pLabel":"","sPhone":"010-2217-9036","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g038","slot":"4:05","dir":"등원","board":"3:59","name":"황시연","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-8374-0065","pLabel":"","sPhone":"010-8105-1124","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g039","slot":"4:05","dir":"등원","board":"3:59","name":"정소연","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"010-9293-6842","pLabel":"","sPhone":"010-7121-6842","sLabel":"","memo":"","src":"앞장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g040","slot":"4:05","dir":"하원","board":"","name":"김나연","nameMemo":"","stop":"우미린2단지-두드림교습소","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g041","slot":"4:05","dir":"하원","board":"","name":"김도현","nameMemo":"","stop":"우미린2단지-두드림교습소","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g042","slot":"4:05","dir":"하원","board":"","name":"김혜운","nameMemo":"","stop":"우미린2단지-두드림교습소","dayRaw":"월화","days":[1,2],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g043","slot":"4:05","dir":"하원","board":"","name":"김도준","nameMemo":"","stop":"부영8단지마트-건너주기","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"●등원(4:22 박 윤 팔도하이퍼월~목)","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g044","slot":"4:05","dir":"하원","board":"","name":"최은서","nameMemo":"","stop":"뉴타운-GS25","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g045","slot":"4:05","dir":"하원","board":"","name":"송유정","nameMemo":"","stop":"뉴타운-GS25","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g046","slot":"4:05","dir":"하원","board":"","name":"남유희","nameMemo":"","stop":"뉴타운-GS25","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g047","slot":"4:05","dir":"하원","board":"","name":"마지윤","nameMemo":"","stop":"뉴타운-GS25","dayRaw":"월수목","days":[1,3,4],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g048","slot":"4:05","dir":"하원","board":"","name":"김예빈","nameMemo":"","stop":"뉴타운지나-유치원","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g049","slot":"4:50","dir":"등원","board":"4:22","name":"박 윤","nameMemo":"","stop":"팔도하이퍼","dayRaw":"월~목","days":[1,2,3,4],"pPhone":"010-4611-6410","pLabel":"","sPhone":"010-4559-6410","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g050","slot":"4:50","dir":"등원","board":"","name":"뉴타운","nameMemo":"","stop":"","dayRaw":"","days":[],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"메모","need":"이름·연락처·승차위치 없음 — 주황색 메모 행(뉴타운 픽업)으로 판독","excluded":false,"hw":""},{"id":"g051","slot":"4:50","dir":"등원","board":"","name":"김예빈","nameMemo":"유치원","stop":"","dayRaw":"","days":[],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"메모","need":"승차위치·연락처·요일 없음 — 4:05 하원 김예빈(뉴타운지나-유치원·매일)과 같은 학생으로 보임","excluded":false,"hw":""},{"id":"g052","slot":"4:50","dir":"등원","board":"4:25","name":"박태윤","nameMemo":"","stop":"동솔밭","dayRaw":"월수금","days":[1,3,5],"pPhone":"010-7928-1343","pLabel":"","sPhone":"010-7937-1343","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g053","slot":"4:50","dir":"등원","board":"4:28","name":"이수혁","nameMemo":"","stop":"용성초-개구쟁이","dayRaw":"월~목","days":[1,2,3,4],"pPhone":"010-8694-8547","pLabel":"","sPhone":"010-7512-3817","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g054","slot":"4:50","dir":"등원","board":"4:33","name":"임유진","nameMemo":"","stop":"한라정류장-GS25","dayRaw":"월","days":[1],"pPhone":"010-8191-6260","pLabel":"","sPhone":"010-7473-6260","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g055","slot":"4:50","dir":"등원","board":"4:33","name":"정서윤","nameMemo":"","stop":"한라정류장-GS25","dayRaw":"월~목","days":[1,2,3,4],"pPhone":"010-2008-8797","pLabel":"","sPhone":"010-2008-4576","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g056","slot":"4:50","dir":"등원","board":"4:35","name":"방시우","nameMemo":"","stop":"동주초위-버스정류장","dayRaw":"월~목","days":[1,2,3,4],"pPhone":"010-5434-8371","pLabel":"","sPhone":"010-9450-4671","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g057","slot":"4:50","dir":"등원","board":"4:42","name":"선우성","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"월화목","days":[1,2,4],"pPhone":"010-4441-5159","pLabel":"","sPhone":"010-4438-2940","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g058","slot":"4:50","dir":"하원","board":"","name":"황시연","nameMemo":"","stop":"우미린2단지-두드림교습소","dayRaw":"월~목","days":[1,2,3,4],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g059","slot":"4:50","dir":"하원","board":"","name":"김이준","nameMemo":"","stop":"우미린2단지-두드림교습소","dayRaw":"월","days":[1],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"손글씨 \"12/7 X\" — 고정 노선 제외","excluded":true,"hw":"12/7 X (결석)"},{"id":"g060","slot":"4:50","dir":"하원","board":"","name":"오윤서","nameMemo":"","stop":"부영9단지-입구","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g061","slot":"4:50","dir":"하원","board":"","name":"이서은","nameMemo":"","stop":"부영9단지-입구","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g062","slot":"4:50","dir":"하원","board":"","name":"조예린","nameMemo":"","stop":"부영8단지-입구","dayRaw":"월화수금","days":[1,2,3,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g063","slot":"4:50","dir":"하원","board":"","name":"박하윤","nameMemo":"","stop":"부영8단지-입구","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g064","slot":"4:50","dir":"하원","board":"","name":"김여은","nameMemo":"","stop":"한라-GS25","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g065","slot":"4:50","dir":"하원","board":"","name":"최하은","nameMemo":"","stop":"한라-GS25","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g066","slot":"4:50","dir":"하원","board":"","name":"백소연","nameMemo":"","stop":"한라-GS25","dayRaw":"매일","days":[1,2,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g067","slot":"4:50","dir":"하원","board":"","name":"정서준","nameMemo":"","stop":"뉴타운-GS25","dayRaw":"월수목금","days":[1,3,4,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g068","slot":"5:30","dir":"등원","board":"5:08","name":"이서은","nameMemo":"","stop":"행복어린이집","dayRaw":"월","days":[1],"pPhone":"010-4691-9795","pLabel":"","sPhone":"010-3731-1646","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g069","slot":"5:30","dir":"등원","board":"","name":"정서준","nameMemo":"뉴타운","stop":"","dayRaw":"","days":[],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"메모","need":"승차위치·연락처·요일 없음 — 주황색 메모 행(뉴타운 픽업)으로 판독","excluded":false,"hw":""},{"id":"g070","slot":"5:30","dir":"등원","board":"5:10","name":"박건하","nameMemo":"","stop":"뉴타운-GS25","dayRaw":"월~목","days":[1,2,3,4],"pPhone":"010-2339-2578","pLabel":"","sPhone":"010-3219-2578","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g071","slot":"5:30","dir":"등원","board":"5:10","name":"김지후","nameMemo":"","stop":"뉴타운-GS25","dayRaw":"월수금","days":[1,3,5],"pPhone":"010-6345-5323","pLabel":"","sPhone":"010-2024-3606","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g072","slot":"5:30","dir":"등원","board":"5:15","name":"임하은","nameMemo":"","stop":"한라정류장-GS25","dayRaw":"월수금","days":[1,3,5],"pPhone":"010-9406-0631","pLabel":"","sPhone":"010-4807-0833","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g073","slot":"5:30","dir":"등원","board":"5:20","name":"허은재","nameMemo":"","stop":"부영9단지-입구","dayRaw":"월수금","days":[1,3,5],"pPhone":"010-6203-7424","pLabel":"","sPhone":"010-7285-7424","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g074","slot":"5:30","dir":"등원","board":"5:28","name":"임규향","nameMemo":"","stop":"우미린1단지-버스정류장","dayRaw":"월수금","days":[1,3,5],"pPhone":"010-8436-6000","pLabel":"","sPhone":"010-5603-3048","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g075","slot":"5:30","dir":"등원","board":"5:28","name":"이민율","nameMemo":"","stop":"우미린2단지-하나투어","dayRaw":"월수금","days":[1,3,5],"pPhone":"010-2889-1028","pLabel":"","sPhone":"010-4104-9818","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g076","slot":"5:30","dir":"등원","board":"5:25","name":"김동혁","nameMemo":"","stop":"대림@-입구","dayRaw":"월수금","days":[1,3,5],"pPhone":"010-2239-6232","pLabel":"","sPhone":"010-6445-0978","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g077","slot":"5:30","dir":"하원","board":"","name":"김하랑","nameMemo":"","stop":"부영1단-입구","dayRaw":"월수금","days":[1,3,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g078","slot":"5:30","dir":"하원","board":"","name":"방시우","nameMemo":"","stop":"금천중-건너","dayRaw":"월수","days":[1,3],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g079","slot":"5:30","dir":"하원","board":"","name":"정서윤","nameMemo":"","stop":"한라-GS25","dayRaw":"월수금","days":[1,3,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g080","slot":"5:30","dir":"하원","board":"","name":"이수혁","nameMemo":"","stop":"한라-GS25","dayRaw":"월수","days":[1,3],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g081","slot":"5:30","dir":"하원","board":"","name":"박 윤","nameMemo":"","stop":"팔도하이퍼","dayRaw":"월~목","days":[1,2,3,4],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g082","slot":"5:30","dir":"하원","board":"","name":"이서진","nameMemo":"","stop":"행복어린이집","dayRaw":"월수금","days":[1,3,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g083","slot":"6:20","dir":"등원","board":"5:52","name":"이다은","nameMemo":"","stop":"금천우미린-하니부동산","dayRaw":"월수","days":[1,3],"pPhone":"010-2848-8567","pLabel":"","sPhone":"010-5760-8567","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g084","slot":"6:20","dir":"등원","board":"5:52","name":"송호정","nameMemo":"","stop":"금천우미린-GS25","dayRaw":"","days":[],"pPhone":"010-9914-1530","pLabel":"","sPhone":"010-9599-9756","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"요일 미표기(원본 빈칸) — 7:05 하원은 월수금","excluded":false,"hw":""},{"id":"g085","slot":"6:20","dir":"등원","board":"6:00","name":"김주원","nameMemo":"","stop":"힐데스-215동앞","dayRaw":"월화수금","days":[1,2,3,5],"pPhone":"010-4002-2755","pLabel":"","sPhone":"010-3250-4523","sLabel":"","memo":"","src":"뒷장","kind":"표","need":"","excluded":false,"hw":""},{"id":"g086","slot":"6:20","dir":"하원","board":"","name":"선우성","nameMemo":"","stop":"우미린2단지-두드림교습소","dayRaw":"월화목","days":[1,2,4],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g087","slot":"6:20","dir":"하원","board":"","name":"임유진","nameMemo":"","stop":"한라정류장-GS25","dayRaw":"월수금","days":[1,3,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g088","slot":"6:20","dir":"하원","board":"","name":"김아윤","nameMemo":"","stop":"LH@도로옆-정류장","dayRaw":"월수금","days":[1,3,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g089","slot":"6:20","dir":"하원","board":"","name":"박태윤","nameMemo":"","stop":"동솔밭","dayRaw":"","days":[],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록) · 요일 미표기(원본 빈칸)","excluded":false,"hw":""},{"id":"g090","slot":"7:05","dir":"하원","board":"","name":"임규향","nameMemo":"","stop":"우미린1단지-버스정류장","dayRaw":"월수금","days":[1,3,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g091","slot":"7:05","dir":"하원","board":"","name":"우승진","nameMemo":"","stop":"킨더하임아래-CU","dayRaw":"월수","days":[1,3],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g092","slot":"7:05","dir":"하원","board":"","name":"김주원","nameMemo":"","stop":"힐데스-215동앞","dayRaw":"월수금","days":[1,3,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g093","slot":"7:05","dir":"하원","board":"","name":"송호정","nameMemo":"","stop":"뉴타운-GS25","dayRaw":"월수금","days":[1,3,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록)","excluded":false,"hw":""},{"id":"g094","slot":"7:05","dir":"하원","board":"","name":"임하은","nameMemo":"","stop":"한라정류장","dayRaw":"월수금","days":[1,3,5],"pPhone":"","pLabel":"","sPhone":"","sLabel":"","memo":"","src":"뒷장","kind":"블록","need":"연락처 없음(원본 블록) · 5:15 등원은 \"한라정류장-GS25\"로 표기","excluded":false,"hw":""}],"notes":[{"where":"3:20 하원 왼쪽 여백","src":"앞장","text":"옆건물-미술","kind":"인쇄 메모","note":"이재이(옆건물-하늘그림들여보내주기·월수금) 행에 적용되는 메모로 판독"},{"where":"4:50 하원 블록","src":"뒷장","text":"●등원(5:08 이서은 행복어린이집월)","kind":"인쇄 메모","note":"4:50 하원 이서은(부영9단지-입구)이 5:08 등원 이서은(행복어린이집·월)과 같은 학생임을 표시"},{"where":"4:50 하원 블록 아래","src":"뒷장","text":"●등원(박건하)","kind":"손글씨 메모","note":"5:30 등원 5:10 박건하(뉴타운-GS25·월~목) 행이 이미 있음 → 중복 등록 안 함"},{"where":"4:50 하원 블록 아래","src":"뒷장","text":"●등원(김지후)","kind":"손글씨 메모","note":"5:30 등원 5:10 김지후(뉴타운-GS25·월수금) 행이 이미 있음 → 중복 등록 안 함"},{"where":"2:45 등원 윤하율 옆","src":"앞장","text":"12/7 X 보강","kind":"손글씨 메모","note":"윤하율(2:10·뉴타운-GS25·월목금) 12/7 보강 → 고정 노선에서 제외 (윤하은 줄까지 묶는 괄호로 보이나 계획대로 윤하율에만 적용)"},{"where":"3:10 등원 김이준 옆","src":"앞장","text":"12/7 X 결석","kind":"손글씨 메모","note":"김이준(3:10·우미린2단지-하나투어·매일) 12/7 결석 → 고정 노선에서 제외"},{"where":"4:50 하원 김이준 옆","src":"뒷장","text":"12/7 X","kind":"손글씨 메모","note":"김이준(우미린2단지-두드림교습소·월) 12/7 제외 → 고정 노선에서 제외"}]};
+
+  var LS_DB = 'ils-gcbus-db-v1';
+  var LS_SET = 'ils-gcbus-settings-v1';
+  var LS_SKIP = 'ils-gcbus-skip-v1';
+
+  var DAY_SHORT = { 1: '월', 2: '화', 3: '수', 4: '목', 5: '금' };
+  var DAY_FULL = { 1: '월요일', 2: '화요일', 3: '수요일', 4: '목요일', 5: '금요일' };
+  var REASONS = ['결석', '직접 등·하원', '보강', '개인 사정'];
+  var DIRS = ['등원', '하원'];
+
+  var db = null;        // { version, updatedAt, rows:[...] }
+  var settings = null;  // { webappUrl, pin }
+  var skips = null;     // { 'YYYY-MM-DD': { rowId: '사유' } }
+  var sheetState = { live: false, msg: '' };
+
+  var app = {
+    tab: 'route',
+    day: null,
+    dir: 'all',
+    slot: 'all',
+    slotOpen: {},       // slotKey -> bool
+    stopSearch: '',
+    stopSlot: 'all',
+    rosterSearch: '',
+    rosterDir: 'all',
+    edit: null          // { mode:'add'|'edit', id, dir, days:[] }
+  };
+
+  /* ---------------- 유틸 ---------------- */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function todayDate() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+  function dateStr(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function isoWd(d) { var g = d.getDay(); return g === 0 ? 7 : g; }
+  function addDays(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+  /* 선택한 요일(1~5)이 오늘 또는 앞으로 돌아오는 가장 가까운 날짜 */
+  function dateForDay(day) {
+    var t = todayDate();
+    var diff = (day - isoWd(t) + 7) % 7;
+    return addDays(t, diff);
+  }
+  function digits(p) { return String(p || '').replace(/[^0-9+]/g, ''); }
+  function telHref(p) { var d = digits(p); return d ? 'tel:' + d : ''; }
+  function slotKey(slot, dir) { return slot + '|' + dir; }
+  function slotIndex(slot, dir) {
+    for (var i = 0; i < DATA.slotOrder.length; i++) {
+      if (DATA.slotOrder[i][0] === slot && DATA.slotOrder[i][1] === dir) return i;
+    }
+    return 999;
+  }
+  function dayLabel(days, dayRaw) {
+    if (!days || !days.length) return '요일 미표기';
+    if (dayRaw) return dayRaw;
+    return days.map(function (d) { return DAY_SHORT[d]; }).join('');
+  }
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('is-show');
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.classList.remove('is-show'); }, 2000);
+  }
+
+  /* ---------------- 저장소 ---------------- */
+  function seedRows() {
+    return DATA.rows.map(function (r) {
+      var x = clone(r);
+      x.status = x.status || 'active';
+      x.startDate = x.startDate || '';
+      return x;
+    });
+  }
+  function loadAll() {
+    try { db = JSON.parse(localStorage.getItem(LS_DB)); } catch (e) { db = null; }
+    if (!db || !Array.isArray(db.rows) || !db.rows.length) {
+      db = { version: 1, updatedAt: new Date().toISOString(), rows: seedRows() };
+      saveDb();
+    }
+    try { settings = JSON.parse(localStorage.getItem(LS_SET)) || {}; } catch (e) { settings = {}; }
+    settings.webappUrl = settings.webappUrl || '';
+    settings.pin = settings.pin || '';
+    try { skips = JSON.parse(localStorage.getItem(LS_SKIP)) || {}; } catch (e) { skips = {}; }
+    if (app.day == null) {
+      var w = isoWd(todayDate());
+      app.day = w <= 5 ? w : 1;
+    }
+  }
+  function saveDb() {
+    db.updatedAt = new Date().toISOString();
+    try { localStorage.setItem(LS_DB, JSON.stringify(db)); } catch (e) {}
+  }
+  function saveSettings() {
+    try { localStorage.setItem(LS_SET, JSON.stringify(settings)); } catch (e) {}
+  }
+  function saveSkips() {
+    try { localStorage.setItem(LS_SKIP, JSON.stringify(skips)); } catch (e) {}
+  }
+  function dateSkips(ds) { if (!skips[ds]) skips[ds] = {}; return skips[ds]; }
+
+  /* ---------------- 파생 데이터 ---------------- */
+  function activeRows() {
+    return db.rows.filter(function (r) { return r.status !== 'withdrawn' && !r.excluded; });
+  }
+  function routeDayList(day, ds) {
+    var list = [], pending = [];
+    activeRows().forEach(function (r) {
+      var match = (r.days && r.days.length) ? r.days.indexOf(day) !== -1 : true; // 요일 미표기 → 매일 표시(배지로 경고)
+      if (!match) return;
+      if (r.startDate && r.startDate > ds) { pending.push(r); return; }
+      list.push(r);
+    });
+    return { list: list, pending: pending };
+  }
+  function sameNameRows(r) {
+    return db.rows.filter(function (x) {
+      return x.id !== r.id && x.status !== 'withdrawn' && !x.excluded && x.name === r.name && (x.pPhone || x.sPhone);
+    });
+  }
+  function stopGroups() {
+    var map = {};
+    activeRows().forEach(function (r) {
+      if (!r.stop) return;
+      var k = r.stop;
+      if (!map[k]) map[k] = { key: k, name: k, entries: {} };
+      var ek = r.slot + '|' + r.dir + '|' + (r.board || '');
+      if (!map[k].entries[ek]) map[k].entries[ek] = { slot: r.slot, dir: r.dir, board: r.board || '', count: 0, dayCount: {} };
+      map[k].entries[ek].count++;
+      var dl = dayLabel(r.days, r.dayRaw);
+      map[k].entries[ek].dayCount[dl] = (map[k].entries[ek].dayCount[dl] || 0) + 1;
+    });
+    var groups = Object.keys(map).map(function (k) {
+      var g = map[k];
+      g.list = Object.keys(g.entries).map(function (ek) { return g.entries[ek]; });
+      g.list.sort(function (a, b) {
+        return (slotIndex(a.slot, a.dir) - slotIndex(b.slot, b.dir)) || boardSort(a.board) - boardSort(b.board);
+      });
+      return g;
+    });
+    groups.sort(function (a, b) { return a.name.localeCompare(b.name, 'ko'); });
+    return groups;
+  }
+  function boardSort(b) {
+    if (!b) return 9999;
+    var m = String(b).match(/(\d{1,2}):(\d{2})/);
+    return m ? (+m[1]) * 60 + (+m[2]) : 9998;
+  }
+  function norm(s) { return String(s || '').toLowerCase().replace(/\s+/g, ''); }
+
+  /* ---------------- 헤더(연락처 바) ---------------- */
+  function renderContacts() {
+    var el = document.getElementById('contactBar');
+    el.innerHTML = DATA.contacts.map(function (c) {
+      return '<a class="contact-btn" href="tel:' + esc(c.tel) + '" data-role="' + esc(c.role) + '">' +
+        '<span class="c-role">' + esc(c.role) + '</span>' +
+        '<span class="c-num">' + esc(c.phone) + '</span></a>';
+    }).join('');
+  }
+  function renderConnBadge() {
+    var badge = document.getElementById('connBadge');
+    var txt = document.getElementById('connText');
+    if (sheetState.live) {
+      badge.className = 'conn-badge is-live';
+      txt.textContent = '실시간 연동됨 — 구글 시트';
+    } else {
+      badge.className = 'conn-badge is-demo';
+      var active = activeRows().length;
+      txt.textContent = '오프라인 저장 모드 — 내장 월요일 원본 ' + active + '행';
+    }
+  }
+
+  /* ---------------- 오늘 노선 ---------------- */
+  function renderRoute() {
+    var ds = dateStr(dateForDay(app.day));
+    var d = dateForDay(app.day);
+    document.getElementById('routeDate').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DAY_FULL[app.day] + ' 노선';
+
+    // 요일 칩
+    document.getElementById('dayChips').innerHTML = [1, 2, 3, 4, 5].map(function (x) {
+      var on = x === app.day;
+      return '<button type="button" class="chip' + (on ? ' is-on' : '') + '" data-act="route-day" data-day="' + x + '" aria-pressed="' + on + '">' + DAY_SHORT[x] + '</button>';
+    }).join('');
+    // 등원/하원 칩
+    var dirOpts = [{ k: 'all', t: '전체' }, { k: '등원', t: '등원' }, { k: '하원', t: '하원' }];
+    document.getElementById('dirChips').innerHTML = dirOpts.map(function (o) {
+      var on = app.dir === o.k;
+      return '<button type="button" class="chip' + (on ? ' is-on' : '') + '" data-act="route-dir" data-dir="' + o.k + '" aria-pressed="' + on + '">' + o.t + '</button>';
+    }).join('');
+    // 시간대 칩
+    var slotOpts = [{ k: 'all', t: '전체' }].concat(DATA.slotChips.map(function (s) { return { k: s, t: s }; }));
+    document.getElementById('slotChips').innerHTML = slotOpts.map(function (o) {
+      var on = app.slot === o.k;
+      return '<button type="button" class="chip' + (on ? ' is-on' : '') + '" data-act="route-slot" data-slot="' + o.k + '" aria-pressed="' + on + '">' + o.t + '</button>';
+    }).join('');
+
+    var rl = routeDayList(app.day, ds);
+    var dayList = rl.list;
+    document.getElementById('routeCount').textContent = dayList.length + '행 · 학생 ' + uniqNames(dayList).length + '명';
+
+    // 상단 요약: 안 탐
+    var sk = skips[ds] || {};
+    var absentN = 0, boardN = 0, inN = 0, outN = 0, absIn = 0, absOut = 0;
+    dayList.forEach(function (r) {
+      var isAbs = Object.prototype.hasOwnProperty.call(sk, r.id);
+      if (isAbs) { absentN++; if (r.dir === '등원') absIn++; else absOut++; }
+      else { boardN++; if (r.dir === '등원') inN++; else outN++; }
+    });
+    document.getElementById('routeSummary').innerHTML =
+      '<span class="summary-main">오늘 탑승 <strong>' + boardN + '</strong>명</span>' +
+      '<span class="summary-main" style="color:' + (absentN ? 'var(--absent-tx)' : 'var(--muted)') + '">안 탐 <strong>' + absentN + '</strong>명</span>' +
+      '<span class="summary-sub">등원 ' + (inN + absIn) + '행(안 탐 ' + absIn + ') · 하원 ' + (outN + absOut) + '행(안 탐 ' + absOut + ')</span>';
+
+    // 탑승 예정(등원 시작일 전)
+    var pb = document.getElementById('pendingBox');
+    if (rl.pending.length) {
+      pb.hidden = false;
+      document.getElementById('pendingCount').textContent = rl.pending.length;
+      document.getElementById('pendingList').innerHTML = rl.pending.map(function (r) {
+        return '<div class="pending-item">' + esc(r.name) + ' <span class="days-tag">' + esc(r.slot + ' ' + r.dir) + '</span> ' +
+          '<span class="days-tag is-none">' + esc(fmtDate(r.startDate)) + '부터</span> ' + esc(r.stop || '') + '</div>';
+      }).join('');
+    } else {
+      pb.hidden = true;
+    }
+
+    // 섹션 구성
+    var html = '';
+    var shownSlots = {};
+    DATA.slotOrder.forEach(function (sd) {
+      var slot = sd[0], dir = sd[1];
+      if (app.dir !== 'all' && app.dir !== dir) return;
+      if (app.slot !== 'all' && app.slot !== slot) return;
+      var rows = dayList.filter(function (r) { return r.slot === slot && r.dir === dir; });
+      // 같은 시각의 등원/하원이 모두 있을 때, 필터가 없으면 행이 0인 쪽도 원본 빈칸이면 표시하지 않음
+      if (!rows.length) {
+        if (app.slot !== 'all') {
+          shownSlots[slot] = true;
+          html += '<div class="empty-card"><div class="empty-title">' + esc(slot + ' ' + dir) + ' — 운행 행 없음</div><div class="empty-sub">월요일 원본 운행표의 이 칸은 비어 있습니다(0명).</div></div>';
+        }
+        return;
+      }
+      shownSlots[slot] = true;
+      var key = slotKey(slot, dir);
+      var open = app.slotOpen[key] !== false;
+      var nStudents = rows.length;
+      var absN = rows.filter(function (r) { return Object.prototype.hasOwnProperty.call(sk, r.id); }).length;
+      html += '<details class="slot-sec" data-skey="' + esc(key) + '"' + (open ? ' open' : '') + '>' +
+        '<summary class="slot-sum"><span class="slot-sum-left"><span class="slot-title">' + esc(slot + ' ' + dir) + '</span>' +
+        '<span class="slot-count">' + nStudents + '명' + (absN ? ' · 안 탐 ' + absN : '') + ' · ' + countStops(rows) + '곳</span></span>' +
+        '<span class="slot-arrow">▾</span></summary>' +
+        '<div class="slot-body">' + renderSlotGroups(rows, dir, sk) + '</div></details>';
+    });
+    if (!html) {
+      html = '<div class="empty-card"><div class="empty-title">이 조건에 맞는 노선이 없습니다</div><div class="empty-sub">요일·등하원·시간대 필터를 바꿔 보세요.</div></div>';
+    }
+    document.getElementById('routeList').innerHTML = html;
+    syncToggleAllBtn();
+  }
+  function uniqNames(list) {
+    var m = {};
+    list.forEach(function (r) { m[r.name] = 1; });
+    return Object.keys(m);
+  }
+  function countStops(rows) {
+    var m = {};
+    rows.forEach(function (r) { m[r.stop || '(미기재)'] = 1; });
+    return Object.keys(m).length;
+  }
+  function fmtDate(ds) {
+    if (!ds) return '';
+    var p = ds.split('-');
+    return (+p[1]) + '/' + (+p[2]);
+  }
+  function renderSlotGroups(rows, dir, sk) {
+    // 같은 (탑승시간 + 정류장) 끼리 묶기 — 원본 순서 유지
+    var groups = [], idx = {};
+    rows.forEach(function (r) {
+      var b = r.board || '';
+      var stop = r.stop || '';
+      var k = b + '||' + stop;
+      if (idx[k] == null) { idx[k] = groups.length; groups.push({ board: b, stop: stop, rows: [] }); }
+      groups[idx[k]].rows.push(r);
+    });
+    return groups.map(function (g) {
+      var timeHtml;
+      if (dir === '하원' && !g.board) {
+        timeHtml = '<span class="stop-time is-text">하원</span>';
+      } else if (!g.board) {
+        timeHtml = '<span class="stop-time is-text">시간 미기재</span>';
+      } else if (/^\d{1,2}:\d{2}$/.test(g.board)) {
+        timeHtml = '<span class="stop-time">' + esc(g.board) + '</span>';
+      } else {
+        timeHtml = '<span class="stop-time is-text">' + esc(g.board) + '</span>';
+      }
+      var stopName = g.stop || '(승차위치 미기재 — 확인 필요)';
+      var sub = groupSub(g.rows);
+      return '<div class="stop-card">' +
+        '<div class="stop-top">' + timeHtml +
+        '<div class="stop-main"><div class="stop-name">' + esc(stopName) + '</div>' + (sub ? '<div class="stop-meta">' + esc(sub) + '</div>' : '') + '</div>' +
+        '<span class="stop-n">' + g.rows.length + '명</span></div>' +
+        '<div class="students">' + g.rows.map(function (r) { return renderStudentRow(r, sk); }).join('') + '</div>' +
+        '</div>';
+    }).join('');
+  }
+  function groupSub(rows) {
+    var names = rows.map(function (r) { return r.name; }).join(', ');
+    var kinds = rows.some(function (r) { return r.kind === '메모'; });
+    var noDay = rows.some(function (r) { return !r.days || !r.days.length; });
+    var parts = [];
+    if (kinds) parts.push('원본 주황색 메모 행');
+    if (noDay) parts.push('요일 미표기 포함');
+    return parts.join(' · ');
+  }
+  function renderStudentRow(r, sk) {
+    var isAbs = Object.prototype.hasOwnProperty.call(sk, r.id);
+    var reason = sk[r.id] || '';
+    var dayTxt = dayLabel(r.days, r.dayRaw);
+    var noDay = !r.days || !r.days.length;
+    var info = '<div class="student-info">' +
+      '<span class="student-name">' + esc(r.name) + '</span>' +
+      '<span class="days-tag' + (noDay ? ' is-none' : '') + '">' + esc(dayTxt) + '</span>' +
+      (r.nameMemo ? '<span class="name-memo">' + esc(r.nameMemo) + '</span>' : '') +
+      '</div>';
+    var memo = r.memo ? '<div class="memo-box"><span class="memo-ico">⚠</span><span>' + esc(r.memo) + '</span></div>' : '';
+    var phones = '';
+    var hasPhone = false;
+    if (r.pPhone) {
+      hasPhone = true;
+      phones += '<a class="tel-btn" href="' + esc(telHref(r.pPhone)) + '" data-tel="parent"><span class="tel-role">' + esc((r.pLabel || '') + '학부모') + '</span><span class="tel-num">' + esc(r.pPhone) + '</span></a>';
+    }
+    if (r.sPhone) {
+      hasPhone = true;
+      phones += '<a class="tel-btn" href="' + esc(telHref(r.sPhone)) + '" data-tel="student"><span class="tel-role">' + esc((r.sLabel || '') + '학생') + '</span><span class="tel-num">' + esc(r.sPhone) + '</span></a>';
+    }
+    if (!hasPhone) {
+      var refs = sameNameRows(r);
+      if (refs.length) {
+        refs.slice(0, 2).forEach(function (x) {
+          var num = x.pPhone || x.sPhone;
+          phones += '<a class="tel-btn is-ref" href="' + esc(telHref(num)) + '" data-tel="same-name"><span class="tel-role">같은 이름 · ' + esc(x.slot + ' ' + x.dir) + ' 기준</span><span class="tel-num">' + esc(num) + '</span></a>';
+        });
+      } else {
+        phones += '<div class="phone-none">원본에 연락처 없음</div>';
+      }
+    }
+    var reasonHtml = '';
+    if (isAbs) {
+      reasonHtml = '<div class="reason-row"><span class="reason-label">안 탐 사유' + (reason ? ' · ' + esc(reason) : ' (선택)') + '</span>' +
+        REASONS.map(function (rs) {
+          return '<button type="button" class="reason-chip' + (reason === rs ? ' is-on' : '') + '" data-act="skip-reason" data-id="' + esc(r.id) + '" data-reason="' + esc(rs) + '">' + esc(rs) + '</button>';
+        }).join('') + '</div>';
+    }
+    return '<div class="student' + (isAbs ? ' is-absent' : '') + '" data-id="' + esc(r.id) + '">' +
+      '<div class="student-row">' + info +
+      '<div class="state-btns"><button type="button" class="state-btn absent' + (isAbs ? ' is-on' : '') + '" data-act="skip-toggle" data-id="' + esc(r.id) + '">' + (isAbs ? '안 탐 ✓' : '안 탐') + '</button></div>' +
+      '</div>' + memo + '<div class="phone-row">' + phones + '</div>' + reasonHtml + '</div>';
+  }
+  function syncToggleAllBtn() {
+    var btn = document.getElementById('toggleAllBtn');
+    if (!btn) return;
+    var secs = document.querySelectorAll('#routeList details.slot-sec');
+    var anyOpen = false;
+    for (var i = 0; i < secs.length; i++) { if (secs[i].open) { anyOpen = true; break; } }
+    btn.textContent = anyOpen ? '전체 접기' : '전체 펼치기';
+  }
+  function toggleAllSlots() {
+    var secs = document.querySelectorAll('#routeList details.slot-sec');
+    var anyOpen = false;
+    for (var i = 0; i < secs.length; i++) { if (secs[i].open) { anyOpen = true; break; } }
+    for (var j = 0; j < secs.length; j++) {
+      secs[j].open = !anyOpen;
+      app.slotOpen[secs[j].getAttribute('data-skey')] = !anyOpen;
+    }
+    syncToggleAllBtn();
+  }
+
+  /* ---------------- 안 탐 ---------------- */
+  function toggleSkip(id) {
+    var ds = dateStr(dateForDay(app.day));
+    var sk = dateSkips(ds);
+    if (Object.prototype.hasOwnProperty.call(sk, id)) delete sk[id];
+    else sk[id] = '';
+    saveSkips();
+    renderRoute();
+  }
+  function setSkipReason(id, reason) {
+    var ds = dateStr(dateForDay(app.day));
+    var sk = dateSkips(ds);
+    sk[id] = (sk[id] === reason) ? '' : reason;
+    saveSkips();
+    renderRoute();
+  }
+
+  /* ---------------- 정류장 안내 ---------------- */
+  function renderStops() {
+    var groups = stopGroups();
+    document.getElementById('stopCount').textContent = groups.length + '곳';
+    var searchEl = document.getElementById('stopSearch');
+    if (document.activeElement !== searchEl && searchEl.value !== app.stopSearch) searchEl.value = app.stopSearch;
+
+    // 시간대 칩
+    var slotOpts = [{ k: 'all', t: '전체' }];
+    DATA.slotOrder.forEach(function (sd) {
+      var has = groups.some(function (g) { return g.list.some(function (e) { return e.slot === sd[0] && e.dir === sd[1]; }); });
+      if (has) slotOpts.push({ k: slotKey(sd[0], sd[1]), t: sd[0] + ' ' + sd[1] });
+    });
+    document.getElementById('stopSlotChips').innerHTML = slotOpts.map(function (o) {
+      var on = app.stopSlot === o.k;
+      return '<button type="button" class="chip' + (on ? ' is-on' : '') + '" data-act="stop-slot" data-slot="' + esc(o.k) + '" aria-pressed="' + on + '">' + esc(o.t) + '</button>';
+    }).join('');
+
+    var sf = app.stopSlot && app.stopSlot !== 'all' ? app.stopSlot : '';
+    var sfSlot = sf ? sf.split('|')[0] : '';
+    var sfDir = sf ? sf.split('|')[1] : '';
+    var kw = norm(app.stopSearch);
+
+    var pool = groups.filter(function (g) {
+      if (!sf) return true;
+      return g.list.some(function (e) { return e.slot === sfSlot && e.dir === sfDir; });
+    });
+    var quickEl = document.getElementById('stopQuick');
+    quickEl.innerHTML = pool.map(function (g) {
+      return '<button type="button" class="chip' + (kw && norm(g.name) === kw ? ' is-on' : '') + '" data-act="stop-pick" data-stop="' + esc(g.name) + '">' + esc(g.name) + '</button>';
+    }).join('');
+    quickEl.hidden = !!(sf || kw);
+
+    var headEl = document.getElementById('stopHead');
+    var resEl = document.getElementById('stopResults');
+    if (!kw && !sf) {
+      headEl.textContent = '';
+      resEl.innerHTML = '<p class="counsel-empty">정류장 이름을 입력하거나 위 칩에서 고르면 시간대별 등·하원 시각을 보여드려요. <strong>안내 문자 복사</strong>로 학부모님께 바로 보낼 수 있어요.</p>';
+      return;
+    }
+    var hits = pool.filter(function (g) { return !kw || norm(g.name).indexOf(kw) !== -1; });
+    var label = sf ? (sfSlot + ' ' + sfDir + ' 정류장') : '정류장';
+    headEl.innerHTML = hits.length
+      ? esc(label) + ' <strong>' + hits.length + '곳</strong> — \'안내 문자 복사\'로 바로 보내세요'
+      : '검색 결과가 없습니다.';
+    resEl.innerHTML = hits.map(function (g) {
+      var entries = g.list.filter(function (e) { return !sf || (e.slot === sfSlot && e.dir === sfDir); });
+      return '<div class="counsel-card" data-stop-card="' + esc(g.name) + '">' +
+        '<div class="counsel-card-head"><span class="counsel-stop-name">' + esc(g.name) + '</span>' +
+        '<button type="button" class="counsel-copy" data-act="stop-copy" data-stop="' + esc(g.name) + '">안내 문자 복사</button></div>' +
+        '<ul class="counsel-rows">' + entries.map(function (e) {
+          var tTxt, tCls = 'counsel-time';
+          if (e.dir === '등원') {
+            if (e.board) tTxt = '탑승 ' + e.board;
+            else { tTxt = '탑승 시간 미기재'; tCls += ' is-text'; }
+          } else {
+            if (e.board) tTxt = '탑승 ' + e.board;
+            else { tTxt = '하원'; tCls += ' is-text'; }
+          }
+          var dTxt = Object.keys(e.dayCount).map(function (k) { return k + ' ' + e.dayCount[k]; }).join(' · ');
+          return '<li class="counsel-row"><span class="counsel-slot">' + esc(e.dir + ' ' + e.slot) + '</span>' +
+            '<span class="' + tCls + '">' + esc(tTxt) + '</span>' +
+            '<span class="counsel-n">' + e.count + '명</span>' +
+            '<span class="counsel-days">' + esc(dTxt) + '</span></li>';
+        }).join('') + '</ul></div>';
+    }).join('');
+  }
+  function stopMessage(name) {
+    var g = stopGroups().filter(function (x) { return x.name === name; })[0];
+    if (!g) return '';
+    var sf = app.stopSlot && app.stopSlot !== 'all' ? app.stopSlot : '';
+    var sfSlot = sf ? sf.split('|')[0] : '', sfDir = sf ? sf.split('|')[1] : '';
+    var entries = g.list.filter(function (e) { return !sf || (e.slot === sfSlot && e.dir === sfDir); });
+    var msg = '[ILS어학원 금천동 차량 안내]\n· 정류장: ' + g.name;
+    entries.forEach(function (e) {
+      var line = '· ' + e.dir + ' ' + e.slot;
+      if (e.dir === '등원') line += (e.board ? ' — 탑승 ' + e.board : ' — 탑승 시간 미기재');
+      else if (e.board) line += ' — 탑승 ' + e.board;
+      line += ' (' + e.count + '명)';
+      msg += '\n' + line;
+    });
+    msg += '\n* 출발 3분 전 정류장에서 대기 부탁드립니다. 변경 시 미리 연락 주세요! (ILS어학원 043-222-0579)';
+    return msg;
+  }
+  async function copyText(text, btn, okMsg) {
+    var ok = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); ok = true; }
+    } catch (e) {}
+    if (!ok) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); document.body.removeChild(ta);
+      } catch (e2) { ok = false; }
+    }
+    if (ok) {
+      toast(okMsg || '안내 문자를 복사했어요');
+      if (btn) { var old = btn.textContent; btn.textContent = '복사됨'; setTimeout(function () { if (btn && document.body.contains(btn)) btn.textContent = old; }, 1500); }
+    } else {
+      document.getElementById('noticeText').textContent = text;
+      openModal('noticeModal');
+    }
+  }
+
+  /* ---------------- 학생 관리 ---------------- */
+  function allRosterRows() {
+    return db.rows.slice().sort(function (a, b) {
+      return (slotIndex(a.slot, a.dir) - slotIndex(b.slot, b.dir)) || String(a.id).localeCompare(String(b.id));
+    });
+  }
+  function renderStudents() {
+    var rows = allRosterRows().filter(function (r) { return r.status !== 'withdrawn'; });
+    var active = rows.filter(function (r) { return !r.excluded; });
+    document.getElementById('rosterCount').textContent = '고정 노선 ' + active.length + '행 · 학생 ' + uniqNames(active).length + '명';
+    document.getElementById('rosterCount2').textContent = active.length + '행';
+    var dirOpts = [{ k: 'all', t: '전체' }, { k: '등원', t: '등원' }, { k: '하원', t: '하원' }];
+    document.getElementById('rosterDirChips').innerHTML = dirOpts.map(function (o) {
+      var on = app.rosterDir === o.k;
+      return '<button type="button" class="chip small' + (on ? ' is-on' : '') + '" data-act="roster-dir" data-dir="' + o.k + '" aria-pressed="' + on + '">' + o.t + '</button>';
+    }).join('');
+
+    var kw = norm(app.rosterSearch);
+    var list = rows.filter(function (r) {
+      if (app.rosterDir !== 'all' && r.dir !== app.rosterDir) return false;
+      if (!kw) return true;
+      return norm([r.name, r.nameMemo, r.stop, r.pPhone, r.sPhone, r.slot, r.dir, r.memo, r.need].join(' ')).indexOf(kw) !== -1;
+    });
+    document.getElementById('rosterList').innerHTML = list.length ? list.map(renderRosterItem).join('')
+      : '<p class="counsel-empty">검색 결과가 없습니다.</p>';
+
+    // 퇴원생 보관
+    var wd = db.rows.filter(function (r) { return r.status === 'withdrawn'; });
+    document.getElementById('withdrawnCount').textContent = wd.length + '행';
+    document.getElementById('withdrawnList').innerHTML = wd.length ? wd.map(function (r) {
+      return '<div class="withdraw-item"><div class="withdraw-main"><div class="roster-name-line"><span class="roster-name">' + esc(r.name) + '</span>' +
+        '<span class="days-tag">' + esc(r.slot + ' ' + r.dir) + '</span></div>' +
+        '<div class="roster-sub">' + esc(r.stop || '') + ' · ' + esc(dayLabel(r.days, r.dayRaw)) + '</div></div>' +
+        '<button type="button" class="btn-ghost" style="min-height:42px" data-act="restore-withdrawn" data-id="' + esc(r.id) + '">되돌리기</button></div>';
+    }).join('') : '<p class="counsel-empty">퇴원 처리한 행이 없습니다.</p>';
+
+    // 손글씨 당일 메모로 제외된 행
+    var hw = db.rows.filter(function (r) { return r.excluded; });
+    document.getElementById('hwBox').innerHTML = '<strong>✎ 손글씨 당일 메모 — 고정 노선에서 제외됨 (' + hw.length + '행)</strong>' +
+      (hw.length ? hw.map(function (r) {
+        return '<div class="hw-item"><span class="hw-name">' + esc(r.name) + '</span><span>' + esc(r.slot + ' ' + r.dir) + (r.board ? ' · ' + esc(r.board) : '') + '</span><span>' + esc(r.stop) + '</span><span class="days-tag">' + esc(dayLabel(r.days, r.dayRaw)) + '</span><span>→ ' + esc(r.hw || '손글씨 메모') + '</span></div>';
+      }).join('') : '<div>없습니다.</div>');
+
+    // 원본 블록·손글씨 메모
+    document.getElementById('blockNotes').innerHTML = DATA.notes.map(function (n) {
+      return '<div class="hw-item" style="display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.5">' +
+        '<div><strong style="color:var(--text)">' + esc(n.text) + '</strong> <span class="anim-badge">' + esc(n.kind) + '</span> <span>' + esc(n.where) + ' · ' + esc(n.src) + '</span></div>' +
+        '<div>' + esc(n.note) + '</div></div>';
+    }).join('');
+
+    // datalist (정류장)
+    var stops = {};
+    db.rows.forEach(function (r) { if (r.stop) stops[r.stop] = 1; });
+    document.getElementById('stopDatalist').innerHTML = Object.keys(stops).sort().map(function (s) { return '<option value="' + esc(s) + '"></option>'; }).join('');
+  }
+  function renderRosterItem(r) {
+    var noDay = !r.days || !r.days.length;
+    var badges = '';
+    if (r.excluded) badges += '<span class="need-badge">손글씨 메모로 제외' + (r.hw ? ' · ' + esc(r.hw) : '') + '</span>';
+    if (r.kind === '메모') badges += '<span class="anim-badge">원본 메모 행</span>';
+    if (r.need && !r.excluded) badges += '<span class="need-badge">확인: ' + esc(r.need) + '</span>';
+    if (r.startDate) badges += '<span class="start-chip">등원 시작일 ' + esc(fmtDate(r.startDate)) + '부터</span>';
+    var phones = [];
+    if (r.pPhone) phones.push('부모 ' + (r.pLabel || '') + ' ' + r.pPhone);
+    if (r.sPhone) phones.push('학생 ' + (r.sLabel || '') + ' ' + r.sPhone);
+    var sub = (r.board ? '탑승 ' + r.board + ' · ' : '') + (r.stop || '(승차위치 미기재)') + (phones.length ? '<br>' + esc(phones.join(' / ')) : '<br>연락처 없음(원본)');
+    return '<div class="roster-item" data-id="' + esc(r.id) + '">' +
+      '<div class="roster-main"><div class="roster-name-line"><span class="roster-name">' + esc(r.name) + '</span>' +
+      '<span class="days-tag">' + esc(r.slot + ' ' + r.dir) + '</span>' +
+      '<span class="days-tag' + (noDay ? ' is-none' : '') + '">' + esc(dayLabel(r.days, r.dayRaw)) + '</span>' +
+      (r.nameMemo ? '<span class="name-memo">' + esc(r.nameMemo) + '</span>' : '') + badges + '</div>' +
+      '<div class="roster-sub">' + sub + (r.memo ? '<br>⚠ ' + esc(r.memo) : '') + '</div></div>' +
+      '<div class="roster-actions">' +
+      (r.excluded ? '' : '<button type="button" class="edit-btn" data-act="open-edit" data-id="' + esc(r.id) + '">수정</button>' +
+        '<button type="button" class="remove-btn" data-act="open-withdraw" data-id="' + esc(r.id) + '">퇴원</button>') +
+      '</div></div>';
+  }
+
+  /* ---------------- 학생 추가/수정 모달 ---------------- */
+  var SLOT_TIMES = ['2:45', '3:20', '4:05', '4:50', '5:30', '6:20', '7:00', '7:05', '8:00', '9:00'];
+  function openEditModal(mode, id) {
+    var r = id ? db.rows.filter(function (x) { return x.id === id; })[0] : null;
+    app.edit = {
+      mode: mode, id: id || '',
+      dir: r ? r.dir : '등원',
+      days: r ? (r.days || []).slice() : [1, 2, 3, 4, 5]
+    };
+    document.getElementById('editTitle').textContent = mode === 'edit' ? '학생 수정' : '학생 추가';
+    document.getElementById('editSub').textContent = mode === 'edit' ? (r.name + ' · ' + r.slot + ' ' + r.dir + ' 행을 고칩니다.') : '이름·요일·시간만 넣으면 노선에 바로 붙습니다. 저장은 이 휴대폰에만 됩니다.';
+    document.getElementById('editSaveBtn').textContent = mode === 'edit' ? '저장' : '노선에 추가';
+    document.getElementById('editMsg').textContent = '';
+    document.getElementById('fName').value = r ? r.name : '';
+    document.getElementById('fNameMemo').value = r ? (r.nameMemo || '') : '';
+    document.getElementById('fSlot').innerHTML = SLOT_TIMES.map(function (s) {
+      var sel = r ? (r.slot === s) : (s === '4:05');
+      return '<option value="' + s + '"' + (sel ? ' selected' : '') + '>' + s + '</option>';
+    }).join('');
+    if (r && SLOT_TIMES.indexOf(r.slot) === -1) {
+      document.getElementById('fSlot').insertAdjacentHTML('beforeend', '<option value="' + esc(r.slot) + '" selected>' + esc(r.slot) + '</option>');
+    }
+    document.getElementById('fBoard').value = r ? (r.board || '') : '';
+    document.getElementById('fStop').value = r ? (r.stop || '') : '';
+    document.getElementById('fPPhone').value = r ? (r.pPhone || '') : '';
+    document.getElementById('fSPhone').value = r ? (r.sPhone || '') : '';
+    document.getElementById('fPLabel').value = r ? (r.pLabel || '') : '';
+    document.getElementById('fSLabel').value = r ? (r.sLabel || '') : '';
+    document.getElementById('fMemo').value = r ? (r.memo || '') : '';
+    document.getElementById('fNeed').value = r ? (r.need || '') : '';
+    document.getElementById('fStartDate').value = r ? (r.startDate || '') : '';
+    renderFormChips();
+    openModal('editModal');
+  }
+  function renderFormChips() {
+    var f = app.edit;
+    document.getElementById('fDirChips').innerHTML = DIRS.map(function (d) {
+      var on = f.dir === d;
+      return '<button type="button" class="chip small' + (on ? ' is-on' : '') + '" data-act="form-dir" data-dir="' + d + '" aria-pressed="' + on + '">' + d + '</button>';
+    }).join('');
+    document.getElementById('fDays').innerHTML = [1, 2, 3, 4, 5].map(function (d) {
+      var on = f.days.indexOf(d) !== -1;
+      return '<button type="button" class="chip small' + (on ? ' is-on' : '') + '" data-act="form-day" data-day="' + d + '" aria-pressed="' + on + '">' + DAY_SHORT[d] + '</button>';
+    }).join('');
+    var all = f.days.length === 5;
+    var btn = document.getElementById('fDaysAll');
+    if (btn) btn.classList.toggle('is-on', all);
+    var t = todayDate();
+    var nextMon = addDays(t, ((1 - isoWd(t) + 7) % 7) || 7);
+    document.getElementById('fStartChips').innerHTML = [
+      { k: dateStr(t), t: '오늘부터' },
+      { k: dateStr(nextMon), t: '다음 주 월요일(' + fmtDate(dateStr(nextMon)) + ')' },
+      { k: '', t: '비움(바로 탑승)' }
+    ].map(function (o) {
+      var cur = document.getElementById('fStartDate').value;
+      return '<button type="button" class="chip small' + (cur === o.k ? ' is-on' : '') + '" data-act="form-start-quick" data-date="' + esc(o.k) + '">' + esc(o.t) + '</button>';
+    }).join('');
+  }
+  function saveEditForm() {
+    var f = app.edit;
+    if (!f) return;
+    var msg = document.getElementById('editMsg');
+    var name = document.getElementById('fName').value.trim();
+    if (!name) { msg.textContent = '학생 이름을 넣어 주세요.'; document.getElementById('fName').focus(); return; }
+    var days = f.days.slice().sort();
+    if (!days.length) { msg.textContent = '요일을 하나 이상 골라 주세요. (원본에 미표기면 매일로 두세요)'; return; }
+    var dir = f.dir || '등원';
+    var slot = document.getElementById('fSlot').value;
+    var data = {
+      name: name,
+      nameMemo: document.getElementById('fNameMemo').value.trim(),
+      dir: dir, slot: slot,
+      board: document.getElementById('fBoard').value.trim(),
+      stop: document.getElementById('fStop').value.trim(),
+      days: days,
+      dayRaw: daysText(days),
+      pPhone: document.getElementById('fPPhone').value.trim(),
+      pLabel: document.getElementById('fPLabel').value.trim(),
+      sPhone: document.getElementById('fSPhone').value.trim(),
+      sLabel: document.getElementById('fSLabel').value.trim(),
+      memo: document.getElementById('fMemo').value.trim(),
+      need: document.getElementById('fNeed').value.trim(),
+      startDate: document.getElementById('fStartDate').value || ''
+    };
+    if (f.mode === 'edit') {
+      var r = db.rows.filter(function (x) { return x.id === f.id; })[0];
+      if (!r) return;
+      Object.keys(data).forEach(function (k) { r[k] = data[k]; });
+      r.excluded = false; r.hw = '';
+      toast('수정을 저장했어요');
+    } else {
+      var id = 'u' + Date.now().toString(36) + Math.floor(Math.random() * 1000);
+      data.id = id; data.src = '추가'; data.kind = '추가'; data.excluded = false; data.hw = ''; data.status = 'active';
+      db.rows.push(data);
+      toast(name + ' 학생을 노선에 추가했어요');
+    }
+    saveDb();
+    closeModal('editModal');
+    app.edit = null;
+    renderAll();
+  }
+  function daysText(days) {
+    if (!days || days.length === 5) return '매일';
+    return days.map(function (d) { return DAY_SHORT[d]; }).join('');
+  }
+
+  /* ---------------- 퇴원 ---------------- */
+  function openWithdrawModal(id) {
+    var r = db.rows.filter(function (x) { return x.id === id; })[0];
+    if (!r) return;
+    app.withdrawId = id;
+    document.getElementById('withdrawSub').textContent = r.name + ' (' + r.slot + ' ' + r.dir + ' · ' + (r.stop || '승차위치 미기재') + ') 행을 노선에서 빼고 "퇴원생 보관"으로 옮깁니다. 보관함에서 언제든 되돌릴 수 있어요.';
+    openModal('withdrawModal');
+  }
+  function confirmWithdraw() {
+    var r = db.rows.filter(function (x) { return x.id === app.withdrawId; })[0];
+    if (!r) return;
+    r.status = 'withdrawn';
+    r.withdrawnAt = new Date().toISOString();
+    saveDb();
+    closeModal('withdrawModal');
+    toast(r.name + ' 퇴원 처리했어요');
+    renderAll();
+  }
+  function restoreWithdrawn(id) {
+    var r = db.rows.filter(function (x) { return x.id === id; })[0];
+    if (!r) return;
+    r.status = 'active';
+    delete r.withdrawnAt;
+    saveDb();
+    toast(r.name + ' 행을 되돌렸어요');
+    renderAll();
+  }
+
+  /* ---------------- 설정 ---------------- */
+  function renderSettings() {
+    document.getElementById('webappUrl').value = settings.webappUrl || '';
+    document.getElementById('pinInput').value = settings.pin || '';
+    var st = document.getElementById('sheetStatus');
+    if (sheetState.live) { st.className = 'conn-status is-live'; st.textContent = sheetState.msg || '연결됨 — 구글 시트 데이터를 쓰고 있습니다.'; }
+    else if (sheetState.msg) { st.className = 'conn-status is-error'; st.textContent = sheetState.msg; }
+    else { st.className = 'conn-status'; st.textContent = settings.webappUrl ? 'URL이 저장되어 있습니다. "연결하고 불러오기"를 눌러 확인하세요.' : '아직 연결하지 않았습니다 — 지금은 내장 월요일 원본으로 동작합니다.'; }
+    document.getElementById('sourceInfo').textContent = DATA.sourceInfo;
+  }
+  async function connectSheets() {
+    var url = document.getElementById('webappUrl').value.trim();
+    var pin = document.getElementById('pinInput').value.trim();
+    settings.webappUrl = url; settings.pin = pin; saveSettings();
+    if (!url) { sheetState = { live: false, msg: 'Apps Script 웹 앱 URL을 먼저 넣어 주세요.' }; renderSettings(); return; }
+    var st = document.getElementById('sheetStatus');
+    st.className = 'conn-status'; st.textContent = '불러오는 중…';
+    try {
+      var res = await fetch(url + (url.indexOf('?') === -1 ? '?' : '&') + 'pin=' + encodeURIComponent(pin) + '&t=' + Date.now(), { method: 'GET', redirect: 'follow' });
+      var json = await res.json();
+      if (!json || json.ok !== true || !Array.isArray(json.rows)) throw new Error('응답 형식이 {ok:true, rows:[…]} 가 아닙니다.');
+      db.rows = json.rows.map(function (r, i) {
+        return {
+          id: r.id || ('s' + i), slot: String(r.slot || ''), dir: r.dir === '하원' ? '하원' : '등원', board: r.board || '',
+          name: r.name || '', nameMemo: r.nameMemo || '', stop: r.stop || '',
+          dayRaw: r.dayRaw || daysText(r.days || []), days: Array.isArray(r.days) ? r.days : [],
+          pPhone: r.pPhone || '', pLabel: r.pLabel || '', sPhone: r.sPhone || '', sLabel: r.sLabel || '',
+          memo: r.memo || '', need: r.need || '', src: r.src || '시트', kind: r.kind || '표',
+          excluded: !!r.excluded, hw: r.hw || '', status: r.status || 'active', startDate: r.startDate || ''
+        };
+      });
+      saveDb();
+      sheetState = { live: true, msg: '연결됨 — 구글 시트에서 ' + db.rows.length + '행을 불러왔습니다.' };
+      renderAll();
+      toast('구글 시트에서 불러왔어요');
+    } catch (e) {
+      sheetState = { live: false, msg: '불러오지 못했어요: ' + (e && e.message ? e.message : e) };
+      renderSettings(); renderConnBadge();
+    }
+  }
+  function disconnectSheets() {
+    settings.webappUrl = ''; settings.pin = ''; saveSettings();
+    sheetState = { live: false, msg: '' };
+    sheetState.msg = '연결을 해제했습니다. 내장 데이터가 그대로 남아 있습니다.';
+    renderSettings(); renderConnBadge();
+  }
+  function exportJson() {
+    var payload = {
+      app: 'ILS 금천동 차량', version: '1.0', exportedAt: new Date().toISOString(),
+      source: DATA.sourceInfo, contacts: DATA.contacts, rows: db.rows, skips: skips
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 1)], { type: 'application/json' });
+    var a = document.createElement('a');
+    var t = todayDate();
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ILS_금천동_차량앱_백업_' + dateStr(t).replace(/-/g, '') + '.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    toast('JSON 백업 파일을 내려받았어요');
+  }
+  function importJsonFile(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var obj = JSON.parse(reader.result);
+        var rows = Array.isArray(obj) ? obj : obj.rows;
+        if (!Array.isArray(rows) || !rows.length) throw new Error('rows 배열이 없습니다.');
+        db.rows = rows.map(function (r, i) {
+          return {
+            id: r.id || ('i' + i), slot: String(r.slot || ''), dir: r.dir === '하원' ? '하원' : '등원', board: r.board || '',
+            name: r.name || '', nameMemo: r.nameMemo || '', stop: r.stop || '', dayRaw: r.dayRaw || daysText(r.days || []),
+            days: Array.isArray(r.days) ? r.days : [], pPhone: r.pPhone || '', pLabel: r.pLabel || '', sPhone: r.sPhone || '',
+            sLabel: r.sLabel || '', memo: r.memo || '', need: r.need || '', src: r.src || '불러오기', kind: r.kind || '표',
+            excluded: !!r.excluded, hw: r.hw || '', status: r.status || 'active', startDate: r.startDate || ''
+          };
+        });
+        if (obj && obj.skips && typeof obj.skips === 'object') { skips = obj.skips; saveSkips(); }
+        saveDb();
+        toast('JSON을 불러왔어요 (' + db.rows.length + '행)');
+        renderAll();
+      } catch (e) {
+        toast('불러오지 못했어요: ' + (e && e.message ? e.message : '형식 오류'));
+      }
+    };
+    reader.readAsText(file, 'utf-8');
+  }
+  var resetArmed = false;
+  function resetToBase() {
+    if (!resetArmed) {
+      resetArmed = true;
+      document.getElementById('resetBtn').textContent = '한 번 더 누르면 초기화됩니다';
+      setTimeout(function () { resetArmed = false; var b = document.getElementById('resetBtn'); if (b) b.textContent = '기본 데이터(월요일 원본)로 되돌리기'; }, 4000);
+      return;
+    }
+    resetArmed = false;
+    document.getElementById('resetBtn').textContent = '기본 데이터(월요일 원본)로 되돌리기';
+    db = { version: 1, updatedAt: new Date().toISOString(), rows: seedRows() };
+    saveDb();
+    skips = {}; saveSkips();
+    sheetState = { live: false, msg: '' };
+    toast('기본 데이터(월요일 원본)로 되돌렸어요');
+    renderAll();
+  }
+
+  /* ---------------- 모달 ---------------- */
+  function openModal(id) {
+    var el = document.getElementById(id);
+    el.hidden = false;
+    document.body.classList.add('has-modal');
+    requestAnimationFrame(function () { el.classList.add('is-open'); });
+  }
+  function closeModal(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('is-open');
+    el.hidden = true;
+    if (!document.querySelector('.modal:not([hidden])')) document.body.classList.remove('has-modal');
+  }
+  function closeAllModals() {
+    ['editModal', 'withdrawModal', 'noticeModal'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && !el.hidden) closeModal(id);
+    });
+    app.edit = null;
+    app.withdrawId = null;
+  }
+
+  /* ---------------- 탭 ---------------- */
+  function setTab(t) {
+    app.tab = t;
+    ['route', 'stops', 'students', 'settings'].forEach(function (x) {
+      var pane = document.getElementById('pane-' + x);
+      if (pane) pane.hidden = x !== t;
+    });
+    document.querySelectorAll('.tab-btn').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === t;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------------- 전체 렌더 ---------------- */
+  function renderAll() {
+    renderConnBadge();
+    renderRoute();
+    renderStops();
+    renderStudents();
+    renderSettings();
+    setTab(app.tab);
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-act]');
+    if (!t) return;
+    var act = t.getAttribute('data-act');
+    switch (act) {
+      case 'tab': setTab(t.getAttribute('data-tab')); break;
+      case 'route-day': app.day = +t.getAttribute('data-day'); renderRoute(); break;
+      case 'route-dir': app.dir = t.getAttribute('data-dir'); renderRoute(); break;
+      case 'route-slot': app.slot = t.getAttribute('data-slot'); renderRoute(); break;
+      case 'toggle-all': toggleAllSlots(); break;
+      case 'skip-toggle': toggleSkip(t.getAttribute('data-id')); break;
+      case 'skip-reason': setSkipReason(t.getAttribute('data-id'), t.getAttribute('data-reason')); break;
+      case 'stop-slot': app.stopSlot = t.getAttribute('data-slot'); renderStops(); break;
+      case 'stop-pick': app.stopSearch = t.getAttribute('data-stop'); renderStops(); break;
+      case 'stop-copy': copyText(stopMessage(t.getAttribute('data-stop')), t, '안내 문자를 복사했어요'); break;
+      case 'roster-dir': app.rosterDir = t.getAttribute('data-dir'); renderStudents(); break;
+      case 'open-add': openEditModal('add'); break;
+      case 'open-edit': openEditModal('edit', t.getAttribute('data-id')); break;
+      case 'open-withdraw': openWithdrawModal(t.getAttribute('data-id')); break;
+      case 'withdraw-confirm': confirmWithdraw(); break;
+      case 'restore-withdrawn': restoreWithdrawn(t.getAttribute('data-id')); break;
+      case 'modal-close': closeAllModals(); break;
+      case 'form-dir':
+        app.edit.dir = t.getAttribute('data-dir'); renderFormChips();
+        if (app.edit.dir === '하원' && !document.getElementById('fBoard').value) { /* 그대로 둠 */ }
+        break;
+      case 'form-day': {
+        var d = +t.getAttribute('data-day');
+        var i = app.edit.days.indexOf(d);
+        if (i === -1) app.edit.days.push(d); else app.edit.days.splice(i, 1);
+        renderFormChips();
+        break;
+      }
+      case 'form-days-all':
+        app.edit.days = app.edit.days.length === 5 ? [] : [1, 2, 3, 4, 5];
+        renderFormChips();
+        break;
+      case 'form-start-quick':
+        document.getElementById('fStartDate').value = t.getAttribute('data-date');
+        renderFormChips();
+        break;
+      case 'form-save': saveEditForm(); break;
+      case 'export-json': exportJson(); break;
+      case 'reset-demo': resetToBase(); break;
+      case 'clear-skips':
+        skips = {}; saveSkips(); toast('안 탐 기록을 모두 비웠어요'); renderRoute(); break;
+      case 'save-sheets':
+        settings.webappUrl = document.getElementById('webappUrl').value.trim();
+        settings.pin = document.getElementById('pinInput').value.trim();
+        saveSettings(); toast('저장했어요'); renderSettings(); break;
+      case 'connect-sheets': connectSheets(); break;
+      case 'disconnect-sheets': disconnectSheets(); break;
+      case 'scroll-withdrawn':
+        document.getElementById('withdrawnCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); break;
+    }
+  });
+  document.addEventListener('input', function (e) {
+    if (e.target.id === 'stopSearch') { app.stopSearch = e.target.value; renderStops(); }
+    if (e.target.id === 'rosterSearch') { app.rosterSearch = e.target.value; renderStudents(); }
+  });
+  document.addEventListener('change', function (e) {
+    if (e.target.id === 'importFile') { importJsonFile(e.target.files && e.target.files[0]); e.target.value = ''; }
+    if (e.target.id === 'fStartDate') renderFormChips();
+  });
+  document.addEventListener('toggle', function (e) {
+    var d = e.target;
+    if (d && d.classList && d.classList.contains('slot-sec')) {
+      app.slotOpen[d.getAttribute('data-skey')] = d.open;
+      syncToggleAllBtn();
+    }
+  }, true);
+  document.getElementById('refreshBtn').addEventListener('click', function () { location.reload(); });
+
+  /* ---------------- 시작 ---------------- */
+  loadAll();
+  renderContacts();
+  renderAll();
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+})();
+</script>
+</body>
+</html>
