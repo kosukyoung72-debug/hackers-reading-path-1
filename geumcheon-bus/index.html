@@ -1046,7 +1046,7 @@
             else { tTxt = '탑승 시간 미기재'; tCls += ' is-text'; }
           } else {
             if (e.board) tTxt = '탑승 ' + e.board;
-            else { tTxt = '하원'; tCls += ' is-text'; }
+            else { tTxt = '수업 끝나고 하원'; tCls += ' is-text'; }
           }
           var dTxt = Object.keys(e.dayCount).map(function (k) { return k + ' ' + e.dayCount[k]; }).join(' · ');
           return '<li class="counsel-row"><span class="counsel-slot">' + esc(e.dir + ' ' + e.slot) + '</span>' +
