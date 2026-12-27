@@ -180,6 +180,7 @@
   .tagline.eng{background:var(--eng-bg);border-color:var(--eng-line);color:var(--eng-text)}
   .tagline.math{background:var(--math-bg);border-color:var(--math-line);color:var(--math-text)}
   .tagline.kor{background:var(--kor-bg);border-color:var(--kor-line);color:var(--kor-text)}
+  .tagline .tg{background:var(--math-solid);color:#fff;border-radius:6px;padding:1px 5px;font-size:11.5px;font-weight:800;letter-spacing:-.01em}
   .sc-banner{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 11px;border-radius:12px;font-size:12.5px;font-weight:800;border:1.5px solid}
   .sc-banner.link{background:var(--link-bg);border-color:var(--link-line);color:var(--link)}
   .sc-banner.check{background:var(--check-bg);border-color:var(--check-line);color:var(--check)}
@@ -316,7 +317,7 @@
         <h1 class="app-title">ILS 금천동 통합 시간표</h1>
         <p class="app-sub">2027년 1월 · 영어 · 수학 · 국어</p>
       </div>
-      <span class="ver">v1.0</span>
+      <span class="ver">v1.1</span>
     </div>
   </header>
 
@@ -386,6 +387,7 @@
       <div class="card" id="candCard"></div>
       <div class="card" id="linkCard"></div>
       <div class="card" id="checkCard"></div>
+      <div class="card" id="tbdCard"></div>
       <div class="card" id="exitCard"></div>
       <div class="card" id="noticeCard"></div>
       <p class="foot-note">추후 금천동 차량 노선표를 연결하면 등·하원 차량 자동 배정 탭이 추가됩니다.</p>
@@ -418,10 +420,10 @@
 
 <script id="db" type="application/json">{
 "meta": {
-"version": "1.0",
+"version": "1.1",
 "as_of": "2027년 1월",
-"built": "2026-12-26",
-"source": "ILS_금천동_3과목_통합시간표_2027.xlsx"
+"built": "2026-12-27",
+"source": "ILS_금천동_3과목_통합시간표_2027.xlsx + 수학_학생_명단_2026-12-27.xlsx"
 },
 "days": [
 "월",
@@ -488,6 +490,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -567,6 +571,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -600,11 +606,15 @@
 "status_label": "",
 "status_note": "",
 "subjects": [
-"영어"
+"영어",
+"수학"
 ],
 "cls": {
 "영어": [
 "AP"
+],
+"수학": [
+"정다운-초"
 ]
 },
 "entries": [
@@ -644,8 +654,12 @@
 "end": "16:05"
 }
 ],
-"notes": [],
+"notes": [
+"수학 정다운-초 — 요일·시간 확인 필요 (12/27 새 명단에 시간 없음)"
+],
 "overall": "ok",
+"math_group": "정다운-초",
+"math_tbd": true,
 "days": {
 "월": {
 "status": "ok",
@@ -725,6 +739,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -804,6 +820,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -883,6 +901,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -980,6 +1000,8 @@
 "BI 금요일 미수강(원본 비고: 금X,목AP수업) — 금요일은 AP만"
 ],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -1013,11 +1035,15 @@
 "status_label": "",
 "status_note": "",
 "subjects": [
-"영어"
+"영어",
+"수학"
 ],
 "cls": {
 "영어": [
 "AP"
+],
+"수학": [
+"김서영-초"
 ]
 },
 "entries": [
@@ -1057,8 +1083,12 @@
 "end": "16:05"
 }
 ],
-"notes": [],
+"notes": [
+"수학 김서영-초 — 요일·시간 확인 필요 (12/27 새 명단에 시간 없음)"
+],
 "overall": "ok",
+"math_group": "김서영-초",
+"math_tbd": true,
 "days": {
 "월": {
 "status": "ok",
@@ -1138,6 +1168,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -1217,6 +1249,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -1296,6 +1330,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -1329,11 +1365,15 @@
 "status_label": "",
 "status_note": "",
 "subjects": [
-"영어"
+"영어",
+"수학"
 ],
 "cls": {
 "영어": [
 "AS"
+],
+"수학": [
+"정다운-초"
 ]
 },
 "entries": [
@@ -1373,8 +1413,12 @@
 "end": "15:25"
 }
 ],
-"notes": [],
+"notes": [
+"수학 정다운-초 — 요일·시간 확인 필요 (12/27 새 명단에 시간 없음)"
+],
 "overall": "ok",
+"math_group": "정다운-초",
+"math_tbd": true,
 "days": {
 "월": {
 "status": "ok",
@@ -1454,6 +1498,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -1533,6 +1579,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -1614,6 +1662,8 @@
 "화:방과후2시50분끝남"
 ],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -1693,6 +1743,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -1772,6 +1824,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -1837,6 +1891,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -1894,6 +1950,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -1951,6 +2009,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -2008,6 +2068,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -2065,6 +2127,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -2122,6 +2186,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -2179,6 +2245,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -2236,6 +2304,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -2293,6 +2363,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -2350,6 +2422,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -2407,6 +2481,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -2471,6 +2547,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -2500,11 +2578,15 @@
 "status_label": "",
 "status_note": "",
 "subjects": [
-"영어"
+"영어",
+"수학"
 ],
 "cls": {
 "영어": [
 "BP"
+],
+"수학": [
+"정다운-초"
 ]
 },
 "entries": [
@@ -2537,8 +2619,12 @@
 "end": "17:30"
 }
 ],
-"notes": [],
+"notes": [
+"수학 정다운-초 — 요일·시간 확인 필요 (12/27 새 명단에 시간 없음)"
+],
 "overall": "ok",
+"math_group": "정다운-초",
+"math_tbd": true,
 "days": {
 "월": {
 "status": "ok",
@@ -2607,6 +2693,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -2675,6 +2763,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -2743,6 +2833,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -2811,6 +2903,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -2879,6 +2973,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -2908,11 +3004,15 @@
 "status_label": "",
 "status_note": "",
 "subjects": [
-"영어"
+"영어",
+"수학"
 ],
 "cls": {
 "영어": [
 "FP2"
+],
+"수학": [
+"정다운-초"
 ]
 },
 "entries": [
@@ -2952,8 +3052,12 @@
 "end": "16:45"
 }
 ],
-"notes": [],
+"notes": [
+"수학 정다운-초 — 요일·시간 확인 필요 (12/27 새 명단에 시간 없음)"
+],
 "overall": "ok",
+"math_group": "정다운-초",
+"math_tbd": true,
 "days": {
 "월": {
 "status": "ok",
@@ -3033,6 +3137,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -3112,6 +3218,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -3191,6 +3299,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -3224,11 +3334,15 @@
 "status_label": "",
 "status_note": "",
 "subjects": [
-"영어"
+"영어",
+"수학"
 ],
 "cls": {
 "영어": [
 "FP2"
+],
+"수학": [
+"나유석-초"
 ]
 },
 "entries": [
@@ -3268,8 +3382,12 @@
 "end": "16:45"
 }
 ],
-"notes": [],
+"notes": [
+"수학 나유석-초 — 요일·시간 확인 필요 (12/27 새 명단에 시간 없음)"
+],
 "overall": "ok",
+"math_group": "나유석-초",
+"math_tbd": true,
 "days": {
 "월": {
 "status": "ok",
@@ -3351,6 +3469,8 @@
 "금X,월3:20분보강"
 ],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -3430,6 +3550,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -3511,6 +3633,8 @@
 "월(AP 원어민수업),화X"
 ],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -3590,6 +3714,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -3669,6 +3795,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -3748,6 +3876,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -3827,6 +3957,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -3908,6 +4040,8 @@
 "화5:30분~6:15,금X"
 ],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -3941,11 +4075,15 @@
 "status_label": "",
 "status_note": "",
 "subjects": [
-"영어"
+"영어",
+"수학"
 ],
 "cls": {
 "영어": [
 "FP3"
+],
+"수학": [
+"나유석-초"
 ]
 },
 "entries": [
@@ -3985,8 +4123,12 @@
 "end": "16:45"
 }
 ],
-"notes": [],
+"notes": [
+"수학 나유석-초 — 요일·시간 확인 필요 (12/27 새 명단에 시간 없음)"
+],
 "overall": "ok",
+"math_group": "나유석-초",
+"math_tbd": true,
 "days": {
 "월": {
 "status": "ok",
@@ -4059,6 +4201,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -4088,11 +4232,15 @@
 "status_label": "",
 "status_note": "",
 "subjects": [
-"영어"
+"영어",
+"수학"
 ],
 "cls": {
 "영어": [
 "GR1"
+],
+"수학": [
+"나유석-초"
 ]
 },
 "entries": [
@@ -4125,8 +4273,12 @@
 "end": "18:15"
 }
 ],
-"notes": [],
+"notes": [
+"수학 나유석-초 — 요일·시간 확인 필요 (12/27 새 명단에 시간 없음)"
+],
 "overall": "ok",
+"math_group": "나유석-초",
+"math_tbd": true,
 "days": {
 "월": {
 "status": "ok",
@@ -4195,6 +4347,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -4220,15 +4374,19 @@
 "display": "김건",
 "school": "동주초6",
 "grade": "초6",
-"status": "active",
-"status_label": "",
-"status_note": "",
+"status": "leaving",
+"status_label": "2027-01 영어 퇴원 예정 · 수학 재원",
+"status_note": "영어 GR1 2027-01 퇴원 예정 → 수학만 수강 (수학 나유석-초 · 요일·시간 확인 필요)",
 "subjects": [
-"영어"
+"영어",
+"수학"
 ],
 "cls": {
 "영어": [
 "GR1"
+],
+"수학": [
+"나유석-초"
 ]
 },
 "entries": [
@@ -4261,8 +4419,12 @@
 "end": "18:15"
 }
 ],
-"notes": [],
+"notes": [
+"수학 나유석-초 — 요일·시간 확인 필요 (12/27 새 명단에 시간 없음)"
+],
 "overall": "ok",
+"math_group": "나유석-초",
+"math_tbd": true,
 "days": {
 "월": {
 "status": "ok",
@@ -4331,6 +4493,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -4399,6 +4563,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -4467,6 +4633,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -4542,6 +4710,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -4575,11 +4745,15 @@
 "status_label": "",
 "status_note": "",
 "subjects": [
-"영어"
+"영어",
+"수학"
 ],
 "cls": {
 "영어": [
 "JH"
+],
+"수학": [
+"김서영-초"
 ]
 },
 "entries": [
@@ -4619,8 +4793,12 @@
 "end": "15:25"
 }
 ],
-"notes": [],
+"notes": [
+"수학 김서영-초 — 요일·시간 확인 필요 (12/27 새 명단에 시간 없음)"
+],
 "overall": "ok",
+"math_group": "김서영-초",
+"math_tbd": true,
 "days": {
 "월": {
 "status": "ok",
@@ -4700,6 +4878,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -4779,6 +4959,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -4858,6 +5040,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -4937,6 +5121,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -5016,6 +5202,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -5097,6 +5285,8 @@
 "금X,월(두타임)"
 ],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -5176,6 +5366,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -5255,6 +5447,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -5334,6 +5528,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -5413,6 +5609,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -5492,6 +5690,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -5557,6 +5757,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -5582,11 +5784,15 @@
 "status_label": "",
 "status_note": "",
 "subjects": [
-"영어"
+"영어",
+"수학"
 ],
 "cls": {
 "영어": [
 "M2A"
+],
+"수학": [
+"나유석-중2"
 ]
 },
 "entries": [
@@ -5612,8 +5818,12 @@
 "end": "19:50"
 }
 ],
-"notes": [],
+"notes": [
+"수학 나유석-중2 — 요일·시간 확인 필요 (12/27 새 명단에 시간 없음)"
+],
 "overall": "ok",
+"math_group": "나유석-중2",
+"math_tbd": true,
 "days": {
 "화": {
 "status": "ok",
@@ -5639,11 +5849,15 @@
 "status_label": "",
 "status_note": "",
 "subjects": [
-"영어"
+"영어",
+"수학"
 ],
 "cls": {
 "영어": [
 "M2A"
+],
+"수학": [
+"나유석-중2"
 ]
 },
 "entries": [
@@ -5669,8 +5883,12 @@
 "end": "19:50"
 }
 ],
-"notes": [],
+"notes": [
+"수학 나유석-중2 — 요일·시간 확인 필요 (12/27 새 명단에 시간 없음)"
+],
 "overall": "ok",
+"math_group": "나유석-중2",
+"math_tbd": true,
 "days": {
 "화": {
 "status": "ok",
@@ -5704,7 +5922,7 @@
 "M2A"
 ],
 "수학": [
-"중2-알파(α)"
+"나유석-중2"
 ]
 },
 "entries": [
@@ -5731,21 +5949,21 @@
 },
 {
 "subject": "수학",
-"cls": "중2-알파(α)",
+"cls": "나유석-중2",
 "day": "월",
 "start": "17:30",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중2-알파(α)",
+"cls": "나유석-중2",
 "day": "수",
 "start": "17:30",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중2-알파(α)",
+"cls": "나유석-중2",
 "day": "금",
 "start": "17:30",
 "end": null
@@ -5753,6 +5971,8 @@
 ],
 "notes": [],
 "overall": "check",
+"math_group": "나유석-중2",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -5777,7 +5997,7 @@
 "kind": "check",
 "cls": [
 "M2A",
-"중2-알파(α)"
+"나유석-중2"
 ],
 "text": "수학 17:30 시작 후 50분 뒤 영어 18:20 — 수학 종료 시각 확인 필요"
 }
@@ -5795,11 +6015,15 @@
 "status_label": "",
 "status_note": "",
 "subjects": [
-"영어"
+"영어",
+"수학"
 ],
 "cls": {
 "영어": [
 "M2A"
+],
+"수학": [
+"나유석-중2"
 ]
 },
 "entries": [
@@ -5825,8 +6049,12 @@
 "end": "19:50"
 }
 ],
-"notes": [],
+"notes": [
+"수학 나유석-중2 — 요일·시간 확인 필요 (12/27 새 명단에 시간 없음)"
+],
 "overall": "ok",
+"math_group": "나유석-중2",
+"math_tbd": true,
 "days": {
 "화": {
 "status": "ok",
@@ -5884,6 +6112,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -5941,6 +6171,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -5998,6 +6230,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -6055,6 +6289,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -6112,6 +6348,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -6169,6 +6407,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -6187,7 +6427,7 @@
 {
 "id": "이서준",
 "name": "이서준",
-"display": "이서준",
+"display": "이서준 (청운중2)",
 "school": "청운중2",
 "grade": "중2",
 "status": "active",
@@ -6226,6 +6466,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -6283,6 +6525,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -6340,6 +6584,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -6397,6 +6643,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -6454,6 +6702,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -6511,6 +6761,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -6568,6 +6820,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -6601,7 +6855,7 @@
 "M2C"
 ],
 "수학": [
-"중2-알파(α)"
+"나유석-중2"
 ]
 },
 "entries": [
@@ -6628,21 +6882,21 @@
 },
 {
 "subject": "수학",
-"cls": "중2-알파(α)",
+"cls": "나유석-중2",
 "day": "월",
 "start": "17:30",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중2-알파(α)",
+"cls": "나유석-중2",
 "day": "수",
 "start": "17:30",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중2-알파(α)",
+"cls": "나유석-중2",
 "day": "금",
 "start": "17:30",
 "end": null
@@ -6650,6 +6904,8 @@
 ],
 "notes": [],
 "overall": "link",
+"math_group": "나유석-중2",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -6674,7 +6930,7 @@
 "kind": "link",
 "cls": [
 "M2C",
-"중2-알파(α)"
+"나유석-중2"
 ],
 "text": "영어 끝나고 수학 합류 (수학 시간표 17:30 시작)",
 "gap": 0
@@ -6701,7 +6957,7 @@
 "M2E"
 ],
 "수학": [
-"중2-베타(β)"
+"김서영-중2"
 ]
 },
 "entries": [
@@ -6721,21 +6977,21 @@
 },
 {
 "subject": "수학",
-"cls": "중2-베타(β)",
+"cls": "김서영-중2",
 "day": "월",
 "start": "18:20",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중2-베타(β)",
+"cls": "김서영-중2",
 "day": "수",
 "start": "18:20",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중2-베타(β)",
+"cls": "김서영-중2",
 "day": "목",
 "start": "19:00",
 "end": null
@@ -6743,6 +6999,8 @@
 ],
 "notes": [],
 "overall": "link",
+"math_group": "김서영-중2",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -6763,7 +7021,7 @@
 "kind": "link",
 "cls": [
 "M2E",
-"중2-베타(β)"
+"김서영-중2"
 ],
 "text": "영어 종료 후 수학 바로 이어짐",
 "gap": 0
@@ -6807,6 +7065,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -6836,7 +7096,7 @@
 "M2E"
 ],
 "수학": [
-"중2-알파(α)"
+"나유석-중2"
 ]
 },
 "entries": [
@@ -6856,21 +7116,21 @@
 },
 {
 "subject": "수학",
-"cls": "중2-알파(α)",
+"cls": "나유석-중2",
 "day": "월",
 "start": "17:30",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중2-알파(α)",
+"cls": "나유석-중2",
 "day": "수",
 "start": "17:30",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중2-알파(α)",
+"cls": "나유석-중2",
 "day": "금",
 "start": "17:30",
 "end": null
@@ -6878,6 +7138,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "나유석-중2",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -6936,6 +7198,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -6982,6 +7246,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -7011,7 +7277,7 @@
 "M2E"
 ],
 "수학": [
-"중2-베타(β)"
+"김서영-중2"
 ]
 },
 "entries": [
@@ -7031,21 +7297,21 @@
 },
 {
 "subject": "수학",
-"cls": "중2-베타(β)",
+"cls": "김서영-중2",
 "day": "월",
 "start": "18:20",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중2-베타(β)",
+"cls": "김서영-중2",
 "day": "수",
 "start": "18:20",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중2-베타(β)",
+"cls": "김서영-중2",
 "day": "목",
 "start": "19:00",
 "end": null
@@ -7053,6 +7319,8 @@
 ],
 "notes": [],
 "overall": "link",
+"math_group": "김서영-중2",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -7073,7 +7341,7 @@
 "kind": "link",
 "cls": [
 "M2E",
-"중2-베타(β)"
+"김서영-중2"
 ],
 "text": "영어 종료 후 수학 바로 이어짐",
 "gap": 0
@@ -7117,6 +7385,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -7131,18 +7401,22 @@
 {
 "id": "이서은#M2H",
 "name": "이서은",
-"display": "이서은 (동중2)",
+"display": "이서은 (동중2·나유석-중2)",
 "school": "동중2",
 "grade": "중2",
 "status": "active",
 "status_label": "",
 "status_note": "",
 "subjects": [
-"영어"
+"영어",
+"수학"
 ],
 "cls": {
 "영어": [
 "M2H"
+],
+"수학": [
+"나유석-중2"
 ]
 },
 "entries": [
@@ -7168,8 +7442,13 @@
 "end": "19:00"
 }
 ],
-"notes": [],
+"notes": [
+"동명이인 구분: 이서은 (동중2 · 수학 나유석-중2) — 수학 명단 이서은 2명 중 중2, 원장님 확인 별개 2명",
+"수학 나유석-중2 — 요일·시간 확인 필요 (12/27 새 명단에 시간 없음)"
+],
 "overall": "ok",
+"math_group": "나유석-중2",
+"math_tbd": true,
 "days": {
 "월": {
 "status": "ok",
@@ -7227,6 +7506,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -7284,6 +7565,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -7341,6 +7624,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -7398,6 +7683,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -7455,6 +7742,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -7512,6 +7801,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -7547,6 +7838,8 @@
 "entries": [],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {}
 },
 {
@@ -7569,6 +7862,8 @@
 "entries": [],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {}
 },
 {
@@ -7591,6 +7886,8 @@
 "entries": [],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {}
 },
 {
@@ -7613,6 +7910,8 @@
 "entries": [],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {}
 },
 {
@@ -7635,6 +7934,8 @@
 "entries": [],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {}
 },
 {
@@ -7679,6 +7980,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -7736,6 +8039,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -7793,6 +8098,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -7850,6 +8157,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -7883,7 +8192,7 @@
 "M3A"
 ],
 "수학": [
-"중3-알파(α)"
+"나유석-중3"
 ]
 },
 "entries": [
@@ -7910,21 +8219,21 @@
 },
 {
 "subject": "수학",
-"cls": "중3-알파(α)",
+"cls": "나유석-중3",
 "day": "월",
 "start": "18:00",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중3-알파(α)",
+"cls": "나유석-중3",
 "day": "수",
 "start": "18:00",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중3-알파(α)",
+"cls": "나유석-중3",
 "day": "금",
 "start": "18:00",
 "end": null
@@ -7932,6 +8241,8 @@
 ],
 "notes": [],
 "overall": "check",
+"math_group": "나유석-중3",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "check",
@@ -7940,7 +8251,7 @@
 "kind": "check",
 "cls": [
 "M3A",
-"중3-알파(α)"
+"나유석-중3"
 ],
 "text": "수학 18:00 시작 후 20분 뒤 영어 18:20 — 수학 종료 시각 확인 필요"
 }
@@ -7953,7 +8264,7 @@
 "kind": "check",
 "cls": [
 "M3A",
-"중3-알파(α)"
+"나유석-중3"
 ],
 "text": "수학 18:00 시작 후 20분 뒤 영어 18:20 — 수학 종료 시각 확인 필요"
 }
@@ -7966,7 +8277,7 @@
 "kind": "check",
 "cls": [
 "M3A",
-"중3-알파(α)"
+"나유석-중3"
 ],
 "text": "수학 18:00 시작 후 20분 뒤 영어 18:20 — 수학 종료 시각 확인 필요"
 }
@@ -8016,6 +8327,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -8073,6 +8386,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -8143,6 +8458,8 @@
 "국어 금·토 변경 예정 — 금요일 영어 18:20~19:50과 겹칠 수 있음(시간 확정 후 재점검)"
 ],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -8204,6 +8521,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -8286,6 +8605,8 @@
 ],
 "notes": [],
 "overall": "link",
+"math_group": "중3-베타(β)",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -8361,6 +8682,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -8418,6 +8741,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -8475,6 +8800,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -8500,11 +8827,15 @@
 "status_label": "",
 "status_note": "",
 "subjects": [
-"영어"
+"영어",
+"수학"
 ],
 "cls": {
 "영어": [
 "M3B"
+],
+"수학": [
+"나유석-중3"
 ]
 },
 "entries": [
@@ -8530,8 +8861,12 @@
 "end": "19:50"
 }
 ],
-"notes": [],
+"notes": [
+"수학 나유석-중3 — 요일·시간 확인 필요 (12/27 새 명단에 시간 없음)"
+],
 "overall": "ok",
+"math_group": "나유석-중3",
+"math_tbd": true,
 "days": {
 "화": {
 "status": "ok",
@@ -8603,6 +8938,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -8636,11 +8973,15 @@
 "status_label": "",
 "status_note": "",
 "subjects": [
-"영어"
+"영어",
+"수학"
 ],
 "cls": {
 "영어": [
 "MP2"
+],
+"수학": [
+"나유석-초"
 ]
 },
 "entries": [
@@ -8680,8 +9021,12 @@
 "end": "16:05"
 }
 ],
-"notes": [],
+"notes": [
+"수학 나유석-초 — 요일·시간 확인 필요 (12/27 새 명단에 시간 없음)"
+],
 "overall": "ok",
+"math_group": "나유석-초",
+"math_tbd": true,
 "days": {
 "월": {
 "status": "ok",
@@ -8761,6 +9106,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -8840,6 +9187,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -8919,6 +9268,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -8998,6 +9349,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -9077,6 +9430,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -9156,6 +9511,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -9182,18 +9539,22 @@
 {
 "id": "이서은#MS",
 "name": "이서은",
-"display": "이서은 (동주초4)",
+"display": "이서은 (동주초4·정다운-초)",
 "school": "동주초4",
 "grade": "초4",
 "status": "active",
 "status_label": "",
 "status_note": "",
 "subjects": [
-"영어"
+"영어",
+"수학"
 ],
 "cls": {
 "영어": [
 "MS"
+],
+"수학": [
+"정다운-초"
 ]
 },
 "entries": [
@@ -9233,8 +9594,13 @@
 "end": "15:25"
 }
 ],
-"notes": [],
+"notes": [
+"동명이인 구분: 이서은 (동주초4 · 수학 정다운-초) — 수학 명단 이서은 2명 중 초등, 원장님 확인 별개 2명",
+"수학 정다운-초 — 요일·시간 확인 필요 (12/27 새 명단에 시간 없음)"
+],
 "overall": "ok",
+"math_group": "정다운-초",
+"math_tbd": true,
 "days": {
 "월": {
 "status": "ok",
@@ -9314,6 +9680,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -9393,6 +9761,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -9472,6 +9842,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -9537,6 +9909,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -9570,7 +9944,7 @@
 "MY1"
 ],
 "수학": [
-"중1-베타(β)"
+"김서영-중1"
 ]
 },
 "entries": [
@@ -9597,21 +9971,21 @@
 },
 {
 "subject": "수학",
-"cls": "중1-베타(β)",
+"cls": "김서영-중1",
 "day": "월",
 "start": "16:50",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중1-베타(β)",
+"cls": "김서영-중1",
 "day": "수",
 "start": "16:50",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중1-베타(β)",
+"cls": "김서영-중1",
 "day": "금",
 "start": "18:30",
 "end": null
@@ -9619,6 +9993,8 @@
 ],
 "notes": [],
 "overall": "link",
+"math_group": "김서영-중1",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -9643,7 +10019,7 @@
 "kind": "link",
 "cls": [
 "MY1",
-"중1-베타(β)"
+"김서영-중1"
 ],
 "text": "영어 종료 15분 후 수학 시작",
 "gap": 15
@@ -9694,6 +10070,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -9727,7 +10105,7 @@
 "MY1"
 ],
 "수학": [
-"중1-베타(β)"
+"김서영-중1"
 ]
 },
 "entries": [
@@ -9754,21 +10132,21 @@
 },
 {
 "subject": "수학",
-"cls": "중1-베타(β)",
+"cls": "김서영-중1",
 "day": "월",
 "start": "16:50",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중1-베타(β)",
+"cls": "김서영-중1",
 "day": "수",
 "start": "16:50",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중1-베타(β)",
+"cls": "김서영-중1",
 "day": "금",
 "start": "18:30",
 "end": null
@@ -9776,6 +10154,8 @@
 ],
 "notes": [],
 "overall": "link",
+"math_group": "김서영-중1",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -9800,7 +10180,7 @@
 "kind": "link",
 "cls": [
 "MY1",
-"중1-베타(β)"
+"김서영-중1"
 ],
 "text": "영어 종료 15분 후 수학 시작",
 "gap": 15
@@ -9827,7 +10207,7 @@
 "MY1"
 ],
 "수학": [
-"중1-감마(γ)"
+"나유석-중1"
 ]
 },
 "entries": [
@@ -9854,21 +10234,21 @@
 },
 {
 "subject": "수학",
-"cls": "중1-감마(γ)",
+"cls": "나유석-중1",
 "day": "월",
 "start": "16:00",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중1-감마(γ)",
+"cls": "나유석-중1",
 "day": "수",
 "start": "16:00",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중1-감마(γ)",
+"cls": "나유석-중1",
 "day": "금",
 "start": "16:00",
 "end": null
@@ -9876,6 +10256,8 @@
 ],
 "notes": [],
 "overall": "check",
+"math_group": "나유석-중1",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -9900,7 +10282,7 @@
 "kind": "check",
 "cls": [
 "MY1",
-"중1-감마(γ)"
+"나유석-중1"
 ],
 "text": "수학 16:00 시작 후 50분 뒤 영어 16:50 — 수학 종료 시각 확인 필요"
 }
@@ -9926,7 +10308,7 @@
 "MY1"
 ],
 "수학": [
-"중1-알파(α)"
+"나유석-중1"
 ]
 },
 "entries": [
@@ -9953,21 +10335,21 @@
 },
 {
 "subject": "수학",
-"cls": "중1-알파(α)",
+"cls": "나유석-중1",
 "day": "월",
 "start": "17:00",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중1-알파(α)",
+"cls": "나유석-중1",
 "day": "수",
 "start": "17:00",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중1-알파(α)",
+"cls": "나유석-중1",
 "day": "금",
 "start": "17:00",
 "end": null
@@ -9975,6 +10357,8 @@
 ],
 "notes": [],
 "overall": "link",
+"math_group": "나유석-중1",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -9999,7 +10383,7 @@
 "kind": "link",
 "cls": [
 "MY1",
-"중1-알파(α)"
+"나유석-중1"
 ],
 "text": "영어 끝나고 수학 합류 (수학 시간표 17:00 시작)",
 "gap": 0
@@ -10050,6 +10434,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -10107,6 +10493,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -10140,7 +10528,7 @@
 "NB-2"
 ],
 "수학": [
-"중1-델타(δ)"
+"나유석-중1"
 ]
 },
 "entries": [
@@ -10167,14 +10555,14 @@
 },
 {
 "subject": "수학",
-"cls": "중1-델타(δ)",
+"cls": "나유석-중1",
 "day": "화",
 "start": "16:50",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중1-델타(δ)",
+"cls": "나유석-중1",
 "day": "목",
 "start": "16:50",
 "end": null
@@ -10182,6 +10570,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "나유석-중1",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -10247,6 +10637,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -10304,6 +10696,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -10361,6 +10755,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -10411,6 +10807,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -10457,6 +10855,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -10503,6 +10903,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -10556,6 +10958,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -10613,6 +11017,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -10670,6 +11076,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -10695,11 +11103,15 @@
 "status_label": "",
 "status_note": "",
 "subjects": [
-"영어"
+"영어",
+"수학"
 ],
 "cls": {
 "영어": [
 "OG2"
+],
+"수학": [
+"나유석-초"
 ]
 },
 "entries": [
@@ -10725,8 +11137,12 @@
 "end": "17:30"
 }
 ],
-"notes": [],
+"notes": [
+"수학 나유석-초 — 요일·시간 확인 필요 (12/27 새 명단에 시간 없음)"
+],
 "overall": "ok",
+"math_group": "나유석-초",
+"math_tbd": true,
 "days": {
 "월": {
 "status": "ok",
@@ -10752,11 +11168,15 @@
 "status_label": "",
 "status_note": "",
 "subjects": [
-"영어"
+"영어",
+"수학"
 ],
 "cls": {
 "영어": [
 "OG2"
+],
+"수학": [
+"나유석-초"
 ]
 },
 "entries": [
@@ -10782,8 +11202,12 @@
 "end": "17:30"
 }
 ],
-"notes": [],
+"notes": [
+"수학 나유석-초 — 요일·시간 확인 필요 (12/27 새 명단에 시간 없음)"
+],
 "overall": "ok",
+"math_group": "나유석-초",
+"math_tbd": true,
 "days": {
 "월": {
 "status": "ok",
@@ -10841,6 +11265,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -10898,6 +11324,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -10955,6 +11383,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -11026,6 +11456,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -11105,6 +11537,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -11184,6 +11618,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -11263,6 +11699,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -11342,6 +11780,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -11421,6 +11861,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -11500,6 +11942,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -11579,6 +12023,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -11637,6 +12083,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -11683,6 +12131,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -11729,6 +12179,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -11775,6 +12227,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -11821,6 +12275,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -11881,6 +12337,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -11949,6 +12407,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -12017,6 +12477,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -12085,6 +12547,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -12153,6 +12617,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -12221,6 +12687,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -12282,6 +12750,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -12339,6 +12809,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -12396,6 +12868,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -12453,6 +12927,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -12510,6 +12986,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -12567,6 +13045,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -12617,6 +13097,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -12646,7 +13128,7 @@
 "SE-M"
 ],
 "수학": [
-"중1-델타(δ)"
+"김서영-중1"
 ]
 },
 "entries": [
@@ -12666,14 +13148,14 @@
 },
 {
 "subject": "수학",
-"cls": "중1-델타(δ)",
+"cls": "김서영-중1",
 "day": "화",
 "start": "16:50",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중1-델타(δ)",
+"cls": "김서영-중1",
 "day": "목",
 "start": "16:50",
 "end": null
@@ -12681,6 +13163,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "김서영-중1",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -12735,6 +13219,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -12764,7 +13250,7 @@
 "SE-M"
 ],
 "수학": [
-"중1-델타(δ)"
+"김서영-중1"
 ]
 },
 "entries": [
@@ -12784,14 +13270,14 @@
 },
 {
 "subject": "수학",
-"cls": "중1-델타(δ)",
+"cls": "김서영-중1",
 "day": "화",
 "start": "16:50",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중1-델타(δ)",
+"cls": "김서영-중1",
 "day": "목",
 "start": "16:50",
 "end": null
@@ -12799,6 +13285,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "김서영-중1",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -12853,6 +13341,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -12899,6 +13389,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -12966,6 +13458,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -13045,6 +13539,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -13124,6 +13620,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -13203,6 +13701,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -13282,6 +13782,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -13361,6 +13863,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -13440,6 +13944,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -13519,6 +14025,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -13598,6 +14106,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -13677,6 +14187,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -13756,6 +14268,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -13835,6 +14349,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -13914,6 +14430,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -13993,6 +14511,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -14072,6 +14592,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -14151,6 +14673,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -14230,6 +14754,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -14309,6 +14835,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -14388,6 +14916,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -14467,6 +14997,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -14546,6 +15078,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -14625,6 +15159,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -14704,6 +15240,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -14783,6 +15321,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -14862,6 +15402,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -14941,6 +15483,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -15013,6 +15557,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -15081,6 +15627,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -15149,6 +15697,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -15217,6 +15767,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -15285,6 +15837,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -15353,6 +15907,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -15421,6 +15977,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -15489,6 +16047,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -15557,6 +16117,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -15625,6 +16187,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -15650,9 +16214,9 @@
 "display": "양현모",
 "school": "주성고2",
 "grade": "고2",
-"status": "active",
-"status_label": "",
-"status_note": "",
+"status": "withdrawn",
+"status_label": "퇴원",
+"status_note": "2026-12 퇴원 (영어 고2)",
 "subjects": [
 "영어"
 ],
@@ -15693,6 +16257,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -15761,6 +16327,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -15829,6 +16397,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -15897,6 +16467,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -15915,6 +16487,248 @@
 "issues": []
 }
 }
+},
+{
+"id": "편시윤",
+"name": "편시윤",
+"display": "편시윤",
+"school": "",
+"grade": "중2",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"국어"
+],
+"cls": {
+"국어": [
+"그룹1"
+]
+},
+"entries": [
+{
+"subject": "국어",
+"cls": "그룹1",
+"day": "수",
+"start": "19:00",
+"end": "21:00"
+},
+{
+"subject": "국어",
+"cls": "그룹1",
+"day": "목",
+"start": "19:00",
+"end": "21:00"
+}
+],
+"notes": [],
+"overall": "ok",
+"math_group": "",
+"math_tbd": false,
+"days": {
+"수": {
+"status": "ok",
+"issues": []
+},
+"목": {
+"status": "ok",
+"issues": []
+}
+}
+},
+{
+"id": "손지우",
+"name": "손지우",
+"display": "손지우",
+"school": "",
+"grade": "중2",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"국어"
+],
+"cls": {
+"국어": [
+"그룹1"
+]
+},
+"entries": [
+{
+"subject": "국어",
+"cls": "그룹1",
+"day": "수",
+"start": "19:00",
+"end": "21:00"
+},
+{
+"subject": "국어",
+"cls": "그룹1",
+"day": "목",
+"start": "19:00",
+"end": "21:00"
+}
+],
+"notes": [],
+"overall": "ok",
+"math_group": "",
+"math_tbd": false,
+"days": {
+"수": {
+"status": "ok",
+"issues": []
+},
+"목": {
+"status": "ok",
+"issues": []
+}
+}
+},
+{
+"id": "이윤성",
+"name": "이윤성",
+"display": "이윤성",
+"school": "",
+"grade": "고1",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"수학",
+"국어"
+],
+"cls": {
+"국어": [
+"그룹3"
+],
+"수학": [
+"나유석-고1"
+]
+},
+"entries": [
+{
+"subject": "국어",
+"cls": "그룹3",
+"day": "수",
+"start": "17:00",
+"end": "19:00"
+},
+{
+"subject": "국어",
+"cls": "그룹3",
+"day": "토",
+"start": "10:00",
+"end": "14:00"
+},
+{
+"subject": "수학",
+"cls": "나유석-고1",
+"day": "화",
+"start": "20:00",
+"end": null
+},
+{
+"subject": "수학",
+"cls": "나유석-고1",
+"day": "목",
+"start": "20:00",
+"end": null
+}
+],
+"notes": [],
+"overall": "ok",
+"math_group": "나유석-고1",
+"math_tbd": false,
+"days": {
+"화": {
+"status": "ok",
+"issues": []
+},
+"수": {
+"status": "ok",
+"issues": []
+},
+"목": {
+"status": "ok",
+"issues": []
+},
+"토": {
+"status": "ok",
+"issues": []
+}
+}
+},
+{
+"id": "신지효",
+"name": "신지효",
+"display": "신지효",
+"school": "",
+"grade": "고1",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"국어"
+],
+"cls": {
+"국어": [
+"그룹3"
+]
+},
+"entries": [
+{
+"subject": "국어",
+"cls": "그룹3",
+"day": "수",
+"start": "17:00",
+"end": "19:00"
+},
+{
+"subject": "국어",
+"cls": "그룹3",
+"day": "토",
+"start": "10:00",
+"end": "14:00"
+}
+],
+"notes": [],
+"overall": "ok",
+"math_group": "",
+"math_tbd": false,
+"days": {
+"수": {
+"status": "ok",
+"issues": []
+},
+"토": {
+"status": "ok",
+"issues": []
+}
+}
+},
+{
+"id": "박지우#국어",
+"name": "박지우",
+"display": "박지우 (국어)",
+"school": "",
+"grade": "",
+"status": "withdrawn",
+"status_label": "퇴원",
+"status_note": "국어 · 2026-12-26 퇴원(비활성)",
+"subjects": [
+"국어"
+],
+"cls": {
+"국어": [
+"그룹4(종료)"
+]
+},
+"entries": [],
+"notes": [],
+"overall": "ok",
+"math_group": "",
+"math_tbd": false,
+"days": {}
 },
 {
 "id": "안시연",
@@ -15956,8 +16770,12 @@
 "end": null
 }
 ],
-"notes": [],
+"notes": [
+"12/27 원장님 확인 수학 재원 유지(엑셀 누락) · 기존 반 중1-알파(α) 유지"
+],
 "overall": "ok",
+"math_group": "중1-알파(α)",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -15987,27 +16805,27 @@
 ],
 "cls": {
 "수학": [
-"중1-베타(β)"
+"김서영-중1"
 ]
 },
 "entries": [
 {
 "subject": "수학",
-"cls": "중1-베타(β)",
+"cls": "김서영-중1",
 "day": "월",
 "start": "16:50",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중1-베타(β)",
+"cls": "김서영-중1",
 "day": "수",
 "start": "16:50",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중1-베타(β)",
+"cls": "김서영-중1",
 "day": "금",
 "start": "18:30",
 "end": null
@@ -16015,6 +16833,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "김서영-중1",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -16044,27 +16864,27 @@
 ],
 "cls": {
 "수학": [
-"중1-베타(β)"
+"김서영-중1"
 ]
 },
 "entries": [
 {
 "subject": "수학",
-"cls": "중1-베타(β)",
+"cls": "김서영-중1",
 "day": "월",
 "start": "16:50",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중1-베타(β)",
+"cls": "김서영-중1",
 "day": "수",
 "start": "16:50",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중1-베타(β)",
+"cls": "김서영-중1",
 "day": "금",
 "start": "18:30",
 "end": null
@@ -16072,6 +16892,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "김서영-중1",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -16127,8 +16949,12 @@
 "end": null
 }
 ],
-"notes": [],
+"notes": [
+"12/27 원장님 확인 수학 재원 유지(엑셀 누락) · 기존 반 중1-감마(γ) 유지"
+],
 "overall": "ok",
+"math_group": "중1-감마(γ)",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -16158,20 +16984,20 @@
 ],
 "cls": {
 "수학": [
-"중2-감마(γ)"
+"나유석-중2"
 ]
 },
 "entries": [
 {
 "subject": "수학",
-"cls": "중2-감마(γ)",
+"cls": "나유석-중2",
 "day": "화",
 "start": "17:30",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중2-감마(γ)",
+"cls": "나유석-중2",
 "day": "목",
 "start": "17:30",
 "end": null
@@ -16179,6 +17005,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "나유석-중2",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -16204,27 +17032,27 @@
 ],
 "cls": {
 "수학": [
-"중3-알파(α)"
+"나유석-중3"
 ]
 },
 "entries": [
 {
 "subject": "수학",
-"cls": "중3-알파(α)",
+"cls": "나유석-중3",
 "day": "월",
 "start": "18:00",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중3-알파(α)",
+"cls": "나유석-중3",
 "day": "수",
 "start": "18:00",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중3-알파(α)",
+"cls": "나유석-중3",
 "day": "금",
 "start": "18:00",
 "end": null
@@ -16232,6 +17060,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "나유석-중3",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -16261,27 +17091,27 @@
 ],
 "cls": {
 "수학": [
-"중3-베타(β)"
+"김서영-중3"
 ]
 },
 "entries": [
 {
 "subject": "수학",
-"cls": "중3-베타(β)",
+"cls": "김서영-중3",
 "day": "월",
 "start": "19:00",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중3-베타(β)",
+"cls": "김서영-중3",
 "day": "수",
 "start": "19:00",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중3-베타(β)",
+"cls": "김서영-중3",
 "day": "금",
 "start": "19:00",
 "end": null
@@ -16289,6 +17119,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "김서영-중3",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -16318,51 +17150,52 @@
 ],
 "cls": {
 "수학": [
-"중3-베타(β)",
-"중3-감마(γ)"
+"나유석-중3"
 ]
 },
 "entries": [
 {
 "subject": "수학",
-"cls": "중3-베타(β)",
+"cls": "나유석-중3",
 "day": "월",
 "start": "19:00",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중3-베타(β)",
+"cls": "나유석-중3",
 "day": "수",
 "start": "19:00",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중3-베타(β)",
+"cls": "나유석-중3",
 "day": "금",
 "start": "19:00",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중3-감마(γ)",
+"cls": "나유석-중3",
 "day": "화",
 "start": "18:50",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "중3-감마(γ)",
+"cls": "나유석-중3",
 "day": "목",
 "start": "18:50",
 "end": null
 }
 ],
 "notes": [
-"수학 반 2개 편성(중3-베타 월·수·금 19:00 / 중3-감마 화·목 18:50) — 확인 필요"
+"수학 시간 2개 편성(월·수·금 19:00~ / 화·목 18:50~) → 나유석-중3 · 확인 필요"
 ],
 "overall": "ok",
+"math_group": "나유석-중3",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -16387,78 +17220,6 @@
 }
 },
 {
-"id": "이윤성",
-"name": "이윤성",
-"display": "이윤성",
-"school": "",
-"grade": "고1",
-"status": "active",
-"status_label": "",
-"status_note": "",
-"subjects": [
-"수학",
-"국어"
-],
-"cls": {
-"수학": [
-"고1-알파(α)"
-],
-"국어": [
-"그룹3"
-]
-},
-"entries": [
-{
-"subject": "수학",
-"cls": "고1-알파(α)",
-"day": "화",
-"start": "20:00",
-"end": null
-},
-{
-"subject": "수학",
-"cls": "고1-알파(α)",
-"day": "목",
-"start": "20:00",
-"end": null
-},
-{
-"subject": "국어",
-"cls": "그룹3",
-"day": "수",
-"start": "17:00",
-"end": "19:00"
-},
-{
-"subject": "국어",
-"cls": "그룹3",
-"day": "토",
-"start": "10:00",
-"end": "14:00"
-}
-],
-"notes": [],
-"overall": "ok",
-"days": {
-"화": {
-"status": "ok",
-"issues": []
-},
-"수": {
-"status": "ok",
-"issues": []
-},
-"목": {
-"status": "ok",
-"issues": []
-},
-"토": {
-"status": "ok",
-"issues": []
-}
-}
-},
-{
 "id": "심정인",
 "name": "심정인",
 "display": "심정인",
@@ -16472,20 +17233,20 @@
 ],
 "cls": {
 "수학": [
-"고1-알파(α)"
+"나유석-고1"
 ]
 },
 "entries": [
 {
 "subject": "수학",
-"cls": "고1-알파(α)",
+"cls": "나유석-고1",
 "day": "화",
 "start": "20:00",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "고1-알파(α)",
+"cls": "나유석-고1",
 "day": "목",
 "start": "20:00",
 "end": null
@@ -16493,6 +17254,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "나유석-고1",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -16518,20 +17281,20 @@
 ],
 "cls": {
 "수학": [
-"고2-알파(α)"
+"나유석-고2"
 ]
 },
 "entries": [
 {
 "subject": "수학",
-"cls": "고2-알파(α)",
+"cls": "나유석-고2",
 "day": "화",
 "start": "21:40",
 "end": null
 },
 {
 "subject": "수학",
-"cls": "고2-알파(α)",
+"cls": "나유석-고2",
 "day": "목",
 "start": "21:40",
 "end": null
@@ -16539,6 +17302,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "나유석-고2",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -16556,9 +17321,9 @@
 "display": "한창현",
 "school": "",
 "grade": "고2",
-"status": "active",
-"status_label": "",
-"status_note": "",
+"status": "withdrawn",
+"status_label": "퇴원",
+"status_note": "2026-12-27 수학 퇴원 확정 (고2-알파(α))",
 "subjects": [
 "수학"
 ],
@@ -16585,6 +17350,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "고2-알파(α)",
+"math_tbd": false,
 "days": {
 "화": {
 "status": "ok",
@@ -16602,9 +17369,9 @@
 "display": "고경민",
 "school": "",
 "grade": "고3",
-"status": "active",
-"status_label": "",
-"status_note": "",
+"status": "withdrawn",
+"status_label": "퇴원",
+"status_note": "2026-12-27 수학 퇴원 — 고3 전원 퇴원 확정",
 "subjects": [
 "수학"
 ],
@@ -16645,6 +17412,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "고3-심화(S)",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -16666,9 +17435,9 @@
 "display": "최은서 (고3)",
 "school": "",
 "grade": "고3",
-"status": "active",
-"status_label": "",
-"status_note": "",
+"status": "withdrawn",
+"status_label": "퇴원",
+"status_note": "2026-12-27 수학 퇴원 — 고3 전원 퇴원 확정 (초등 최은서와 동명이인)",
 "subjects": [
 "수학"
 ],
@@ -16709,6 +17478,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "고3-심화(S)",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -16730,9 +17501,9 @@
 "display": "최민준",
 "school": "",
 "grade": "고3",
-"status": "active",
-"status_label": "",
-"status_note": "",
+"status": "withdrawn",
+"status_label": "퇴원",
+"status_note": "2026-12-27 수학 퇴원 — 고3 전원 퇴원 확정",
 "subjects": [
 "수학"
 ],
@@ -16773,6 +17544,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "고3-심화(S)",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -16794,9 +17567,9 @@
 "display": "윤영채",
 "school": "",
 "grade": "고3",
-"status": "active",
-"status_label": "",
-"status_note": "",
+"status": "withdrawn",
+"status_label": "퇴원",
+"status_note": "2026-12-27 수학 퇴원 — 고3 전원 퇴원 확정",
 "subjects": [
 "수학"
 ],
@@ -16837,6 +17610,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "고3-심화(S)",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -16858,9 +17633,9 @@
 "display": "안승기",
 "school": "",
 "grade": "고3",
-"status": "active",
-"status_label": "",
-"status_note": "",
+"status": "withdrawn",
+"status_label": "퇴원",
+"status_note": "2026-12-27 수학 퇴원 — 고3 전원 퇴원 확정",
 "subjects": [
 "수학"
 ],
@@ -16901,6 +17676,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "고3-심화(S)",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -16922,9 +17699,9 @@
 "display": "박지우 (고3)",
 "school": "",
 "grade": "고3",
-"status": "active",
-"status_label": "",
-"status_note": "",
+"status": "withdrawn",
+"status_label": "퇴원",
+"status_note": "2026-12-27 수학 퇴원 — 고3 전원 퇴원 확정",
 "subjects": [
 "수학"
 ],
@@ -16965,6 +17742,8 @@
 ],
 "notes": [],
 "overall": "ok",
+"math_group": "고3-심화(S)",
+"math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
@@ -16981,163 +17760,550 @@
 }
 },
 {
-"id": "편시윤",
-"name": "편시윤",
-"display": "편시윤",
+"id": "김승효",
+"name": "김승효",
+"display": "김승효",
 "school": "",
-"grade": "중2",
+"grade": "중1",
 "status": "active",
 "status_label": "",
 "status_note": "",
 "subjects": [
-"국어"
+"수학"
 ],
 "cls": {
-"국어": [
-"그룹1"
-]
-},
-"entries": [
-{
-"subject": "국어",
-"cls": "그룹1",
-"day": "수",
-"start": "19:00",
-"end": "21:00"
-},
-{
-"subject": "국어",
-"cls": "그룹1",
-"day": "목",
-"start": "19:00",
-"end": "21:00"
-}
-],
-"notes": [],
-"overall": "ok",
-"days": {
-"수": {
-"status": "ok",
-"issues": []
-},
-"목": {
-"status": "ok",
-"issues": []
-}
-}
-},
-{
-"id": "손지우",
-"name": "손지우",
-"display": "손지우",
-"school": "",
-"grade": "중2",
-"status": "active",
-"status_label": "",
-"status_note": "",
-"subjects": [
-"국어"
-],
-"cls": {
-"국어": [
-"그룹1"
-]
-},
-"entries": [
-{
-"subject": "국어",
-"cls": "그룹1",
-"day": "수",
-"start": "19:00",
-"end": "21:00"
-},
-{
-"subject": "국어",
-"cls": "그룹1",
-"day": "목",
-"start": "19:00",
-"end": "21:00"
-}
-],
-"notes": [],
-"overall": "ok",
-"days": {
-"수": {
-"status": "ok",
-"issues": []
-},
-"목": {
-"status": "ok",
-"issues": []
-}
-}
-},
-{
-"id": "신지효",
-"name": "신지효",
-"display": "신지효",
-"school": "",
-"grade": "고1",
-"status": "active",
-"status_label": "",
-"status_note": "",
-"subjects": [
-"국어"
-],
-"cls": {
-"국어": [
-"그룹3"
-]
-},
-"entries": [
-{
-"subject": "국어",
-"cls": "그룹3",
-"day": "수",
-"start": "17:00",
-"end": "19:00"
-},
-{
-"subject": "국어",
-"cls": "그룹3",
-"day": "토",
-"start": "10:00",
-"end": "14:00"
-}
-],
-"notes": [],
-"overall": "ok",
-"days": {
-"수": {
-"status": "ok",
-"issues": []
-},
-"토": {
-"status": "ok",
-"issues": []
-}
-}
-},
-{
-"id": "박지우#국어",
-"name": "박지우",
-"display": "박지우 (국어)",
-"school": "",
-"grade": "",
-"status": "withdrawn",
-"status_label": "퇴원",
-"status_note": "국어 · 2026-12-26 퇴원(비활성)",
-"subjects": [
-"국어"
-],
-"cls": {
-"국어": [
-"그룹4(종료)"
+"수학": [
+"나유석-중1"
 ]
 },
 "entries": [],
-"notes": [],
+"notes": [
+"신규 수학 입반(12/27 명단) · 학교·요일·시간 확인 필요"
+],
 "overall": "ok",
+"math_group": "나유석-중1",
+"math_tbd": true,
+"days": {}
+},
+{
+"id": "연시영",
+"name": "연시영",
+"display": "연시영",
+"school": "",
+"grade": "중1",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"수학"
+],
+"cls": {
+"수학": [
+"나유석-중1"
+]
+},
+"entries": [],
+"notes": [
+"신규 수학 입반(12/27 명단) · 학교·요일·시간 확인 필요"
+],
+"overall": "ok",
+"math_group": "나유석-중1",
+"math_tbd": true,
+"days": {}
+},
+{
+"id": "윤지민",
+"name": "윤지민",
+"display": "윤지민",
+"school": "",
+"grade": "중1",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"수학"
+],
+"cls": {
+"수학": [
+"나유석-중1"
+]
+},
+"entries": [],
+"notes": [
+"신규 수학 입반(12/27 명단) · 학교·요일·시간 확인 필요"
+],
+"overall": "ok",
+"math_group": "나유석-중1",
+"math_tbd": true,
+"days": {}
+},
+{
+"id": "이서준#신규",
+"name": "이서준",
+"display": "이서준 (나유석-중1)",
+"school": "",
+"grade": "중1",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"수학"
+],
+"cls": {
+"수학": [
+"나유석-중1"
+]
+},
+"entries": [],
+"notes": [
+"신규 수학 이서준(나유석-중1) — 기존 영어 이서준(청운중2·M2C)과 학년이 달라 별도 학생으로 등록(동일인 여부 확인 필요)",
+"신규 수학 입반(12/27 명단) · 학교·요일·시간 확인 필요"
+],
+"overall": "ok",
+"math_group": "나유석-중1",
+"math_tbd": true,
+"days": {}
+},
+{
+"id": "이인하",
+"name": "이인하",
+"display": "이인하",
+"school": "",
+"grade": "중1",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"수학"
+],
+"cls": {
+"수학": [
+"나유석-중1"
+]
+},
+"entries": [],
+"notes": [
+"신규 수학 입반(12/27 명단) · 학교·요일·시간 확인 필요"
+],
+"overall": "ok",
+"math_group": "나유석-중1",
+"math_tbd": true,
+"days": {}
+},
+{
+"id": "지소윤",
+"name": "지소윤",
+"display": "지소윤",
+"school": "",
+"grade": "중2",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"수학"
+],
+"cls": {
+"수학": [
+"나유석-중2"
+]
+},
+"entries": [],
+"notes": [
+"신규 수학 입반(12/27 명단) · 학교·요일·시간 확인 필요"
+],
+"overall": "ok",
+"math_group": "나유석-중2",
+"math_tbd": true,
+"days": {}
+},
+{
+"id": "곽도현",
+"name": "곽도현",
+"display": "곽도현",
+"school": "",
+"grade": "초등",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"수학"
+],
+"cls": {
+"수학": [
+"나유석-초"
+]
+},
+"entries": [],
+"notes": [
+"신규 수학 입반(12/27 명단) · 학교·요일·시간 확인 필요"
+],
+"overall": "ok",
+"math_group": "나유석-초",
+"math_tbd": true,
+"days": {}
+},
+{
+"id": "김도일",
+"name": "김도일",
+"display": "김도일",
+"school": "",
+"grade": "초등",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"수학"
+],
+"cls": {
+"수학": [
+"나유석-초"
+]
+},
+"entries": [],
+"notes": [
+"신규 수학 입반(12/27 명단) · 학교·요일·시간 확인 필요"
+],
+"overall": "ok",
+"math_group": "나유석-초",
+"math_tbd": true,
+"days": {}
+},
+{
+"id": "박준영",
+"name": "박준영",
+"display": "박준영",
+"school": "",
+"grade": "초등",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"수학"
+],
+"cls": {
+"수학": [
+"나유석-초"
+]
+},
+"entries": [],
+"notes": [
+"신규 수학 입반(12/27 명단) · 학교·요일·시간 확인 필요"
+],
+"overall": "ok",
+"math_group": "나유석-초",
+"math_tbd": true,
+"days": {}
+},
+{
+"id": "백소연",
+"name": "백소연",
+"display": "백소연",
+"school": "",
+"grade": "초등",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"수학"
+],
+"cls": {
+"수학": [
+"나유석-초"
+]
+},
+"entries": [],
+"notes": [
+"신규 수학 입반(12/27 명단) · 학교·요일·시간 확인 필요"
+],
+"overall": "ok",
+"math_group": "나유석-초",
+"math_tbd": true,
+"days": {}
+},
+{
+"id": "유진우",
+"name": "유진우",
+"display": "유진우",
+"school": "",
+"grade": "초등",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"수학"
+],
+"cls": {
+"수학": [
+"나유석-초"
+]
+},
+"entries": [],
+"notes": [
+"신규 수학 입반(12/27 명단) · 학교·요일·시간 확인 필요"
+],
+"overall": "ok",
+"math_group": "나유석-초",
+"math_tbd": true,
+"days": {}
+},
+{
+"id": "조이삭",
+"name": "조이삭",
+"display": "조이삭",
+"school": "",
+"grade": "초등",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"수학"
+],
+"cls": {
+"수학": [
+"나유석-초"
+]
+},
+"entries": [],
+"notes": [
+"신규 수학 입반(12/27 명단) · 학교·요일·시간 확인 필요"
+],
+"overall": "ok",
+"math_group": "나유석-초",
+"math_tbd": true,
+"days": {}
+},
+{
+"id": "최은혁",
+"name": "최은혁",
+"display": "최은혁",
+"school": "",
+"grade": "초등",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"수학"
+],
+"cls": {
+"수학": [
+"나유석-초"
+]
+},
+"entries": [],
+"notes": [
+"신규 수학 입반(12/27 명단) · 학교·요일·시간 확인 필요"
+],
+"overall": "ok",
+"math_group": "나유석-초",
+"math_tbd": true,
+"days": {}
+},
+{
+"id": "황재하",
+"name": "황재하",
+"display": "황재하",
+"school": "",
+"grade": "초등",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"수학"
+],
+"cls": {
+"수학": [
+"나유석-초"
+]
+},
+"entries": [],
+"notes": [
+"신규 수학 입반(12/27 명단) · 학교·요일·시간 확인 필요"
+],
+"overall": "ok",
+"math_group": "나유석-초",
+"math_tbd": true,
+"days": {}
+},
+{
+"id": "안시우",
+"name": "안시우",
+"display": "안시우",
+"school": "",
+"grade": "초등",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"수학"
+],
+"cls": {
+"수학": [
+"김서영-초"
+]
+},
+"entries": [],
+"notes": [
+"신규 수학 입반(12/27 명단) · 학교·요일·시간 확인 필요"
+],
+"overall": "ok",
+"math_group": "김서영-초",
+"math_tbd": true,
+"days": {}
+},
+{
+"id": "유연아",
+"name": "유연아",
+"display": "유연아",
+"school": "",
+"grade": "초등",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"수학"
+],
+"cls": {
+"수학": [
+"김서영-초"
+]
+},
+"entries": [],
+"notes": [
+"신규 수학 입반(12/27 명단) · 학교·요일·시간 확인 필요"
+],
+"overall": "ok",
+"math_group": "김서영-초",
+"math_tbd": true,
+"days": {}
+},
+{
+"id": "김소은",
+"name": "김소은",
+"display": "김소은",
+"school": "",
+"grade": "초등",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"수학"
+],
+"cls": {
+"수학": [
+"정다운-초"
+]
+},
+"entries": [],
+"notes": [
+"신규 수학 입반(12/27 명단) · 학교·요일·시간 확인 필요"
+],
+"overall": "ok",
+"math_group": "정다운-초",
+"math_tbd": true,
+"days": {}
+},
+{
+"id": "김수현",
+"name": "김수현",
+"display": "김수현",
+"school": "",
+"grade": "초등",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"수학"
+],
+"cls": {
+"수학": [
+"정다운-초"
+]
+},
+"entries": [],
+"notes": [
+"신규 수학 입반(12/27 명단) · 학교·요일·시간 확인 필요"
+],
+"overall": "ok",
+"math_group": "정다운-초",
+"math_tbd": true,
+"days": {}
+},
+{
+"id": "신윤우",
+"name": "신윤우",
+"display": "신윤우",
+"school": "",
+"grade": "초등",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"수학"
+],
+"cls": {
+"수학": [
+"정다운-초"
+]
+},
+"entries": [],
+"notes": [
+"신규 수학 입반(12/27 명단) · 학교·요일·시간 확인 필요"
+],
+"overall": "ok",
+"math_group": "정다운-초",
+"math_tbd": true,
+"days": {}
+},
+{
+"id": "이다은",
+"name": "이다은",
+"display": "이다은",
+"school": "",
+"grade": "초등",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"수학"
+],
+"cls": {
+"수학": [
+"정다운-초"
+]
+},
+"entries": [],
+"notes": [
+"신규 수학 입반(12/27 명단) · 학교·요일·시간 확인 필요"
+],
+"overall": "ok",
+"math_group": "정다운-초",
+"math_tbd": true,
+"days": {}
+},
+{
+"id": "정승율",
+"name": "정승율",
+"display": "정승율",
+"school": "",
+"grade": "초등",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"수학"
+],
+"cls": {
+"수학": [
+"정다운-초"
+]
+},
+"entries": [],
+"notes": [
+"신규 수학 입반(12/27 명단) · 학교·요일·시간 확인 필요"
+],
+"overall": "ok",
+"math_group": "정다운-초",
+"math_tbd": true,
 "days": {}
 }
 ],
@@ -17193,7 +18359,10 @@
 "이한결"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|AS",
@@ -17245,7 +18414,10 @@
 "장진아"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|BH",
@@ -17281,7 +18453,10 @@
 "최다연"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|BI",
@@ -17321,7 +18496,10 @@
 "김민주"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|BP",
@@ -17366,7 +18544,10 @@
 "이수혁"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|JH",
@@ -17416,7 +18597,10 @@
 "강승연"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|MS",
@@ -17466,7 +18650,10 @@
 "장리인"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|NI",
@@ -17495,7 +18682,10 @@
 "박현서"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|OP",
@@ -17547,7 +18737,10 @@
 "김동율"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|PI",
@@ -17578,7 +18771,10 @@
 "김현수"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|고1",
@@ -17641,7 +18837,10 @@
 "김찬영"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|고2",
@@ -17693,7 +18892,10 @@
 "김보경"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|FP2",
@@ -17745,7 +18947,10 @@
 "정서준"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|FP3",
@@ -17795,7 +19000,10 @@
 "신승민"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|GR1",
@@ -17840,7 +19048,10 @@
 "김다윤"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|KFP",
@@ -17891,7 +19102,10 @@
 "천서윤"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|M2A",
@@ -17928,7 +19142,10 @@
 "김주원#M2A"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|M2B",
@@ -17966,7 +19183,10 @@
 "반수현"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|M2C",
@@ -18006,7 +19226,10 @@
 "전민호"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|M2E",
@@ -18039,7 +19262,10 @@
 "안유민"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|M2H",
@@ -18078,7 +19304,10 @@
 "전효재"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|M3A",
@@ -18115,7 +19344,10 @@
 "이서연"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|M3B",
@@ -18156,7 +19388,10 @@
 "박승준"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|MP2",
@@ -18206,7 +19441,10 @@
 "노재아"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|MY1",
@@ -18244,7 +19482,10 @@
 "김혜린"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|OG2",
@@ -18284,7 +19525,10 @@
 "장민혁"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|RG2",
@@ -18328,7 +19572,10 @@
 "박지유"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|YFP",
@@ -18379,7 +19626,10 @@
 "황시연"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|NB-2",
@@ -18417,7 +19667,10 @@
 "최시우#NB-2"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|SE-1",
@@ -18455,7 +19708,10 @@
 "허은재"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|SE-M",
@@ -18487,7 +19743,10 @@
 "전예서"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "eng|M3-SP",
@@ -18505,204 +19764,248 @@
 "박윤서"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
-"id": "math|고1-알파(α)",
+"id": "math|나유석-고1",
 "subject": "수학",
-"name": "고1-알파(α)",
+"name": "나유석-고1",
 "grade": "고1",
-"schedule": {
-"화": [
-{
-"start": "20:00",
-"end": null
-}
-],
-"목": [
-{
-"start": "20:00",
-"end": null
-}
-]
-},
-"note": "2026학년도 고1 기준 반 이름",
+"schedule": {},
+"note": "요일·시간 확인 필요 (12/27 명단에 시간 없음)",
 "time_note": "",
 "roster": [
 "이윤성",
 "심정인"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "나유석",
+"legacy": false,
+"time_unknown": true
 },
 {
-"id": "math|고2-알파(α)",
+"id": "math|나유석-고2",
 "subject": "수학",
-"name": "고2-알파(α)",
+"name": "나유석-고2",
 "grade": "고2",
-"schedule": {
-"화": [
-{
-"start": "21:40",
-"end": null
-}
-],
-"목": [
-{
-"start": "21:40",
-"end": null
-}
-]
-},
-"note": "",
+"schedule": {},
+"note": "요일·시간 확인 필요 (12/27 명단에 시간 없음)",
 "time_note": "",
 "roster": [
-"김희승",
-"한창현"
+"김희승"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "나유석",
+"legacy": false,
+"time_unknown": true
 },
 {
-"id": "math|고3-심화(S)",
+"id": "math|나유석-중1",
 "subject": "수학",
-"name": "고3-심화(S)",
-"grade": "고3",
-"schedule": {
-"월": [
-{
-"start": "20:00",
-"end": null
-}
-],
-"수": [
-{
-"start": "20:00",
-"end": null
-}
-],
-"금": [
-{
-"start": "20:00",
-"end": null
-},
-{
-"start": "10:30",
-"end": null
-}
-]
-},
-"note": "금 10:30 실전모의고사 별도",
-"time_note": "",
-"roster": [
-"고경민",
-"최은서#고3",
-"최민준",
-"윤영채",
-"안승기",
-"박지우#고3"
-],
-"recruiting": false,
-"grade_2027": ""
-},
-{
-"id": "math|중1-감마(γ)",
-"subject": "수학",
-"name": "중1-감마(γ)",
+"name": "나유석-중1",
 "grade": "중1",
-"schedule": {
-"월": [
-{
-"start": "16:00",
-"end": null
-}
-],
-"수": [
-{
-"start": "16:00",
-"end": null
-}
-],
-"금": [
-{
-"start": "16:00",
-"end": null
-}
-]
-},
-"note": "",
+"schedule": {},
+"note": "요일·시간 확인 필요 (12/27 명단에 시간 없음)",
 "time_note": "",
 "roster": [
 "박지은",
-"서유로"
+"김혜린",
+"서유호",
+"김승효",
+"연시영",
+"윤지민",
+"이서준#신규",
+"이인하"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "나유석",
+"legacy": false,
+"time_unknown": true
 },
 {
-"id": "math|중1-델타(δ)",
+"id": "math|나유석-중2",
 "subject": "수학",
-"name": "중1-델타(δ)",
-"grade": "중1",
-"schedule": {
-"화": [
-{
-"start": "16:50",
-"end": null
-}
-],
-"목": [
-{
-"start": "16:50",
-"end": null
-}
-]
-},
-"note": "원본에 '화·목 16:50~17:00' 표기(종료 10분) — 종료 시각 오기 의심",
+"name": "나유석-중2",
+"grade": "중2",
+"schedule": {},
+"note": "요일·시간 확인 필요 (12/27 명단에 시간 없음)",
 "time_note": "",
 "roster": [
-"서유호",
-"이한율",
-"곽은서"
+"최시우#M2A",
+"박건하",
+"이선우",
+"김주원#M2A",
+"전민호",
+"이도연#중2",
+"이서은#M2H",
+"최시윤",
+"지소윤"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "나유석",
+"legacy": false,
+"time_unknown": true
 },
 {
-"id": "math|중1-베타(β)",
+"id": "math|나유석-중3",
 "subject": "수학",
-"name": "중1-베타(β)",
-"grade": "중1",
-"schedule": {
-"월": [
-{
-"start": "16:50",
-"end": null
-}
+"name": "나유석-중3",
+"grade": "중3",
+"schedule": {},
+"note": "요일·시간 확인 필요 (12/27 명단에 시간 없음)",
+"time_note": "",
+"roster": [
+"이서연",
+"박승준",
+"정지우",
+"김동우"
 ],
-"수": [
-{
-"start": "16:50",
-"end": null
-}
-],
-"금": [
-{
-"start": "18:30",
-"end": null
-}
-]
+"recruiting": false,
+"grade_2027": "",
+"teacher": "나유석",
+"legacy": false,
+"time_unknown": true
 },
-"note": "",
+{
+"id": "math|나유석-초",
+"subject": "수학",
+"name": "나유석-초",
+"grade": "초등",
+"schedule": {},
+"note": "요일·시간 확인 필요 (12/27 명단에 시간 없음)",
+"time_note": "",
+"roster": [
+"김여은",
+"신승민",
+"차현준",
+"김건",
+"최재형",
+"이민성",
+"오금빈",
+"곽도현",
+"김도일",
+"박준영",
+"백소연",
+"유진우",
+"조이삭",
+"최은혁",
+"황재하"
+],
+"recruiting": false,
+"grade_2027": "",
+"teacher": "나유석",
+"legacy": false,
+"time_unknown": true
+},
+{
+"id": "math|김서영-중1",
+"subject": "수학",
+"name": "김서영-중1",
+"grade": "중1",
+"schedule": {},
+"note": "요일·시간 확인 필요 (12/27 명단에 시간 없음)",
 "time_note": "",
 "roster": [
 "김서아",
 "빈승아",
+"이한율",
+"곽은서",
 "임서윤",
 "박예원"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "김서영",
+"legacy": false,
+"time_unknown": true
+},
+{
+"id": "math|김서영-중2",
+"subject": "수학",
+"name": "김서영-중2",
+"grade": "중2",
+"schedule": {},
+"note": "요일·시간 확인 필요 (12/27 명단에 시간 없음)",
+"time_note": "",
+"roster": [
+"이다민",
+"성재경"
+],
+"recruiting": false,
+"grade_2027": "",
+"teacher": "김서영",
+"legacy": false,
+"time_unknown": true
+},
+{
+"id": "math|김서영-중3",
+"subject": "수학",
+"name": "김서영-중3",
+"grade": "중3",
+"schedule": {},
+"note": "요일·시간 확인 필요 (12/27 명단에 시간 없음)",
+"time_note": "",
+"roster": [
+"천은범"
+],
+"recruiting": false,
+"grade_2027": "",
+"teacher": "김서영",
+"legacy": false,
+"time_unknown": true
+},
+{
+"id": "math|김서영-초",
+"subject": "수학",
+"name": "김서영-초",
+"grade": "초등",
+"schedule": {},
+"note": "요일·시간 확인 필요 (12/27 명단에 시간 없음)",
+"time_note": "",
+"roster": [
+"김우빈",
+"양채원",
+"안시우",
+"유연아"
+],
+"recruiting": false,
+"grade_2027": "",
+"teacher": "김서영",
+"legacy": false,
+"time_unknown": true
+},
+{
+"id": "math|정다운-초",
+"subject": "수학",
+"name": "정다운-초",
+"grade": "초등",
+"schedule": {},
+"note": "요일·시간 확인 필요 (12/27 명단에 시간 없음)",
+"time_note": "",
+"roster": [
+"최은서#AP",
+"한서연",
+"차승원",
+"박지윤",
+"이서은#MS",
+"김소은",
+"김수현",
+"신윤우",
+"이다은",
+"정승율"
+],
+"recruiting": false,
+"grade_2027": "",
+"teacher": "정다운",
+"legacy": false,
+"time_unknown": true
 },
 {
 "id": "math|중1-알파(α)",
@@ -18713,222 +20016,68 @@
 "월": [
 {
 "start": "17:00",
-"end": null
+"end": ""
 }
 ],
 "수": [
 {
 "start": "17:00",
-"end": null
+"end": ""
 }
 ],
 "금": [
 {
 "start": "17:00",
-"end": null
+"end": ""
 }
 ]
 },
-"note": "",
+"note": "구 반 이름 · 12/27 엑셀 누락 재원 유지(안시연) 1명 — 새 선생님-학년 그룹 확인 필요",
 "time_note": "",
 "roster": [
-"김혜린",
 "안시연"
 ],
 "recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": true,
+"time_unknown": false
 },
 {
-"id": "math|중2-감마(γ)",
+"id": "math|중1-감마(γ)",
 "subject": "수학",
-"name": "중2-감마(γ)",
-"grade": "중2",
-"schedule": {
-"화": [
-{
-"start": "17:30",
-"end": null
-}
-],
-"목": [
-{
-"start": "17:30",
-"end": null
-}
-]
-},
-"note": "",
-"time_note": "",
-"roster": [
-"최시윤"
-],
-"recruiting": false,
-"grade_2027": ""
-},
-{
-"id": "math|중2-베타(β)",
-"subject": "수학",
-"name": "중2-베타(β)",
-"grade": "중2",
+"name": "중1-감마(γ)",
+"grade": "중1",
 "schedule": {
 "월": [
 {
-"start": "18:20",
-"end": null
+"start": "16:00",
+"end": ""
 }
 ],
 "수": [
 {
-"start": "18:20",
-"end": null
-}
-],
-"목": [
-{
-"start": "19:00",
-"end": null
-}
-]
-},
-"note": "",
-"time_note": "",
-"roster": [
-"이다민",
-"성재경"
-],
-"recruiting": false,
-"grade_2027": ""
-},
-{
-"id": "math|중2-알파(α)",
-"subject": "수학",
-"name": "중2-알파(α)",
-"grade": "중2",
-"schedule": {
-"월": [
-{
-"start": "17:30",
-"end": null
-}
-],
-"수": [
-{
-"start": "17:30",
-"end": null
+"start": "16:00",
+"end": ""
 }
 ],
 "금": [
 {
-"start": "17:30",
-"end": null
+"start": "16:00",
+"end": ""
 }
 ]
 },
-"note": "",
+"note": "구 반 이름 · 12/27 엑셀 누락 재원 유지(서유로) 1명 — 새 선생님-학년 그룹 확인 필요",
 "time_note": "",
 "roster": [
-"이선우",
-"전민호",
-"이도연#중2"
+"서유로"
 ],
 "recruiting": false,
-"grade_2027": ""
-},
-{
-"id": "math|중3-감마(γ)",
-"subject": "수학",
-"name": "중3-감마(γ)",
-"grade": "중3",
-"schedule": {
-"화": [
-{
-"start": "18:50",
-"end": null
-}
-],
-"목": [
-{
-"start": "18:50",
-"end": null
-}
-]
-},
-"note": "",
-"time_note": "",
-"roster": [
-"김동우"
-],
-"recruiting": false,
-"grade_2027": ""
-},
-{
-"id": "math|중3-베타(β)",
-"subject": "수학",
-"name": "중3-베타(β)",
-"grade": "중3",
-"schedule": {
-"월": [
-{
-"start": "19:00",
-"end": null
-}
-],
-"수": [
-{
-"start": "19:00",
-"end": null
-}
-],
-"금": [
-{
-"start": "19:00",
-"end": null
-}
-]
-},
-"note": "",
-"time_note": "",
-"roster": [
-"엄준환",
-"천은범",
-"김동우"
-],
-"recruiting": false,
-"grade_2027": ""
-},
-{
-"id": "math|중3-알파(α)",
-"subject": "수학",
-"name": "중3-알파(α)",
-"grade": "중3",
-"schedule": {
-"월": [
-{
-"start": "18:00",
-"end": null
-}
-],
-"수": [
-{
-"start": "18:00",
-"end": null
-}
-],
-"금": [
-{
-"start": "18:00",
-"end": null
-}
-]
-},
-"note": "",
-"time_note": "",
-"roster": [
-"이서연",
-"정지우"
-],
-"recruiting": false,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": true,
+"time_unknown": false
 },
 {
 "id": "kor|그룹1",
@@ -18956,7 +20105,10 @@
 "손지우"
 ],
 "recruiting": false,
-"grade_2027": "중3"
+"grade_2027": "중3",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "kor|그룹2",
@@ -18977,7 +20129,10 @@
 "이경호"
 ],
 "recruiting": false,
-"grade_2027": "고1"
+"grade_2027": "고1",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "kor|그룹3",
@@ -19005,7 +20160,10 @@
 "신지효"
 ],
 "recruiting": false,
-"grade_2027": "고2"
+"grade_2027": "고2",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 },
 {
 "id": "kor|중1-모집예정",
@@ -19030,7 +20188,10 @@
 "time_note": "",
 "roster": [],
 "recruiting": true,
-"grade_2027": ""
+"grade_2027": "",
+"teacher": "",
+"legacy": false,
+"time_unknown": false
 }
 ],
 "notices": [
@@ -19043,6 +20204,26 @@
 "text": "학년은 2027년 1월(2026학년도) 기준 — 영어 반 명단의 학교·학년 표기를 따랐습니다."
 },
 {
+"kind": "수학",
+"text": "12/27 새 수학 명단(62명)은 선생님-학년 그룹만 있고 요일·시간이 없습니다 → 기존 시간표에 매칭된 22명은 기존 요일·시간을 유지하고, 나머지는 \"확인 필요\"로 표시합니다."
+},
+{
+"kind": "수학",
+"text": "수학 재원 64명 = 새 명단 62명 + 엑셀 누락 재원 유지 2명(서유로 · 안시연, 기존 반·시간 유지)."
+},
+{
+"kind": "수학",
+"text": "수학 퇴원 8명 = 고3-심화(S) 전원 6명(고경민·최은서(고3)·최민준·윤영채·안승기·박지우) + 엄준환 + 한창현."
+},
+{
+"kind": "변동",
+"text": "양현모(영어 고2) 2026-12 퇴원 · 최서현(영어 M3A) 2027-01 퇴원 예정 · 김건은 영어 GR1 2027-01 퇴원 예정이고 수학 나유석-초 재원."
+},
+{
+"kind": "변동",
+"text": "이경호: 국어 금·토 전환 예정(금 영어 18:20~19:50과 겹칠 수 있음 — 시간 확정 후 재점검)."
+},
+{
 "kind": "자료",
 "text": "영어 RG2·SE-1·BH·M2A·NI·OG2·PI·YFP·GR1: 27년 1월 그리드와 반 명단 파일 제목의 시간이 다름 → 본 앱은 27년 1월 그리드 기준."
 },
@@ -19052,19 +20233,19 @@
 },
 {
 "kind": "자료",
-"text": "수학 초등-알파(α)·초등-베타(β)는 개별 지도(월~금 13:00~17:40, 명단 없음) → 신입 배정에서 \"시간 협의\"로 처리."
-},
-{
-"kind": "자료",
-"text": "중1-델타(δ)는 원본에 '16:50~17:00' 표기(종료 오기 의심)."
-},
-{
-"kind": "자료",
 "text": "김민재: 영어 AP·BI 금요일이 같은 시간이나 비고(금X,목AP수업)대로 금요일 BI 미수강 → 금요일은 AP만 반영."
 },
 {
-"kind": "자료",
-"text": "동명이인 분리: 최은서(초등AP/고3수학) · 박지우(국어퇴원/고3수학) · 이도연(AS/M2E) · 이서은(MS/M2H) · 정서윤(GR1/YFP) · 최시우(NB-2/M2A) · 김주원(M2A/고1/고2)."
+"kind": "동명이인",
+"text": "이서은 2명(동명이인 · 원장님 확인): 동중2·M2H → 수학 나유석-중2 / 동주초4·MS → 수학 정다운-초. 최은서: 금천초4(정다운-초) 재원 / 고3(수학) 퇴원."
+},
+{
+"kind": "동명이인",
+"text": "최시우(금천중2 M2A → 나유석-중2 / 금천중1 NB-2) · 김주원(금천중2 → 나유석-중2 / 고1·고2) · 이도연(일신여중2 → 나유석-중2 / 동주초3 AS) · 박지우(수학 고3 퇴원 / 국어 퇴원)."
+},
+{
+"kind": "확인",
+"text": "신규 수학 이서준(나유석-중1)은 기존 영어 이서준(청운중2·M2C, S-165)과 학년이 달라 별도 학생으로 등록 — 동일인 여부 확인 필요."
 },
 {
 "kind": "자료",
@@ -19072,36 +20253,64 @@
 }
 ],
 "stats": {
-"total_students_active": 247,
+"total_students_active": 260,
 "withdrawn": [
 "엄준환",
-"박지우 (국어)"
+"양현모",
+"박지우 (국어)",
+"한창현",
+"고경민",
+"최은서 (고3)",
+"최민준",
+"윤영채",
+"안승기",
+"박지우 (고3)"
 ],
 "leaving": [
+"김건",
 "최서현"
 ],
-"subj_영어": 226,
-"subj_수학": 31,
+"subj_영어": 225,
+"subj_수학": 64,
 "subj_국어": 5,
 "n2": [
+"최은서 (금천초4)",
+"김우빈",
+"한서연",
+"차승원",
+"박지윤",
+"김여은",
+"신승민",
+"차현준",
+"김건",
+"양채원",
+"최시우 (금천중2)",
+"박건하",
 "이선우",
+"김주원 (금천중2)",
 "전민호",
 "이다민",
 "이도연 (일신여중2)",
 "성재경",
+"이서은 (동중2·나유석-중2)",
 "이서연",
 "이경호",
+"박승준",
+"최재형",
+"이서은 (동주초4·정다운-초)",
 "김서아",
 "빈승아",
 "박지은",
 "김혜린",
 "서유호",
+"이민성",
+"오금빈",
 "이한율",
 "곽은서",
 "이윤성"
 ],
 "n3": [],
-"n1": 232,
+"n1": 226,
 "link": [
 "전민호",
 "이다민",
@@ -19121,8 +20330,82 @@
 "송하나",
 "연경진",
 "김아윤",
-"박윤서"
+"박윤서",
+"김승효",
+"연시영",
+"윤지민",
+"이서준 (나유석-중1)",
+"이인하",
+"지소윤",
+"곽도현",
+"김도일",
+"박준영",
+"백소연",
+"유진우",
+"조이삭",
+"최은혁",
+"황재하",
+"안시우",
+"유연아",
+"김소은",
+"김수현",
+"신윤우",
+"이다은",
+"정승율"
 ],
+"math_time_tbd": [
+"최은서 (금천초4)",
+"김우빈",
+"한서연",
+"차승원",
+"박지윤",
+"김여은",
+"신승민",
+"차현준",
+"김건",
+"양채원",
+"최시우 (금천중2)",
+"박건하",
+"김주원 (금천중2)",
+"이서은 (동중2·나유석-중2)",
+"박승준",
+"최재형",
+"이서은 (동주초4·정다운-초)",
+"이민성",
+"오금빈",
+"김승효",
+"연시영",
+"윤지민",
+"이서준 (나유석-중1)",
+"이인하",
+"지소윤",
+"곽도현",
+"김도일",
+"박준영",
+"백소연",
+"유진우",
+"조이삭",
+"최은혁",
+"황재하",
+"안시우",
+"유연아",
+"김소은",
+"김수현",
+"신윤우",
+"이다은",
+"정승율"
+],
+"math_withdrawn": [
+"엄준환",
+"한창현",
+"고경민",
+"최은서 (고3)",
+"최민준",
+"윤영채",
+"안승기",
+"박지우 (고3)"
+],
+"math_active": 64,
 "classes_total": 49,
 "classes_by_subj": {
 "영어": 32,
@@ -19277,7 +20560,8 @@
     st.subjects.forEach(function (subj) {
       L.push('■ ' + subj);
       (st.cls[subj] || []).forEach(function (cl) {
-        L.push('· ' + cl + ' — ' + scheduleCompact(studentClassSched(st, subj, cl)));
+        var schedTxt = scheduleCompact(studentClassSched(st, subj, cl));
+        L.push('· ' + cl + ' — ' + (schedTxt || '요일·시간 확인 필요'));
       });
     });
     var lines = {};
@@ -19421,7 +20705,7 @@
       }).join('  |  ');
       var right = '';
       if (st.status === 'withdrawn') right = '<span class="badge badge-gray">퇴원</span>';
-      else if (st.status === 'leaving') right = '<span class="badge badge-check">2027-01 퇴원 예정</span>';
+      else if (st.status === 'leaving') right = '<span class="badge badge-check">' + esc(st.status_label) + '</span>';
       else if (st.subjects.length > 1) right = '<span class="badge badge-' + st.overall + '">' + statusLabel(st.overall) + '</span>';
       b.innerHTML = '<div><div class="ri-name">' + esc(st.display) + (st.school ? '<small>' + esc(st.school) + '</small>' : '') + '</div>' +
         '<div class="ri-sub">' + sub + '</div></div>' + right;
@@ -19464,14 +20748,18 @@
     // 상태 배지
     var badges = '';
     if (st.status === 'withdrawn') badges += '<span class="badge badge-gray">퇴원</span>';
-    if (st.status === 'leaving') badges += '<span class="badge badge-check">2027-01 퇴원 예정</span>';
+    if (st.status === 'leaving') badges += '<span class="badge badge-check">' + esc(st.status_label) + '</span>';
     if (st.status === 'active' && st.subjects.length > 1) badges += '<span class="badge badge-ok">' + st.subjects.length + '과목</span>';
 
     // 과목 태그
     html += '<div class="sc-tags">';
     st.subjects.forEach(function (sj) {
       (st.cls[sj] || []).forEach(function (cl) {
-        html += '<span class="tagline ' + subjKey(sj) + '">' + esc(sj) + ' ' + esc(cl) + '</span>';
+        if (sj === '수학' && cl) {
+          html += '<span class="tagline math" data-math-group="' + esc(cl) + '">수학 <span class="tg">' + esc(cl) + '</span></span>';
+        } else {
+          html += '<span class="tagline ' + subjKey(sj) + '">' + esc(sj) + ' ' + esc(cl) + '</span>';
+        }
       });
     });
     html += '</div>';
@@ -19494,9 +20782,16 @@
       else if (linkDays.length) html += '<div class="sc-banner link">🔗 영어→수학 연계 ' + linkDays.join('·') + ' — 정상 (영어 끝나고 수학)</div>';
       else html += '<div class="sc-banner ok">요일이 겹치지 않아 시간 충돌이 없습니다</div>';
     }
+    if (st.math_tbd && st.status !== 'withdrawn') {
+      html += '<div class="sc-banner check" data-tbd="1">⏰ 수학 시간 확인 필요 — ' + esc(st.math_group) + ' (12/27 새 명단에 요일·시간 없음)</div>';
+    }
 
     if (!st.entries || !st.entries.length) {
-      html += '<div class="empty-box">2027년 1월 수업 시간이 없습니다.<br>' + esc((st.notes || []).join(' / ') || '1월 반 편성 없음') + '</div>';
+      if (st.math_tbd) {
+        html += '<div class="empty-box">수학 ' + esc(st.math_group) + ' — 요일·시간 확인 필요<br>12/27 새 수학 명단에 선생님-학년 그룹만 있고 요일·시간은 아직 없습니다.</div>';
+      } else {
+        html += '<div class="empty-box">2027년 1월 수업 시간이 없습니다.<br>' + esc((st.notes || []).join(' / ') || '1월 반 편성 없음') + '</div>';
+      }
     } else {
       // 주간 스트립
       html += '<div class="week-strip">';
@@ -19577,17 +20872,21 @@
   }
 
   // ---------------------------------------------------------------- 2. 신입 배정
-  var FLEX_MATH = { id: '수학|초등개별', subject: '수학', name: '초등 개별 지도 (알파/베타)', grade: '초등', flex: true, schedule: {}, roster: [] };
-
   function hasSchedule(c) {
     var k = Object.keys(c.schedule || {});
     return k.length > 0;
   }
 
-  function candidatesFor(grade, subject) {
-    if (subject === '수학' && grade === '초등') return [FLEX_MATH];
+  // 12/27 새 수학 명단(선생님-학년 그룹)은 요일·시간이 없어 배정 추천에 넣지 않는다.
+  function mathGroupsFor(grade) {
     return CLASSES.filter(function (c) {
-      return c.subject === subject && c.grade === grade && hasSchedule(c);
+      return c.subject === '수학' && c.grade === grade && !c.legacy;
+    }).map(function (c) { return c.name; });
+  }
+
+  function candidatesFor(grade, subject) {
+    return CLASSES.filter(function (c) {
+      return c.subject === subject && c.grade === grade && hasSchedule(c) && !c.legacy;
     }).sort(function (a, b) { return clsSortVal(a) - clsSortVal(b); });
   }
 
@@ -19699,8 +20998,9 @@
       if (!cs.length) missing.push(s);
       else per[s] = cs;
     });
+    var mathGroups = mathGroupsFor(grade);
     var avail = SUBJECTS.filter(function (s) { return per[s]; });
-    if (!avail.length) return { grade: grade, subjects: subjects, missing: missing, items: [], prefFallback: false };
+    if (!avail.length) return { grade: grade, subjects: subjects, missing: missing, items: [], prefFallback: false, mathGroups: mathGroups };
 
     // cartesian product (small)
     var combos = [[]];
@@ -19750,7 +21050,7 @@
       return { combo: x.combo, ev: x.ev, notes: grouped };
     });
 
-    return { grade: grade, subjects: subjects, missing: missing, items: top, prefFallback: prefFallback };
+    return { grade: grade, subjects: subjects, missing: missing, items: top, prefFallback: prefFallback, mathGroups: mathGroups };
   }
 
   function renderAssignChips() {
@@ -19822,14 +21122,23 @@
     html += '<div class="assign-head"><h2>' + esc(res.grade) + ' · ' + esc(res.subjects.join(' · ') || '과목 없음') + ' 추천</h2><span>겹침 0건 Top 3</span></div>';
 
     if (res.missing.length) {
-      html += '<div class="sc-banner check">' + esc(res.missing.join('·')) + ' 반은 ' + esc(res.grade) + '에 아직 없습니다 — 상담 시 확인' +
+      var missTxt = [];
+      res.missing.forEach(function (s) {
+        if (s === '수학' && res.mathGroups && res.mathGroups.length) {
+          missTxt.push('수학 반은 요일·시간 확인 필요 — ' + res.mathGroups.join(' · ') + ' (12/27 새 명단에 시간 없음 · 상담 시 확인)');
+        } else {
+          missTxt.push(s + ' 반은 ' + res.grade + '에 아직 없습니다 — 상담 시 확인');
+        }
+      });
+      html += '<div class="sc-banner check">' + esc(missTxt.join(' / ')) +
         (res.subjects.length > res.missing.length ? ' (나머지 과목으로 추천)' : '') + '</div>';
     }
     if (res.prefFallback) {
       html += '<div class="sc-banner gray">선호 요일에 맞는 조합이 없어 전체 요일 기준으로 추천했습니다.</div>';
     }
     if (!res.items.length) {
-      html += '<div class="empty-box">조건에 맞는 조합을 찾지 못했습니다.<br>과목이나 학년을 바꿔 보세요.</div>';
+      html += '<div class="empty-box">조건에 맞는 조합을 찾지 못했습니다.<br>과목이나 학년을 바꿔 보세요.' +
+        (res.mathGroups && res.mathGroups.length ? '<br>수학 그룹: ' + esc(res.mathGroups.join(' · ')) + ' (요일·시간 확인 필요)' : '') + '</div>';
       box.innerHTML = html;
       return;
     }
@@ -19947,9 +21256,10 @@
       var sched = classSchedule(c);
       var timeTxt = scheduleCompact(sched);
       if (!timeTxt) timeTxt = c.note || '1월 반 편성 없음';
+      var timeIsNote = (!scheduleCompact(sched) && c.note);
       var countTxt;
       if (c.recruiting) countTxt = '0명 · 모집 예정';
-      else countTxt = rc.n + '명' + (rc.leaving ? ' (1월 퇴원 예정 ' + rc.leaving + ')' : '');
+      else countTxt = rc.n + '명' + (rc.leaving ? ' (2027-01 퇴원 예정 ' + rc.leaving + ' 포함)' : '');
       var filteredDay = state.clsFilter.day !== '전체' ? state.clsFilter.day : null;
 
       html += '<article class="class-card" data-class-id="' + esc(c.id) + '">';
@@ -19957,7 +21267,7 @@
         '<strong>' + esc(c.name) + '</strong>' + (c.grade ? '<span class="grade-tag">' + esc(c.grade) + '</span>' : '') + '</div>' +
         '<span class="cc-count">' + esc(countTxt) + '</span></div>';
       html += '<div class="cc-time">' + esc(timeTxt) + (filteredDay ? ' <span class="grade-tag">' + filteredDay + ' 기준</span>' : '') + '</div>';
-      if (c.note) html += '<div class="cc-note">※ ' + esc(c.note) + '</div>';
+      if (c.note && !timeIsNote) html += '<div class="cc-note">※ ' + esc(c.note) + '</div>';
 
       if (c.recruiting) {
         html += '<div class="cc-note">재원 0명 · 신청 대기 (박지우 퇴원 자리)</div>';
@@ -20057,9 +21367,10 @@
 
     var withdrawn = STUDENTS.filter(function (s) { return s.status === 'withdrawn'; });
     var leaving = STUDENTS.filter(function (s) { return s.status === 'leaving'; });
+    var mwList = (DB.stats && DB.stats.math_withdrawn) ? DB.stats.math_withdrawn : [];
     var kpiNote = '전체 재원 ' + vis.length + '명 · 3과목 ' + three.length + '명 · 1과목 ' + vis.filter(function (s) { return s.subjects.length === 1; }).length + '명';
-    if (noTt) kpiNote += ' · 1월 반 편성 없음 ' + noTt + '명';
-    if (!state.includeWithdrawn) kpiNote += ' · 퇴원 ' + withdrawn.length + '명 제외';
+    if (noTt) kpiNote += ' · 수업 시간 미정 ' + noTt + '명';
+    if (!state.includeWithdrawn) kpiNote += ' · 퇴원 ' + withdrawn.length + '명 제외 (수학 퇴원 ' + mwList.length + '명 포함)';
     if (!state.excludeLeaving) kpiNote += ' · 2027-01 퇴원 예정 ' + leaving.length + '명 포함';
     $('kpiNote').textContent = kpiNote;
 
@@ -20104,9 +21415,31 @@
     h3 += '</div>';
     $('checkCard').innerHTML = h3;
 
+    // 수학 시간 미확인
+    var tbdStu = vis.filter(function (s) { return s.math_tbd; });
+    var tbdBox = $('tbdCard');
+    if (tbdBox) {
+      if (tbdStu.length) {
+        var h3b = '<div class="card-title">⏰ 수학 시간 확인 필요 <b>' + tbdStu.length + '명</b></div>' +
+          '<p class="card-sub">12/27 새 수학 명단은 선생님-학년 그룹만 있고 요일·시간이 없습니다 — 기존 시간표에 매칭된 학생만 시간이 표시됩니다</p><div class="stack">';
+        tbdStu.forEach(function (st) {
+          h3b += '<button type="button" class="list-item" data-goto-student="' + esc(st.id) + '"><div class="li-top"><span class="li-name">' + esc(st.display) + '</span>' +
+            '<span class="badge badge-ok">' + esc(st.math_group) + '</span></div>' +
+            '<div class="li-text">수학 ' + esc(st.math_group) + ' · 요일·시간 확인 필요' + (st.subjects.length > 1 ? ' · ' + esc(st.subjects.join('+')) : '') + '</div></button>';
+        });
+        h3b += '</div>';
+        tbdBox.innerHTML = h3b;
+        tbdBox.hidden = false;
+      } else {
+        tbdBox.innerHTML = '';
+        tbdBox.hidden = true;
+      }
+    }
+
     // 퇴원·예정
     var exitStu = withdrawn.concat(leaving);
-    var h4 = '<div class="card-title">퇴원 · 예정 <b>' + exitStu.length + '명</b></div><div class="stack">';
+    var h4 = '<div class="card-title">퇴원 · 예정 <b>' + exitStu.length + '명</b></div>' +
+      '<p class="card-sub">수학 퇴원 ' + mwList.length + '명 — ' + esc(mwList.join(' · ')) + '</p><div class="stack">';
     exitStu.forEach(function (st) {
       var clsTxt = st.subjects.map(function (sj) { return sj + ' ' + (st.cls[sj] || []).join('·'); }).join(' | ');
       h4 += '<button type="button" class="list-item" data-goto-student="' + esc(st.id) + '"><div class="li-top"><span class="li-name">' + esc(st.display) + '</span>' +
