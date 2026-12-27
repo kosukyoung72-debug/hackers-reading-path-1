@@ -1153,6 +1153,7 @@
     counselSearch:'',
     counselSlot:'all',
     counselAuto:null,
+    serverStartCol:false,
     edit:null,
     route:null,
     withdraw:{ search:'', pick:'' },
@@ -1310,8 +1311,11 @@
     const by = normBirthYear(birthYear);
     const sd = normStartDate(startDate);
     const ph = normPhone(phone);
+    /* v27+ 서버(startDate 열 반환)는 [시작] 태그를 떼고 60자로 자르므로 예산에서 뺌.
+     * 구버전 v26은 [시작] 태그가 note에 남아 60자에 포함된다. */
+    const stripsStart = !!app.serverStartCol;
     const tail = [];
-    if (sd) tail.push('[시작:' + sd + ']');
+    if (sd && !stripsStart) tail.push('[시작:' + sd + ']');
     if (ph) tail.push('[전화:' + ph + ']');
     let tailLen = 0;
     tail.forEach(function (t) { tailLen += t.length + 1; });  // 앞 공백 포함
@@ -4651,6 +4655,8 @@
     app.logs = Array.isArray(data.logsToday) ? data.logsToday : [];
     app.approvals = Array.isArray(data.approvals) ? data.approvals : [];
     app.syncDate = date || data.date || '';
+    /* v27 이상 서버는 각 행에 startDate 키를 내려준다(→ [시작] 태그를 서버가 떼고 note를 자름) */
+    app.serverStartCol = Array.isArray(data.master) && data.master.some(function (r) { return r && Object.prototype.hasOwnProperty.call(r, 'startDate'); });
   }
   function normalizeServerRow(r) {
     const pn = parseNoteTags(r.note || '');
