@@ -25,20 +25,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 input,textarea,select{font:inherit;color:inherit}
 [hidden]{display:none!important}
 
-/* 로그인 */
-#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
-.login-box{position:relative;overflow:hidden;width:100%;max-width:340px;background:var(--card);border-radius:20px;padding:36px 24px 30px;box-shadow:0 10px 30px rgba(0,0,0,.07);text-align:center}
-.login-box::before,header::after{content:"";position:absolute;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--brand) 0 34%,var(--brand2) 34% 67%,var(--lav) 67%)}
-.login-box::before{top:0;height:6px}
-header::after{bottom:-4px}
-.login-box h1{font-size:23px;font-weight:900;margin:0 0 4px;letter-spacing:-.6px}
-.login-box p{margin:0 0 20px;color:var(--sub);font-size:13.5px}
-.login-box input{width:100%;height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font-size:17px;text-align:center;letter-spacing:3px;outline:none}
-.login-box input:focus{border-color:var(--brand2)}
-.login-box button{width:100%;height:50px;margin-top:10px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-weight:700;font-size:16px}
-.login-box button:disabled{opacity:.6}
+/* 상단 강조선 · 안내 */
+header::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:4px;background:linear-gradient(90deg,var(--brand) 0 34%,var(--brand2) 34% 67%,var(--lav) 67%)}
 .err{color:var(--r-no);font-size:13.5px;min-height:20px;margin-top:10px}
-.demo-hint{margin-top:14px;font-size:12.5px;color:#4A3B78;background:var(--soft);border-radius:10px;padding:8px 10px}
+.notice{max-width:1500px;margin:0 auto;padding:14px 16px 0}
+.notice-box{background:#FBF0D9;border:1px solid #EBD6A6;color:#6A4A00;border-radius:12px;padding:10px 13px;font-size:13.5px;line-height:1.5;font-weight:700}
+.notice-box small{display:block;font-weight:400;color:#7A5A14;margin-top:2px;font-size:12.5px}
 
 /* 상단 */
 header{position:sticky;top:0;z-index:5;background:#fff;color:var(--ink);padding:12px 16px calc(12px);padding-top:calc(12px + env(safe-area-inset-top))}
@@ -57,7 +49,6 @@ header{position:sticky;top:0;z-index:5;background:#fff;color:var(--ink);padding:
 @media(max-width:380px){.sync{display:none}.hrow{gap:6px}.range{min-width:0;font-size:14px}.nav button{min-width:32px;padding:0 8px}.ghost{padding:0 4px}}
 
 main{max-width:1500px;margin:0 auto;padding:18px 16px 60px}
-.demo-bar{background:var(--soft);color:#4A3B78;border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:12px}
 
 /* PC 주간 표 */
 .week-title{display:flex;align-items:baseline;gap:10px;margin:6px 2px 8px}
@@ -179,18 +170,7 @@ textarea{resize:vertical;min-height:64px}
 </head>
 <body>
 
-<div id="login">
-  <div class="login-box" id="loginForm">
-    <h1>ILS 상담 스케줄표</h1>
-    <p>접속 비밀번호를 입력해 주세요</p>
-    <input id="pw" type="password" inputmode="text" autocomplete="current-password" placeholder="비밀번호" required>
-    <button id="loginBtn" type="button">들어가기</button>
-    <div class="err" id="loginErr"></div>
-    <div class="demo-hint" id="demoHint" hidden>미리보기 모드입니다 · 비밀번호 <b>1234</b></div>
-  </div>
-</div>
-
-<div id="app" hidden>
+<div id="app">
   <header>
     <div class="hrow">
       <div class="title">ILS 상담 스케줄표<small>월–토 · 하루 최대 5건</small></div>
@@ -203,9 +183,9 @@ textarea{resize:vertical;min-height:64px}
         <button data-nav="0">오늘</button>
       </div>
       <button class="ghost" id="notiBtn" type="button"></button>
-      <button class="ghost" id="logout">나가기</button>
     </div>
   </header>
+  <div class="notice" id="notice" role="alert" hidden><div class="notice-box" id="noticeBox"></div></div>
   <main id="board"></main>
 </div>
 
@@ -243,8 +223,8 @@ textarea{resize:vertical;min-height:64px}
 
 <script>
 /* ───────── 설정 ─────────
-   설치할 때 구글 Apps Script 웹앱 주소를 아래 따옴표 안에 붙여 넣습니다.
-   비워 두면 미리보기 모드(비밀번호 1234, 저장 안 됨)로 동작합니다. */
+   구글 Apps Script 웹앱 주소 (Code.gs v2 · 비밀번호 없음).
+   비밀번호 없이 접속하면 바로 달력이 열리고, 20초마다 자동 동기화합니다. */
 const API_URL = "https://script.google.com/macros/s/AKfycbznWchWtFEIpBqK6KNFSGiIzcN9YbBwDgx3tBT-1xoaXqXL1dr5PCBrahkuVB20OL7L/exec";
 
 const MAX_PER_DAY = 5;
@@ -260,41 +240,13 @@ const monday = d => addDays(d, -((d.getDay()+6)%7));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function firstWorkday(){ const t = new Date(); return t.getDay() === 0 ? addDays(t,1) : addDays(t,0); }
 
-const state = { pw:'', anchor: monday(firstWorkday()), sel: ymd(firstWorkday()), items: [], view: 'month', month: new Date(firstWorkday().getFullYear(), firstWorkday().getMonth(), 1), editing: null, result: '예정', busy: false };
+const state = { anchor: monday(firstWorkday()), sel: ymd(firstWorkday()), items: [], view: 'month', month: new Date(firstWorkday().getFullYear(), firstWorkday().getMonth(), 1), editing: null, result: '예정', busy: false };
+
+const NEED_V2_MSG = 'Apps Script를 Code.gs v2(비밀번호 없음)로 업데이트한 뒤 다시 열어 주세요.';
 
 /* ───────── 저장소 연결 ───────── */
-function sampleData(){
-  const m = monday(firstWorkday()), t = ymd(firstWorkday());
-  const mk = (i, off, time, name, age, school, note, result) =>
-    ({ id:'demo'+i, date: off === null ? t : ymd(addDays(m, off)), time, name, age, school, phone:'010-0000-000'+i, note, result });
-  return [
-    mk(1, null, '14:00', '예시 김하준', '7세', '○○유치원', '형이 재원 중', '예정'),
-    mk(2, null, '16:30', '예시 이서아', '초1', '○○초등학교', '', '예정'),
-    mk(3, 0, '15:00', '예시 박도윤', '6세', '○○어린이집', '레벨테스트 희망', '등록'),
-    mk(4, 2, '17:00', '예시 최지우', '초2', '○○초등학교', '시간대 조율 필요', '보류'),
-    mk(5, 4, '11:00', '예시 정시우', '7세', '○○유치원', '', '완료'),
-    mk(6, 8, '15:30', '예시 한유나', '초1', '○○초등학교', '', '예정')
-  ];
-}
-let demo = null;
-function demoApi(action, p){
-  if (p.pw !== '1234') throw new Error('AUTH');
-  if (!demo) demo = sampleData();
-  if (action === 'login') return { ok:true };
-  if (action === 'list') return { ok:true, items: demo.filter(x => x.date >= p.from && x.date <= p.to).map(x => Object.assign({}, x)) };
-  if (action === 'save') {
-    const it = Object.assign({}, p.item);
-    if (demo.filter(x => x.date === it.date && x.id !== it.id).length >= MAX_PER_DAY) throw new Error('FULL');
-    const i = demo.findIndex(x => x.id === it.id);
-    if (i >= 0) demo[i] = it; else { it.id = 'demo' + Date.now(); demo.push(it); }
-    return { ok:true };
-  }
-  if (action === 'delete') { demo = demo.filter(x => x.id !== p.id); return { ok:true }; }
-  throw new Error('UNKNOWN');
-}
 async function api(action, payload){
-  const body = Object.assign({ pw: state.pw, action }, payload || {});
-  if (!API_URL) return demoApi(action, body);
+  const body = Object.assign({ action }, payload || {});
   const res = await fetch(API_URL, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
   const j = await res.json();
   if (!j.ok) throw new Error(j.error || 'ERROR');
@@ -302,63 +254,42 @@ async function api(action, payload){
 }
 function message(e){
   const m = e && e.message;
-  if (m === 'AUTH') return '비밀번호가 맞지 않습니다.';
-  if (m === 'LOCKED') return '비밀번호를 여러 번 틀려 잠시 잠겼습니다. 10분 뒤 다시 시도해 주세요.';
+  if (m === 'AUTH' || m === 'LOCKED') return NEED_V2_MSG;
   if (m === 'FULL') return '그날은 이미 ' + MAX_PER_DAY + '건이 찼습니다.';
+  if (m === 'INVALID') return '날짜, 시간, 이름은 꼭 입력해 주세요.';
+  if (m === 'NOT_FOUND') return '이미 지워진 상담입니다. 목록을 새로 불러왔습니다.';
   return '연결에 문제가 있습니다. 잠시 후 다시 시도해 주세요.';
 }
-
-/* ───────── 로그인 ───────── */
-function remember(pw){ try { pw ? localStorage.setItem('ils_sangdam_pw', pw) : localStorage.removeItem('ils_sangdam_pw'); } catch(e){} }
-function silentGet(){ try { return localStorage.getItem('ils_sangdam_silent') === '1'; } catch(e){ return false; } }
-function silentSet(v){ try { v ? localStorage.setItem('ils_sangdam_silent','1') : localStorage.removeItem('ils_sangdam_silent'); } catch(e){} }
-function recall(){ try { return localStorage.getItem('ils_sangdam_pw') || ''; } catch(e){ return ''; } }
-
-async function login(pw, silent){
-  state.pw = pw;
-  $('loginBtn').disabled = true;
-  try {
-    await api('login');
-    remember(pw);
-    $('login').hidden = true; $('app').hidden = false;
-    await load();
-    startPolling();
-  } catch(e){
-    state.pw = '';
-    if (e.message === 'AUTH') remember('');
-    if (!silent || e.message !== 'AUTH') $('loginErr').textContent = message(e);
-  } finally { $('loginBtn').disabled = false; }
+function showNotice(on){
+  $('notice').hidden = !on;
+  if (on) $('noticeBox').innerHTML = esc(NEED_V2_MSG) + '<small>지금 서버가 이전 버전(비밀번호 필요)으로 응답하고 있습니다. 업데이트가 끝나면 20초 안에 자동으로 달력이 채워집니다.</small>';
 }
-function logout(){
-  remember(''); state.pw = ''; state.items = [];
-  stopPolling();
-  $('app').hidden = true; $('login').hidden = false; $('pw').value = ''; $('loginErr').textContent = '';
-}
-function tryLogin(){ const v = $('pw').value.trim(); $('loginErr').textContent = ''; if (!v) { $('loginErr').textContent = '비밀번호를 입력해 주세요.'; return; } login(v, false); }
-$('loginBtn').addEventListener('click', tryLogin);
-$('pw').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); tryLogin(); } });
-$('logout').addEventListener('click', logout);
 
 /* ───────── 불러오기 ───────── */
+let drawn = false;
 async function load(){
-  if (!state.pw) return;
   try {
     const ms = addDays(state.month, -7), me = addDays(new Date(state.month.getFullYear(), state.month.getMonth()+1, 0), 7);
     const ws = addDays(state.anchor, -7), we = addDays(state.anchor, 20);
     const r = await api('list', { from: ymd(ms < ws ? ms : ws), to: ymd(me > we ? me : we) });
     state.items = (r.items || []).map(x => { if (x.result === '미등록') x.result = '완료'; if (!x.result) x.result = '예정'; return x; });
+    showNotice(false);
     const n = new Date();
     $('sync').textContent = pad(n.getHours()) + ':' + pad(n.getMinutes()) + ' 동기화';
-    render();
+    render(); drawn = true;
   } catch(e){
-    if (e.message === 'AUTH') { logout(); $('loginErr').textContent = '비밀번호가 변경되었습니다. 다시 입력해 주세요.'; }
-    else $('sync').textContent = '연결 끊김';
+    if (e.message === 'AUTH' || e.message === 'LOCKED') {
+      showNotice(true);
+      $('sync').textContent = '업데이트 필요';
+    } else {
+      $('sync').textContent = '연결 끊김';
+    }
+    if (!drawn) { render(); drawn = true; }
   }
 }
 let timer = null;
-function startPolling(){ stopPolling(); timer = setInterval(() => { if (!document.hidden && !state.busy) load(); }, 20000); }
-function stopPolling(){ if (timer) clearInterval(timer); timer = null; }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && state.pw) load(); });
+function startPolling(){ if (timer) clearInterval(timer); timer = setInterval(() => { if (!document.hidden && !state.busy) load(); }, 20000); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 
 /* ───────── 화면 그리기 ───────── */
 const byDate = d => state.items.filter(x => x.date === d).sort((a,b) => (a.time||'').localeCompare(b.time||''));
@@ -456,8 +387,7 @@ const curView = () => wide.matches ? state.view : 'month';
 function render(){
   const today = ymd(new Date()), v = curView();
   $('vt').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
-  const demoBar = API_URL ? '' : '<div class="demo-bar">미리보기 모드입니다. 입력한 내용은 저장되지 않으며, 설치 후 실제 데이터와 연결됩니다.</div>';
-  $('board').innerHTML = demoBar + (v === 'week' ? weekHtml(today) : monthHtml(today));
+  $('board').innerHTML = v === 'week' ? weekHtml(today) : monthHtml(today);
 }
 $('vt').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (!b) return; state.view = b.dataset.view; render(); load(); });
 wide.addEventListener('change', render);
@@ -523,7 +453,10 @@ $('delBtn').addEventListener('click', async () => {
 async function run(fn, done){
   state.busy = true; $('saveBtn').disabled = true; $('delBtn').disabled = true; $('formErr').textContent = '';
   try { await fn(); $('dlg').close(); toast(done); await load(); }
-  catch(e){ if (e.message === 'AUTH') { $('dlg').close(); logout(); } else $('formErr').textContent = message(e); }
+  catch(e){
+    if (e.message === 'AUTH' || e.message === 'LOCKED') { $('dlg').close(); await load(); }
+    else $('formErr').textContent = message(e);
+  }
   finally { state.busy = false; $('saveBtn').disabled = false; $('delBtn').disabled = false; }
 }
 
@@ -536,15 +469,17 @@ function toast(t){
 }
 
 /* ───────── 시작 ───────── */
-if (!API_URL) $('demoHint').hidden = false;
+function silentGet(){ try { return localStorage.getItem('ils_sangdam_silent') === '1'; } catch(e){ return false; } }
+function silentSet(v){ try { v ? localStorage.setItem('ils_sangdam_silent','1') : localStorage.removeItem('ils_sangdam_silent'); } catch(e){} }
 function notiLabel(){ const s = silentGet(); $('notiBtn').textContent = s ? '알림 끔' : '알림 켬'; $('notiBtn').title = s ? '이 기기에서 저장해도 원장님께 메일이 가지 않습니다' : '이 기기에서 저장하면 원장님께 메일이 갑니다'; $('notiBtn').classList.toggle('off', s); }
 $('notiBtn').addEventListener('click', () => {
   const s = !silentGet(); silentSet(s); notiLabel();
   toast(s ? '이 기기에서 저장한 건 알림을 보내지 않습니다' : '이 기기에서 저장하면 원장님께 알림 메일이 갑니다');
 });
 notiLabel();
-const saved = recall();
-if (saved) login(saved, true);
+try { localStorage.removeItem('ils_sangdam_pw'); } catch(e){}  // 이전 버전이 저장해 둔 비밀번호 정리
+load();
+startPolling();
 
 /* ───────── PWA 서비스워커 ───────── */
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
