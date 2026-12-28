@@ -235,6 +235,61 @@ textarea{resize:vertical;min-height:64px}
 .save-car-note{font-size:12.5px;font-weight:700;color:var(--acc-ink);background:rgba(255,255,255,.72);border:1px dashed #C9B6E8;border-radius:10px;padding:8px 10px;text-align:center}
 .save-offer .car-send.is-strong{background:var(--r-ok)}
 
+/* v1.6 금천동 희망 과목 3칩 */
+.opt-note{font-weight:600;font-size:11.5px;color:var(--brand2);margin-left:4px;letter-spacing:0}
+.seg.subj{grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 12px}
+.seg.subj button{height:44px;font-size:14.5px}
+.seg.subj button.on{background:var(--brand2);border-color:var(--brand2);color:#fff}
+
+/* v1.6 개인정보 수집·이용 동의 */
+.pv{margin-top:14px;background:linear-gradient(180deg,#F7F4FD 0%,#EFE9FA 100%);border:1.5px solid #D5CAEE;border-radius:14px;padding:12px}
+.pv-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.pv-head b{font-size:14.5px;font-weight:800;color:var(--acc-ink);letter-spacing:-.2px}
+.pv-state{font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;background:#E7E3EF;color:#6B6579;white-space:nowrap}
+.pv-state.on{background:#E1F2E6;color:#1F6B3E}
+.pv-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+.pv-check{height:46px;border:1.5px solid #D5CAEE;background:#fff;border-radius:11px;font-weight:800;font-size:14.5px;color:var(--sub);display:flex;align-items:center;justify-content:center;gap:5px}
+.pv-check.on{background:var(--r-ok);border-color:var(--r-ok);color:#fff}
+.pv-more{height:46px;padding:0 12px;border:1.5px solid #D5CAEE;border-radius:11px;background:#fff;color:var(--brand);font-weight:800;font-size:13px;white-space:nowrap}
+.pv-more[aria-expanded="true"]{background:var(--soft);border-color:var(--brand2)}
+.pv-opt{display:flex;align-items:flex-start;gap:6px;margin-top:9px;padding:0;border:0;background:transparent;font-size:12.5px;font-weight:700;color:#4A3D75;line-height:1.4;text-align:left}
+.pv-opt .chk{flex:none;font-size:14px;line-height:1.25}
+.pv-opt small{display:block;font-weight:500;font-size:11px;color:var(--sub)}
+.pv-opt.on{color:var(--r-ok)}
+.pv-opt:disabled{opacity:.5}
+.pv-doc{margin-top:10px;background:#fff;border:1px solid #D9CFF0;border-radius:11px;padding:11px 12px}
+.pv-doc-h{font-size:13px;font-weight:900;color:var(--acc-ink);margin-bottom:4px}
+.pv-doc-p{font-size:11.5px;color:#4A4558;line-height:1.5;margin:0 0 7px}
+.pv-dl{margin:0}
+.pv-dl dt{font-size:11.5px;font-weight:800;color:var(--acc-ink);margin-top:7px}
+.pv-dl dt:first-child{margin-top:0}
+.pv-dl dd{margin:1px 0 0;font-size:12px;color:#3E3A4C;line-height:1.5;word-break:keep-all}
+.pv-req{margin-top:9px;padding-top:9px;border-top:1px dashed #D5CAEE}
+.pv-req-h{font-size:11.5px;font-weight:700;color:#6A5D93;margin-bottom:6px}
+.pv-req-btns{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.pv-req-btns button,.pv-req-btns a{min-height:42px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-weight:800;font-size:12.5px;text-decoration:none;padding:4px 6px;text-align:center;line-height:1.25}
+.pv-req-copy{border:1.5px solid var(--brand2);background:#fff;color:var(--brand)}
+.pv-req-sms{border:1.5px solid var(--brand2);background:var(--brand2);color:#fff}
+
+/* v1.6 금천동 시간표 자동 배정 */
+.tt{margin-top:10px;background:linear-gradient(180deg,#F4F1FC 0%,#EAE3F8 100%);border:1.5px solid #D5CAEE;border-radius:14px;padding:12px}
+.tt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.tt-head b{font-size:14.5px;font-weight:800;color:var(--acc-ink);letter-spacing:-.2px}
+.tt-kind{font-size:11.5px;font-weight:700;color:#fff;background:var(--brand2);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.tt-desc{font-size:12.5px;color:#4A3D75;line-height:1.5;margin:0 0 9px;font-weight:600}
+.tt-send{display:flex;align-items:center;justify-content:center;width:100%;height:46px;border:0;border-radius:12px;background:var(--brand2);color:#fff;font-weight:800;font-size:14.5px}
+.tt-send:active{background:var(--brand)}
+.tt-send:disabled{background:#B9B2D0}
+.save-offer .tt-send{height:46px;font-size:14px}
+
+/* v1.6 카드 동의·과목 배지 */
+.i-flags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.flag{font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;line-height:1.5;white-space:nowrap}
+.flag.con{background:#E1F2E6;color:#1F6B3E}
+.flag.no{background:#ECEAF2;color:#7C788C}
+.flag.subj{background:#E8E2F8;color:#56458A}
+.list .flag{font-size:12px;padding:2px 8px}
+
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#2B2438;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:20;max-width:90vw}
 </style>
 </head>
@@ -279,6 +334,7 @@ textarea{resize:vertical;min-height:64px}
       <div class="save-car-note" id="saveCarNote" hidden></div>
       <button type="button" class="car-send" id="saveOfferSend">🚌 테크노 차량 등록으로 보내기</button>
       <a class="car-link" id="saveOfferGeum" href="../geumcheon-bus/" target="_blank" rel="noopener" hidden>금천동 차량 앱 열기 →</a>
+      <button type="button" class="tt-send" id="saveOfferTimetable" hidden>🗓️ 금천동 시간표 자동 배정</button>
     </div>
   </div>
   <main id="board"></main>
@@ -304,12 +360,47 @@ textarea{resize:vertical;min-height:64px}
       <button type="button" data-branch="테크노관">테크노관<small>043-265-5553</small></button>
       <button type="button" data-branch="금천동">금천동<small>043-222-0579</small></button>
     </div>
+    <div id="subjBlock" hidden>
+      <label style="margin-bottom:0">희망 과목 <span class="opt-note">금천동 · 복수 선택 가능</span></label>
+      <div class="seg subj" id="subjSeg" role="group" aria-label="희망 과목 복수 선택">
+        <button type="button" data-subj="영어" aria-pressed="false">영어</button>
+        <button type="button" data-subj="수학" aria-pressed="false">수학</button>
+        <button type="button" data-subj="국어" aria-pressed="false">국어</button>
+      </div>
+    </div>
     <label style="margin-bottom:0">차량 이용</label>
     <div class="seg ride" id="rideSeg" role="group" aria-label="차량 이용 여부">
       <button type="button" data-ride="탑승">🚌 차량 탑승</button>
       <button type="button" data-ride="직접">🚶 직접 등·하원</button>
       <button type="button" data-ride="미정">❓ 미정</button>
     </div>
+    <section class="pv" id="pvBox" aria-label="개인정보 수집·이용 동의">
+      <div class="pv-head"><b>🔒 개인정보 수집·이용 동의</b><span class="pv-state" id="pvState">미확인</span></div>
+      <div class="pv-row">
+        <button type="button" class="pv-check" id="pvToggle" aria-pressed="false">☐ 미확인</button>
+        <button type="button" class="pv-more" id="pvMore" aria-expanded="false" aria-controls="pvDoc">전문 보기</button>
+      </div>
+      <div class="pv-doc" id="pvDoc" hidden>
+        <div class="pv-doc-h">ILS어학원 개인정보 수집·이용 동의서</div>
+        <p class="pv-doc-p">ILS어학원 <b id="pvDocBranch">테크노관</b>(<span id="pvDocTel">043-265-5553</span>)은 「개인정보 보호법」에 따라 아래와 같이 개인정보를 수집·이용합니다.</p>
+        <dl class="pv-dl">
+          <dt>수집·이용 목적</dt><dd>입학 상담, 반 편성 및 레벨테스트 안내, 등록 확정/일정·통학차량 안내 문자 발송</dd>
+          <dt>수집 항목</dt><dd>학생 성명, 학교·학년(나이), 학부모님 성함·연락처, 상담 및 차량 이용 희망 사항</dd>
+          <dt>보유 및 이용 기간</dt><dd>상담 종료 후 1년 (재원생은 재원 기간 및 퇴원 후 1년) — 동의 철회 또는 삭제 요청 시 지체 없이 파기</dd>
+          <dt>동의 거부 권리 및 불이익</dt><dd>동의를 거부할 권리가 있으며, 필수 항목 동의 거부 시 상담 일정·차량·반 편성 안내가 제한될 수 있습니다.</dd>
+          <dt>선택 항목</dt><dd>홍보·설명회·특강 안내 문자 수신 동의(선택). 선택 동의를 거부해도 상담·등록에는 불이익이 없습니다.</dd>
+        </dl>
+        <p class="pv-doc-p" style="margin:7px 0 0">동의 후에도 언제든지 철회·정정·삭제를 요청할 수 있습니다.</p>
+      </div>
+      <button type="button" class="pv-opt" id="pvMkt" aria-pressed="false"><span class="chk" id="pvMktChk">☐</span><span>홍보·설명회·특강 안내 문자 수신 동의 (선택)<small>선택 동의 거부 시에도 상담·등록에는 불이익 없음</small></span></button>
+      <div class="pv-req" id="pvReq">
+        <div class="pv-req-h">아직 미확인 — 학부모님께 동의 안내 문자를 보낼 수 있어요</div>
+        <div class="pv-req-btns">
+          <button type="button" class="pv-req-copy" id="pvCopy">동의 안내 문자 복사</button>
+          <a class="pv-req-sms" id="pvSms" href="sms:?body=" role="button">문자 보내기</a>
+        </div>
+      </div>
+    </section>
     <label>추천 반<input id="f_rec" type="text" maxlength="40" placeholder="예: G1 월·수·금 4시 / 파닉스반"></label>
     <label>비고<textarea id="f_note" maxlength="500"></textarea></label>
     <label style="margin-bottom:0">상담 결과</label>
@@ -340,6 +431,11 @@ textarea{resize:vertical;min-height:64px}
       <button type="button" class="car-send" id="carSend">🚌 테크노 차량 등록으로 보내기</button>
       <a class="car-link" id="carGeumcheon" href="../geumcheon-bus/" target="_blank" rel="noopener" hidden>금천동 차량 앱 열기 →</a>
     </section>
+    <section class="tt" id="ttBox" hidden aria-label="금천동 시간표 자동 배정">
+      <div class="tt-head"><b>🗓️ 금천동 시간표</b><span class="tt-kind">자동 배정</span></div>
+      <p class="tt-desc" id="ttDesc"></p>
+      <button type="button" class="tt-send" id="ttSend">🗓️ 금천동 시간표 자동 배정</button>
+    </section>
     <div class="err" id="formErr"></div>
     <div class="acts">
       <button type="button" class="b-del" id="delBtn">삭제</button>
@@ -367,6 +463,9 @@ const HC_HINT_REMIND = '지금은 예정 상태라 방문 전 확인 문구로 �
 const HC_HINT_MANUAL = '직접 고른 문구예요. 같은 칩을 한 번 더 누르면 상태에 맞는 기본 문구로 돌아가요.';
 const TECHNO_BUS_PATH = '../techno-bus/';
 const GEUMCHEON_BUS_PATH = '../geumcheon-bus/';
+const TT_PATH = '../geumcheon-timetable/';  // v1.6 금천동 시간표 자동 배정
+const SUBJECTS = ['영어', '수학', '국어'];  // v1.6 금천동 희망 과목 (복수 선택)
+const SUBJ_SHORT = { '영어': '영', '수학': '수', '국어': '국' };
 const DOW = ['일','월','화','수','목','금','토'];
 const $ = id => document.getElementById(id);
 const wide = window.matchMedia('(min-width: 900px)');
@@ -379,7 +478,7 @@ const monday = d => addDays(d, -((d.getDay()+6)%7));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function firstWorkday(){ const t = new Date(); return t.getDay() === 0 ? addDays(t,1) : addDays(t,0); }
 
-const state = { anchor: monday(firstWorkday()), sel: ymd(firstWorkday()), items: [], view: 'month', month: new Date(firstWorkday().getFullYear(), firstWorkday().getMonth(), 1), editing: null, result: '예정', branch: savedBranch(), busy: false, lastSaved: null, smsMode: 'auto', offerSms: null, ride: '' };
+const state = { anchor: monday(firstWorkday()), sel: ymd(firstWorkday()), items: [], view: 'month', month: new Date(firstWorkday().getFullYear(), firstWorkday().getMonth(), 1), editing: null, result: '예정', branch: savedBranch(), busy: false, lastSaved: null, smsMode: 'auto', offerSms: null, ride: '', subjects: [], consent: '', mkt: false };
 
 const NEED_V2_MSG = 'Apps Script를 Code.gs v2(비밀번호 없음)로 업데이트한 뒤 다시 열어 주세요.';
 
@@ -439,29 +538,43 @@ function startPolling(){ if (timer) clearInterval(timer); timer = setInterval(()
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 
 /* ───────── 비고 태그 (Code.gs v3 무변경 호환) ─────────
-   추천 반과 소속 관, 차량 이용 여부는 비고 끝에 [추천반: ...] [관: ...] [차량:탑승] 태그로 저장하고,
+   추천 반과 소속 관, 차량 이용 여부, 희망 과목(금천동), 개인정보 동의는 비고 끝에
+   [추천반: ...] [관: ...] [차량:탑승] [과목:영어,수학] [동의:O] [동의:마케팅] 태그로 저장하고,
    화면·해피콜 문자에서는 태그를 떼어 낸 본문만 읽는다. */
+function normSubjects(list){
+  const arr = Array.isArray(list) ? list : String(list == null ? '' : list).split(/[,\s·]+/);
+  return SUBJECTS.filter(s => arr.indexOf(s) >= 0);
+}
 function parseNote(raw){
   let s = String(raw == null ? '' : raw);
-  let rec = '', branch = '', car = '';
-  for (let i = 0; i < 5; i++) {
-    const m = s.match(/(?:^|\n)[ \t]*\[(추천반|관|차량)[ \t]*:[ \t]*([^\]\n]*)\][ \t]*\n?$/);
+  let rec = '', branch = '', car = '', consent = '', mkt = false, subjects = [];
+  for (let i = 0; i < 8; i++) {
+    const m = s.match(/(?:^|\n)[ \t]*\[(추천반|관|차량|과목|동의)[ \t]*:[ \t]*([^\]\n]*)\][ \t]*\n?$/);
     if (!m) break;
     const val = m[2].trim();
     if (m[1] === '추천반' && !rec) rec = val;
     if (m[1] === '관' && !branch) branch = val;
     if (m[1] === '차량' && !car) car = (val.indexOf('탑승') >= 0) ? '탑승' : (val.indexOf('직접') >= 0 ? '직접' : '');
+    if (m[1] === '과목' && !subjects.length) subjects = normSubjects(val);
+    if (m[1] === '동의') {
+      if (val.indexOf('마케팅') >= 0) mkt = true;
+      else if (/^(o|O|○|예|동의)$/.test(val)) consent = 'O';
+    }
     s = s.slice(0, m.index);
   }
-  return { body: s.replace(/\s+$/, ''), rec, branch, car };
+  return { body: s.replace(/\s+$/, ''), rec, branch, car, subjects, consent, mkt };
 }
 function tagClean(s){ return String(s == null ? '' : s).replace(/[\[\]\r\n]+/g, ' ').replace(/\s+/g, ' ').trim(); }
-function buildNote(body, rec, branch, car){
+function buildNote(body, rec, branch, car, subjects, consent, mkt){
   body = String(body == null ? '' : body).trim();
   const tags = [];
   if (rec) tags.push('[추천반: ' + rec + ']');
   if (branch) tags.push('[관: ' + branch + ']');
   if (car === '탑승' || car === '직접') tags.push('[차량:' + car + ']');
+  const subj = normSubjects(subjects || []);
+  if (branch === '금천동' && subj.length) tags.push('[과목:' + subj.join(',') + ']');
+  if (consent === 'O') tags.push('[동의:O]');
+  if (consent === 'O' && mkt) tags.push('[동의:마케팅]');
   if (!tags.length) return body.slice(0, MAX_NOTE);
   const tail = tags.join('\n');
   const room = MAX_NOTE - tail.length - 1;
@@ -503,14 +616,25 @@ function smsModeFor(v, mode){
   if (r === '완료' || r === '보류') return 'review';
   return 'remind';
 }
+function smsSubjects(v){
+  if (!v || v.branch !== '금천동') return '';
+  return normSubjects(v.subjects || []).join('·');
+}
+/* v1.6 학부모님께 보내는 개인정보 수집·이용 동의 안내 문자 */
+function buildConsentSms(v){
+  const b = branchInfo(v && v.branch);
+  return '학부모님, 안녕하세요. ILS어학원 ' + b.name + '입니다. 상담 및 반·차량 안내를 위해 개인정보 수집·이용에 동의해 주시면 감사하겠습니다. (수집항목: 학생명·학년·연락처 / 목적: 상담·수업·차량 안내 / 보유기간: 상담 후 1년) 회신으로 \'동의합니다\' 남겨 주시면 됩니다!';
+}
 /* v1.4 학부모님 문자 2종(등록 확정용 / 상담 후 검토 안내용) + 예정 확인 */
 function buildSms(v, mode){
   const b = branchInfo(v.branch);
   const who = smsWho(v), rc = smsRec(v.rec), tel = '(' + b.tel + ')';
+  const subjTxt = smsSubjects(v);
   const hello = '학부모님, 안녕하세요. ILS어학원 ' + b.name + '입니다.';
   if (mode === 'confirm') {
     const lines = [hello, (who ? who + '의 ' : '') + '등록을 확정해 주셔서 진심으로 감사합니다!'];
     if (rc) lines.push('• 추천/편성 반: ' + rc);
+    if (subjTxt) lines.push('• 희망/편성 과목: ' + subjTxt);
     const note = smsNote(v.note);
     if (note) lines.push('• 안내 사항: ' + note);
     if (v.ride === '탑승') lines.push('첫 수업 일정과 준비물은 추후 다시 안내드리겠습니다. 차량 시간과 탑승 위치는 확인 후 다시 안내드리겠습니다. 궁금하신 점은 언제든 편하게 연락 주세요. ' + tel);
@@ -521,6 +645,7 @@ function buildSms(v, mode){
   if (mode === 'review') {
     const lines = [hello, '오늘 ' + (who ? who + ' ' : '') + '상담에 귀한 시간 내어 주셔서 감사합니다!'];
     if (rc) lines.push('• 추천 반: ' + rc);
+    if (subjTxt) lines.push('• 희망/편성 과목: ' + subjTxt);
     lines.push('편하게 상의해 보시고, 반 편성·수업 시간·차량 등 궁금하신 점이 있으시면 언제든 연락 주세요. ' + tel);
     lines.push('기다리고 있겠습니다. 좋은 하루 보내세요!');
     return lines.join('\n');
@@ -541,11 +666,16 @@ function cardHtml(x){
   const pn = parseNote(x.note);
   const sub = [x.age, x.school].filter(Boolean).map(esc).join(' · ');
   const tel = String(x.phone || '').replace(/[^0-9+]/g,'');
+  const flags = [];
+  if (pn.subjects.length) flags.push('<span class="flag subj" title="희망 과목">' + esc(pn.subjects.map(s => SUBJ_SHORT[s] || s).join('·')) + '</span>');
+  if (pn.consent === 'O') flags.push('<span class="flag con" title="개인정보 수집·이용 동의 완료">🔒 동의</span>');
+  else flags.push('<span class="flag no" title="개인정보 수집·이용 미동의">미동의</span>');
   return '<div class="item" role="button" tabindex="0" data-act="edit" data-id="' + esc(x.id) + '" data-r="' + esc(r) + '">' +
     '<div class="i-top"><span class="i-time">' + esc(x.time) + '</span><span class="i-name">' + esc(x.name) + '</span>' +
     (pn.car === '탑승' ? '<span class="badge ride" title="차량 탑승">🚌 차량</span>' : '') +
     '<span class="badge" data-r="' + esc(r) + '">' + esc(r) + '</span></div>' +
     (sub ? '<div class="i-sub">' + sub + '</div>' : '') +
+    '<div class="i-flags">' + flags.join('') + '</div>' +
     (x.phone ? '<a class="i-tel" href="tel:' + esc(tel) + '">' + esc(x.phone) + '</a>' : '') +
     (pn.rec ? '<div class="i-rec"><span>추천반</span>' + esc(pn.rec) + '</div>' : '') +
     (pn.body ? '<div class="i-note">' + esc(pn.body) + '</div>' : '') +
@@ -661,12 +791,85 @@ document.querySelector('.nav').addEventListener('click', e => {
 let hcTouched = false;  // 미리보기 문구를 직접 고쳤는지
 function applyBranchChips(){
   $('branchSeg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.branch === state.branch));
+  $('subjBlock').hidden = state.branch !== '금천동';  // v1.6 희망 과목은 금천동만
+  applySubjectChips();
 }
+/* v1.6 금천동 희망 과목 3칩 (복수 선택) */
+function applySubjectChips(){
+  $('subjSeg').querySelectorAll('button[data-subj]').forEach(b => {
+    const on = state.subjects.indexOf(b.dataset.subj) >= 0;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+function setSubject(k){
+  if (SUBJECTS.indexOf(k) < 0) return;
+  const i = state.subjects.indexOf(k);
+  if (i >= 0) state.subjects.splice(i, 1); else state.subjects.push(k);
+  state.subjects = normSubjects(state.subjects);
+  applySubjectChips();
+  refreshHappyCall(true);
+  updateCarBox();
+}
+$('subjSeg').addEventListener('click', e => {
+  const b = e.target.closest('button[data-subj]'); if (!b) return;
+  setSubject(b.dataset.subj);
+});
+/* v1.6 개인정보 수집·이용 동의 UI */
+function updateConsentDoc(){
+  const b = branchInfo(state.branch);
+  $('pvDocBranch').textContent = b.name;
+  $('pvDocTel').textContent = b.tel;
+}
+function updateConsentSms(){
+  const num = String($('f_phone').value || '').replace(/[^0-9+]/g, '');
+  $('pvSms').href = 'sms:' + num + '?body=' + encodeURIComponent(buildConsentSms(formView()));
+}
+function applyConsentUI(){
+  const on = state.consent === 'O';
+  $('pvToggle').classList.toggle('on', on);
+  $('pvToggle').setAttribute('aria-pressed', on ? 'true' : 'false');
+  $('pvToggle').textContent = on ? '☑ 동의 완료' : '☐ 미확인';
+  $('pvState').textContent = on ? '동의 완료' : '미확인';
+  $('pvState').classList.toggle('on', on);
+  $('pvReq').hidden = on;
+  $('pvMkt').classList.toggle('on', state.mkt);
+  $('pvMkt').setAttribute('aria-pressed', state.mkt ? 'true' : 'false');
+  $('pvMktChk').textContent = state.mkt ? '☑' : '☐';
+  $('pvMkt').disabled = !on;
+  updateConsentDoc();
+  updateConsentSms();
+}
+$('pvToggle').addEventListener('click', () => {
+  state.consent = state.consent === 'O' ? '' : 'O';
+  if (state.consent !== 'O') state.mkt = false;
+  applyConsentUI();
+});
+$('pvMore').addEventListener('click', () => {
+  const open = $('pvDoc').hidden;
+  $('pvDoc').hidden = !open;
+  $('pvMore').setAttribute('aria-expanded', open ? 'true' : 'false');
+  $('pvMore').textContent = open ? '전문 닫기' : '전문 보기';
+  if (open) setTimeout(() => { try { $('pvDoc').scrollIntoView({ block: 'nearest' }); } catch(e){} }, 30);
+});
+$('pvMkt').addEventListener('click', () => {
+  if (state.consent !== 'O') return;
+  state.mkt = !state.mkt;
+  applyConsentUI();
+});
+$('pvCopy').addEventListener('click', async () => {
+  const ok = await copyText(buildConsentSms(formView()));
+  toast(ok ? '동의 안내 문자를 복사했습니다' : '복사하지 못했습니다. 문자 보기를 눌러 문구를 복사해 주세요');
+});
+$('pvSms').addEventListener('click', () => {
+  if (!String($('f_phone').value || '').replace(/[^0-9+]/g, '')) toast('전화번호가 없어 받는 사람 없이 문자 앱을 열어요');
+});
 function formView(){
   return {
     date: $('f_date').value, time: $('f_time').value, name: $('f_name').value, age: $('f_age').value,
     school: $('f_school').value, phone: $('f_phone').value,
-    note: parseNote($('f_note').value).body, rec: $('f_rec').value, result: state.result, branch: state.branch, ride: state.ride
+    note: parseNote($('f_note').value).body, rec: $('f_rec').value, result: state.result, branch: state.branch, ride: state.ride,
+    subjects: state.subjects.slice(), consent: state.consent, mkt: state.mkt
   };
 }
 /* ───────── v1.3 상담 → 테크노 차량 등록 연동 ───────── */
@@ -689,6 +892,18 @@ function carSendUrl(p, branch){
   q.set('note', String((p && p.note) || '').trim());
   const base = branch === '금천동' ? GEUMCHEON_BUS_PATH : TECHNO_BUS_PATH;
   return base + '?' + q.toString();
+}
+/* v1.6 금천동 시간표 자동 배정 버튼 URL */
+function ttSendUrl(p){
+  const q = new URLSearchParams();
+  q.set('add', '1');
+  q.set('name', String((p && p.name) || '').trim());
+  q.set('phone', String((p && p.phone) || '').trim());
+  q.set('age', String((p && p.age) || '').trim());
+  q.set('school', String((p && p.school) || '').trim());
+  const subj = normSubjects(p && p.subjects);
+  if (subj.length) q.set('subjects', subj.join(','));
+  return TT_PATH + '?' + q.toString();
 }
 function updateCarBox(){
   if (!$('carBox')) return;
@@ -716,6 +931,14 @@ function updateCarBox(){
   $('carSend').hidden = ride === '직접';
   $('carSend').disabled = !hasName;
   $('carGeumcheon').hidden = true;
+  // v1.6 금천동 시간표 자동 배정 — 금천동만, 차량 이용 여부와 무관하게 노출
+  const isGeum = !isTech;
+  $('ttBox').hidden = !isGeum;
+  if (isGeum) {
+    const subjTxt = normSubjects(state.subjects).join('·');
+    $('ttDesc').textContent = '이름·연락처·나이·학교' + (subjTxt ? '·희망 과목(' + subjTxt + ')' : '') + '를 그대로 넘겨 금천동 시간표에 자동 배정해요.';
+    $('ttSend').disabled = !hasName;
+  }
 }
 function showSaveOffer(p){
   state.lastSaved = p;
@@ -737,6 +960,7 @@ function showSaveOffer(p){
   $('saveOfferSend').textContent = isTech ? '🚌 테크노 차량 등록으로 보내기' : '🚌 금천동 차량 등록으로 보내기';
   $('saveOfferSend').classList.toggle('is-strong', ride === '탑승');
   $('saveOfferGeum').hidden = true;
+  $('saveOfferTimetable').hidden = isTech;  // v1.6 금천동이면 시간표 자동 배정 버튼도 함께
   $('saveCarNote').hidden = ride !== '직접';
   $('saveCarNote').textContent = '🚶 직접 등·하원 선택됨 — 차량 등록은 필요 없어요';
   // v1.4 저장 직후 2종 문자 바로 보내기 (완료·등록·보류 상담)
@@ -744,7 +968,8 @@ function showSaveOffer(p){
   $('saveSms').hidden = !withSms;
   if (withSms) {
     const view = { result: p.result, branch: p.branch, name: p.name, age: p.age, school: p.school,
-                   rec: p.rec || '', note: p.body || '', date: p.date || '', time: p.time || '', ride: ride };
+                   rec: p.rec || '', note: p.body || '', date: p.date || '', time: p.time || '', ride: ride,
+                   subjects: p.subjects || [] };
     const num = String(p.phone || '').replace(/[^0-9+]/g, '');
     const confirmText = buildSms(view, 'confirm');
     const reviewText = buildSms(view, 'review');
@@ -792,7 +1017,14 @@ function refreshHappyCall(reset){
   updateSmsHref();
 }
 function setResult(r){ state.result = r; state.smsMode = 'auto'; $('seg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.r === r)); refreshHappyCall(true); updateCarBox(); }
-function setBranch(k){ state.branch = branchInfo(k).key; applyBranchChips(); refreshHappyCall(true); updateCarBox(); }
+function setBranch(k){
+  state.branch = branchInfo(k).key;
+  if (state.branch !== '금천동') state.subjects = [];
+  applyBranchChips();
+  applyConsentUI();
+  refreshHappyCall(true);
+  updateCarBox();
+}
 $('seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setResult(b.dataset.r); });
 $('branchSeg').addEventListener('click', e => {
   const b = e.target.closest('button[data-branch]'); if (!b) return;
@@ -815,7 +1047,7 @@ $('rideSeg').addEventListener('click', e => {
   setRide(b.dataset.ride);
 });
 ['f_date','f_time','f_name','f_age','f_note','f_rec','f_school'].forEach(id => $(id).addEventListener('input', () => { refreshHappyCall(false); updateCarBox(); }));
-$('f_phone').addEventListener('input', () => { updateSmsHref(); updateCarBox(); });
+$('f_phone').addEventListener('input', () => { updateSmsHref(); updateConsentSms(); updateCarBox(); });
 $('carSend').addEventListener('click', () => {
   const payload = carPayloadFromForm();
   if (!payload.name) { $('formErr').textContent = '이름을 먼저 입력해 주세요.'; return; }
@@ -823,6 +1055,14 @@ $('carSend').addEventListener('click', () => {
 });
 $('saveOfferSend').addEventListener('click', () => {
   if (state.lastSaved) location.href = carSendUrl(state.lastSaved, state.lastSaved.branch);
+});
+$('ttSend').addEventListener('click', () => {
+  const payload = carPayloadFromForm();
+  if (!payload.name) { $('formErr').textContent = '이름을 먼저 입력해 주세요.'; return; }
+  location.href = ttSendUrl({ name: payload.name, phone: payload.phone, age: payload.age, school: payload.school, subjects: state.subjects });
+});
+$('saveOfferTimetable').addEventListener('click', () => {
+  if (state.lastSaved) location.href = ttSendUrl(state.lastSaved);
 });
 $('saveOfferClose').addEventListener('click', () => { $('saveOffer').hidden = true; });
 $('hcTabs').addEventListener('click', e => {
@@ -884,6 +1124,14 @@ function openForm(it){
   applyBranchChips();
   state.ride = pn.car || '';
   applyRideChips();
+  state.subjects = pn.subjects.slice();
+  state.consent = pn.consent || '';
+  state.mkt = !!pn.mkt;
+  applySubjectChips();
+  $('pvDoc').hidden = true;
+  $('pvMore').setAttribute('aria-expanded', 'false');
+  $('pvMore').textContent = '전문 보기';
+  applyConsentUI();
   setResult(it.result || '예정');  // 내부에서 해피콜 문구도 다시 만든다
   updateCarBox();
   $('formErr').textContent = '';
@@ -899,11 +1147,11 @@ $('saveBtn').addEventListener('click', async () => {
   const item = {
     id: state.editing || '', date: $('f_date').value, time: $('f_time').value, name: $('f_name').value.trim(),
     age: $('f_age').value.trim(), school: $('f_school').value.trim(), phone: $('f_phone').value.trim(),
-    note: buildNote($('f_note').value, rec, state.branch, state.ride), result: state.result
+    note: buildNote($('f_note').value, rec, state.branch, state.ride, state.subjects, state.consent, state.mkt), result: state.result
   };
   if (!item.date || !item.time || !item.name) { $('formErr').textContent = '날짜, 시간, 이름은 꼭 입력해 주세요.'; return; }
   if (parseYmd(item.date).getDay() === 0) { $('formErr').textContent = '일요일은 상담 일정이 없습니다. 월–토 중에서 골라 주세요.'; return; }
-  const offer = Object.assign({ result: state.result, branch: state.branch, date: item.date, time: item.time, rec: rec, body: parseNote($('f_note').value).body, ride: state.ride }, carPayloadFromForm());
+  const offer = Object.assign({ result: state.result, branch: state.branch, date: item.date, time: item.time, rec: rec, body: parseNote($('f_note').value).body, ride: state.ride, subjects: state.subjects.slice(), consent: state.consent }, carPayloadFromForm());
   await run(() => api('save', { item, silent: silentGet() }), '저장했습니다', offer);
 });
 
