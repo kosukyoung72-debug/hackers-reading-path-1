@@ -300,6 +300,21 @@
   .tab-btn svg{width:22px;height:22px}
   .toast{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translate(-50%,10px);z-index:200;max-width:calc(100vw - 32px);background:var(--toast-bg);color:var(--toast-on);padding:11px 15px;border-radius:14px;font-size:13px;font-weight:800;line-height:1.4;box-shadow:0 6px 20px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;text-align:center}
   .toast.is-show{opacity:1;transform:translate(-50%,0)}
+  /* v1.2 상담(ils-sangdam) 자동 채움 배너 · 요일별 겹침 점검 */
+  .counsel-banner{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--brand);background:var(--brand-soft);color:var(--brand-text);font-size:12.5px;font-weight:800;line-height:1.45;min-width:0}
+  .counsel-banner-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .counsel-banner-main{overflow-wrap:anywhere}
+  .counsel-banner-sub{font-size:11.5px;font-weight:700;color:var(--muted);overflow-wrap:anywhere}
+  .counsel-back{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border-radius:999px;background:var(--card);border:1.5px solid var(--brand);color:var(--brand-text);font-size:12px;font-weight:900;text-decoration:none;white-space:nowrap}
+  .reco-check{display:flex;flex-direction:column;gap:4px;border:1.5px solid var(--line);border-radius:12px;padding:8px 9px;background:var(--card-soft)}
+  .rc-title{font-size:11.5px;font-weight:800;color:var(--muted);padding-left:1px}
+  .rc-row{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;line-height:1.45;min-width:0}
+  .rc-day{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand-text);font-weight:800;font-size:11px}
+  .rc-items{flex:1;min-width:0;overflow-wrap:anywhere;color:var(--text)}
+  .rc-res{flex:none;font-weight:800;white-space:nowrap}
+  .rc-row.ok .rc-res,.rc-row.link .rc-res{color:var(--link)}
+  .rc-row.check .rc-res{color:var(--check)}
+  .rc-row.conflict .rc-res{color:var(--danger)}
   @media (max-width:350px){
     .kpi-grid{gap:5px}
     .kpi .k-val{font-size:18px}
@@ -317,9 +332,17 @@
         <h1 class="app-title">ILS 금천동 통합 시간표</h1>
         <p class="app-sub">2027년 1월 · 영어 · 수학 · 국어</p>
       </div>
-      <span class="ver">v1.1</span>
+      <span class="ver">v1.2</span>
     </div>
   </header>
+
+  <div class="counsel-banner" id="counselBanner" role="status" hidden>
+    <div class="counsel-banner-text">
+      <span class="counsel-banner-main">📋 상담에서 불러왔어요 — 자동 추천 시간표를 확인하세요!</span>
+      <span class="counsel-banner-sub" id="counselBannerSub"></span>
+    </div>
+    <a class="counsel-back" href="../ils-sangdam/">← 상담</a>
+  </div>
 
   <main>
     <!-- 1. 학생별 -->
@@ -20424,6 +20447,7 @@
   var CLASSES = DB.classes;
   var SUBJECTS = ['영어', '수학', '국어'];
   var SUBJ_KEY = { '영어': 'eng', '수학': 'math', '국어': 'kor' };
+  var GRADE_CHIPS = ['초등', '중1', '중2', '중3', '고1', '고2'];
   var GRADE_ORDER = ['초등', '중1', '중2', '중3', '고1', '고2', '고3'];
   var ST_BY_ID = {};
   var CLS_BY_ID = {};
@@ -20453,7 +20477,7 @@
     selected: null,
     includeWithdrawn: false,
     excludeLeaving: false,
-    assign: { name: '', grade: '중1', subjects: ['영어', '수학', '국어'], pref: [] },
+    assign: { name: '', grade: '중1', subjects: ['영어', '수학', '국어'], pref: [], phone: '', age: '', school: '', gradeGuessed: false },
     clsFilter: { subject: '전체', day: '전체' },
     openRoster: {},
     assignDone: false
@@ -20615,6 +20639,114 @@
     L.push('※ 수학 수업 종료 시각은 상담 때 확인해 드립니다.');
     L.push('문의: ILS 금천동 학원');
     return L.join('\n');
+  }
+
+  // ---------------------------------------------------------------- 상담(ils-sangdam) URL 자동 채움
+  function readCounselQuery() {
+    try {
+      var p = new URLSearchParams(location.search || '');
+      var add = p.get('add');
+      var name = String(p.get('name') || '').trim();
+      var subjectsRaw = String(p.get('subjects') || p.get('subject') || '').trim();
+      if (add !== '1' && !name && !subjectsRaw) return null;
+      return {
+        name: name,
+        phone: String(p.get('phone') || '').trim(),
+        age: String(p.get('age') || '').trim(),
+        school: String(p.get('school') || '').trim(),
+        grade: String(p.get('grade') || '').trim(),
+        subjectsRaw: subjectsRaw
+      };
+    } catch (e) { return null; }
+  }
+
+  function cleanCounselQuery() {
+    try { if (history.replaceState) history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+  }
+
+  // '영어,수학,국어' (또는 eng/math/kor) → ['영어','수학','국어'] (항상 영어→수학→국어 순)
+  function subjectsFromParam(str) {
+    var out = [];
+    String(str || '').split(/[,，/|+;]+/).forEach(function (raw) {
+      var p = raw.replace(/\s+/g, '').toLowerCase();
+      if (!p) return;
+      if (p === '영어' || p === '영' || p === 'eng' || p === 'english') out.push('영어');
+      else if (p === '수학' || p === '수' || p === 'math' || p === 'mathematics') out.push('수학');
+      else if (p === '국어' || p === '국' || p === 'kor' || p === 'korean') out.push('국어');
+    });
+    return SUBJECTS.filter(function (s) { return out.indexOf(s) >= 0; });
+  }
+
+  // 상담의 age/school(예: 초2, 예비초1, 중1, 7세, 금천초) → 배정 추천 학년 칩(초등·중1…고2)으로 매칭
+  function resolveCounselGrade(age, school, gradeParam) {
+    var g = String(gradeParam || '').replace(/\s+/g, '');
+    if (g) {
+      if (GRADE_CHIPS.indexOf(g) >= 0) return { grade: g, source: 'grade', label: g };
+      if (/^(예비)?초[1-6]$/.test(g) || /^초등/.test(g)) return { grade: '초등', source: 'grade', label: g };
+      if (/^중[1-3]$/.test(g)) return { grade: g, source: 'grade', label: g };
+      if (/^고[12]$/.test(g)) return { grade: g, source: 'grade', label: g };
+    }
+    var candidates = [age, school];
+    for (var i = 0; i < candidates.length; i++) {
+      var t = String(candidates[i] || '').replace(/\s+/g, '');
+      if (!t) continue;
+      var hit = '';
+      var mm = t.match(/중([1-3])/);
+      var hm = t.match(/고([12])/);
+      if (/중학교|중등|중학생|중[1-3]/.test(t) || /중$/.test(t)) {
+        if (mm) hit = '중' + mm[1];
+        // '중학교'·'○○중'만 있으면 학년을 알 수 없어 추정하지 않는다
+      } else if (/고등학교|고등학생|고[12]/.test(t) || /고$/.test(t)) {
+        if (hm) hit = '고' + hm[1];
+      } else if (/예비초|초[1-6]|초등|초$|^초/.test(t)) {
+        hit = '초등';
+      } else {
+        // 한국 나이 '7세~12세' → 초등(7세는 예비초1), 13~15세 → 중1~중3, 16~17세 → 고1~고2
+        var am = t.match(/^([7-9]|1[0-7])세$/);
+        if (am) {
+          var n = parseInt(am[1], 10);
+          if (n <= 12) hit = '초등';
+          else if (n <= 15) hit = '중' + (n - 12);
+          else hit = '고' + (n - 15);
+        }
+      }
+      if (hit) return { grade: hit, source: i === 0 ? 'age' : 'school', label: String(candidates[i]).trim() };
+    }
+    return { grade: '', source: '', label: '' };
+  }
+
+  function applyCounselQuery(q) {
+    if (!q) return false;
+    var subj = subjectsFromParam(q.subjectsRaw);
+    var gm = resolveCounselGrade(q.age, q.school, q.grade);
+
+    state.assign.name = q.name;
+    if (q.name) $('assignName').value = q.name;
+    state.assign.phone = q.phone;
+    state.assign.age = q.age;
+    state.assign.school = q.school;
+    state.assign.gradeGuessed = !gm.grade;
+    if (gm.grade) state.assign.grade = gm.grade;
+    if (subj.length) state.assign.subjects = subj;
+    state.assignDone = true;
+
+    var parts = [];
+    if (q.name) parts.push(q.name);
+    if (gm.grade) {
+      var same = gm.label.replace(/\s+/g, '') === gm.grade;
+      parts.push(same ? gm.grade : (gm.label + ' → ' + gm.grade));
+    } else if (q.age || q.school) {
+      parts.push([q.age, q.school].filter(Boolean).join(' ') + ' · 학년 확인 필요');
+    }
+    if (subj.length) parts.push(subj.join('·'));
+    else if (q.name || q.age || q.school || q.phone) parts.push('과목 미선택(기본 3과목 기준)');
+    if (q.phone) parts.push('☎ ' + q.phone);
+    if (!parts.length) parts.push('학년·과목을 골라 주세요');
+    $('counselBannerSub').textContent = parts.join(' · ');
+    $('counselBanner').hidden = false;
+
+    cleanCounselQuery();
+    return true;
   }
 
   // ---------------------------------------------------------------- 탭
@@ -20983,6 +21115,19 @@
     };
   }
 
+  function comboDayEntries(combo) {
+    var perDay = {};
+    combo.forEach(function (c) {
+      if (c.flex) return;
+      Object.keys(c.schedule || {}).forEach(function (d) {
+        (perDay[d] = perDay[d] || []).push.apply(perDay[d], c.schedule[d].map(function (sl) {
+          return { subject: c.subject, name: c.name, start: sl.start, end: sl.end };
+        }));
+      });
+    });
+    return perDay;
+  }
+
   var lastAssign = null;
 
   function computeAssign() {
@@ -21056,14 +21201,14 @@
   function renderAssignChips() {
     var gc = $('gradeChips');
     gc.innerHTML = '';
-    ['초등', '중1', '중2', '중3', '고1', '고2'].forEach(function (g) {
+    GRADE_CHIPS.forEach(function (g) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'chip chip-sm';
       b.setAttribute('data-grade', g);
       b.setAttribute('aria-pressed', state.assign.grade === g ? 'true' : 'false');
       b.textContent = g;
-      b.addEventListener('click', function () { state.assign.grade = g; state.assignDone = true; renderAssign(); });
+      b.addEventListener('click', function () { state.assign.grade = g; state.assign.gradeGuessed = false; state.assignDone = true; renderAssign(); });
       gc.appendChild(b);
     });
     var sc = $('subjChips');
@@ -21119,8 +21264,11 @@
     var name = ($('assignName').value || '').trim();
     var html = '';
 
-    html += '<div class="assign-head"><h2>' + esc(res.grade) + ' · ' + esc(res.subjects.join(' · ') || '과목 없음') + ' 추천</h2><span>겹침 0건 Top 3</span></div>';
+    html += '<div class="assign-head"><h2>' + esc(res.grade) + ' · ' + esc(res.subjects.join(' · ') || '과목 없음') + ' 추천</h2><span>겹침 0건 · 추천 ' + res.items.length + '개</span></div>';
 
+    if (state.assign.gradeGuessed) {
+      html += '<div class="sc-banner check">상담에서 불러온 학년을 확인하지 못했어요 — 아래 <b>학년</b> 칩을 눌러 골라 주세요. (지금은 ' + esc(res.grade) + ' 기준 추천)</div>';
+    }
     if (res.missing.length) {
       var missTxt = [];
       res.missing.forEach(function (s) {
@@ -21156,6 +21304,20 @@
             '<div class="rr-time">' + esc(scheduleCompact(classSchedule(c))) + '</div></div></div>';
         }
       });
+      var dayMap = comboDayEntries(it.combo);
+      var checkDays = DAYS.filter(function (d) { return dayMap[d] && dayMap[d].length; });
+      if (it.combo.length >= 2 && checkDays.length) {
+        html += '<div class="reco-check" aria-label="요일별 시간 겹침 점검"><div class="rc-title">요일별 시간 겹침 점검</div>';
+        checkDays.forEach(function (d) {
+          var dst = (it.ev.dayRes[d] && it.ev.dayRes[d].status) || 'ok';
+          var resLbl = dst === 'conflict' ? '❗ 겹침' : dst === 'check' ? '⚠ 확인 필요' : dst === 'link' ? '🔗 연계' : '✓ 겹침 없음';
+          var line = dayMap[d].slice().sort(function (a, b) { return tmin(a.start) - tmin(b.start); }).map(function (e) {
+            return e.subject + ' ' + e.start + '~' + (e.end || '');
+          }).join(' · ');
+          html += '<div class="rc-row ' + dst + '"><span class="rc-day">' + d + '</span><span class="rc-items">' + esc(line) + '</span><span class="rc-res">' + resLbl + '</span></div>';
+        });
+        html += '</div>';
+      }
       html += '<div class="reco-meta"><span class="badge badge-ok">수업일수 ' + it.ev.dayList.length + '일 (' + it.ev.dayList.join('·') + ')</span>' +
         '<span class="badge badge-ok">' + (it.ev.hasLink ? '🔗 연계 ' + Object.keys(it.ev.dayRes).filter(function (d) { return it.ev.dayRes[d].status === 'link'; }).join('·') : '요일 분리') + '</span></div>';
       if (it.notes.length) {
@@ -21497,8 +21659,10 @@
     });
     $('assignName').addEventListener('input', function () { state.assign.name = this.value; });
 
+    var counsel = applyCounselQuery(readCounselQuery());
     renderStudentPane();
-    renderAssign();
+    if (counsel) setTab('assign');
+    else renderAssign();
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('./sw.js').catch(function () {});
@@ -21515,7 +21679,11 @@
     selectStudent: selectStudent,
     setTab: setTab,
     buildStudentMessage: buildStudentMessage,
-    computeAssign: computeAssign
+    computeAssign: computeAssign,
+    readCounselQuery: readCounselQuery,
+    resolveCounselGrade: resolveCounselGrade,
+    subjectsFromParam: subjectsFromParam,
+    applyCounselQuery: applyCounselQuery
   };
 })();
 </script>

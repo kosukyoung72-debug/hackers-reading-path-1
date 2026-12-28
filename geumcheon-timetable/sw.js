@@ -1,5 +1,5 @@
 /* ILS 금천동 통합 시간표 웹앱 — 오프라인 캐시 서비스워커 */
-const CACHE = 'ils-geumcheon-timetable-v1-1';
+const CACHE = 'ils-geumcheon-timetable-v1-2';
 const ASSETS = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', function (event) {
   event.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
