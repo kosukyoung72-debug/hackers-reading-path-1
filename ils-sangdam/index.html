@@ -201,15 +201,13 @@ textarea{resize:vertical;min-height:64px}
 .hc-tab[data-mode="review"].on{background:var(--brand);border-color:var(--brand);color:#fff}
 .hc-hint{font-size:11.5px;font-weight:600;color:#6A5D93;background:#fff;border:1px dashed #D5CAEE;border-radius:9px;padding:6px 8px;margin:0 0 8px;line-height:1.45}
 
-/* v1.3 테크노 차량 등록 연동 */
+/* v1.3 테크노 차량 등록 연동 (v1.5 금천동도 같은 박스·버튼 규칙) */
 .car{margin-top:14px;background:linear-gradient(180deg,#F1EAFA 0%,#E7DCF6 100%);border:1.5px solid #C9B6E8;border-radius:14px;padding:12px}
-.car.car-geum{background:#F8F6FC;border-color:var(--line)}
 .car-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .car-head b{font-size:14.5px;font-weight:800;color:var(--acc-ink);letter-spacing:-.2px}
 .car-kind{font-size:11.5px;font-weight:700;color:#fff;background:var(--brand);border-radius:999px;padding:2px 8px;white-space:nowrap}
 .car-kind.is-ok{background:var(--r-ok)}
 .car-desc{font-size:12.5px;color:#4A3D75;line-height:1.5;margin:0 0 9px;font-weight:600}
-.car.car-geum .car-desc{color:var(--sub)}
 .car-send{display:flex;align-items:center;justify-content:center;width:100%;height:48px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-weight:800;font-size:14.5px}
 .car-send:active{background:var(--brand2)}
 .car-send:disabled{background:#B9B2D0}
@@ -335,8 +333,8 @@ textarea{resize:vertical;min-height:64px}
       </div>
       <div class="hc-foot"><span>문구는 직접 고쳐도 됩니다</span><button type="button" class="hc-again" id="hcAgain">↻ 다시 만들기</button></div>
     </section>
-    <section class="car" id="carBox" aria-label="테크노 차량 등록">
-      <div class="car-head"><b>🚌 테크노 차량</b><span class="car-kind" id="carKind"></span></div>
+    <section class="car" id="carBox" aria-label="차량 등록">
+      <div class="car-head"><b id="carTitle">🚌 테크노 차량</b><span class="car-kind" id="carKind"></span></div>
       <p class="car-desc" id="carDesc"></p>
       <div class="car-tip" id="carTip" hidden></div>
       <button type="button" class="car-send" id="carSend">🚌 테크노 차량 등록으로 보내기</button>
@@ -681,7 +679,7 @@ function carPayloadFromForm(){
     school: $('f_school').value.trim(), note: note
   };
 }
-function carSendUrl(p){
+function carSendUrl(p, branch){
   const q = new URLSearchParams();
   q.set('add', '1');
   q.set('name', String((p && p.name) || '').trim());
@@ -689,65 +687,56 @@ function carSendUrl(p){
   q.set('age', String((p && p.age) || '').trim());
   q.set('school', String((p && p.school) || '').trim());
   q.set('note', String((p && p.note) || '').trim());
-  return TECHNO_BUS_PATH + '?' + q.toString();
+  const base = branch === '금천동' ? GEUMCHEON_BUS_PATH : TECHNO_BUS_PATH;
+  return base + '?' + q.toString();
 }
 function updateCarBox(){
   if (!$('carBox')) return;
   const v = formView();
   const isTech = state.branch === '테크노관';
+  const branchName = isTech ? '테크노관' : '금천동';
   const ride = v.ride || '';
-  $('carBox').classList.toggle('car-geum', !isTech);
-  $('carBox').classList.toggle('car-strong', isTech && ride === '탑승');
-  if (isTech) {
-    const hasName = !!String(v.name || '').trim();
-    let kind = '상담 → 차량';
-    let desc = '이름·연락처·나이·학교·비고를 그대로 넘겨 차량 노선에 넣어요. 정류장·요일만 확인하면 끝!';
-    if (ride === '탑승') { kind = '차량 탑승'; desc = '차량 탑승 체크됨! 바로 차량 노선에 넣을까요?'; }
-    else if (ride === '직접') { kind = '직접 등·하원'; desc = '직접 등·하원 선택됨 — 차량 등록은 필요 없어요.'; }
-    else if (v.result === '등록') { kind = '등록 완료'; desc = '등록 완료! 바로 차량 노선에 넣을까요?'; }
-    else if (state.editing) { kind = '상담 저장됨'; desc = '상담 정보가 저장되어 있어요. 바로 차량 노선에 넣을까요?'; }
-    if (!hasName && ride !== '직접') desc = '이름을 입력하면 차량 앱으로 보낼 수 있어요.';
-    $('carKind').textContent = kind;
-    $('carKind').classList.toggle('is-ok', ride === '탑승' || v.result === '등록' || !!state.editing);
-    $('carDesc').textContent = desc;
-    $('carTip').hidden = ride !== '';
-    $('carTip').textContent = '❓ 차량 이용 미정 · 차량 이용 확정 시 보내기';
-    $('carSend').hidden = ride === '직접';
-    $('carSend').disabled = !hasName;
-    $('carGeumcheon').hidden = true;
-  } else {
-    $('carKind').textContent = '금천동';
-    $('carKind').classList.remove('is-ok');
-    $('carDesc').textContent = ride === '직접'
-      ? '직접 등·하원 선택됨 — 차량 등록은 필요 없어요.'
-      : '금천동 차량은 금천동 차량 앱에서 관리해요. (상담 자동 입력은 테크노관 기준이에요)';
-    $('carTip').hidden = true;
-    $('carSend').hidden = true;
-    $('carGeumcheon').hidden = ride === '직접';
-  }
+  $('carBox').classList.toggle('car-strong', ride === '탑승');
+  $('carBox').setAttribute('aria-label', branchName + ' 차량 등록');
+  $('carTitle').textContent = isTech ? '🚌 테크노 차량' : '🚌 금천동 차량';
+  $('carSend').textContent = isTech ? '🚌 테크노 차량 등록으로 보내기' : '🚌 금천동 차량 등록으로 보내기';
+  const hasName = !!String(v.name || '').trim();
+  let kind = '상담 → 차량';
+  let desc = '이름·연락처·나이·학교·비고를 그대로 넘겨 ' + branchName + ' 차량 노선에 넣어요. ' + (isTech ? '정류장·요일만 확인하면 끝!' : '시간대·정류장·요일만 확인하면 끝!');
+  if (ride === '탑승') { kind = '차량 탑승'; desc = '차량 탑승 체크됨! 바로 차량 노선에 넣을까요?'; }
+  else if (ride === '직접') { kind = '직접 등·하원'; desc = '직접 등·하원 선택됨 — 차량 등록은 필요 없어요.'; }
+  else if (v.result === '등록') { kind = '등록 완료'; desc = '등록 완료! 바로 차량 노선에 넣을까요?'; }
+  else if (state.editing) { kind = '상담 저장됨'; desc = '상담 정보가 저장되어 있어요. 바로 차량 노선에 넣을까요?'; }
+  if (!hasName && ride !== '직접') desc = '이름을 입력하면 차량 앱으로 보낼 수 있어요.';
+  $('carKind').textContent = kind;
+  $('carKind').classList.toggle('is-ok', ride === '탑승' || v.result === '등록' || !!state.editing);
+  $('carDesc').textContent = desc;
+  $('carTip').hidden = ride !== '';
+  $('carTip').textContent = '❓ 차량 이용 미정 · 차량 이용 확정 시 보내기';
+  $('carSend').hidden = ride === '직접';
+  $('carSend').disabled = !hasName;
+  $('carGeumcheon').hidden = true;
 }
 function showSaveOffer(p){
   state.lastSaved = p;
   const isTech = p.branch === '테크노관';
+  const branchName = isTech ? '테크노관' : '금천동';
   const ride = p.ride || '';
   $('saveOffer').hidden = false;
   let title;
-  if (isTech) {
-    if (ride === '탑승') title = '차량 탑승 체크됨! 바로 차량 노선에 넣을까요?';
-    else if (p.result === '등록') title = '등록 완료! 바로 차량 노선에 넣을까요?';
-    else if (ride === '직접') title = '상담을 저장했어요';
-    else title = '상담을 저장했어요. 바로 차량 노선에 넣을까요?';
-  } else {
-    title = '상담을 저장했어요';
-  }
+  if (ride === '탑승') title = '차량 탑승 체크됨! 바로 차량 노선에 넣을까요?';
+  else if (p.result === '등록') title = '등록 완료! 바로 차량 노선에 넣을까요?';
+  else if (ride === '직접') title = '상담을 저장했어요';
+  else title = '상담을 저장했어요. 바로 차량 노선에 넣을까요?';
   $('saveOfferTitle').textContent = title;
   const who = [p.name, p.age, p.school].filter(Boolean).join(' · ');
-  $('saveOfferSub').textContent = [who, p.phone].filter(Boolean).join(' · ') || (isTech ? '테크노관 상담' : '금천동 상담');
-  // v1.4b 차량 이용 여부에 따른 저장 직후 동선
-  const showSend = isTech && ride !== '직접';
+  $('saveOfferSub').textContent = [who, p.phone].filter(Boolean).join(' · ') || (branchName + ' 상담');
+  // v1.4b/v1.5 차량 이용 여부에 따른 저장 직후 동선 — 테크노관·금천동 동일 규칙
+  const showSend = ride !== '직접';
   $('saveOfferSend').hidden = !showSend;
-  $('saveOfferSend').classList.toggle('is-strong', isTech && ride === '탑승');
-  $('saveOfferGeum').hidden = isTech || ride === '직접';
+  $('saveOfferSend').textContent = isTech ? '🚌 테크노 차량 등록으로 보내기' : '🚌 금천동 차량 등록으로 보내기';
+  $('saveOfferSend').classList.toggle('is-strong', ride === '탑승');
+  $('saveOfferGeum').hidden = true;
   $('saveCarNote').hidden = ride !== '직접';
   $('saveCarNote').textContent = '🚶 직접 등·하원 선택됨 — 차량 등록은 필요 없어요';
   // v1.4 저장 직후 2종 문자 바로 보내기 (완료·등록·보류 상담)
@@ -830,10 +819,10 @@ $('f_phone').addEventListener('input', () => { updateSmsHref(); updateCarBox(); 
 $('carSend').addEventListener('click', () => {
   const payload = carPayloadFromForm();
   if (!payload.name) { $('formErr').textContent = '이름을 먼저 입력해 주세요.'; return; }
-  location.href = carSendUrl(payload);
+  location.href = carSendUrl(payload, state.branch);
 });
 $('saveOfferSend').addEventListener('click', () => {
-  if (state.lastSaved) location.href = carSendUrl(state.lastSaved);
+  if (state.lastSaved) location.href = carSendUrl(state.lastSaved, state.lastSaved.branch);
 });
 $('saveOfferClose').addEventListener('click', () => { $('saveOffer').hidden = true; });
 $('hcTabs').addEventListener('click', e => {
