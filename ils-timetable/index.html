@@ -1,0 +1,1359 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5B2D82">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ILS 시간표">
+<meta name="description" content="학생별 수업 시간표 · 차량 시간표 · 교재·진도를 한 번에 보는 ILS 학생 통합 시간표 (금천동 v1.0)">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>ILS 학생 통합 시간표</title>
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#F5F1FA;
+    --card:#FFFFFF;
+    --card-soft:#FAF7FE;
+    --text:#1E1926;
+    --muted:#5B5367;
+    --faint:#7A7288;
+    --border:#E2DAEE;
+    --line:#EEE9F5;
+    --shadow:0 2px 10px rgba(45,25,80,.06);
+    --brand:#5B2D82;
+    --brand-soft:#F1EAFA;
+    --brand-text:#53286B;
+    --on-brand:#FFFFFF;
+    --eng-solid:#5B2D82;
+    --eng-bg:#F1EAFA;
+    --eng-line:#D6C2F0;
+    --eng-text:#53286B;
+    --math-solid:#8B1528;
+    --math-bg:#FBE9EC;
+    --math-line:#EFC0C8;
+    --math-text:#8B1528;
+    --kor-solid:#0E6E5C;
+    --kor-bg:#E4F5F0;
+    --kor-line:#A9DBD0;
+    --kor-text:#0B5A4B;
+    --amber:#7A4A00;
+    --amber-bg:#FDEBC8;
+    --amber-line:#EBCB86;
+    --danger:#A8231C;
+    --danger-bg:#FBE3E3;
+    --danger-line:#EFB4B0;
+    --neutral-bg:#ECEAF0;
+    --neutral-tx:#4A4555;
+    --link:#1F5FBF;
+    --link-bg:#E8F0FD;
+    --link-line:#B9D3F6;
+    --toast-bg:#2B2535;
+    --toast-on:#FFFFFF;
+    --focus:#5B2D82;
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141118;
+      --card:#211B2A;
+      --card-soft:#271F32;
+      --text:#F4F0F8;
+      --muted:#C3BACE;
+      --faint:#A99FB8;
+      --border:#3B3149;
+      --line:#32293E;
+      --shadow:none;
+      --brand:#D5B8F8;
+      --brand-soft:#3A2250;
+      --brand-text:#E9D9FC;
+      --on-brand:#1D1825;
+      --eng-solid:#7B4BB0;
+      --eng-bg:#3A2250;
+      --eng-line:#5E3E86;
+      --eng-text:#E9D9FC;
+      --math-solid:#B8394C;
+      --math-bg:#4A1D24;
+      --math-line:#7A3441;
+      --math-text:#FFD3D8;
+      --kor-solid:#2A8F7B;
+      --kor-bg:#123B34;
+      --kor-line:#2A6E62;
+      --kor-text:#C6F5EA;
+      --amber:#FFE1A6;
+      --amber-bg:#4A3616;
+      --amber-line:#7A5B22;
+      --danger:#FFD5D2;
+      --danger-bg:#4A1F1F;
+      --danger-line:#7A3330;
+      --neutral-bg:#34303C;
+      --neutral-tx:#E3DFE9;
+      --link:#BBD6FF;
+      --link-bg:#1B2F4A;
+      --link-line:#33507A;
+      --toast-bg:#F4F0F8;
+      --toast-on:#1D1825;
+      --focus:#D5B8F8;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0;width:100%}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+    font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;
+    overflow-wrap:break-word;word-break:keep-all;
+  }
+  button,input{font-family:inherit}
+  button{cursor:pointer}
+  a{color:var(--link)}
+  :focus-visible{outline:2.5px solid var(--focus);outline-offset:2px;border-radius:8px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ---------- 헤더 ---------- */
+  .app-header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+  .header-inner{max-width:1080px;margin:0 auto;padding:10px 14px 9px}
+  .brand-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .brand-row h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+  .brand-sub{margin:2px 0 0;font-size:12px;color:var(--faint);font-weight:600}
+  .ver{flex:none;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;border:1.5px solid var(--brand);color:var(--brand-text);background:var(--brand-soft)}
+  .campus-tabs{display:flex;gap:4px;background:var(--neutral-bg);border-radius:14px;padding:4px;margin-top:9px}
+  .campus-tab{flex:1;border:0;background:transparent;border-radius:11px;padding:8px 4px;font-size:13.5px;font-weight:800;color:var(--muted);white-space:nowrap;line-height:1.25}
+  .campus-tab[aria-selected="true"]{background:var(--card);color:var(--brand-text);box-shadow:var(--shadow)}
+  .campus-tab .soon{display:inline-block;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:999px;background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line);vertical-align:1px;margin-left:2px}
+
+  /* ---------- 메인 ---------- */
+  .app-main{max-width:1080px;margin:0 auto;padding:10px 14px 48px}
+  .view[hidden]{display:none}
+
+  /* ---------- 목록 도구 ---------- */
+  .list-tools{padding-top:2px}
+  .search-wrap{position:relative}
+  .search-ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.65;pointer-events:none}
+  .search-input{width:100%;height:46px;border-radius:14px;border:1.5px solid var(--border);background:var(--card);padding:0 42px 0 38px;font-size:15px;color:var(--text)}
+  .search-input::placeholder{color:var(--faint);opacity:.9}
+  .search-input::-webkit-search-cancel-button{-webkit-appearance:none}
+  .search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:var(--neutral-bg);color:var(--neutral-tx);font-size:12px;font-weight:800;line-height:1}
+  .search-clear[hidden]{display:none}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:9px 1px 3px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;border:1.5px solid var(--border);background:var(--card);color:var(--muted);font-size:13px;font-weight:800;white-space:nowrap;line-height:1.2}
+  .chip .n{font-size:11.5px;font-weight:800;opacity:.72}
+  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+  .chip[aria-pressed="true"] .n{opacity:.9}
+  .list-summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:7px 2px 2px;font-size:12.5px;color:var(--muted);font-weight:700}
+  .list-summary strong{color:var(--text);font-weight:800}
+  .list-summary .reset-link{margin-left:auto;border:0;background:transparent;color:var(--brand-text);font-size:12px;font-weight:800;text-decoration:underline;padding:2px 0}
+  .eng-strip{margin-top:7px;display:flex;align-items:flex-start;gap:6px;padding:8px 10px;border-radius:12px;background:var(--eng-bg);border:1px solid var(--eng-line);color:var(--eng-text);font-size:12px;font-weight:700;line-height:1.4}
+  .campus-note{margin-top:6px;font-size:12px;color:var(--faint);font-weight:600}
+
+  /* ---------- 학생 카드 ---------- */
+  .student-list{display:grid;grid-template-columns:1fr;gap:9px;margin-top:10px}
+  .student-card{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:11px 12px 10px;box-shadow:var(--shadow);color:inherit;font:inherit}
+  .student-card:hover{border-color:var(--brand)}
+  .student-card:active{transform:scale(.997)}
+  .sc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+  .sc-name{font-size:16.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+  .sc-meta{display:inline-block;margin-left:5px;font-size:12px;font-weight:700;color:var(--faint)}
+  .sc-badges{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;flex:none;max-width:56%}
+  .sc-mid{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:7px}
+  .sc-book{margin-top:7px;font-size:12.5px;color:var(--muted);line-height:1.4;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .badge{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.35;white-space:nowrap;border:1px solid transparent}
+  .badge-danger{background:var(--danger-bg);color:var(--danger);border-color:var(--danger-line)}
+  .badge-amber{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-line)}
+  .badge-neutral{background:var(--neutral-bg);color:var(--neutral-tx)}
+  .badge-brand{background:var(--brand-soft);color:var(--brand-text);border-color:var(--eng-line)}
+
+  .schip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px 2px 7px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid transparent;white-space:nowrap;line-height:1.45}
+  .schip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+  .schip b{font-weight:800}
+  .schip.subj-영어{background:var(--eng-bg);color:var(--eng-text);border-color:var(--eng-line)}
+  .schip.subj-수학{background:var(--math-bg);color:var(--math-text);border-color:var(--math-line)}
+  .schip.subj-국어{background:var(--kor-bg);color:var(--kor-text);border-color:var(--kor-line)}
+  .buspill{display:inline-flex;align-items:center;gap:2px;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:800;border:1px solid transparent;white-space:nowrap;line-height:1.45}
+  .buspill.b25{background:var(--brand-soft);color:var(--brand-text);border-color:var(--eng-line)}
+  .buspill.b11{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-line)}
+  .buspill.none{background:var(--neutral-bg);color:var(--faint);border-color:transparent;font-weight:700}
+
+  .empty{padding:30px 12px;text-align:center;color:var(--muted);font-weight:700;font-size:13.5px}
+  .empty button{margin-top:10px;border:1.5px solid var(--border);background:var(--card);border-radius:12px;padding:9px 14px;font-weight:800;font-size:13px;color:var(--brand-text)}
+
+  /* ---------- 안내 접기 ---------- */
+  .guide{margin:18px 0 0;border-top:1px dashed var(--border);padding-top:12px}
+  .guide summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--muted);padding:4px 0}
+  .guide-body{padding-top:6px}
+  .guide-body h4{font-size:12.5px;font-weight:800;color:var(--brand-text);margin:14px 0 6px}
+  .notice-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .notice-list li{font-size:12px;color:var(--muted);line-height:1.45;padding-left:0}
+  .nkind{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:999px;background:var(--brand-soft);color:var(--brand-text);border:1px solid var(--eng-line);margin-right:5px}
+  .guide-list{margin:0;padding-left:16px;font-size:12px;color:var(--muted);line-height:1.5}
+  .class-status{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+  .cs-chip{font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted)}
+  .cs-chip.linked{background:var(--brand-soft);border-color:var(--eng-line);color:var(--brand-text)}
+  .cs-chip.pending{background:var(--neutral-bg);color:var(--faint)}
+
+  .foot-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .foot-link{text-decoration:none;font-size:12.5px;font-weight:800;padding:8px 11px;border-radius:12px;border:1.5px solid var(--border);background:var(--card);color:var(--brand-text)}
+
+  /* ---------- 테크노관 ---------- */
+  .techno-card{max-width:520px;margin:26px auto 0;text-align:center;padding:28px 18px 24px}
+  .techno-emoji{font-size:46px;line-height:1}
+  .techno-card h2{margin:10px 0 6px;font-size:19px;font-weight:800;letter-spacing:-.01em}
+  .techno-card p{margin:0 auto;max-width:400px;font-size:13.5px;color:var(--muted);line-height:1.55;font-weight:600}
+  .techno-list{list-style:none;margin:14px auto 0;padding:0;max-width:360px;text-align:left;display:flex;flex-direction:column;gap:6px}
+  .techno-list li{font-size:12.5px;font-weight:700;color:var(--muted);background:var(--card-soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+  .btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:5px;margin-top:16px;height:46px;padding:0 18px;border-radius:14px;background:var(--brand);color:var(--on-brand);font-size:14px;font-weight:800;text-decoration:none;border:0}
+  .btn-ghost{display:inline-flex;align-items:center;justify-content:center;margin-top:8px;height:42px;padding:0 16px;border-radius:13px;background:var(--card);color:var(--brand-text);font-size:13.5px;font-weight:800;border:1.5px solid var(--border);text-decoration:none}
+
+  /* ---------- 카드/섹션 공통 ---------- */
+  .card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+  .dsec{margin-top:12px}
+  .sec-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .sec-num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:50%;background:var(--brand-soft);color:var(--brand-text);font-size:12.5px;font-weight:800;border:1px solid var(--eng-line)}
+  .sec-head h3{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.01em}
+  .sec-info{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--faint);white-space:nowrap}
+  .hint-box{margin-top:9px;padding:8px 10px;border-radius:12px;background:var(--card-soft);border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--muted);line-height:1.45}
+  .hint-box.amber{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber)}
+  .hint-box.link{background:var(--link-bg);border-color:var(--link-line);color:var(--link)}
+
+  /* ---------- 상세: 상단 ---------- */
+  .detail-bar{display:flex;align-items:center;gap:10px;margin:2px 0 9px}
+  .back-btn{border:1.5px solid var(--border);background:var(--card);border-radius:12px;padding:8px 12px;font-weight:800;font-size:13.5px;color:var(--brand-text);line-height:1.25}
+  .detail-bar-title{font-size:12.5px;font-weight:800;color:var(--faint)}
+  .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .hero-name{margin:0;font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+  .hero-sub{margin:2px 0 0;font-size:12.5px;font-weight:700;color:var(--faint)}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;flex:none;max-width:50%}
+  .hero-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+  .hero-notes{margin:9px 0 0;padding:8px 10px;border-radius:12px;background:var(--amber-bg);border:1px solid var(--amber-line);color:var(--amber);font-size:12px;font-weight:700;line-height:1.45;list-style:none}
+  .hero-statusnote{margin:8px 0 0;font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.45}
+  .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .act{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:6px 8px;border-radius:13px;font-size:14px;font-weight:800;text-decoration:none;border:1.5px solid transparent;cursor:pointer;line-height:1.25;text-align:center}
+  .act-phone{background:var(--brand);color:var(--on-brand)}
+  .act-sms{background:var(--brand-soft);color:var(--brand-text);border-color:var(--eng-line)}
+  .act-copy{grid-column:1/-1;background:var(--card);border-color:var(--border);color:var(--text)}
+  .act.is-disabled{opacity:.45;pointer-events:none}
+  .phone-list{margin-top:9px;display:flex;flex-direction:column;gap:4px}
+  .phone-row{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);font-weight:600}
+  .phone-who{flex:none;font-weight:800;color:var(--faint);min-width:44px}
+  .phone-num{font-weight:800;color:var(--text);text-decoration:none}
+  .phone-mini{font-size:11px;font-weight:800;padding:3px 7px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--brand-text);text-decoration:none}
+  .phone-none{margin-top:9px;font-size:12px;color:var(--faint);font-weight:700}
+
+  .detail-grid{display:block}
+
+  /* ---------- 주간 시간표 ---------- */
+  .week{display:grid;grid-template-columns:1fr;gap:7px;margin-top:10px}
+  .day{border:1.5px solid var(--line);border-radius:14px;padding:8px 8px 9px;background:var(--card-soft);min-height:52px}
+  .day.is-conflict{border-color:var(--danger);background:var(--danger-bg)}
+  .day-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
+  .day-name{font-weight:800;font-size:13px;color:var(--brand-text)}
+  .day-cnt{font-size:10.5px;color:var(--faint);font-weight:800}
+  .day-empty{font-size:11.5px;color:var(--faint);padding:3px 0 1px;font-weight:600}
+  .entry{display:block;border-radius:10px;padding:5px 7px;margin-top:5px;border:1px solid transparent;border-left-width:4px;background:var(--card);font-size:11.5px;line-height:1.3}
+  .entry.subj-영어{border-left-color:var(--eng-solid);background:var(--eng-bg);color:var(--eng-text)}
+  .entry.subj-수학{border-left-color:var(--math-solid);background:var(--math-bg);color:var(--math-text)}
+  .entry.subj-국어{border-left-color:var(--kor-solid);background:var(--kor-bg);color:var(--kor-text)}
+  .entry.is-conflict{outline:2px solid var(--danger);outline-offset:0}
+  .entry-subj{font-weight:800;font-size:11.5px;margin-right:4px}
+  .entry-time{font-weight:800;white-space:nowrap}
+  .entry-cls{display:block;font-size:10.5px;opacity:.88;font-weight:700;margin-top:1px}
+  .conflict-banner{margin-top:4px;padding:5px 7px;border-radius:8px;background:var(--card);border:1px solid var(--danger-line);color:var(--danger);font-size:11px;font-weight:800;line-height:1.35}
+  .day-note{margin-top:4px;font-size:10.8px;line-height:1.35;font-weight:700}
+  .day-note.is-check{color:var(--amber)}
+
+  /* ---------- 차량 ---------- */
+  .qbadges{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+  .qbadge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line);line-height:1.4}
+  .bus-group{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:var(--muted);margin:11px 0 1px}
+  .bus-group-n{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;border-radius:9px;background:var(--neutral-bg);color:var(--neutral-tx);font-size:10.5px;padding:0 4px}
+  .bus-item{display:flex;gap:9px;padding:8px 0;border-top:1px solid var(--line)}
+  .bus-group + .bus-item{border-top:0}
+  .bi-time{flex:none;width:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:11px;background:var(--brand-soft);padding:5px 2px;align-self:flex-start}
+  .bi-slot{font-size:14.5px;font-weight:800;color:var(--brand-text);line-height:1.2;white-space:nowrap}
+  .bi-dir{font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px;margin-top:3px;line-height:1.4}
+  .bi-dir.in{background:var(--eng-bg);color:var(--eng-text);border:1px solid var(--eng-line)}
+  .bi-dir.out{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line)}
+  .bi-main{flex:1;min-width:0}
+  .bi-l1{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+  .busbadge{display:inline-flex;align-items:center;gap:2px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:800;border:1px solid transparent;white-space:nowrap;line-height:1.45}
+  .busbadge.b25{background:var(--brand-soft);color:var(--brand-text);border-color:var(--eng-line)}
+  .busbadge.b11{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-line)}
+  .bi-days{font-size:12px;font-weight:800;color:var(--text)}
+  .stbadge{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:800;background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line);line-height:1.45;white-space:nowrap}
+  .stbadge.dup{background:var(--danger-bg);color:var(--danger);border-color:var(--danger-line)}
+  .stbadge.late{background:var(--card-soft);color:var(--faint);border-color:var(--border)}
+  .bi-stop{font-size:13px;font-weight:700;margin-top:2px;line-height:1.35}
+  .bi-sub{font-size:11.5px;color:var(--faint);margin-top:1px;font-weight:600;line-height:1.4}
+  .excluded{margin-top:10px;font-size:12px;color:var(--muted)}
+  .excluded summary{cursor:pointer;font-weight:800;color:var(--faint);font-size:11.5px;padding:4px 0}
+  .excluded ul{margin:4px 0 0;padding-left:16px;display:flex;flex-direction:column;gap:4px}
+  .excluded li{line-height:1.4}
+  .strike{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--faint)}
+
+  /* ---------- 교재·진도 ---------- */
+  .book-card{border:1.5px solid var(--line);border-left:5px solid var(--brand);border-radius:14px;padding:10px 11px;margin-top:9px;background:var(--card-soft)}
+  .book-card.subj-영어{border-left-color:var(--eng-solid)}
+  .book-card.subj-수학{border-left-color:var(--math-solid)}
+  .book-card.subj-국어{border-left-color:var(--kor-solid)}
+  .bc-head{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .bc-subj{font-size:14px;font-weight:800}
+  .book-card.subj-영어 .bc-subj{color:var(--eng-text)}
+  .book-card.subj-수학 .bc-subj{color:var(--math-text)}
+  .book-card.subj-국어 .bc-subj{color:var(--kor-text)}
+  .bc-cls{font-size:12px;font-weight:800;padding:1px 7px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--muted)}
+  .bc-status{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid transparent;line-height:1.35}
+  .bc-status.linked{background:var(--brand-soft);color:var(--brand-text);border-color:var(--eng-line)}
+  .bc-status.pending{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-line)}
+  .bc-status.memo{background:var(--kor-bg);color:var(--kor-text);border-color:var(--kor-line)}
+  .memo-btn{margin-left:auto;font-size:11.5px;font-weight:800;border:1px solid var(--border);background:var(--card);border-radius:9px;padding:5px 8px;color:var(--muted);white-space:nowrap}
+  .bc-rows{margin:8px 0 0;display:flex;flex-direction:column;gap:5px}
+  .bc-row{display:flex;gap:8px;font-size:12.5px;line-height:1.4}
+  .bc-row dt{flex:none;width:64px;color:var(--faint);font-weight:800}
+  .bc-row dd{margin:0;flex:1;min-width:0;font-weight:700;color:var(--text)}
+  .bc-note,.bc-src{margin:6px 0 0;font-size:11.5px;line-height:1.45;color:var(--muted);font-weight:600}
+  .bc-src{color:var(--faint);font-size:10.8px}
+  .bc-note.memonote{color:var(--kor-text);font-weight:800}
+  .memo-form{margin-top:8px;padding:9px;border:1.5px dashed var(--brand);border-radius:12px;background:var(--card)}
+  .mf-row{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:7px}
+  .mf-row input{height:38px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);padding:0 10px;font-size:13.5px;color:var(--text);width:100%}
+  .mf-btns{display:flex;gap:6px;flex-wrap:wrap}
+  .mf-save{background:var(--brand);color:var(--on-brand);border:0;border-radius:10px;height:36px;padding:0 12px;font-weight:800;font-size:13px}
+  .mf-cancel{background:var(--neutral-bg);color:var(--neutral-tx);border:0;border-radius:10px;height:36px;padding:0 12px;font-weight:800;font-size:13px}
+  .mf-del{background:transparent;color:var(--danger);border:1px solid var(--danger-line);border-radius:10px;height:36px;padding:0 12px;font-weight:800;font-size:13px}
+  .mf-hint{margin:7px 0 0;font-size:11px;color:var(--faint);font-weight:600}
+
+  /* ---------- 바로가기 ---------- */
+  .link-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:9px}
+  .link-btn{display:flex;align-items:center;gap:7px;text-decoration:none;font-size:13.5px;font-weight:800;padding:12px 12px;border-radius:13px;border:1.5px solid var(--border);background:var(--card-soft);color:var(--brand-text)}
+  .link-btn:active{background:var(--brand-soft)}
+  .link-btn small{margin-left:auto;font-size:11px;color:var(--faint);font-weight:700}
+
+  /* ---------- 토스트 ---------- */
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);z-index:80;background:var(--toast-bg);color:var(--toast-on);font-size:13px;font-weight:800;padding:11px 16px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;max-width:calc(100vw - 32px);text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .load-error{max-width:520px;margin:30px auto;text-align:center;padding:24px 16px}
+  .load-error p{font-size:13.5px;color:var(--muted);font-weight:700}
+  .load-error button{margin-top:10px;border:0;background:var(--brand);color:var(--on-brand);border-radius:12px;padding:10px 16px;font-weight:800;font-size:13.5px}
+
+  /* ---------- 데스크톱 ---------- */
+  @media (min-width:760px){
+    .student-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .header-inner{padding:12px 22px 10px}
+    .app-main{padding:14px 22px 60px}
+    .link-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media (min-width:900px){
+    .detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;align-items:start}
+    .detail-grid > .dsec{margin-top:12px}
+    .dsec-week{grid-column:1 / -1}
+    .dsec-links{grid-column:1 / -1}
+    .week{grid-template-columns:repeat(var(--cols,6),minmax(0,1fr))}
+    .hero-actions{grid-template-columns:auto auto auto 1fr;display:flex;flex-wrap:wrap}
+    .act{flex:1 1 130px}
+    .act-copy{flex:2 1 220px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand-row">
+      <div>
+        <h1>ILS 학생 통합 시간표</h1>
+        <p class="brand-sub" id="brandSub">금천동 · 2027년 1월 · 2026-12-29 기준</p>
+      </div>
+      <span class="ver">v1.0</span>
+    </div>
+    <nav class="campus-tabs" role="tablist" aria-label="소속관 선택">
+      <button type="button" class="campus-tab" role="tab" data-campus="all" aria-selected="true">전체</button>
+      <button type="button" class="campus-tab" role="tab" data-campus="geumcheon" aria-selected="false">금천동</button>
+      <button type="button" class="campus-tab" role="tab" data-campus="techno" aria-selected="false">테크노관<span class="soon">준비 중</span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="app-main" id="appMain">
+
+  <!-- 목록 화면 -->
+  <section id="listView" class="view" aria-label="학생 목록">
+    <div class="list-tools">
+      <div class="search-wrap">
+        <span class="search-ico" aria-hidden="true">🔍</span>
+        <input id="searchInput" class="search-input" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="이름 · 학교 · 학년 · 반 · 정류장 · 전화번호 뒷자리" aria-label="학생 검색">
+        <button type="button" id="searchClear" class="search-clear" aria-label="검색 지우기" hidden>✕</button>
+      </div>
+      <div class="chips" id="filterChips" role="group" aria-label="과목·상태 필터"></div>
+      <div class="list-summary" id="listSummary"></div>
+      <div class="eng-strip" id="engStrip" hidden></div>
+      <div class="campus-note" id="campusNote" hidden></div>
+    </div>
+    <div id="studentList" class="student-list"></div>
+    <div id="listEmpty" class="empty" hidden>
+      조건에 맞는 학생이 없어요.<br>
+      <button type="button" id="emptyReset">검색·필터 지우기</button>
+    </div>
+
+    <details class="guide" id="guideBox">
+      <summary>기준 · 안내 · 자료 출처 보기</summary>
+      <div class="guide-body" id="guideBody"></div>
+    </details>
+
+    <div class="foot-links">
+      <a class="foot-link" href="../geumcheon-timetable/">🗓️ 금천동 통합 시간표</a>
+      <a class="foot-link" href="../geumcheon-bus/">🚌 금천동 차량</a>
+      <a class="foot-link" href="../ils-sangdam/">📋 상담 스케줄표</a>
+    </div>
+  </section>
+
+  <!-- 테크노관 준비 중 -->
+  <section id="technoView" class="view" aria-label="테크노관" hidden>
+    <div class="card techno-card">
+      <div class="techno-emoji" aria-hidden="true">🏫</div>
+      <h2>테크노관은 준비 중이에요</h2>
+      <p><strong>영어 시간표 · 차량 DB 연결 준비 중</strong>이에요.<br>준비가 되면 이 탭에서 테크노관 학생의 시간표·차량·교재 진도도 함께 볼 수 있어요.</p>
+      <ul class="techno-list">
+        <li>📘 영어 · 수학 시간표 (연결 준비 중)</li>
+        <li>🚌 테크노관 차량(호차) 편성 (준비 중)</li>
+        <li>📚 교재 · 진도 (1월 레슨플랜 연동 후)</li>
+      </ul>
+      <a class="btn-primary" href="../techno-bus/" target="_blank" rel="noopener">🚌 테크노관 차량 앱 열기</a><br>
+      <button type="button" class="btn-ghost" id="technoGoGeumcheon">← 금천동 학생 보기</button>
+    </div>
+  </section>
+
+  <!-- 학생 상세 -->
+  <section id="detailView" class="view" aria-label="학생 상세" hidden></section>
+
+  <div id="loadError" class="card load-error" hidden>
+    <p>자료를 불러오지 못했어요.<br>잠시 뒤 아래 버튼을 눌러 다시 열어 주세요.</p>
+    <button type="button" id="retryLoad">다시 불러오기</button>
+  </div>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <p style="padding:20px;text-align:center">이 페이지를 보려면 JavaScript를 켜 주세요.</p>
+</noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  var DAYS = ['월', '화', '수', '목', '금', '토', '일'];
+  var SUBJ_KEYS = { '영어': 'english', '수학': 'math', '국어': 'korean' };
+  var SUBJ_ORDER = ['영어', '수학', '국어'];
+  var MEMO_KEY = 'ils-timetable-memo-v1';
+  var FILTERS = [
+    { key: 'all', label: '전체' },
+    { key: '영어', label: '영어' },
+    { key: '수학', label: '수학' },
+    { key: '국어', label: '국어' },
+    { key: 'bus', label: '차량 이용' },
+    { key: 'conflict', label: '시간 충돌' },
+    { key: 'busCheck', label: '차량 확인 필요' },
+    { key: 'paused', label: '휴원' }
+  ];
+
+  var state = {
+    data: null,
+    byId: {},
+    campus: 'all',
+    filter: 'all',
+    query: '',
+    view: 'list',
+    detailId: null,
+    editing: null,
+    fromList: false,
+    savedScroll: 0
+  };
+
+  var toastTimer = null;
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function toMin(t) {
+    if (!t) return null;
+    var p = String(t).split(':');
+    if (p.length < 2) return null;
+    var h = Number(p[0]), m = Number(p[1]);
+    if (isNaN(h) || isNaN(m)) return null;
+    return h * 60 + m;
+  }
+  function norm(v) { return String(v == null ? '' : v).toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function toast(msg) {
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+  }
+
+  /* ---------- localStorage 메모 (이 기기에만) ---------- */
+  function getMemos() {
+    try {
+      var v = JSON.parse(localStorage.getItem(MEMO_KEY) || '{}');
+      return (v && typeof v === 'object') ? v : {};
+    } catch (e) { return {}; }
+  }
+  function saveMemos(m) {
+    try { localStorage.setItem(MEMO_KEY, JSON.stringify(m)); } catch (e) { /* 저장 불가 환경 무시 */ }
+  }
+  function memoOf(sid, key) {
+    var m = getMemos();
+    return ((m[sid] || {})[key]) || null;
+  }
+
+  /* ---------- 데이터 준비 ---------- */
+  function prepare(st) {
+    var phones = [];
+    (st.bus.parents || []).forEach(function (p) { phones.push(p.tel); });
+    (st.bus.studentPhones || []).forEach(function (p) { phones.push(p.tel); });
+    st._phones = phones.join(' ');
+    var clsNames = [];
+    Object.keys(st.cls || {}).forEach(function (k) { clsNames = clsNames.concat(st.cls[k] || []); });
+    var stops = (st.bus.rows || []).map(function (r) { return r.stop || ''; }).join(' ');
+    st._hay = norm([
+      st.name, st.display, st.school, st.grade, st.statusLabel,
+      (st.subjects || []).join(' '), clsNames.join(' '), stops,
+      (st.english && st.english.className) || '', (st.math && st.math.className) || '', (st.korean && st.korean.className) || ''
+    ].join(' '));
+    st._hayFlat = st._hay.replace(/\s+/g, '');
+  }
+
+  function inFilter(st, key) {
+    switch (key) {
+      case 'all': return true;
+      case '영어': case '수학': case '국어': return (st.subjects || []).indexOf(key) !== -1;
+      case 'bus': return !!st.bus.hasBus;
+      case 'conflict': return st.conflicts.length > 0;
+      case 'busCheck': return st.bus.badges.length > 0;
+      case 'paused': return st.status === 'paused';
+      default: return true;
+    }
+  }
+  function matchesQuery(st, q) {
+    if (!q) return true;
+    var toks = norm(q).split(' ').filter(Boolean);
+    for (var i = 0; i < toks.length; i++) {
+      var tok = toks[i];
+      var digitsTok = tok.replace(/[^0-9]/g, '');
+      if (digitsTok && digitsTok.length >= 3 && /^[0-9-]+$/.test(tok)) {
+        if (st._phones.indexOf(digitsTok) === -1 && st._hay.indexOf(tok) === -1) return false;
+      } else {
+        if (st._hay.indexOf(tok) === -1 && st._hayFlat.indexOf(tok.replace(/\s+/g, '')) === -1) return false;
+      }
+    }
+    return true;
+  }
+
+  /* ---------- 표시 도우미 ---------- */
+  function daysLabel(r) {
+    if (r.dayRaw) return r.dayRaw;
+    if (!r.days || !r.days.length) return '요일 미기재';
+    return r.days.map(function (d) { return DAYS[d - 1] || ''; }).join('');
+  }
+  function daysPretty(daysArr) {
+    var idxs = daysArr.map(function (d) { return DAYS.indexOf(d); }).filter(function (i) { return i >= 0; })
+      .sort(function (a, b) { return a - b; });
+    if (!idxs.length) return '';
+    function run(a, b) {
+      if (b - a >= 2) return DAYS[a] + '~' + DAYS[b];
+      var out = [];
+      for (var k = a; k <= b; k++) out.push(DAYS[k]);
+      return out.join('·');
+    }
+    var parts = [], start = idxs[0], prev = idxs[0];
+    for (var i = 1; i < idxs.length; i++) {
+      if (idxs[i] === prev + 1) { prev = idxs[i]; }
+      else { parts.push(run(start, prev)); start = idxs[i]; prev = idxs[i]; }
+    }
+    parts.push(run(start, prev));
+    return parts.join('·');
+  }
+  function scheduleText(sched) {
+    if (!sched || !sched.length) return '';
+    var groups = {}, order = [];
+    sched.forEach(function (s) {
+      var key = s.start + '~' + (s.end || '');
+      if (!groups[key]) { groups[key] = []; order.push(key); }
+      if (groups[key].indexOf(s.day) === -1) groups[key].push(s.day);
+    });
+    return order.map(function (k) { return daysPretty(groups[k]) + ' ' + k; }).join(' · ');
+  }
+  function schedOf(st, subj) {
+    return st.entries.filter(function (e) { return e.subject === subj; })
+      .map(function (e) { return { day: e.day, start: e.start, end: e.end }; });
+  }
+
+  /* ---------- 목록 카드 ---------- */
+  function bookSummary(st) {
+    var memos = getMemos()[st.id] || {};
+    var out = [];
+    SUBJ_ORDER.forEach(function (subj) {
+      var d = st[SUBJ_KEYS[subj]];
+      if (!d) return;
+      var m = memos[SUBJ_KEYS[subj]] || {};
+      var books = m.books || d.textbookSummary || (d.textbooks || []).join(' · ');
+      var prog = m.progress || d.currentProgress || '';
+      if (subj === '수학') {
+        if (books && prog) out.push('수학 ' + books + ' — ' + prog);
+        else if (books) out.push('수학 ' + books);
+        else if (prog) out.push('수학 ' + prog);
+        else out.push('수학 ' + (d.statusLabel || '진도 메모 없음'));
+      } else if (subj === '영어') {
+        out.push(books ? ('영어 ' + books) : '영어 ' + (d.statusLabel || '연동 예정'));
+      } else {
+        out.push(books ? ('국어 ' + books) : '국어 ' + (d.statusLabel || '연동 예정'));
+      }
+    });
+    return out.join('  ·  ');
+  }
+
+  function cardHTML(st) {
+    var badges = [];
+    if (st.conflicts.length) {
+      badges.push('<span class="badge badge-danger">⚠ 시간 충돌</span>');
+    }
+    if (st.status === 'paused') {
+      badges.push('<span class="badge badge-amber">휴원</span>');
+    } else if (st.status === 'leaving') {
+      badges.push('<span class="badge badge-neutral">' + esc(st.statusLabel || '퇴원 예정') + '</span>');
+    }
+    if (st.bus.badges.length) {
+      var tip = st.bus.badges.map(function (b) { return b.text; }).join(' / ');
+      badges.push('<span class="badge badge-amber" title="' + esc(tip) + '">차량 확인</span>');
+    }
+
+    var chips = (st.subjects || []).map(function (s) {
+      return '<span class="schip subj-' + esc(s) + '">' + esc(s) + ' <b>' + esc((st.cls[s] || []).join('·')) + '</b></span>';
+    }).join('');
+
+    var has25 = st.bus.rows.some(function (r) { return r.bus === '25'; });
+    var has11 = st.bus.rows.some(function (r) { return r.bus === '11'; });
+    var busp = '';
+    if (has25) busp += '<span class="buspill b25">🚌 25인승</span>';
+    if (has11) busp += '<span class="buspill b11">🚐 11인승</span>';
+    if (!st.bus.hasBus) busp += '<span class="buspill none">차량 없음</span>';
+
+    var bsum = bookSummary(st);
+    var meta = [st.grade, st.school].filter(Boolean).join(' · ');
+
+    return '<button type="button" class="student-card" data-sid="' + esc(st.id) + '">' +
+      '<div class="sc-top">' +
+        '<div><span class="sc-name">' + esc(st.display) + '</span>' + (meta ? '<span class="sc-meta">' + esc(meta) + '</span>' : '') + '</div>' +
+        '<div class="sc-badges">' + badges.join('') + '</div>' +
+      '</div>' +
+      '<div class="sc-mid">' + chips + busp + '</div>' +
+      (bsum ? '<div class="sc-book">📘 ' + esc(bsum) + '</div>' : '') +
+      '</button>';
+  }
+
+  /* ---------- 목록 렌더 ---------- */
+  function countFor(key) {
+    var n = 0, arr = state.data.students;
+    for (var i = 0; i < arr.length; i++) if (inFilter(arr[i], key)) n++;
+    return n;
+  }
+
+  function renderList() {
+    var chipsEl = $('#filterChips');
+    chipsEl.innerHTML = FILTERS.map(function (f) {
+      return '<button type="button" class="chip" data-filter="' + esc(f.key) + '" aria-pressed="' + (state.filter === f.key) + '">' +
+        esc(f.label) + '<span class="n">' + countFor(f.key) + '</span></button>';
+    }).join('');
+
+    var q = state.query.trim();
+    var all = state.data.students;
+    var list = all.filter(function (st) { return inFilter(st, state.filter) && matchesQuery(st, q); });
+
+    $('#studentList').innerHTML = list.map(cardHTML).join('');
+    $('#studentList').hidden = list.length === 0;
+    $('#listEmpty').hidden = list.length > 0;
+
+    var c = state.data.meta.counts;
+    var filtered = (state.filter !== 'all') || !!q;
+    var sum;
+    if (!filtered) {
+      sum = '<strong>' + all.length + '명</strong> · 2027년 1월 금천동 기준 · 퇴원생 ' + c.studentsWithdrawn + '명 제외';
+    } else {
+      var fl = FILTERS.filter(function (f) { return f.key === state.filter; })[0];
+      sum = '조건에 맞는 학생 <strong>' + list.length + '명</strong> / 전체 ' + all.length + '명' +
+        (q ? ' · 검색 “' + esc(q) + '”' : '') + (state.filter !== 'all' ? ' · ' + esc(fl.label) : '') +
+        '<button type="button" class="reset-link" id="resetFilter">초기화</button>';
+    }
+    $('#listSummary').innerHTML = sum;
+
+    var strip = $('#engStrip');
+    strip.hidden = false;
+    strip.innerHTML = '📘 <span>1월 영어 레슨플랜 — <strong>AS반 ' + c.englishLinked + '명</strong> 반영 완료 · 나머지 반은 <strong>오늘 연동 예정</strong></span>';
+
+    var note = $('#campusNote');
+    if (state.campus === 'all') {
+      note.hidden = false;
+      note.textContent = '테크노관은 아직 준비 중이라 지금은 금천동 학생만 보여요.';
+    } else if (state.campus === 'geumcheon') {
+      note.hidden = false;
+      note.textContent = '금천동 ILS어학원·수학학원·국어 — 2027년 1월 기준';
+    } else {
+      note.hidden = true;
+    }
+  }
+
+  /* ---------- 상세: 주간 시간표 ---------- */
+  function weekHTML(st) {
+    var weekDays = ['월', '화', '수', '목', '금', '토'];
+    var useSun = st.entries.some(function (e) { return e.day === '일'; }) ||
+      st.issues.some(function (i) { return i.day === '일'; }) ||
+      st.conflicts.some(function (c) { return c.day === '일'; });
+    if (useSun) weekDays.push('일');
+
+    var totalMin = 0;
+    st.entries.forEach(function (e) {
+      if (e.end) { var m = toMin(e.end) - toMin(e.start); if (m > 0) totalMin += m; }
+    });
+    var nE = st.entries.length;
+    var head = '<div class="sec-head"><span class="sec-num">1</span><h3>주간 수업 시간표</h3>' +
+      '<span class="sec-info">' + (nE ? ('주 ' + nE + '회 · ' + totalMin + '분') : '시간표 미배정') + '</span></div>';
+
+    var warn = '';
+    if (!nE) {
+      var cn = (st.english && st.english.classNote) || '';
+      warn = '<div class="hint-box amber">' + esc(cn || '1월 시간표가 아직 없어요.') + '</div>';
+    }
+
+    var dayHTML = weekDays.map(function (day) {
+      var es = st.entries.filter(function (e) { return e.day === day; })
+        .sort(function (a, b) { return (toMin(a.start) || 0) - (toMin(b.start) || 0); });
+      var cs = st.conflicts.filter(function (c) { return c.day === day; });
+      var checks = st.issues.filter(function (i) { return i.day === day && i.kind === 'check'; });
+      var inner = '';
+      cs.forEach(function (c) { inner += '<div class="conflict-banner">⚠ ' + esc(c.text) + '</div>'; });
+      es.forEach(function (e) {
+        var involved = cs.some(function (c) {
+          return (c.a.subject === e.subject && c.a.start === e.start && c.a.end === e.end) ||
+                 (c.b.subject === e.subject && c.b.start === e.start && c.b.end === e.end);
+        });
+        inner += '<div class="entry subj-' + esc(e.subject) + (involved ? ' is-conflict' : '') + '">' +
+          '<span class="entry-subj">' + esc(e.subject) + '</span>' +
+          '<span class="entry-time">' + esc(e.start) + '~' + esc(e.end || '') + '</span>' +
+          '<span class="entry-cls">' + esc(e.cls) + '</span></div>';
+      });
+      if (!es.length) inner += '<div class="day-empty">수업 없음</div>';
+      checks.forEach(function (i) { inner += '<div class="day-note is-check">확인: ' + esc(i.text) + '</div>'; });
+      return '<div class="day' + (cs.length ? ' is-conflict' : '') + '">' +
+        '<div class="day-head"><span class="day-name">' + day + '</span><span class="day-cnt">' + (es.length ? es.length + '개' : '') + '</span></div>' +
+        inner + '</div>';
+    }).join('');
+
+    var linkTexts = [];
+    st.issues.forEach(function (i) {
+      if (i.kind === 'link' && linkTexts.indexOf(i.text) === -1) linkTexts.push(i.text);
+    });
+    var linkHint = linkTexts.length ? '<div class="hint-box link">🔗 ' + linkTexts.map(esc).join(' / ') + '</div>' : '';
+
+    return '<section class="card dsec dsec-week" id="secWeek">' + head + warn +
+      '<div class="week" style="--cols:' + weekDays.length + '">' + dayHTML + '</div>' + linkHint + '</section>';
+  }
+
+  /* ---------- 상세: 차량 ---------- */
+  function busHTML(st) {
+    var b = st.bus;
+    var head = '<div class="sec-head"><span class="sec-num">2</span><h3>차량 시간표</h3>' +
+      '<span class="sec-info">' + (b.hasBus ? (b.rows.length + '개') : '없음') + '</span></div>';
+    var html = '<section class="card dsec" id="secBus">' + head;
+
+    if (b.badges.length) {
+      html += '<div class="qbadges">' + b.badges.map(function (x) {
+        return '<span class="qbadge"' + (x.full ? ' title="' + esc(x.full) + '"' : '') + '>' + esc(x.text) + '</span>';
+      }).join('') + '</div>';
+      var has = function (t) { return b.badges.some(function (x) { return x.type === t; }); };
+      var notes = [];
+      if (has('dup')) notes.push('25인승과 11인승에 같은 시각·같은 방향 행이 함께 있어요 — 어느 차량인지 확인이 필요해요.');
+      if (has('late25')) notes.push('25인승 6:20·7:05(5:30 이후) 행은 원본에서 확인이 필요한 구간이에요.');
+      if (has('ambiguous')) notes.push('차량 명단에 이름이 같은 학생이 ' + b.ambiguousCount + '명 있어요 — 이름만 맞춘 결과라 이 학생 차량인지 확인이 필요해요.');
+      b.badges.filter(function (x) { return x.type === 'status'; }).forEach(function (x) {
+        notes.push('원본 메모: ' + (x.full || x.text));
+      });
+      if (notes.length) html += '<div class="hint-box amber">' + notes.map(esc).join('<br>') + '</div>';
+    }
+
+    if (!b.hasBus) {
+      html += '<div class="hint-box">차량 명단에 이 학생 이름이 없어요. 직접 등·하원이거나 차량을 이용하지 않는 경우예요.</div>';
+    } else {
+      ['등원', '하원'].forEach(function (dir) {
+        var rs = b.rows.filter(function (r) { return r.dir === dir; });
+        if (!rs.length) return;
+        html += '<div class="bus-group">' + dir + ' <span class="bus-group-n">' + rs.length + '</span></div>';
+        rs.forEach(function (r) {
+          var stShort = r.statusNote ? r.statusNote.split(' (')[0] : '';
+          var sub = '';
+          if (r.board) sub += '탑승 ' + esc(r.board);
+          var extra = r.memo || r.nameMemo || '';
+          if (extra) sub += (sub ? ' · ' : '') + esc(extra);
+          html += '<div class="bus-item">' +
+            '<div class="bi-time"><span class="bi-slot">' + esc(r.slot) + '</span><span class="bi-dir ' + (r.dir === '등원' ? 'in' : 'out') + '">' + esc(r.dir) + '</span></div>' +
+            '<div class="bi-main">' +
+              '<div class="bi-l1">' +
+                '<span class="busbadge b' + esc(r.bus) + '">' + (r.bus === '25' ? '🚌 25인승' : '🚐 11인승') + '</span>' +
+                '<span class="bi-days">' + esc(daysLabel(r)) + '</span>' +
+                (stShort ? '<span class="stbadge">' + esc(stShort) + '</span>' : '') +
+                (r.dup ? '<span class="stbadge dup">같은 시각 중복</span>' : '') +
+                (r.late25 ? '<span class="stbadge late">5:30 이후</span>' : '') +
+              '</div>' +
+              '<div class="bi-stop">' + esc(r.stop || '승차 위치 미기재') + '</div>' +
+              (sub ? '<div class="bi-sub">' + sub + '</div>' : '') +
+            '</div>' +
+          '</div>';
+        });
+      });
+    }
+
+    if (b.excludedRows.length) {
+      html += '<details class="excluded"><summary>제외된 차량 행 ' + b.excludedRows.length + '개 보기 (취소선·제외 메모)</summary><ul>' +
+        b.excludedRows.map(function (r) {
+          var why = [r.hw, r.need].filter(Boolean).join(' · ');
+          return '<li><span class="strike">' + esc(r.bus + '인승 ' + r.slot + ' ' + r.dir + ' · ' + daysLabel(r) + ' · ' + (r.stop || '위치 미기재')) + '</span>' +
+            (why ? ' — ' + esc(why) : '') + '</li>';
+        }).join('') + '</ul></details>';
+    }
+    html += '</section>';
+    return html;
+  }
+
+  /* ---------- 상세: 교재·진도 ---------- */
+  function bookCardHTML(st, subj) {
+    var key = SUBJ_KEYS[subj];
+    var d = st[key];
+    if (!d) return '';
+    var memo = memoOf(st.id, key);
+    var hasMemo = !!(memo && (memo.books || memo.progress));
+    var defaultBooks = d.textbookSummary || (d.textbooks || []).join(' · ');
+    var books = (hasMemo && memo.books) ? memo.books : defaultBooks;
+    var progress = (hasMemo && memo.progress) ? memo.progress : (d.currentProgress || '');
+    var statusCls = d.status === 'linked' ? 'linked' : 'pending';
+    var isEditing = !!(state.editing && state.editing.sid === st.id && state.editing.key === key);
+
+    var booksTxt = books || (d.status === 'pending' ? (d.statusLabel || '연동 예정') : '—');
+    var progressTxt = progress || '—';
+
+    var nextTxt = d.nextClass || '';
+    if (!nextTxt) {
+      var sched = d.schedule || schedOf(st, subj);
+      var stxt = scheduleText(sched);
+      if (stxt) {
+        nextTxt = stxt + (d.teacher ? ' · ' + d.teacher + ' 선생님' : '');
+      } else {
+        nextTxt = '시간표 미배정';
+      }
+    }
+
+    var head = '<div class="bc-head">' +
+      '<span class="bc-subj">' + esc(subj) + '</span>' +
+      '<span class="bc-cls">' + esc(d.className) + '</span>' +
+      '<span class="bc-status ' + statusCls + '">' + esc(d.statusLabel || '') + '</span>' +
+      (hasMemo ? '<span class="bc-status memo">✏️ 내 메모</span>' : '') +
+      '<button type="button" class="memo-btn" data-act="memo-edit" data-key="' + key + '">✏️ 메모 수정</button>' +
+    '</div>';
+
+    var rows = '<div class="bc-rows">' +
+      '<div class="bc-row"><dt>현재 교재</dt><dd>' + esc(booksTxt) + '</dd></div>' +
+      '<div class="bc-row"><dt>진도 위치</dt><dd>' + esc(progressTxt) + '</dd></div>' +
+      '<div class="bc-row"><dt>다음 수업 안내</dt><dd>' + esc(nextTxt) + '</dd></div>' +
+    '</div>';
+
+    var notes = '';
+    if (hasMemo) notes += '<p class="bc-note memonote">✏️ 이 기기에 저장한 메모가 표시되고 있어요.</p>';
+    if (d.note) notes += '<p class="bc-note">' + esc(d.note) + '</p>';
+    if (d.classNote && !d.nextClass && d.status !== 'linked') notes += '<p class="bc-note">반 메모: ' + esc(d.classNote) + '</p>';
+    if (d.source) notes += '<p class="bc-src">' + esc(d.source) + (d.lastUpdated ? ' · 기준 ' + esc(d.lastUpdated) : '') + '</p>';
+
+    var form = '';
+    if (isEditing) {
+      form = '<div class="memo-form" data-memo-form="' + esc(key) + '">' +
+        '<label class="mf-row">교재 메모<input id="memoBooks" type="text" maxlength="120" value="' + esc((memo && memo.books) || '') + '" placeholder="예: The Clip 4B · Show Me the Grammar A"></label>' +
+        '<label class="mf-row">진도 메모<input id="memoProgress" type="text" maxlength="160" value="' + esc((memo && memo.progress) || '') + '" placeholder="예: Unit 5 2회차 진행"></label>' +
+        '<div class="mf-btns">' +
+          '<button type="button" class="mf-save" data-act="memo-save">저장</button>' +
+          '<button type="button" class="mf-cancel" data-act="memo-cancel">취소</button>' +
+          (hasMemo ? '<button type="button" class="mf-del" data-act="memo-del">메모 지우기</button>' : '') +
+        '</div>' +
+        '<p class="mf-hint">메모는 이 기기에만 저장돼요 (다른 사람 화면에는 안 보여요).</p>' +
+      '</div>';
+    }
+
+    return '<div class="book-card subj-' + esc(subj) + '" data-book="' + key + '">' + head + rows + notes + form + '</div>';
+  }
+
+  function booksHTML(st) {
+    var head = '<div class="sec-head"><span class="sec-num">3</span><h3>현재 교재 · 진도</h3>' +
+      '<span class="sec-info">' + esc(st.subjects.join(' · ')) + '</span></div>';
+    var cards = SUBJ_ORDER.map(function (subj) { return bookCardHTML(st, subj); }).join('');
+    return '<section class="card dsec" id="secBooks">' + head + cards + '</section>';
+  }
+
+  /* ---------- 상세: 바로가기 ---------- */
+  function linksHTML() {
+    var L = (state.data && state.data.meta && state.data.meta.links) || {};
+    var items = [
+      { href: L.geumcheonTimetable || '../geumcheon-timetable/', label: '🗓️ 금천동 통합 시간표', small: '시간표 앱' },
+      { href: L.geumcheonBus || '../geumcheon-bus/', label: '🚌 금천동 차량', small: '차량 앱' },
+      { href: L.ilsSangdam || '../ils-sangdam/', label: '📋 상담 스케줄표', small: '상담 앱' }
+    ];
+    return '<section class="card dsec dsec-links" id="secLinks">' +
+      '<div class="sec-head"><span class="sec-num">4</span><h3>바로가기</h3></div>' +
+      '<div class="link-grid">' + items.map(function (it) {
+        return '<a class="link-btn" href="' + esc(it.href) + '" target="_blank" rel="noopener">' + esc(it.label) + '<small>' + esc(it.small) + ' ↗</small></a>';
+      }).join('') + '</div></section>';
+  }
+
+  /* ---------- 상세: 상단(히어로) ---------- */
+  function heroHTML(st) {
+    var badges = [];
+    if (st.conflicts.length) badges.push('<span class="badge badge-danger">⚠ 시간 충돌</span>');
+    if (st.status === 'paused') badges.push('<span class="badge badge-amber">휴원</span>');
+    else if (st.status === 'leaving') badges.push('<span class="badge badge-neutral">' + esc(st.statusLabel || '퇴원 예정') + '</span>');
+    if (st.bus.badges.length) badges.push('<span class="badge badge-amber">차량 확인 필요</span>');
+    if (st.overall === 'check') badges.push('<span class="badge badge-amber">확인 메모</span>');
+
+    var sub = [st.grade, st.school, '금천동'].filter(Boolean).join(' · ');
+    var chips = (st.subjects || []).map(function (s) {
+      return '<span class="schip subj-' + esc(s) + '">' + esc(s) + ' <b>' + esc((st.cls[s] || []).join('·')) + '</b></span>';
+    }).join('');
+
+    var notes = '';
+    if (st.notes && st.notes.length) {
+      notes = '<ul class="hero-notes">' + st.notes.map(function (n) { return '<li>⚠ ' + esc(n) + '</li>'; }).join('') + '</ul>';
+    }
+    if (st.statusNote) notes += '<p class="hero-statusnote">' + esc(st.statusNote) + '</p>';
+
+    // 전화번호: 학부모 → 학생 순
+    var phones = [];
+    (st.bus.parents || []).forEach(function (p) { phones.push({ who: (p.label ? p.label + ' ' : '') + '학부모', phone: p.phone, tel: p.tel }); });
+    (st.bus.studentPhones || []).forEach(function (p) { phones.push({ who: (p.label ? p.label + ' ' : '') + '학생', phone: p.phone, tel: p.tel }); });
+
+    var actions, phoneList;
+    if (phones.length) {
+      var primary = phones[0];
+      actions = '<div class="hero-actions">' +
+        '<a class="act act-phone" href="tel:' + esc(primary.tel) + '">📞 전화</a>' +
+        '<a class="act act-sms" href="sms:' + esc(primary.tel) + '">💬 문자</a>' +
+        '<button type="button" class="act act-copy" id="shareBtn">📋 카톡 공유 카드 복사</button>' +
+      '</div>';
+      phoneList = '<div class="phone-list">' + phones.map(function (p) {
+        return '<div class="phone-row"><span class="phone-who">' + esc(p.who) + '</span>' +
+          '<a class="phone-num" href="tel:' + esc(p.tel) + '">' + esc(p.phone) + '</a>' +
+          '<a class="phone-mini" href="sms:' + esc(p.tel) + '">문자</a></div>';
+      }).join('') + ((st.bus.parents || []).length > 1 ? '<div class="phone-none">학부모 번호가 ' + st.bus.parents.length + '개 있어요 — 어느 번호로 보낼지 확인해 주세요.</div>' : '') +
+      '</div>';
+    } else {
+      actions = '<div class="hero-actions">' +
+        '<span class="act act-phone is-disabled" aria-disabled="true">📞 전화</span>' +
+        '<span class="act act-sms is-disabled" aria-disabled="true">💬 문자</span>' +
+        '<button type="button" class="act act-copy" id="shareBtn">📋 카톡 공유 카드 복사</button>' +
+      '</div>';
+      phoneList = '<div class="phone-none">차량 명단에 연락처가 없어요 — 전화·문자는 번호를 확인한 뒤 이용해 주세요.</div>';
+    }
+
+    return '<section class="card hero">' +
+      '<div class="hero-top">' +
+        '<div><h2 class="hero-name">' + esc(st.display) + '</h2><p class="hero-sub">' + esc(sub) + '</p></div>' +
+        '<div class="hero-badges">' + badges.join('') + '</div>' +
+      '</div>' +
+      '<div class="hero-chips">' + chips + '</div>' +
+      notes + actions + phoneList +
+    '</section>';
+  }
+
+  function detailHTML(st) {
+    return '<div class="detail-bar"><button type="button" class="back-btn" id="backBtn">← 목록</button><span class="detail-bar-title">학생 상세</span></div>' +
+      heroHTML(st) +
+      '<div class="detail-grid">' +
+        weekHTML(st) + busHTML(st) + booksHTML(st) + linksHTML() +
+      '</div>';
+  }
+
+  /* ---------- 카톡 공유 카드 ---------- */
+  function buildShareText(st) {
+    var L = [];
+    L.push('[ILS 금천동 학생 안내]');
+    L.push(st.display + (st.grade ? ' · ' + st.grade : '') + (st.school ? ' · ' + st.school : ''));
+    L.push('');
+    L.push('■ 수업 시간표');
+    var weekDays = ['월', '화', '수', '목', '금', '토'];
+    if (st.entries.some(function (e) { return e.day === '일'; })) weekDays.push('일');
+    var any = false;
+    weekDays.forEach(function (day) {
+      var es = st.entries.filter(function (e) { return e.day === day; })
+        .sort(function (a, b) { return (toMin(a.start) || 0) - (toMin(b.start) || 0); });
+      if (!es.length) return;
+      any = true;
+      L.push('· ' + day + ' — ' + es.map(function (e) {
+        return e.subject + ' ' + e.start + '~' + (e.end || '') + ' (' + e.cls + ')';
+      }).join(', '));
+    });
+    if (!any) L.push('· 배정된 수업이 없어요');
+
+    if (st.bus.hasBus) {
+      L.push('');
+      L.push('■ 차량');
+      st.bus.rows.forEach(function (r) {
+        var line = '· ' + r.dir + ' ' + r.slot + ' ' + (r.bus === '25' ? '25인승' : '11인승') + ' · ' + daysLabel(r) + ' · ' + (r.stop || '위치 미기재');
+        if (r.board) line += ' (탑승 ' + r.board + ')';
+        if (r.statusNote) line += ' [' + r.statusNote.split(' (')[0] + ']';
+        L.push(line);
+      });
+    }
+
+    var memos = getMemos()[st.id] || {};
+    var lines = [];
+    SUBJ_ORDER.forEach(function (subj) {
+      var key = SUBJ_KEYS[subj];
+      var d = st[key];
+      if (!d) return;
+      var m = memos[key] || {};
+      var books = m.books || d.textbookSummary || (d.textbooks || []).join(' · ');
+      var prog = m.progress || d.currentProgress || '';
+      if (books || prog) {
+        lines.push('· ' + subj + ' (' + d.className + '): ' + [books, prog].filter(Boolean).join(' — '));
+      }
+    });
+    if (lines.length) {
+      L.push('');
+      L.push('■ 교재 · 진도');
+      lines.forEach(function (x) { L.push(x); });
+    }
+    L.push('');
+    L.push('※ ' + (state.data.meta.built || '') + ' 기준 · ILS 금천동');
+    return L.join('\n');
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  /* ---------- 렌더 ---------- */
+  function render() {
+    var isDetail = state.view === 'detail';
+    $('#listView').hidden = state.view !== 'list';
+    $('#technoView').hidden = state.view !== 'techno';
+    $('#detailView').hidden = !isDetail;
+
+    $$('.campus-tab').forEach(function (b) {
+      b.setAttribute('aria-selected', String(b.getAttribute('data-campus') === state.campus));
+    });
+
+    if (state.view === 'list') renderList();
+    else if (state.view === 'detail') renderDetail(false);
+  }
+
+  function renderDetail(keepScroll) {
+    var st = state.byId[state.detailId];
+    if (!st) {
+      state.view = 'list';
+      state.detailId = null;
+      render();
+      return;
+    }
+    var y = keepScroll ? (window.scrollY || window.pageYOffset || 0) : 0;
+    $('#detailView').innerHTML = detailHTML(st);
+    if (!keepScroll) window.scrollTo(0, 0);
+    else window.scrollTo(0, y);
+    if (state.editing) {
+      var inp = document.getElementById('memoBooks');
+      if (inp) {
+        try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); }
+      }
+    }
+  }
+
+  /* ---------- 라우팅 ---------- */
+  function routeFromHash() {
+    var h = location.hash || '';
+    var m = /^#\/student\/(.+)$/.exec(h);
+    if (!m) return null;
+    try { return decodeURIComponent(m[1]); } catch (e) { return null; }
+  }
+
+  function openDetail(id) {
+    if (!state.byId[id]) return;
+    state.savedScroll = window.scrollY || window.pageYOffset || 0;
+    state.fromList = true;
+    state.editing = null;
+    state.view = 'detail';
+    state.detailId = id;
+    try {
+      history.pushState({ ilsStudent: id }, '', '#/student/' + encodeURIComponent(id));
+    } catch (e) {
+      location.hash = '#/student/' + encodeURIComponent(id);
+    }
+    render();
+  }
+
+  function backToList() {
+    if (state.fromList && history.state && history.state.ilsStudent) {
+      history.back();
+    } else {
+      state.view = 'list';
+      state.detailId = null;
+      state.editing = null;
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+      render();
+      window.scrollTo(0, state.savedScroll || 0);
+    }
+  }
+
+  function onLocation() {
+    var sid = routeFromHash();
+    if (sid && state.byId[sid]) {
+      state.view = 'detail';
+      state.detailId = sid;
+      state.editing = null;
+      render();
+    } else if (state.view === 'detail') {
+      state.view = 'list';
+      state.detailId = null;
+      state.editing = null;
+      render();
+      window.scrollTo(0, state.savedScroll || 0);
+    }
+  }
+
+  function setCampus(c) {
+    state.campus = c;
+    state.editing = null;
+    if (c === 'techno') {
+      state.view = 'techno';
+      state.detailId = null;
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      render();
+      window.scrollTo(0, 0);
+    } else {
+      state.view = 'list';
+      state.detailId = null;
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      render();
+    }
+  }
+
+  /* ---------- 메모 저장 ---------- */
+  function saveMemoFromForm() {
+    var ed = state.editing;
+    if (!ed) return;
+    var booksEl = document.getElementById('memoBooks');
+    var progEl = document.getElementById('memoProgress');
+    var books = booksEl ? booksEl.value.trim() : '';
+    var progress = progEl ? progEl.value.trim() : '';
+    var memos = getMemos();
+    if (!memos[ed.sid]) memos[ed.sid] = {};
+    if (!books && !progress) {
+      delete memos[ed.sid][ed.key];
+    } else {
+      memos[ed.sid][ed.key] = { books: books, progress: progress, updated: new Date().toISOString() };
+    }
+    if (!Object.keys(memos[ed.sid]).length) delete memos[ed.sid];
+    saveMemos(memos);
+    state.editing = null;
+    renderDetail(true);
+    toast((books || progress) ? '메모를 저장했어요 (이 기기에만 저장)' : '메모를 지웠어요');
+  }
+  function deleteMemo() {
+    var ed = state.editing;
+    if (!ed) return;
+    var memos = getMemos();
+    if (memos[ed.sid]) {
+      delete memos[ed.sid][ed.key];
+      if (!Object.keys(memos[ed.sid]).length) delete memos[ed.sid];
+      saveMemos(memos);
+    }
+    state.editing = null;
+    renderDetail(true);
+    toast('메모를 지웠어요');
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function bindEvents() {
+    $$('.campus-tab').forEach(function (b) {
+      b.addEventListener('click', function () { setCampus(b.getAttribute('data-campus')); });
+    });
+    var si = $('#searchInput');
+    si.addEventListener('input', function () {
+      state.query = si.value;
+      $('#searchClear').hidden = !si.value;
+      renderList();
+    });
+    $('#searchClear').addEventListener('click', function () {
+      si.value = '';
+      state.query = '';
+      $('#searchClear').hidden = true;
+      renderList();
+      si.focus();
+    });
+    $('#filterChips').addEventListener('click', function (e) {
+      var chip = e.target.closest ? e.target.closest('.chip') : null;
+      if (!chip) return;
+      state.filter = chip.getAttribute('data-filter');
+      renderList();
+    });
+    $('#studentList').addEventListener('click', function (e) {
+      var card = e.target.closest ? e.target.closest('.student-card') : null;
+      if (!card) return;
+      openDetail(card.getAttribute('data-sid'));
+    });
+    $('#listSummary').addEventListener('click', function (e) {
+      if (e.target && e.target.id === 'resetFilter') {
+        state.filter = 'all';
+        state.query = '';
+        si.value = '';
+        $('#searchClear').hidden = true;
+        renderList();
+      }
+    });
+    $('#emptyReset').addEventListener('click', function () {
+      state.filter = 'all';
+      state.query = '';
+      si.value = '';
+      $('#searchClear').hidden = true;
+      renderList();
+    });
+    $('#technoGoGeumcheon').addEventListener('click', function () { setCampus('geumcheon'); });
+
+    $('#detailView').addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-act], #backBtn, #shareBtn') : null;
+      if (!t) return;
+      if (t.id === 'backBtn') { backToList(); return; }
+      if (t.id === 'shareBtn') {
+        var st = state.byId[state.detailId];
+        if (!st) return;
+        copyText(buildShareText(st)).then(function (ok) {
+          toast(ok ? '카톡 공유 카드를 복사했어요' : '복사하지 못했어요 — 다시 눌러 주세요');
+        });
+        return;
+      }
+      var act = t.getAttribute('data-act');
+      if (act === 'memo-edit') {
+        state.editing = { sid: state.detailId, key: t.getAttribute('data-key') };
+        renderDetail(true);
+        return;
+      }
+      if (act === 'memo-cancel') { state.editing = null; renderDetail(true); return; }
+      if (act === 'memo-save') { saveMemoFromForm(); return; }
+      if (act === 'memo-del') { deleteMemo(); return; }
+    });
+
+    window.addEventListener('popstate', onLocation);
+    window.addEventListener('hashchange', onLocation);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && state.view === 'detail') { backToList(); }
+    });
+  }
+
+  /* ---------- 안내 접기 내용 ---------- */
+  function renderGuide() {
+    var d = state.data;
+    var kb = $('#guideBody');
+    var html = '<h4>안내 · 기준</h4><ul class="notice-list">' +
+      d.notices.map(function (n) {
+        return '<li><span class="nkind">' + esc(n.kind || '안내') + '</span>' + esc(n.text) + '</li>';
+      }).join('') + '</ul>';
+
+    html += '<h4>1월 영어 레슨플랜 반영 현황 (금천동 영어 ' + d.englishClassStatus.length + '개 반)</h4><div class="class-status">';
+    d.englishClassStatus.forEach(function (c) {
+      html += '<span class="cs-chip ' + c.status + '">' + esc(c.name) + ' · ' + c.students + '명' + (c.status === 'linked' ? ' · 반영' : '') + '</span>';
+    });
+    Object.keys(d.englishPlans || {}).forEach(function (k) {
+      var p = d.englishPlans[k];
+      if (p.studentsInTimetable === 0) {
+        html += '<span class="cs-chip linked">' + esc(k) + ' · 반영 (시간표 명단 없음)</span>';
+      }
+    });
+    html += '</div>';
+
+    html += '<h4>자료 출처</h4><ul class="guide-list">' +
+      (d.meta.sources || []).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') +
+      '</ul>';
+    kb.innerHTML = html;
+  }
+
+  /* ---------- 시작 ---------- */
+  function boot() {
+    fetch('./data.json', { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        state.data = data;
+        if (data.meta && data.meta.days) DAYS = data.meta.days;
+        data.students.forEach(function (st) { prepare(st); state.byId[st.id] = st; });
+
+        var now = document.getElementById('loadError');
+        if (now) now.hidden = true;
+
+        var sub = $('#brandSub');
+        if (sub) sub.textContent = '금천동 · ' + (data.meta.asOf || '2027년 1월') + ' · ' + (data.meta.built || '') + ' 기준';
+
+        renderGuide();
+        bindEvents();
+
+        var sid = routeFromHash();
+        if (sid && state.byId[sid]) {
+          state.view = 'detail';
+          state.detailId = sid;
+        }
+        render();
+      })
+      .catch(function (err) {
+        var le = document.getElementById('loadError');
+        if (le) le.hidden = false;
+        if (window.console && console.error) console.error('data.json load error', err);
+      });
+  }
+
+  var retryBtn = document.getElementById('retryLoad');
+  if (retryBtn) retryBtn.addEventListener('click', function () { boot(); });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
