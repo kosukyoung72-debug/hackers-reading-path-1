@@ -1,0 +1,1188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5B2D82">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sadlier Phonics">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="ILS Sadlier Phonics 전용 웹 전자책 뷰어 — PDF는 이 기기 브라우저에서만 열리고, 쪽을 넘기면 그 쪽 음원이 자동으로 나타납니다.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>Sadlier Phonics 전자책 | ILS</title>
+<style>
+  :root{
+    --bg:#F5F1FA;
+    --bg-glow:#EBE1F8;
+    --card:#FFFFFF;
+    --soft:#FAF7FE;
+    --text:#221B2E;
+    --muted:#5E5570;
+    --faint:#8B8298;
+    --border:#E2DAEE;
+    --line:#EFE9F7;
+    --brand:#5B2D82;
+    --brand-2:#7B4BB0;
+    --brand-text:#53286B;
+    --brand-soft:#F1EAFA;
+    --brand-line:#D6C2F0;
+    --ok:#2E7D4F;
+    --ok-bg:#E6F4EA;
+    --warn:#8A5A00;
+    --warn-bg:#FDF1D6;
+    --danger:#A8231C;
+    --danger-bg:#FBE3E3;
+    --shadow:0 2px 12px rgba(45,25,80,.08);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased;
+    word-break:keep-all; overflow-wrap:break-word;
+    -webkit-tap-highlight-color:transparent;
+  }
+  button{font:inherit; color:inherit; cursor:pointer; border:0; background:none; padding:0}
+  button:disabled{cursor:default; opacity:.42}
+  a{color:var(--brand)}
+  #app{height:100vh; height:100dvh; display:flex; flex-direction:column; overflow:hidden}
+
+  /* ───────── header ───────── */
+  #header{
+    display:flex; align-items:center; gap:8px 10px; flex-wrap:wrap;
+    padding:8px 12px; background:var(--card); border-bottom:1px solid var(--border);
+    z-index:6;
+  }
+  #app.welcome #header, #app.welcome #dock{display:none}
+  .brand{display:flex; align-items:center; gap:8px; min-width:0}
+  .brand .bico{font-size:25px; line-height:1}
+  .brand .btxt{display:flex; flex-direction:column; line-height:1.12; min-width:0}
+  .brand b{font-size:16px; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
+  .brand small{font-size:10.5px; color:var(--muted); font-weight:600; white-space:nowrap}
+
+  .bookswitch{display:flex; gap:2px; background:var(--brand-soft); border:1px solid var(--brand-line); padding:3px; border-radius:14px}
+  .bookbtn{padding:5px 10px; border-radius:10px; font-size:12.5px; font-weight:700; color:var(--brand-text); white-space:nowrap; display:inline-flex; align-items:baseline; gap:4px}
+  .bookbtn b{font-size:15px}
+  .bookbtn .bmeta{font-weight:600; font-size:11.5px; opacity:.85}
+  .bookbtn[aria-pressed="true"]{background:var(--brand); color:#fff; box-shadow:0 2px 6px rgba(91,45,130,.3)}
+
+  .nav{display:flex; align-items:center; gap:6px; margin-left:auto}
+  .nbtn{
+    height:46px; padding:0 14px; border-radius:12px; border:1px solid var(--border); background:var(--card);
+    font-weight:800; font-size:15px; display:inline-flex; align-items:center; gap:5px; white-space:nowrap;
+    transition:background .12s, transform .05s;
+  }
+  .nbtn:hover{background:var(--brand-soft); border-color:var(--brand-line)}
+  .nbtn:active{transform:translateY(1px)}
+  .pageno{display:flex; align-items:center; gap:5px; background:var(--soft); border:1px solid var(--border); border-radius:12px; padding:4px 10px; height:46px}
+  .pageno input{
+    width:58px; height:34px; border:1px solid var(--brand-line); border-radius:8px; text-align:center;
+    font-size:17px; font-weight:800; color:var(--brand); background:#fff; padding:0 2px;
+  }
+  .pageno input:focus{outline:2px solid var(--brand); outline-offset:1px}
+  .pageno .tot{font-weight:700; color:var(--muted); font-size:13.5px; white-space:nowrap}
+  #pageTotal{font-variant-numeric:tabular-nums}
+
+  .tools{display:flex; align-items:center; gap:6px; margin-left:auto}
+  .zoomgrp{display:flex; gap:4px}
+  .tbtn2{
+    height:40px; min-width:40px; padding:0 10px; border-radius:10px; border:1px solid var(--border);
+    background:var(--card); font-weight:700; font-size:13px; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; gap:2px;
+  }
+  .tbtn2:hover{background:var(--brand-soft); border-color:var(--brand-line)}
+  .tbtn2:active{transform:translateY(1px)}
+  .tbtn2[aria-pressed="true"]{background:var(--brand); color:#fff; border-color:var(--brand)}
+
+  /* ───────── stage ───────── */
+  #stage{
+    flex:1 1 auto; min-height:0; position:relative; display:flex; overflow:auto;
+    background:radial-gradient(1100px 420px at 50% -120px, var(--bg-glow) 0%, rgba(235,225,248,0) 70%), var(--bg);
+    padding:8px; -webkit-overflow-scrolling:touch;
+  }
+  #viewer{margin:auto; display:none}
+  #viewer.on{display:block}
+  #cv{display:block; border-radius:8px; box-shadow:0 6px 24px rgba(45,25,80,.16); background:#fff}
+
+  /* welcome */
+  #welcome{margin:auto; width:min(680px,100%); padding:18px 16px 28px}
+  .wcard{background:var(--card); border:1px solid var(--border); border-radius:24px; padding:22px 20px 18px; box-shadow:var(--shadow)}
+  .wtop{display:inline-block; font-size:11.5px; font-weight:800; letter-spacing:.12em; color:var(--brand); background:var(--brand-soft); border:1px solid var(--brand-line); padding:4px 10px; border-radius:99px}
+  #welcome h1{margin:12px 0 6px; font-size:24px; letter-spacing:-.02em}
+  .wlead{margin:0 0 14px; color:var(--muted); font-size:14px; line-height:1.55}
+  .wlead b{color:var(--brand)}
+  #dropzone{
+    border:2px dashed var(--brand-line); border-radius:18px; background:var(--soft);
+    padding:22px 14px 18px; text-align:center; cursor:pointer; transition:background .12s, border-color .12s;
+  }
+  #dropzone:hover, #dropzone:focus-visible{background:var(--brand-soft); border-color:var(--brand); outline:none}
+  .dz-ico{font-size:40px; line-height:1}
+  .dz-title{margin-top:6px; font-size:16px; font-weight:700}
+  .dz-sub{margin-top:3px; font-size:12.5px; color:var(--muted)}
+  .btn{display:inline-flex; align-items:center; justify-content:center; height:44px; padding:0 18px; border-radius:12px; font-weight:800; font-size:14.5px}
+  .btn.primary{background:var(--brand); color:#fff; box-shadow:0 3px 10px rgba(91,45,130,.25)}
+  .btn.primary:hover{background:#4E2574}
+  .btn.big{height:50px; min-width:200px; font-size:16px; margin-top:12px}
+
+  #savedList{margin-top:12px; display:flex; flex-direction:column; gap:8px}
+  .savedRow{display:flex; gap:8px; align-items:stretch}
+  .savedOpen{
+    flex:1; display:flex; align-items:center; gap:10px; text-align:left; padding:10px 14px; border-radius:14px;
+    border:1px solid var(--brand-line); background:var(--brand-soft); min-width:0;
+  }
+  .savedOpen:hover{background:#E9DDF8}
+  .savedOpen .so-ico{font-size:22px}
+  .savedOpen .so-t{min-width:0}
+  .savedOpen b{display:block; font-size:14.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .savedOpen small{display:block; font-size:12px; color:var(--muted)}
+  .savedDel{width:46px; border-radius:14px; border:1px solid var(--border); background:var(--card); font-size:16px; color:var(--muted)}
+  .savedDel:hover{background:var(--danger-bg); color:var(--danger); border-color:#EFB4B0}
+  .savedAudio{display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--muted); padding:2px 4px}
+  .savedAudio button{height:30px; padding:0 10px; border-radius:8px; border:1px solid var(--border); background:var(--card); font-size:12px; font-weight:700; color:var(--muted)}
+  .savedAudio button:hover{background:var(--danger-bg); color:var(--danger)}
+
+  .wedu{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:16px}
+  .wstep{display:flex; gap:8px; align-items:flex-start; background:var(--soft); border:1px solid var(--line); border-radius:14px; padding:10px; font-size:12.5px; color:var(--muted); line-height:1.45}
+  .wstep b{color:var(--text); font-size:13px}
+  .wstep .n{flex:0 0 22px; height:22px; border-radius:50%; background:var(--brand); color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center; margin-top:1px}
+  .wguide{margin-top:14px; border:1px solid var(--line); border-radius:14px; background:var(--soft); padding:0 14px}
+  .wguide summary{cursor:pointer; padding:11px 0; font-weight:800; font-size:13.5px; color:var(--brand)}
+  .wguide .wbody{padding:2px 0 12px; font-size:13px; color:var(--muted); line-height:1.6}
+  .wguide ol{margin:4px 0 6px; padding-left:18px}
+  .wguide li{margin:3px 0}
+  .wfoot{margin-top:12px; text-align:center; font-size:11.5px; color:var(--faint)}
+
+  /* overlays */
+  #loading{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+    background:rgba(245,241,250,.86); backdrop-filter:blur(2px); z-index:20; font-weight:700; color:var(--brand); font-size:14px;
+  }
+  #loading[hidden]{display:none}
+  .spin{width:38px; height:38px; border-radius:50%; border:4px solid var(--brand-line); border-top-color:var(--brand); animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #dropOverlay{
+    position:absolute; inset:0; z-index:30; display:flex; align-items:center; justify-content:center;
+    background:rgba(241,234,250,.9); border:3px dashed var(--brand); border-radius:8px; pointer-events:none;
+  }
+  #dropOverlay[hidden]{display:none}
+  #dropOverlay div{background:var(--card); border-radius:18px; padding:18px 26px; font-size:18px; color:var(--brand); box-shadow:var(--shadow)}
+
+  /* ───────── dock ───────── */
+  #dock{
+    background:var(--card); border-top:1px solid var(--border); padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+    box-shadow:0 -4px 20px rgba(45,25,80,.06); z-index:5;
+  }
+  .dock-top{display:flex; align-items:center; gap:8px 10px; flex-wrap:wrap}
+  .sound{display:flex; align-items:center; gap:8px; min-width:0; flex:1 1 260px}
+  .s-ico{font-size:22px; line-height:1; flex:0 0 auto}
+  .s-text{min-width:0; flex:1 1 auto}
+  .s-title{font-weight:800; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .s-sub{font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .small{height:36px; padding:0 12px; border-radius:10px; border:1px solid var(--brand-line); background:var(--brand-soft); color:var(--brand); font-weight:800; font-size:12.5px; white-space:nowrap}
+  .small:hover{background:#E9DDF8}
+
+  .src-seg{display:flex; background:var(--brand-soft); border:1px solid var(--brand-line); border-radius:12px; padding:3px; gap:2px; flex:0 0 auto}
+  .seg-btn{padding:7px 12px; border-radius:9px; font-size:12.5px; font-weight:800; color:var(--brand-text); white-space:nowrap}
+  .seg-btn[aria-pressed="true"]{background:var(--brand); color:#fff; box-shadow:0 2px 6px rgba(91,45,130,.25)}
+
+  #drivePanel{display:flex; align-items:stretch; gap:10px; margin-top:8px; flex-wrap:wrap}
+  #drivePanel[hidden]{display:none}
+  #driveFrame{
+    flex:1 1 520px; min-width:0; width:100%; height:196px; border:0; border-radius:14px; background:#1e1e23;
+  }
+  .drive-side{display:flex; flex-direction:column; justify-content:center; gap:8px; flex:0 0 auto}
+  .linkbtn{
+    display:inline-flex; align-items:center; justify-content:center; height:42px; padding:0 14px; border:1px solid var(--brand-line);
+    border-radius:11px; background:var(--brand-soft); color:var(--brand); font-weight:800; font-size:13px; text-decoration:none; white-space:nowrap;
+  }
+  .linkbtn:hover{background:#E9DDF8}
+  .drive-note{font-size:11.5px; color:var(--muted); text-align:center; margin-top:6px; width:100%}
+
+  #localPanel{margin-top:6px; display:flex; flex-direction:column; gap:6px}
+  #localPanel[hidden]{display:none}
+  .transport{display:flex; gap:7px; align-items:center; flex-wrap:wrap}
+  .playbtn{
+    height:56px; min-width:138px; padding:0 20px; border-radius:16px; background:var(--brand); color:#fff;
+    font-size:19px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    box-shadow:0 4px 14px rgba(91,45,130,.3);
+  }
+  .playbtn:hover{background:#4E2574}
+  .playbtn.playing{background:#2F6B4A; box-shadow:0 4px 14px rgba(46,125,79,.25)}
+  .tbtn{
+    height:46px; padding:0 12px; border-radius:12px; border:1px solid var(--border); background:var(--soft);
+    font-size:13px; font-weight:800; color:var(--text); white-space:nowrap; display:inline-flex; align-items:center; gap:4px;
+  }
+  .tbtn:hover{background:var(--brand-soft); border-color:var(--brand-line)}
+  .tbtn:active{transform:translateY(1px)}
+  .tbtn.on{background:var(--brand-soft); border-color:var(--brand); color:var(--brand)}
+  .seekrow{display:flex; align-items:center; gap:8px}
+  .seekrow input[type="range"]{flex:1 1 auto; accent-color:var(--brand); height:30px; margin:0}
+  .tm{font-variant-numeric:tabular-nums; font-size:12.5px; font-weight:800; color:var(--muted); min-width:40px; text-align:center}
+  .speedrow{display:flex; align-items:center; gap:5px; flex-wrap:wrap}
+  .sp-label{font-size:12px; font-weight:800; color:var(--muted); margin-right:2px}
+  .spd{height:34px; padding:0 10px; border-radius:9px; border:1px solid var(--border); font-size:12.5px; font-weight:800; background:var(--card); color:var(--muted)}
+  .spd:hover{border-color:var(--brand-line)}
+  .spd[aria-pressed="true"]{background:var(--brand); color:#fff; border-color:var(--brand)}
+  .hint-line{font-size:11.5px; color:var(--muted)}
+
+  #toast{
+    position:fixed; left:50%; top:14px; transform:translate(-50%,-20px); max-width:min(92vw,560px);
+    background:#2B2535; color:#fff; font-size:13px; font-weight:700; padding:10px 16px; border-radius:12px;
+    opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; z-index:60; box-shadow:0 6px 24px rgba(0,0,0,.25);
+    white-space:normal; text-align:center;
+  }
+  #toast.on{opacity:1; transform:translate(-50%,0)}
+
+  .fileinputs{position:absolute; left:-9999px; top:0; width:1px; height:1px; opacity:0; overflow:hidden}
+
+  /* ───────── desktop ───────── */
+  @media (min-width: 980px){
+    #localPanel{display:grid; grid-template-columns:auto 1fr; column-gap:18px; align-items:center}
+    #localPanel[hidden]{display:none}
+    .transport{grid-row:1 / span 2}
+    .seekrow{grid-column:2}
+    .speedrow{grid-column:2}
+    #driveFrame{height:186px}
+  }
+  /* ───────── mobile ───────── */
+  @media (max-width: 760px){
+    #header{padding:6px 10px; gap:6px}
+    .brand small{display:none}
+    .brand b{font-size:15px}
+    .bookbtn .bmeta{display:none}
+    .bookbtn{padding:6px 14px}
+    .bookbtn b{font-size:16px}
+    .nav{margin-left:0; order:4; flex:1 1 auto; gap:5px}
+    .nbtn{padding:0 11px; font-size:15px}
+    .nbtn .lbl{display:none}
+    .tools{order:2; margin-left:auto; display:contents}
+    #zoomOut{order:5} #zoomIn{order:6} #zoomFit{display:none}
+    #btnFull{order:2} #btnFile{order:2} #btnFolder{order:2}
+    .tlbl{display:none}
+    .zoomgrp{order:5; display:flex; gap:4px}
+    .bookswitch{order:3}
+    #header{flex-wrap:wrap}
+    .brand{order:1}
+    .pageno{height:44px; padding:3px 8px}
+    .pageno input{width:50px; height:34px}
+    .nbtn{height:44px}
+    .tbtn2{height:40px; min-width:38px; padding:0 8px}
+    .zoomgrp .tbtn2{min-width:36px; padding:0 6px}
+
+    #welcome{padding:10px 10px 20px}
+    .wcard{padding:18px 14px 14px; border-radius:20px}
+    #welcome h1{font-size:21px}
+    .wedu{grid-template-columns:1fr}
+    .btn.big{width:100%; min-width:0}
+
+    #dock{padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+    .sound{flex:1 1 100%}
+    .src-seg{width:100%}
+    .seg-btn{flex:1; text-align:center}
+    .playbtn{flex:1 1 100px; min-width:118px; height:56px; font-size:18px}
+    .tbtn{padding:0 10px; font-size:12.5px}
+    #driveFrame{height:158px; flex:1 1 100%}
+    .drive-side{flex-direction:row; width:100%}
+    .drive-side .linkbtn{flex:1}
+    .drive-note{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; animation:none !important}
+  }
+</style>
+</head>
+<body>
+<div id="app" class="welcome">
+
+  <header id="header">
+    <div class="brand">
+      <span class="bico" aria-hidden="true">📖</span>
+      <div class="btxt"><b>Sadlier Phonics</b><small>전자책 플레이어 · ILS</small></div>
+    </div>
+    <div class="bookswitch" id="bookSwitch" role="group" aria-label="책 선택">
+      <button class="bookbtn" data-book="A" aria-pressed="false"><b>A</b><span class="bmeta"></span></button>
+      <button class="bookbtn" data-book="K" aria-pressed="false"><b>K</b><span class="bmeta"></span></button>
+    </div>
+    <div class="nav" role="group" aria-label="쪽 이동">
+      <button id="btnPrev" class="nbtn" title="이전 쪽"><span aria-hidden="true">◀</span><span class="lbl">이전 쪽</span></button>
+      <div class="pageno"><input id="pageInput" type="text" inputmode="numeric" autocomplete="off" aria-label="쪽 번호" value="1"><span class="tot">/ <span id="pageTotal">–</span></span></div>
+      <button id="btnNext" class="nbtn" title="다음 쪽"><span class="lbl">다음 쪽</span><span aria-hidden="true">▶</span></button>
+    </div>
+    <div class="tools">
+      <div class="zoomgrp">
+        <button id="zoomOut" class="tbtn2" title="축소" aria-label="축소">−</button>
+        <button id="zoomFit" class="tbtn2" title="화면에 맞추기">맞춤</button>
+        <button id="zoomIn" class="tbtn2" title="확대" aria-label="확대">＋</button>
+      </div>
+      <button id="btnFull" class="tbtn2" title="전체 화면" aria-label="전체 화면">⛶</button>
+      <button id="btnFile" class="tbtn2" title="다른 PDF 열기">📂<span class="tlbl"> PDF</span></button>
+      <button id="btnFolder" class="tbtn2" title="내 PC 음원 폴더 선택">📁<span class="tlbl"> 음원 폴더</span></button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="welcome">
+      <div class="wcard">
+        <span class="wtop">ILS · SADLIER PHONICS</span>
+        <h1>📖 Sadlier Phonics 전자책</h1>
+        <p class="wlead">PDF는 <b>이 기기 브라우저 안에서만</b> 열려요. 서버로 올라가지 않아요.<br>쪽을 넘기면 그 쪽에 맞는 음원이 자동으로 나타나요.</p>
+        <div id="dropzone" role="button" tabindex="0" aria-label="PDF 파일 열기">
+          <div class="dz-ico" aria-hidden="true">📄</div>
+          <div class="dz-title">여기를 누르거나 <b>PDF 파일을 끌어다 놓으세요</b></div>
+          <div class="dz-sub">Sadlier Phonics A.pdf · Sadlier Phonics K.pdf</div>
+          <button class="btn primary big" id="btnPickPdf" type="button">PDF 열기</button>
+        </div>
+        <div id="savedList"></div>
+        <div class="wedu">
+          <div class="wstep"><span class="n">1</span><div><b>PDF 열기</b><br>처음 한 번만 고르면 이 기기에 기억해요.</div></div>
+          <div class="wstep"><span class="n">2</span><div><b>쪽 넘기기</b><br>◀ 이전 쪽 · 다음 쪽 ▶ 또는 쪽 번호 입력.</div></div>
+          <div class="wstep"><span class="n">3</span><div><b>음원 재생</b><br>드라이브 미리보기 또는 내 PC 음원 폴더.</div></div>
+        </div>
+        <details class="wguide">
+          <summary>선생님 10초 사용법 · 음원 폴더 안내</summary>
+          <div class="wbody">
+            <ol>
+              <li><b>PDF 열기</b> — 위 📄 영역을 누르고 <b>Sadlier Phonics A.pdf</b> 또는 <b>K.pdf</b>를 고릅니다. (끌어다 놓아도 돼요. PDF는 서버에 올라가지 않고 이 브라우저에서만 열립니다.)</li>
+              <li><b>쪽 넘기기</b> — 아래 컨트롤 바에서 ▶ 다음 쪽 / ◀ 이전 쪽을 누르거나 쪽 번호를 입력합니다. 양옆으로 밀어도 넘어가요.</li>
+              <li><b>음원 듣기</b> — 쪽을 넘기면 그 쪽 음원이 자동으로 뜹니다.
+                <br>· <b>☁️ 드라이브</b>: 인터넷만 되면 바로. Google 드라이브 미리보기에서 ▶ 를 누르세요.
+                <br>· <b>💻 내 PC 폴더</b>: 📁 음원 폴더 버튼으로 <b>Sadlier_Phonics_A_Audio_NEW</b> 폴더를 고르면 <b>▶ 재생·속도(0.7~1.2x)·반복·A-B 구간 반복</b>이 모두 작동해요. 한 번 고른 폴더는 이 기기에 기억됩니다.</li>
+              <li><b>음원 없는 쪽</b>(표지·가정안내문·미니북)은 “이 페이지는 음원 없음”으로 표시되고, <b>다음 음원 쪽 →</b> 버튼이 나타납니다.</li>
+            </ol>
+          </div>
+        </details>
+        <div class="wfoot">ILS · Sadlier Phonics 웹 전자책 뷰어 v1.0</div>
+      </div>
+    </section>
+
+    <div id="viewer"><canvas id="cv" aria-label="PDF 쪽 화면"></canvas></div>
+
+    <div id="dropOverlay" hidden><div>📄 <b>PDF 파일을 놓으세요</b></div></div>
+    <div id="loading" hidden><div class="spin" aria-hidden="true"></div><div id="loadingText">불러오는 중…</div></div>
+  </main>
+
+  <footer id="dock">
+    <div class="dock-top">
+      <div class="sound">
+        <span class="s-ico" id="soundIcon" aria-hidden="true">🔊</span>
+        <div class="s-text">
+          <div class="s-title" id="soundTitle">—</div>
+          <div class="s-sub" id="soundSub">—</div>
+        </div>
+        <button id="btnNextAudio" class="small" hidden>다음 음원 쪽 →</button>
+      </div>
+      <div class="src-seg" role="group" aria-label="음원 방식">
+        <button id="srcDrive" class="seg-btn" aria-pressed="true">☁️ 드라이브</button>
+        <button id="srcLocal" class="seg-btn" aria-pressed="false">💻 내 PC 폴더</button>
+      </div>
+    </div>
+
+    <div id="drivePanel" hidden>
+      <iframe id="driveFrame" title="Google 드라이브 음원 미리보기" allow="autoplay; encrypted-media" referrerpolicy="no-referrer"></iframe>
+      <div class="drive-side">
+        <a id="driveOpen" class="linkbtn" target="_blank" rel="noopener">↗ 드라이브에서 열기</a>
+        <a id="driveFolder" class="linkbtn" target="_blank" rel="noopener">📂 오디오 폴더</a>
+      </div>
+      <div class="drive-note">드라이브 미리보기의 큰 ▶ 를 누르면 재생돼요 · 속도·반복은 “내 PC 폴더” 모드에서</div>
+    </div>
+
+    <div id="localPanel" hidden>
+      <div class="transport">
+        <button id="btnBack10" class="tbtn" title="10초 뒤로">⏪ 10초</button>
+        <button id="btnPlay" class="playbtn" aria-pressed="false">▶ 재생</button>
+        <button id="btnFwd10" class="tbtn" title="10초 앞으로">10초 ⏩</button>
+        <button id="btnRestart" class="tbtn" title="처음부터 다시 듣기">⏮ 처음</button>
+        <button id="btnLoop" class="tbtn" aria-pressed="false" title="이 페이지 반복">🔁 반복</button>
+        <button id="btnAB" class="tbtn" aria-pressed="false" title="구간 반복: 재생 중 A 누르고, B 누르면 그 구간만 반복">🔂 구간</button>
+      </div>
+      <div class="seekrow">
+        <span class="tm" id="tCur">0:00</span>
+        <input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="재생 위치">
+        <span class="tm" id="tDur">0:00</span>
+      </div>
+      <div class="speedrow">
+        <span class="sp-label">속도</span>
+        <button class="spd" data-rate="0.7" aria-pressed="false">0.7</button>
+        <button class="spd" data-rate="0.8" aria-pressed="false">0.8</button>
+        <button class="spd" data-rate="0.9" aria-pressed="false">0.9</button>
+        <button class="spd" data-rate="1" aria-pressed="true">1.0</button>
+        <button class="spd" data-rate="1.1" aria-pressed="false">1.1</button>
+        <button class="spd" data-rate="1.2" aria-pressed="false">1.2</button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<input type="file" id="filePdf" class="fileinputs" accept=".pdf,application/pdf">
+<input type="file" id="fileDir" class="fileinputs" webkitdirectory multiple>
+<audio id="au" preload="metadata"></audio>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ───────────────────────── helpers ───────────────────────── */
+const $ = id => document.getElementById(id);
+const LS = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+const fmt = s => { if (!isFinite(s) || s < 0) s = 0; const m = Math.floor(s / 60), r = Math.floor(s % 60); return m + ':' + String(r).padStart(2, '0'); };
+const fmtSize = b => b >= 1048576 ? (b / 1048576).toFixed(0) + 'MB' : Math.max(1, Math.round(b / 1024)) + 'KB';
+const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
+
+/* ───────────────────────── state ───────────────────────── */
+const state = {
+  doc: null, total: 0, fileName: '', page: 0,
+  autoBook: null, book: null,
+  zoom: 1,
+  source: LS.get('ils.sadlierPlayer.source', 'drive'),
+  local: { A: {}, K: {} },
+  cur: { mode: 'none', item: null, file: null },
+  curUrl: null,
+  audioDur: 0,
+  rate: 1,
+  loop: false,
+  ab: { a: null, b: null, active: false },
+  renderToken: 0, renderTask: null,
+  pdfLoading: false
+};
+let map = null, bookMeta = { A: null, K: null }, audioByPage = { A: {}, K: {} };
+const au = $('au');
+au.preload = 'metadata';
+
+/* ───────────────────────── toast / loading ───────────────────────── */
+let toastTimer = null;
+function toast(msg, ms){
+  const t = $('toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), ms || 2800);
+}
+function showLoading(txt){ $('loadingText').textContent = txt || '불러오는 중…'; $('loading').hidden = false; }
+function hideLoading(){ $('loading').hidden = true; }
+
+/* ───────────────────────── IndexedDB (기기 저장소) ───────────────────────── */
+let _dbp = null;
+function db(){
+  if (_dbp) return _dbp;
+  _dbp = new Promise((res, rej) => {
+    let rq;
+    try { rq = indexedDB.open('sadlier-player', 1); } catch(e){ rej(e); return; }
+    rq.onupgradeneeded = () => {
+      const d = rq.result;
+      if (!d.objectStoreNames.contains('pdfs')) d.createObjectStore('pdfs');
+      if (!d.objectStoreNames.contains('misc')) d.createObjectStore('misc');
+    };
+    rq.onsuccess = () => res(rq.result);
+    rq.onerror = () => rej(rq.error);
+  });
+  return _dbp;
+}
+async function idbPut(store, key, val){
+  const d = await db();
+  return new Promise((res, rej) => {
+    const tx = d.transaction(store, 'readwrite');
+    tx.objectStore(store).put(val, key);
+    tx.oncomplete = () => res();
+    tx.onerror = () => rej(tx.error);
+    tx.onabort = () => rej(tx.error);
+  });
+}
+async function idbGet(store, key){
+  const d = await db();
+  return new Promise((res, rej) => {
+    const rq = d.transaction(store, 'readonly').objectStore(store).get(key);
+    rq.onsuccess = () => res(rq.result);
+    rq.onerror = () => rej(rq.error);
+  });
+}
+async function idbDel(store, key){
+  const d = await db();
+  return new Promise((res, rej) => {
+    const tx = d.transaction(store, 'readwrite');
+    tx.objectStore(store).delete(key);
+    tx.oncomplete = () => res();
+    tx.onerror = () => rej(tx.error);
+  });
+}
+async function idbAll(store){
+  const d = await db();
+  return new Promise((res, rej) => {
+    const out = {};
+    const rq = d.transaction(store, 'readonly').objectStore(store).openCursor();
+    rq.onsuccess = () => {
+      const c = rq.result;
+      if (c) { out[c.key] = c.value; c.continue(); } else res(out);
+    };
+    rq.onerror = () => rej(rq.error);
+  });
+}
+
+/* ───────────────────────── audio map ───────────────────────── */
+async function loadMap(){
+  const r = await fetch('./audio_map.json', { cache: 'no-cache' });
+  if (!r.ok) throw new Error('audio_map.json ' + r.status);
+  map = await r.json();
+  audioByPage = { A: {}, K: {} };
+  Object.keys(map.books || {}).forEach(k => {
+    bookMeta[k] = map.books[k];
+    (map.books[k].items || []).forEach(it => { audioByPage[k][it.page] = it; });
+  });
+  ['A', 'K'].forEach(k => {
+    const b = bookMeta[k];
+    const btn = document.querySelector('.bookbtn[data-book="' + k + '"]');
+    if (btn && b) btn.querySelector('.bmeta').textContent = '(p.' + b.pageStart + '~' + b.pageEnd + ', ' + b.count + '개)';
+  });
+}
+
+/* ───────────────────────── PDF.js loader ───────────────────────── */
+let pdfBase = null;
+function loadScript(src){
+  return new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = src; s.onload = () => res(); s.onerror = () => rej(new Error('script ' + src));
+    document.head.appendChild(s);
+  });
+}
+async function ensurePdfJs(){
+  if (window.pdfjsLib && pdfBase) return;
+  if (window.pdfjsLib) { pdfBase = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/'; window.pdfjsLib.GlobalWorkerOptions.workerSrc = pdfBase + 'pdf.worker.min.js'; return; }
+  const bases = [
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/',
+    'https://unpkg.com/pdfjs-dist@3.11.174/build/'
+  ];
+  for (const b of bases){
+    try { await loadScript(b + 'pdf.min.js'); } catch(e){ continue; }
+    if (window.pdfjsLib){ pdfBase = b; break; }
+  }
+  if (!window.pdfjsLib) throw new Error('PDF.js를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc = pdfBase + 'pdf.worker.min.js';
+}
+
+/* ───────────────────────── book detection ───────────────────────── */
+function detectBook(name, pageCount){
+  const base = String(name || '').replace(/\.[^.]+$/, '');
+  const toks = base.toUpperCase().split(/[^A-Z]+/).filter(Boolean);
+  const pi = toks.indexOf('PHONICS');
+  if (pi >= 0){
+    const nxt = toks[pi + 1];
+    if (nxt === 'A' || nxt === 'K') return nxt;
+  }
+  if (toks.includes('K') && !toks.includes('A')) return 'K';
+  if (toks.includes('A') && !toks.includes('K')) return 'A';
+  if (pageCount === 240) return 'K';
+  if (pageCount === 336) return 'A';
+  return null;
+}
+
+/* ───────────────────────── welcome / viewer toggling ───────────────────────── */
+function showWelcome(){
+  $('app').classList.add('welcome');
+  $('welcome').style.display = '';
+  $('viewer').classList.remove('on');
+}
+function showViewer(){
+  $('app').classList.remove('welcome');
+  $('welcome').style.display = 'none';
+  $('viewer').classList.add('on');
+}
+
+/* ───────────────────────── open PDF ───────────────────────── */
+async function openPdfFile(file, fromSaved){
+  if (!file) return;
+  if (!fromSaved && !/\.pdf$/i.test(file.name) && file.type !== 'application/pdf'){ toast('PDF 파일을 골라 주세요'); return; }
+  if (state.pdfLoading) return;
+  state.pdfLoading = true;
+  showLoading('PDF 여는 중… ' + (file.size ? fmtSize(file.size) : ''));
+  try {
+    await ensurePdfJs();
+    const buf = await file.arrayBuffer();
+    const doc = await window.pdfjsLib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise;
+    if (state.doc){ try { state.doc.destroy(); } catch(e){} }
+    state.doc = doc; state.total = doc.numPages; state.fileName = file.name || 'PDF';
+    const det = detectBook(state.fileName, doc.numPages);
+    state.autoBook = det;
+    state.book = det || state.book || 'A';
+    state.page = 0; state.zoom = 1;
+    LS.set('ils.sadlierPlayer.lastBook', state.book);
+    showViewer();
+    updateBookUI();
+    savePdfToIdb(state.book, file, doc.numPages);
+    const last = clamp(parseInt(LS.get('ils.sadlierPlayer.page.' + state.book, 1), 10) || 1, 1, state.total);
+    await goTo(last, { force: true });
+    toast('📘 ' + state.fileName + ' · ' + state.total + '쪽' + (det ? ' · Level ' + det + ' 자동 감지' : ' · A/K 책을 골라 주세요'), 3400);
+  } catch(err){
+    console.error(err);
+    toast('PDF를 열지 못했어요 — ' + ((err && err.message) || err), 4200);
+    if (!state.doc) showWelcome();
+  } finally {
+    state.pdfLoading = false;
+    hideLoading();
+  }
+}
+
+async function savePdfToIdb(bookKey, file, pageCount){
+  try {
+    await idbPut('pdfs', bookKey || 'auto', { name: file.name, size: file.size, pageCount, file, savedAt: Date.now() });
+  } catch(e){ console.warn('PDF 기기 저장 실패', e); }
+}
+
+/* ───────────────────────── rendering ───────────────────────── */
+function scheduleRender(delay){
+  clearTimeout(scheduleRender._t);
+  scheduleRender._t = setTimeout(() => { renderPage(); }, delay == null ? 120 : delay);
+}
+async function renderPage(){
+  if (!state.doc) return;
+  const token = ++state.renderToken;
+  const pgNo = state.page;
+  try {
+    const page = await state.doc.getPage(pgNo);
+    if (token !== state.renderToken) return;
+    const base = page.getViewport({ scale: 1 });
+    const stage = $('stage');
+    const aw = Math.max(120, stage.clientWidth - 16);
+    const ah = Math.max(120, stage.clientHeight - 16);
+    const fit = Math.min(aw / base.width, ah / base.height);
+    const scale = fit * state.zoom;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const vp = page.getViewport({ scale: scale * dpr });
+    const cv = $('cv');
+    cv.width = Math.max(1, Math.floor(vp.width));
+    cv.height = Math.max(1, Math.floor(vp.height));
+    cv.style.width = Math.floor(base.width * scale) + 'px';
+    cv.style.height = Math.floor(base.height * scale) + 'px';
+    if (state.renderTask){ try { state.renderTask.cancel(); } catch(e){} state.renderTask = null; }
+    const ctx = cv.getContext('2d');
+    const task = page.render({ canvasContext: ctx, viewport: vp });
+    state.renderTask = task;
+    await task.promise;
+    if (state.renderTask === task) state.renderTask = null;
+    if (token !== state.renderToken) return;
+    if (pgNo < state.total) state.doc.getPage(pgNo + 1).catch(() => {});
+  } catch(err){
+    if (err && err.name === 'RenderingCancelledException') return;
+    console.error('render error', err);
+  }
+}
+
+/* ───────────────────────── navigation ───────────────────────── */
+async function goTo(p, opts){
+  opts = opts || {};
+  const total = state.total || 1;
+  p = clamp(parseInt(p, 10) || 1, 1, total);
+  const changed = p !== state.page;
+  state.page = p;
+  if (state.book) LS.set('ils.sadlierPlayer.page.' + state.book, p);
+  $('pageInput').value = p;
+  $('pageTotal').textContent = state.total || '–';
+  $('btnPrev').disabled = p <= 1;
+  $('btnNext').disabled = p >= total;
+  if (changed || opts.force){
+    resetAB();
+    $('stage').scrollTop = 0; $('stage').scrollLeft = 0;
+    refreshAudio();
+    await renderPage();
+  } else {
+    refreshAudio();
+  }
+}
+function nextPage(){ if (state.page < state.total) goTo(state.page + 1); }
+function prevPage(){ if (state.page > 1) goTo(state.page - 1); }
+
+function setZoom(z){
+  state.zoom = clamp(z, 1, 3);
+  $('zoomFit').textContent = state.zoom === 1 ? '맞춤' : Math.round(state.zoom * 100) + '%';
+  renderPage();
+}
+function zoomIn(){ setZoom(state.zoom * 1.2); }
+function zoomOut(){ const z = state.zoom / 1.2; setZoom(z < 1.03 ? 1 : z); }
+
+/* ───────────────────────── book chips ───────────────────────── */
+function updateBookUI(){
+  document.querySelectorAll('.bookbtn').forEach(b => {
+    const k = b.dataset.book;
+    b.setAttribute('aria-pressed', state.book === k ? 'true' : 'false');
+    b.title = (state.autoBook === k ? '자동 감지된 책 · ' : '') + 'Level ' + k;
+  });
+}
+function setBook(k, manual){
+  if (state.book === k) return;
+  state.book = k;
+  LS.set('ils.sadlierPlayer.lastBook', k);
+  updateBookUI();
+  if (manual && state.autoBook && state.autoBook !== k) toast('책을 Level ' + k + '로 바꿨어요 (PDF 파일은 그대로예요)');
+  refreshAudio();
+}
+
+/* ───────────────────────── audio resolution ───────────────────────── */
+function resolveAudio(){
+  const book = state.book, page = state.page;
+  const item = (book && audioByPage[book] && audioByPage[book][page]) || null;
+  const file = (book && state.local[book] && state.local[book][page]) || null;
+  if (state.source === 'local'){
+    if (file) return { mode: 'local', item, file };
+    if (item) return { mode: 'drive', item, file: null, via: 'fallback' };
+  } else {
+    if (item) return { mode: 'drive', item, file: null, via: 'drive' };
+    if (file) return { mode: 'local', item, file, via: 'fallback' };
+  }
+  return { mode: 'none', item: null, file: null };
+}
+
+function audioAvailable(page){
+  const book = state.book;
+  if (!book) return false;
+  return !!((audioByPage[book] && audioByPage[book][page]) || (state.local[book] && state.local[book][page]));
+}
+function nextAudioPage(){
+  if (!state.book || !state.total) return null;
+  for (let p = state.page + 1; p <= state.total; p++){ if (audioAvailable(p)) return p; }
+  return null;
+}
+
+function clearLocalSrc(){
+  au.pause();
+  if (state.curUrl){ try { URL.revokeObjectURL(state.curUrl); } catch(e){} state.curUrl = null; }
+  try { au.removeAttribute('src'); au.load(); } catch(e){}
+  state.audioDur = 0;
+}
+function setLocalSrc(file){
+  if (state.curUrl){ try { URL.revokeObjectURL(state.curUrl); } catch(e){} }
+  state.curUrl = URL.createObjectURL(file);
+  au.src = state.curUrl;
+  try { au.playbackRate = state.rate; } catch(e){}
+  state.audioDur = 0;
+  au.load();
+}
+
+function refreshAudio(){
+  const r = resolveAudio();
+  const prev = state.cur || { mode: 'none' };
+  const sameLocal = (r.mode === 'local' && prev.mode === 'local' && prev.file === r.file);
+  if (!sameLocal){
+    resetAB();
+    if (r.mode === 'local') setLocalSrc(r.file);
+    else clearLocalSrc();
+  }
+  state.cur = r;
+  updateDock(r);
+}
+
+function updateDock(r){
+  const pg = state.page;
+  const item = r.item;
+  const bookOK = !!state.book;
+
+  // source toggle
+  $('srcDrive').setAttribute('aria-pressed', state.source === 'drive' ? 'true' : 'false');
+  $('srcLocal').setAttribute('aria-pressed', state.source === 'local' ? 'true' : 'false');
+  const nA = Object.keys(state.local.A).length, nK = Object.keys(state.local.K).length;
+  $('srcLocal').title = nA + nK > 0 ? '내 PC 음원 폴더 — A ' + nA + '개 · K ' + nK + '개' : '내 PC 음원 폴더 선택';
+
+  // next-audio helper
+  const nxt = nextAudioPage();
+  if (r.mode === 'none' && nxt){ $('btnNextAudio').hidden = false; $('btnNextAudio').textContent = '다음 음원 쪽 p.' + nxt + ' →'; }
+  else $('btnNextAudio').hidden = true;
+
+  if (r.mode === 'none'){
+    $('soundIcon').textContent = '🔇';
+    if (!bookOK){
+      $('soundTitle').textContent = 'p.' + pg + ' · 책을 골라 주세요 (A / K)';
+      $('soundSub').textContent = 'PDF 파일 이름에서 책을 알아내지 못했어요. 위 A / K 버튼으로 골라 주세요.';
+    } else {
+      $('soundTitle').textContent = 'p.' + pg + ' · 이 페이지는 음원 없음';
+      $('soundSub').textContent = '표지 · 가정안내문 · 미니북 등 음원이 없는 쪽이에요.' + (nxt ? ' 다음 음원 쪽은 p.' + nxt : '');
+    }
+    $('driveFrame').dataset.id = '';
+    $('driveFrame').src = 'about:blank';
+    $('drivePanel').hidden = true;
+    $('localPanel').hidden = true;
+    return;
+  }
+
+  if (r.mode === 'drive'){
+    $('soundIcon').textContent = '☁️';
+    $('soundTitle').textContent = 'p.' + pg + ' · ' + item.title + ' · ' + fmt(item.dur);
+    let sub = 'Google 드라이브 미리보기에서 ▶ 를 누르면 재생돼요';
+    if (r.via === 'fallback') sub = '이 쪽은 PC 폴더에 없어서 드라이브 음원으로 열었어요';
+    else if (state.source === 'local' && !state.local[state.book][pg]) sub = '💻 PC 폴더에 이 책 음원이 없어 드라이브로 재생해요 · 📁 음원 폴더를 골라 주세요';
+    $('soundSub').textContent = sub;
+    $('drivePanel').hidden = false;
+    $('localPanel').hidden = true;
+    const fr = $('driveFrame');
+    if (fr.dataset.id !== item.id){
+      fr.dataset.id = item.id;
+      fr.src = 'https://drive.google.com/file/d/' + encodeURIComponent(item.id) + '/preview';
+    }
+    $('driveOpen').href = 'https://drive.google.com/file/d/' + encodeURIComponent(item.id) + '/view';
+    $('driveFolder').href = (bookMeta[state.book] && bookMeta[state.book].folderUrl) || '#';
+    return;
+  }
+
+  // local
+  $('soundIcon').textContent = '🔊';
+  const title = item ? item.title : r.file.name.replace(/\.mp3$/i, '').replace(/^p\d{3}_/, '').replace(/_/g, ' ');
+  const dur = state.audioDur || (item ? item.dur : 0);
+  $('soundTitle').textContent = 'p.' + pg + ' · ' + title + (dur ? ' · ' + fmt(dur) : '');
+  let sub = '💻 내 PC 음원 · ' + r.file.name;
+  if (r.via === 'fallback') sub = '☁️ 드라이브 목록에 없는 쪽이라 📁 PC 폴더 음원으로 재생해요';
+  $('soundSub').textContent = sub;
+  $('driveFrame').dataset.id = '';
+  $('driveFrame').src = 'about:blank';
+  $('drivePanel').hidden = true;
+  $('localPanel').hidden = false;
+  updateTimeUI();
+}
+
+/* ───────────────────────── audio UI ───────────────────────── */
+function isLocalMode(){ return state.cur && state.cur.mode === 'local'; }
+function setPlayBtn(playing){
+  const b = $('btnPlay');
+  b.textContent = playing ? '⏸ 멈춤' : '▶ 재생';
+  b.classList.toggle('playing', !!playing);
+  b.setAttribute('aria-pressed', playing ? 'true' : 'false');
+}
+function updateTimeUI(){
+  const dur = state.audioDur || (state.cur && state.cur.item ? state.cur.item.dur : 0) || 0;
+  const cur = isFinite(au.currentTime) ? au.currentTime : 0;
+  $('tCur').textContent = fmt(cur);
+  $('tDur').textContent = fmt(dur);
+  if (!seekDragging) $('seek').value = dur ? Math.round(clamp(cur / dur, 0, 1) * 1000) : 0;
+}
+function resetAB(){
+  state.ab = { a: null, b: null, active: false };
+  updateABUI();
+}
+function updateABUI(){
+  const b = $('btnAB'); const st = state.ab;
+  b.classList.remove('on');
+  b.setAttribute('aria-pressed', 'false');
+  if (st.active && st.a != null && st.b != null){
+    b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
+    b.textContent = '🔂 ' + fmt(st.a) + '–' + fmt(st.b);
+  } else if (st.a != null){
+    b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
+    b.textContent = '🔂 A ' + fmt(st.a) + ' → B';
+  } else {
+    b.textContent = '🔂 구간';
+  }
+}
+
+async function togglePlay(){
+  const r = state.cur;
+  if (!r || r.mode === 'none'){
+    toast('이 페이지는 음원이 없어요' + (nextAudioPage() ? ' — 다음 음원 쪽으로 넘겨 보세요' : ''));
+    return;
+  }
+  if (r.mode === 'drive'){ toast('드라이브 미리보기의 ▶ 를 눌러 주세요'); return; }
+  if (au.paused){
+    try { await au.play(); } catch(e){ toast('재생을 시작하지 못했어요 — 다시 눌러 주세요'); }
+  } else au.pause();
+}
+function seekBy(sec){
+  if (!isLocalMode()) return;
+  const dur = state.audioDur || au.duration || 0;
+  if (!dur) return;
+  au.currentTime = clamp((au.currentTime || 0) + sec, 0, Math.max(0, dur - 0.05));
+  updateTimeUI();
+}
+function setRate(r){
+  state.rate = parseFloat(r) || 1;
+  LS.set('ils.sadlierPlayer.rate', state.rate);
+  try { au.playbackRate = state.rate; au.defaultPlaybackRate = state.rate; } catch(e){}
+  document.querySelectorAll('.spd').forEach(b => b.setAttribute('aria-pressed', String(parseFloat(b.dataset.rate) === state.rate)));
+}
+
+au.addEventListener('loadedmetadata', () => {
+  state.audioDur = isFinite(au.duration) && au.duration > 0 ? au.duration : (state.cur && state.cur.item ? state.cur.item.dur : 0);
+  updateTimeUI();
+});
+au.addEventListener('durationchange', () => {
+  if (isFinite(au.duration) && au.duration > 0){ state.audioDur = au.duration; updateTimeUI(); }
+});
+au.addEventListener('timeupdate', () => {
+  const st = state.ab;
+  if (st.active && st.b != null && au.currentTime >= st.b - 0.02){
+    au.currentTime = st.a; // A-B 구간 반복
+  }
+  updateTimeUI();
+});
+au.addEventListener('play', () => setPlayBtn(true));
+au.addEventListener('pause', () => setPlayBtn(false));
+au.addEventListener('ended', () => {
+  if (state.loop && isLocalMode()){
+    au.currentTime = 0;
+    au.play().catch(() => {});
+  } else setPlayBtn(false);
+});
+au.addEventListener('error', () => {
+  if (isLocalMode()) toast('음원 파일을 재생하지 못했어요: ' + (state.cur.file ? state.cur.file.name : ''));
+});
+
+/* ───────────────────────── local audio folder ───────────────────────── */
+function indexLocalFolder(files){
+  const idx = { A: {}, K: {} };
+  let count = 0;
+  for (const f of files){
+    const m = /^p(\d{3})_.*\.mp3$/i.exec(f.name);
+    if (!m) continue;
+    const page = parseInt(m[1], 10);
+    const rel = (f.webkitRelativePath || f.name);
+    const parts = rel.split('/'); parts.pop();
+    const toks = parts.join('/').toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
+    let bk = null;
+    const pi = toks.indexOf('PHONICS');
+    if (pi >= 0 && (toks[pi + 1] === 'A' || toks[pi + 1] === 'K')) bk = toks[pi + 1];
+    if (!bk){
+      const hasK = toks.includes('K'), hasA = toks.includes('A');
+      if (hasK && !hasA) bk = 'K';
+      else if (hasA && !hasK) bk = 'A';
+    }
+    if (!bk) bk = state.book || 'A';
+    idx[bk][page] = f;
+    count++;
+  }
+  return { idx, count, countA: Object.keys(idx.A).length, countK: Object.keys(idx.K).length };
+}
+async function applyLocalFolder(fileList){
+  const files = Array.from(fileList || []);
+  if (!files.length) return;
+  const res = indexLocalFolder(files);
+  if (!res.count){ toast('폴더에서 음원 파일(p007_….mp3)을 찾지 못했어요'); return; }
+  state.local = res.idx;
+  state.source = 'local';
+  LS.set('ils.sadlierPlayer.source', 'local');
+  try { await idbPut('misc', 'localAudio', { A: res.idx.A, K: res.idx.K, savedAt: Date.now() }); } catch(e){ console.warn('음원 기기 저장 실패', e); }
+  toast('💻 음원 ' + res.count + '개를 읽었어요 — A ' + res.countA + '개 · K ' + res.countK + '개', 3200);
+  refreshAudio();
+}
+
+/* ───────────────────────── welcome saved list ───────────────────────── */
+async function renderSaved(){
+  const list = $('savedList');
+  list.innerHTML = '';
+  let saved = {};
+  try { saved = await idbAll('pdfs'); } catch(e){ saved = {}; }
+  const keys = Object.keys(saved).filter(k => saved[k] && saved[k].file);
+  keys.sort((a, b) => (b === LS.get('ils.sadlierPlayer.lastBook', 'A') ? 1 : 0) - (a === LS.get('ils.sadlierPlayer.lastBook', 'A') ? 1 : 0));
+  for (const k of keys){
+    const rec = saved[k];
+    const row = document.createElement('div');
+    row.className = 'savedRow';
+    const open = document.createElement('button');
+    open.className = 'savedOpen'; open.type = 'button';
+    open.innerHTML = '<span class="so-ico" aria-hidden="true">📘</span><span class="so-t"><b></b><small></small></span>';
+    open.querySelector('b').textContent = rec.name || 'PDF';
+    const lp = clamp(parseInt(LS.get('ils.sadlierPlayer.page.' + k, 1), 10) || 1, 1, rec.pageCount || 1);
+    open.querySelector('small').textContent = '이 기기에 저장됨 · ' + (rec.pageCount || '?') + '쪽 · p.' + lp + '부터 이어보기';
+    open.addEventListener('click', () => openFromSaved(k));
+    const del = document.createElement('button');
+    del.className = 'savedDel'; del.type = 'button'; del.title = '이 기기에서 지우기'; del.textContent = '✕';
+    del.addEventListener('click', async (ev) => { ev.stopPropagation(); try { await idbDel('pdfs', k); } catch(e){} renderSaved(); });
+    row.appendChild(open); row.appendChild(del);
+    list.appendChild(row);
+  }
+  // 저장된 음원 안내
+  const nA = Object.keys(state.local.A).length, nK = Object.keys(state.local.K).length;
+  const oldAudio = list.querySelector('.savedAudio');
+  if (oldAudio) oldAudio.remove();
+  if (nA + nK > 0){
+    const line = document.createElement('div');
+    line.className = 'savedAudio';
+    line.innerHTML = '<span>💻 이 기기에 저장된 음원 폴더 — A ' + nA + '개 · K ' + nK + '개</span><button type="button">지우기</button>';
+    line.querySelector('button').addEventListener('click', async () => {
+      state.local = { A: {}, K: {} };
+      try { await idbDel('misc', 'localAudio'); } catch(e){}
+      if (state.source === 'local'){ state.source = 'drive'; LS.set('ils.sadlierPlayer.source', 'drive'); }
+      renderSaved();
+    });
+    list.appendChild(line);
+  }
+}
+async function openFromSaved(key){
+  try {
+    const rec = await idbGet('pdfs', key);
+    if (rec && rec.file) openPdfFile(rec.file, true);
+  } catch(e){ toast('저장된 PDF를 열지 못했어요'); }
+}
+
+/* ───────────────────────── events ───────────────────────── */
+let seekDragging = false;
+
+function wire(){
+  // pdf inputs
+  $('filePdf').addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (f) openPdfFile(f);
+  });
+  $('fileDir').addEventListener('change', (e) => {
+    const files = e.target.files;
+    applyLocalFolder(files);
+    e.target.value = '';
+  });
+  $('btnPickPdf').addEventListener('click', (e) => { e.stopPropagation(); $('filePdf').click(); });
+  $('dropzone').addEventListener('click', () => $('filePdf').click());
+  $('dropzone').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); $('filePdf').click(); } });
+  $('btnFile').addEventListener('click', () => $('filePdf').click());
+  $('btnFolder').addEventListener('click', () => $('fileDir').click());
+
+  // drag & drop
+  let dragDepth = 0;
+  const hasFiles = (e) => e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files');
+  window.addEventListener('dragenter', (e) => { if (!hasFiles(e)) return; e.preventDefault(); dragDepth++; $('dropOverlay').hidden = false; });
+  window.addEventListener('dragover', (e) => { if (!hasFiles(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; });
+  window.addEventListener('dragleave', (e) => { if (!hasFiles(e)) return; dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) $('dropOverlay').hidden = true; });
+  window.addEventListener('drop', (e) => {
+    if (!hasFiles(e)) return;
+    e.preventDefault(); dragDepth = 0; $('dropOverlay').hidden = true;
+    const f = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (!f) return;
+    if (/\.pdf$/i.test(f.name) || f.type === 'application/pdf') openPdfFile(f);
+    else toast('PDF 파일을 놓아 주세요 (Sadlier Phonics A.pdf / K.pdf)');
+  });
+
+  // navigation
+  $('btnPrev').addEventListener('click', prevPage);
+  $('btnNext').addEventListener('click', nextPage);
+  $('pageInput').addEventListener('focus', (e) => e.target.select());
+  $('pageInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter'){ e.preventDefault(); e.target.blur(); }
+  });
+  $('pageInput').addEventListener('change', (e) => {
+    const v = parseInt(String(e.target.value).replace(/[^0-9]/g, ''), 10);
+    if (!v || v === state.page){ e.target.value = state.page; return; }
+    goTo(v);
+  });
+  $('zoomIn').addEventListener('click', zoomIn);
+  $('zoomOut').addEventListener('click', zoomOut);
+  $('zoomFit').addEventListener('click', () => setZoom(1));
+  $('btnFull').addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+    else toast('이 브라우저는 전체 화면을 지원하지 않아요');
+  });
+
+  // book chips
+  document.querySelectorAll('.bookbtn').forEach(b => b.addEventListener('click', () => setBook(b.dataset.book, true)));
+
+  // source toggle
+  $('srcDrive').addEventListener('click', () => {
+    state.source = 'drive'; LS.set('ils.sadlierPlayer.source', 'drive'); refreshAudio();
+  });
+  $('srcLocal').addEventListener('click', () => {
+    const n = Object.keys(state.local.A).length + Object.keys(state.local.K).length;
+    if (!n){ toast('PC에 받아 둔 Sadlier 음원 폴더를 골라 주세요'); $('fileDir').click(); return; }
+    state.source = 'local'; LS.set('ils.sadlierPlayer.source', 'local'); refreshAudio();
+  });
+  $('btnNextAudio').addEventListener('click', () => { const n = nextAudioPage(); if (n) goTo(n); });
+
+  // audio transport
+  $('btnPlay').addEventListener('click', togglePlay);
+  $('btnBack10').addEventListener('click', () => seekBy(-10));
+  $('btnFwd10').addEventListener('click', () => seekBy(10));
+  $('btnRestart').addEventListener('click', () => { if (!isLocalMode()) return; au.currentTime = 0; au.play().catch(() => {}); });
+  $('btnLoop').addEventListener('click', () => {
+    state.loop = !state.loop;
+    $('btnLoop').classList.toggle('on', state.loop);
+    $('btnLoop').setAttribute('aria-pressed', state.loop ? 'true' : 'false');
+  });
+  $('btnAB').addEventListener('click', () => {
+    if (!isLocalMode()) return;
+    const st = state.ab;
+    if (!st.active && st.a == null){ st.a = au.currentTime || 0; st.b = null; st.active = false; }
+    else if (!st.active && st.a != null){
+      const b = au.currentTime || 0;
+      if (b <= st.a + 0.8){ toast('B 지점은 A보다 뒤에 두세요'); return; }
+      st.b = b; st.active = true;
+    } else { st.a = null; st.b = null; st.active = false; }
+    updateABUI();
+  });
+  $('seek').addEventListener('input', () => {
+    seekDragging = true;
+    const dur = state.audioDur || au.duration || 0;
+    if (!dur) return;
+    const t = (parseInt($('seek').value, 10) / 1000) * dur;
+    $('tCur').textContent = fmt(t);
+  });
+  $('seek').addEventListener('change', () => {
+    const dur = state.audioDur || au.duration || 0;
+    if (dur) au.currentTime = (parseInt($('seek').value, 10) / 1000) * dur;
+    seekDragging = false;
+    updateTimeUI();
+  });
+  $('seek').addEventListener('pointerup', () => { seekDragging = false; });
+  document.querySelectorAll('.spd').forEach(b => b.addEventListener('click', () => setRate(b.dataset.rate)));
+
+  // keyboard
+  window.addEventListener('keydown', (e) => {
+    const t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (!state.doc) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); nextPage(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); prevPage(); }
+    else if (e.key === ' '){ e.preventDefault(); togglePlay(); }
+    else if (e.key === '+' || e.key === '='){ zoomIn(); }
+    else if (e.key === '-'){ zoomOut(); }
+  });
+
+  // resize
+  window.addEventListener('resize', () => { if (state.doc && !$('app').classList.contains('welcome')) scheduleRender(140); });
+  if (window.ResizeObserver){ try { new ResizeObserver(() => { if (state.doc) scheduleRender(140); }).observe($('stage')); } catch(e){} }
+
+  // swipe on stage
+  let tx = 0, ty = 0, tt = 0;
+  $('stage').addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now();
+  }, { passive: true });
+  $('stage').addEventListener('touchend', (e) => {
+    if (!state.doc || !e.changedTouches || !e.changedTouches.length) return;
+    const dt = Date.now() - tt;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (dt > 700 || Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+    if (dx < 0) nextPage(); else prevPage();
+  }, { passive: true });
+}
+
+/* ───────────────────────── boot ───────────────────────── */
+async function boot(){
+  wire();
+  try { await loadMap(); } catch(e){ console.warn(e); }
+  // 저장된 음원 폴더 불러오기
+  try {
+    const rec = await idbGet('misc', 'localAudio');
+    if (rec){ state.local = { A: rec.A || {}, K: rec.K || {} }; }
+  } catch(e){ console.warn('음원 복원 실패', e); }
+  const nLocal = Object.keys(state.local.A).length + Object.keys(state.local.K).length;
+  if (!nLocal && state.source === 'local') state.source = 'drive';
+  setRate(LS.get('ils.sadlierPlayer.rate', 1));
+
+  // 저장된 PDF 가 있으면 이어서 열기
+  try {
+    const saved = await idbAll('pdfs');
+    await renderSaved();
+    const last = LS.get('ils.sadlierPlayer.lastBook', null);
+    const key = (last && saved[last]) ? last : (saved.A ? 'A' : (saved.K ? 'K' : (Object.keys(saved)[0] || null)));
+    if (key && saved[key] && saved[key].file) openFromSaved(key);
+  } catch(e){ console.warn(e); await renderSaved(); }
+
+  // service worker
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')){
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
+
+})();
+</script>
+</body>
+</html>

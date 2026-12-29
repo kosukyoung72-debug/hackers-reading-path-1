@@ -1,0 +1,17 @@
+{
+  "name": "Sadlier Phonics 전자책 — ILS",
+  "short_name": "Sadlier Phonics",
+  "description": "ILS Sadlier Phonics 전용 웹 전자책 뷰어 — PDF는 이 기기 브라우저에서만 열고, 쪽을 넘기면 그 쪽 음원이 자동으로 나타납니다",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F5F1FA",
+  "theme_color": "#5B2D82",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
