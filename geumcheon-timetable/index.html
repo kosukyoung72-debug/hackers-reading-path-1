@@ -319,7 +319,7 @@
         <h1 class="app-title">ILS 금천동 통합 시간표</h1>
         <p class="app-sub">2027년 1월 · 영어 · 수학 · 국어</p>
       </div>
-      <span class="ver">v1.3</span>
+      <span class="ver">v1.4</span>
     </div>
   </header>
 
@@ -423,10 +423,10 @@
 
 <script id="db" type="application/json">{
 "meta": {
-"version": "1.3",
+"version": "1.4",
 "as_of": "2027년 1월",
-"built": "2026-12-29",
-"source": "ILS_금천동_3과목_통합시간표_2027.xlsx + 2026-12-29 김서영·나유석·정다운 선생님 명단 3개(61명)"
+"built": "2026-12-30",
+"source": "ILS_금천동_3과목_통합시간표_2027.xlsx + 2026-12-29 수학 3개 명단(61명) + 2026-12-30 리드인 국어 시간표·진도표 사진(14명)"
 },
 "days": [
 "월",
@@ -611,7 +611,8 @@
 "status_note": "",
 "subjects": [
 "영어",
-"수학"
+"수학",
+"국어"
 ],
 "cls": {
 "영어": [
@@ -619,6 +620,9 @@
 ],
 "수학": [
 "정다운-초"
+],
+"국어": [
+"리드인 국어"
 ]
 },
 "entries": [
@@ -677,10 +681,25 @@
 "day": "목",
 "start": "14:30",
 "end": "15:15"
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "월",
+"start": "14:40",
+"end": "15:20"
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "금",
+"start": "14:40",
+"end": "15:20"
 }
 ],
 "notes": [
-"학년 확인 필요: 정다운 파일 초5 ↔ 영어 명단 금천초4 (1년 차이)"
+"학년 확인 필요: 정다운 파일 초5 ↔ 영어 명단 금천초4 (1년 차이)",
+"리드인 국어 명단에 같은 이름 — 동일인 가정으로 병합(동일인 여부 확인 필요)"
 ],
 "overall": "check",
 "math_group": "정다운-초",
@@ -688,8 +707,25 @@
 "days": {
 "월": {
 "status": "ok",
-"issues": [],
+"issues": [
+{
+"kind": "ok",
+"cls": [
+"AP",
+"리드인 국어"
+],
+"text": "영어·국어 요일 분리/여유 (5분)",
+"gap": 5
+}
+],
 "entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "월",
+"start": "14:40",
+"end": "15:20"
+},
 {
 "subject": "영어",
 "cls": "AP",
@@ -788,8 +824,25 @@
 },
 "금": {
 "status": "ok",
-"issues": [],
+"issues": [
+{
+"kind": "ok",
+"cls": [
+"AP",
+"리드인 국어"
+],
+"text": "영어·국어 요일 분리/여유 (5분)",
+"gap": 5
+}
+],
 "entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "금",
+"start": "14:40",
+"end": "15:20"
+},
 {
 "subject": "영어",
 "cls": "AP",
@@ -8121,7 +8174,9 @@
 "end": "18:15"
 }
 ],
-"notes": [],
+"notes": [
+"리드인 국어 명단에 같은 이름 이서준 — 동명이인 여부 확인 필요(리드인 국어 월·수·금 16:00 시작, 종료 미기재)"
+],
 "overall": "ok",
 "math_group": "",
 "math_tbd": false,
@@ -13791,7 +13846,8 @@
 "status_note": "",
 "subjects": [
 "영어",
-"수학"
+"수학",
+"국어"
 ],
 "cls": {
 "영어": [
@@ -13799,6 +13855,9 @@
 ],
 "수학": [
 "나유석-초"
+],
+"국어": [
+"리드인 국어"
 ]
 },
 "entries": [
@@ -13843,10 +13902,27 @@
 "day": "금",
 "start": "14:45",
 "end": "16:00"
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "화",
+"start": "15:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "목",
+"start": "15:00",
+"end": null
 }
 ],
-"notes": [],
-"overall": "ok",
+"notes": [
+"리드인 국어 명단에 같은 이름 — 동일인 가정으로 병합(동일인 여부 확인 필요)",
+"리드인 국어 15:00~ 시작(종료 시각 미기재)"
+],
+"overall": "check",
 "math_group": "나유석-초",
 "math_tbd": false,
 "days": {
@@ -13864,9 +13940,25 @@
 ]
 },
 "화": {
-"status": "ok",
-"issues": [],
+"status": "check",
+"issues": [
+{
+"kind": "check",
+"cls": [
+"나유석-초",
+"리드인 국어"
+],
+"text": "국어 15:00 시작(종료 미기재) → 수학 16:05~17:35 — 국어 종료 시각 확인 필요"
+}
+],
 "entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "화",
+"start": "15:00",
+"end": null
+},
 {
 "subject": "수학",
 "cls": "나유석-초",
@@ -13890,9 +13982,25 @@
 ]
 },
 "목": {
-"status": "ok",
-"issues": [],
+"status": "check",
+"issues": [
+{
+"kind": "check",
+"cls": [
+"나유석-초",
+"리드인 국어"
+],
+"text": "국어 15:00 시작(종료 미기재) → 수학 16:05~17:35 — 국어 종료 시각 확인 필요"
+}
+],
 "entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "목",
+"start": "15:00",
+"end": null
+},
 {
 "subject": "수학",
 "cls": "나유석-초",
@@ -14851,11 +14959,15 @@
 "status_label": "",
 "status_note": "",
 "subjects": [
-"영어"
+"영어",
+"국어"
 ],
 "cls": {
 "영어": [
 "OP"
+],
+"국어": [
+"리드인 국어"
 ]
 },
 "entries": [
@@ -14893,32 +15005,151 @@
 "day": "금",
 "start": "15:25",
 "end": "16:05"
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "월",
+"start": "14:40",
+"end": "15:20"
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "목",
+"start": "14:40",
+"end": "15:20"
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "금",
+"start": "14:40",
+"end": "15:20"
 }
 ],
-"notes": [],
+"notes": [
+"리드인 국어 명단에 같은 이름 — 동일인 가정으로 병합(동일인 여부 확인 필요)"
+],
 "overall": "ok",
 "math_group": "",
 "math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
-"issues": []
+"issues": [
+{
+"kind": "ok",
+"cls": [
+"OP",
+"리드인 국어"
+],
+"text": "영어·국어 요일 분리/여유 (5분)",
+"gap": 5
+}
+],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "월",
+"start": "14:40",
+"end": "15:20"
+},
+{
+"subject": "영어",
+"cls": "OP",
+"day": "월",
+"start": "15:25",
+"end": "16:05"
+}
+]
 },
 "화": {
 "status": "ok",
-"issues": []
+"issues": [],
+"entries": [
+{
+"subject": "영어",
+"cls": "OP",
+"day": "화",
+"start": "15:25",
+"end": "16:05"
+}
+]
 },
 "수": {
 "status": "ok",
-"issues": []
+"issues": [],
+"entries": [
+{
+"subject": "영어",
+"cls": "OP",
+"day": "수",
+"start": "15:25",
+"end": "16:05"
+}
+]
 },
 "목": {
 "status": "ok",
-"issues": []
+"issues": [
+{
+"kind": "ok",
+"cls": [
+"OP",
+"리드인 국어"
+],
+"text": "영어·국어 요일 분리/여유 (5분)",
+"gap": 5
+}
+],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "목",
+"start": "14:40",
+"end": "15:20"
+},
+{
+"subject": "영어",
+"cls": "OP",
+"day": "목",
+"start": "15:25",
+"end": "16:05"
+}
+]
 },
 "금": {
 "status": "ok",
-"issues": []
+"issues": [
+{
+"kind": "ok",
+"cls": [
+"OP",
+"리드인 국어"
+],
+"text": "영어·국어 요일 분리/여유 (5분)",
+"gap": 5
+}
+],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "금",
+"start": "14:40",
+"end": "15:20"
+},
+{
+"subject": "영어",
+"cls": "OP",
+"day": "금",
+"start": "15:25",
+"end": "16:05"
+}
+]
 }
 }
 },
@@ -15242,11 +15473,15 @@
 "status_label": "",
 "status_note": "",
 "subjects": [
-"영어"
+"영어",
+"국어"
 ],
 "cls": {
 "영어": [
 "RG2"
+],
+"국어": [
+"리드인 국어"
 ]
 },
 "entries": [
@@ -15277,28 +15512,137 @@
 "day": "금",
 "start": "16:05",
 "end": "16:45"
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "월",
+"start": "15:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "수",
+"start": "15:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "목",
+"start": "15:00",
+"end": null
 }
 ],
-"notes": [],
-"overall": "ok",
+"notes": [
+"리드인 국어 명단에 같은 이름 — 동일인 가정으로 병합(동일인 여부 확인 필요)",
+"리드인 국어 15:00~ 시작(종료 시각 미기재)"
+],
+"overall": "conflict",
 "math_group": "",
 "math_tbd": false,
 "days": {
 "월": {
-"status": "ok",
-"issues": []
+"status": "check",
+"issues": [
+{
+"kind": "check",
+"cls": [
+"RG2",
+"리드인 국어"
+],
+"text": "국어 15:00 시작(종료 미기재) → 영어 16:05~17:30 — 국어 종료 시각 확인 필요"
+}
+],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "월",
+"start": "15:00",
+"end": null
+},
+{
+"subject": "영어",
+"cls": "RG2",
+"day": "월",
+"start": "16:05",
+"end": "17:30"
+}
+]
 },
 "수": {
-"status": "ok",
-"issues": []
+"status": "check",
+"issues": [
+{
+"kind": "check",
+"cls": [
+"RG2",
+"리드인 국어"
+],
+"text": "국어 15:00 시작(종료 미기재) → 영어 16:05~17:30 — 국어 종료 시각 확인 필요"
+}
+],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "수",
+"start": "15:00",
+"end": null
+},
+{
+"subject": "영어",
+"cls": "RG2",
+"day": "수",
+"start": "16:05",
+"end": "17:30"
+}
+]
 },
 "목": {
-"status": "ok",
-"issues": []
+"status": "conflict",
+"issues": [
+{
+"kind": "conflict",
+"cls": [
+"RG2",
+"리드인 국어"
+],
+"text": "영어 14:45~15:25 · 국어 15:00 시작(종료 미기재) — 최소 25분 겹침",
+"overlap": 25
+}
+],
+"entries": [
+{
+"subject": "영어",
+"cls": "RG2",
+"day": "목",
+"start": "14:45",
+"end": "15:25"
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "목",
+"start": "15:00",
+"end": null
+}
+]
 },
 "금": {
 "status": "ok",
-"issues": []
+"issues": [],
+"entries": [
+{
+"subject": "영어",
+"cls": "RG2",
+"day": "금",
+"start": "16:05",
+"end": "16:45"
+}
+]
 }
 }
 },
@@ -21430,7 +21774,8 @@
 ],
 "notes": [
 "신규 수학 이서준(나유석-중1) — 기존 영어 이서준(청운중2·M2C)과 학년이 달라 별도 학생으로 등록(동일인 여부 확인 필요)",
-"금 16:20 — 종료 시각 확인 필요(명단에 시각만 기재)"
+"금 16:20 — 종료 시각 확인 필요(명단에 시각만 기재)",
+"리드인 국어 명단에 같은 이름 이서준 — 동명이인 여부 확인 필요(리드인 국어 월·수·금 16:00 시작, 종료 미기재)"
 ],
 "overall": "ok",
 "math_group": "나유석-중1",
@@ -21876,11 +22221,15 @@
 "status_label": "",
 "status_note": "",
 "subjects": [
-"수학"
+"수학",
+"국어"
 ],
 "cls": {
 "수학": [
 "나유석-초"
+],
+"국어": [
+"리드인 국어"
 ]
 },
 "entries": [
@@ -21918,16 +22267,64 @@
 "day": "금",
 "start": "15:00",
 "end": "16:00"
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "월",
+"start": "16:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "화",
+"start": "16:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "수",
+"start": "16:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "목",
+"start": "16:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "금",
+"start": "16:00",
+"end": null
 }
 ],
-"notes": [],
+"notes": [
+"리드인 국어 명단에 같은 이름 — 동일인 가정으로 병합(동일인 여부 확인 필요)",
+"리드인 국어 16:00~ 시작(종료 시각 미기재)"
+],
 "overall": "ok",
 "math_group": "나유석-초",
 "math_tbd": false,
 "days": {
 "월": {
 "status": "ok",
-"issues": [],
+"issues": [
+{
+"kind": "ok",
+"cls": [
+"나유석-초",
+"리드인 국어"
+],
+"text": "수학 15:00~16:00 → 국어 16:00 바로 이어짐",
+"gap": 0
+}
+],
 "entries": [
 {
 "subject": "수학",
@@ -21935,12 +22332,29 @@
 "day": "월",
 "start": "15:00",
 "end": "16:00"
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "월",
+"start": "16:00",
+"end": null
 }
 ]
 },
 "화": {
 "status": "ok",
-"issues": [],
+"issues": [
+{
+"kind": "ok",
+"cls": [
+"나유석-초",
+"리드인 국어"
+],
+"text": "수학 15:00~16:00 → 국어 16:00 바로 이어짐",
+"gap": 0
+}
+],
 "entries": [
 {
 "subject": "수학",
@@ -21948,12 +22362,29 @@
 "day": "화",
 "start": "15:00",
 "end": "16:00"
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "화",
+"start": "16:00",
+"end": null
 }
 ]
 },
 "수": {
 "status": "ok",
-"issues": [],
+"issues": [
+{
+"kind": "ok",
+"cls": [
+"나유석-초",
+"리드인 국어"
+],
+"text": "수학 15:00~16:00 → 국어 16:00 바로 이어짐",
+"gap": 0
+}
+],
 "entries": [
 {
 "subject": "수학",
@@ -21961,12 +22392,29 @@
 "day": "수",
 "start": "15:00",
 "end": "16:00"
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "수",
+"start": "16:00",
+"end": null
 }
 ]
 },
 "목": {
 "status": "ok",
-"issues": [],
+"issues": [
+{
+"kind": "ok",
+"cls": [
+"나유석-초",
+"리드인 국어"
+],
+"text": "수학 15:00~16:00 → 국어 16:00 바로 이어짐",
+"gap": 0
+}
+],
 "entries": [
 {
 "subject": "수학",
@@ -21974,12 +22422,29 @@
 "day": "목",
 "start": "15:00",
 "end": "16:00"
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "목",
+"start": "16:00",
+"end": null
 }
 ]
 },
 "금": {
 "status": "ok",
-"issues": [],
+"issues": [
+{
+"kind": "ok",
+"cls": [
+"나유석-초",
+"리드인 국어"
+],
+"text": "수학 15:00~16:00 → 국어 16:00 바로 이어짐",
+"gap": 0
+}
+],
 "entries": [
 {
 "subject": "수학",
@@ -21987,6 +22452,13 @@
 "day": "금",
 "start": "15:00",
 "end": "16:00"
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "금",
+"start": "16:00",
+"end": null
 }
 ]
 }
@@ -23093,11 +23565,15 @@
 "status_label": "",
 "status_note": "",
 "subjects": [
-"수학"
+"수학",
+"국어"
 ],
 "cls": {
 "수학": [
 "정다운-초"
+],
+"국어": [
+"리드인 국어"
 ]
 },
 "entries": [
@@ -23135,11 +23611,48 @@
 "day": "금",
 "start": "14:00",
 "end": "14:50"
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "월",
+"start": "15:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "화",
+"start": "15:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "수",
+"start": "15:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "목",
+"start": "15:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "금",
+"start": "15:00",
+"end": null
 }
 ],
 "notes": [
 "화·목은 늦게 등원",
-"정다운 파일 학년 기준(초5) — 영어 명단에 학교·학년 없음"
+"정다운 파일 학년 기준(초5) — 영어 명단에 학교·학년 없음",
+"리드인 국어 명단에 같은 이름 — 동일인 가정으로 병합(동일인 여부 확인 필요)",
+"리드인 국어 15:00~ 시작(종료 시각 미기재)"
 ],
 "overall": "ok",
 "math_group": "정다운-초",
@@ -23147,7 +23660,17 @@
 "days": {
 "월": {
 "status": "ok",
-"issues": [],
+"issues": [
+{
+"kind": "ok",
+"cls": [
+"정다운-초",
+"리드인 국어"
+],
+"text": "수학 14:00~14:50 → 국어 15:00 (10분 여유)",
+"gap": 10
+}
+],
 "entries": [
 {
 "subject": "수학",
@@ -23155,6 +23678,210 @@
 "day": "월",
 "start": "14:00",
 "end": "14:50"
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "월",
+"start": "15:00",
+"end": null
+}
+]
+},
+"화": {
+"status": "ok",
+"issues": [
+{
+"kind": "ok",
+"cls": [
+"정다운-초",
+"리드인 국어"
+],
+"text": "수학 14:00~14:50 → 국어 15:00 (10분 여유)",
+"gap": 10
+}
+],
+"entries": [
+{
+"subject": "수학",
+"cls": "정다운-초",
+"day": "화",
+"start": "14:00",
+"end": "14:50"
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "화",
+"start": "15:00",
+"end": null
+}
+]
+},
+"수": {
+"status": "ok",
+"issues": [
+{
+"kind": "ok",
+"cls": [
+"정다운-초",
+"리드인 국어"
+],
+"text": "수학 14:00~14:50 → 국어 15:00 (10분 여유)",
+"gap": 10
+}
+],
+"entries": [
+{
+"subject": "수학",
+"cls": "정다운-초",
+"day": "수",
+"start": "14:00",
+"end": "14:50"
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "수",
+"start": "15:00",
+"end": null
+}
+]
+},
+"목": {
+"status": "ok",
+"issues": [
+{
+"kind": "ok",
+"cls": [
+"정다운-초",
+"리드인 국어"
+],
+"text": "수학 14:00~14:50 → 국어 15:00 (10분 여유)",
+"gap": 10
+}
+],
+"entries": [
+{
+"subject": "수학",
+"cls": "정다운-초",
+"day": "목",
+"start": "14:00",
+"end": "14:50"
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "목",
+"start": "15:00",
+"end": null
+}
+]
+},
+"금": {
+"status": "ok",
+"issues": [
+{
+"kind": "ok",
+"cls": [
+"정다운-초",
+"리드인 국어"
+],
+"text": "수학 14:00~14:50 → 국어 15:00 (10분 여유)",
+"gap": 10
+}
+],
+"entries": [
+{
+"subject": "수학",
+"cls": "정다운-초",
+"day": "금",
+"start": "14:00",
+"end": "14:50"
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "금",
+"start": "15:00",
+"end": null
+}
+]
+}
+},
+"math_progress": "복습) 4-6 다각형"
+},
+{
+"id": "김도준",
+"name": "김도준",
+"display": "김도준",
+"school": "",
+"grade": "",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"국어"
+],
+"cls": {
+"국어": [
+"리드인 국어"
+]
+},
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "월",
+"start": "15:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "화",
+"start": "15:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "수",
+"start": "15:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "목",
+"start": "15:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "금",
+"start": "15:00",
+"end": null
+}
+],
+"notes": [
+"리드인 국어 15:00~ 시작(종료 시각 미기재)"
+],
+"overall": "ok",
+"math_group": "",
+"math_tbd": false,
+"days": {
+"월": {
+"status": "ok",
+"issues": [],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "월",
+"start": "15:00",
+"end": null
 }
 ]
 },
@@ -23163,11 +23890,11 @@
 "issues": [],
 "entries": [
 {
-"subject": "수학",
-"cls": "정다운-초",
+"subject": "국어",
+"cls": "리드인 국어",
 "day": "화",
-"start": "14:00",
-"end": "14:50"
+"start": "15:00",
+"end": null
 }
 ]
 },
@@ -23176,11 +23903,11 @@
 "issues": [],
 "entries": [
 {
-"subject": "수학",
-"cls": "정다운-초",
+"subject": "국어",
+"cls": "리드인 국어",
 "day": "수",
-"start": "14:00",
-"end": "14:50"
+"start": "15:00",
+"end": null
 }
 ]
 },
@@ -23189,11 +23916,11 @@
 "issues": [],
 "entries": [
 {
-"subject": "수학",
-"cls": "정다운-초",
+"subject": "국어",
+"cls": "리드인 국어",
 "day": "목",
-"start": "14:00",
-"end": "14:50"
+"start": "15:00",
+"end": null
 }
 ]
 },
@@ -23202,16 +23929,673 @@
 "issues": [],
 "entries": [
 {
-"subject": "수학",
-"cls": "정다운-초",
+"subject": "국어",
+"cls": "리드인 국어",
 "day": "금",
-"start": "14:00",
-"end": "14:50"
+"start": "15:00",
+"end": null
 }
 ]
 }
+}
 },
-"math_progress": "복습) 4-6 다각형"
+{
+"id": "서유라",
+"name": "서유라",
+"display": "서유라",
+"school": "",
+"grade": "",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"국어"
+],
+"cls": {
+"국어": [
+"리드인 국어"
+]
+},
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "월",
+"start": "16:30",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "화",
+"start": "16:30",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "수",
+"start": "16:30",
+"end": null
+}
+],
+"notes": [
+"리드인 국어 16:30~ 시작(종료 시각 미기재)",
+"리드인 국어 · 하단 손글씨 메모 \"월·화·수 = (2:30~2:40?)\" — 4:30 표기와 함께 확인 필요"
+],
+"overall": "ok",
+"math_group": "",
+"math_tbd": false,
+"days": {
+"월": {
+"status": "ok",
+"issues": [],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "월",
+"start": "16:30",
+"end": null
+}
+]
+},
+"화": {
+"status": "ok",
+"issues": [],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "화",
+"start": "16:30",
+"end": null
+}
+]
+},
+"수": {
+"status": "ok",
+"issues": [],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "수",
+"start": "16:30",
+"end": null
+}
+]
+}
+}
+},
+{
+"id": "김서윤",
+"name": "김서윤",
+"display": "김서윤",
+"school": "",
+"grade": "",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"국어"
+],
+"cls": {
+"국어": [
+"리드인 국어"
+]
+},
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "월",
+"start": "15:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "화",
+"start": "15:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "수",
+"start": "15:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "목",
+"start": "15:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "금",
+"start": "15:00",
+"end": null
+}
+],
+"notes": [
+"리드인 국어 15:00~ 시작(종료 시각 미기재)"
+],
+"overall": "ok",
+"math_group": "",
+"math_tbd": false,
+"days": {
+"월": {
+"status": "ok",
+"issues": [],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "월",
+"start": "15:00",
+"end": null
+}
+]
+},
+"화": {
+"status": "ok",
+"issues": [],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "화",
+"start": "15:00",
+"end": null
+}
+]
+},
+"수": {
+"status": "ok",
+"issues": [],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "수",
+"start": "15:00",
+"end": null
+}
+]
+},
+"목": {
+"status": "ok",
+"issues": [],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "목",
+"start": "15:00",
+"end": null
+}
+]
+},
+"금": {
+"status": "ok",
+"issues": [],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "금",
+"start": "15:00",
+"end": null
+}
+]
+}
+}
+},
+{
+"id": "이윤선",
+"name": "이윤선",
+"display": "이윤선",
+"school": "",
+"grade": "",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"국어"
+],
+"cls": {
+"국어": [
+"리드인 국어"
+]
+},
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "월",
+"start": "17:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "목",
+"start": "17:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "금",
+"start": "17:00",
+"end": null
+}
+],
+"notes": [
+"리드인 국어 17:00~ 시작(종료 시각 미기재)"
+],
+"overall": "ok",
+"math_group": "",
+"math_tbd": false,
+"days": {
+"월": {
+"status": "ok",
+"issues": [],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "월",
+"start": "17:00",
+"end": null
+}
+]
+},
+"목": {
+"status": "ok",
+"issues": [],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "목",
+"start": "17:00",
+"end": null
+}
+]
+},
+"금": {
+"status": "ok",
+"issues": [],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "금",
+"start": "17:00",
+"end": null
+}
+]
+}
+}
+},
+{
+"id": "지희진",
+"name": "지희진",
+"display": "지희진",
+"school": "",
+"grade": "",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"국어"
+],
+"cls": {
+"국어": [
+"리드인 국어"
+]
+},
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "월",
+"start": "16:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "수",
+"start": "16:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "목",
+"start": "16:00",
+"end": null
+}
+],
+"notes": [
+"리드인 국어 16:00~ 시작(종료 시각 미기재)"
+],
+"overall": "ok",
+"math_group": "",
+"math_tbd": false,
+"days": {
+"월": {
+"status": "ok",
+"issues": [],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "월",
+"start": "16:00",
+"end": null
+}
+]
+},
+"수": {
+"status": "ok",
+"issues": [],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "수",
+"start": "16:00",
+"end": null
+}
+]
+},
+"목": {
+"status": "ok",
+"issues": [],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "목",
+"start": "16:00",
+"end": null
+}
+]
+}
+}
+},
+{
+"id": "장은율",
+"name": "장은율",
+"display": "장은율",
+"school": "",
+"grade": "",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"국어"
+],
+"cls": {
+"국어": [
+"리드인 국어"
+]
+},
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "화",
+"start": "15:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "목",
+"start": "15:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "금",
+"start": "15:00",
+"end": null
+}
+],
+"notes": [
+"리드인 국어 15:00~ 시작(종료 시각 미기재)"
+],
+"overall": "ok",
+"math_group": "",
+"math_tbd": false,
+"days": {
+"화": {
+"status": "ok",
+"issues": [],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "화",
+"start": "15:00",
+"end": null
+}
+]
+},
+"목": {
+"status": "ok",
+"issues": [],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "목",
+"start": "15:00",
+"end": null
+}
+]
+},
+"금": {
+"status": "ok",
+"issues": [],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "금",
+"start": "15:00",
+"end": null
+}
+]
+}
+}
+},
+{
+"id": "편서윤",
+"name": "편서윤",
+"display": "편서윤",
+"school": "",
+"grade": "",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"국어"
+],
+"cls": {
+"국어": [
+"리드인 국어"
+]
+},
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "화",
+"start": "15:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "목",
+"start": "15:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "금",
+"start": "15:00",
+"end": null
+}
+],
+"notes": [
+"리드인 국어 15:00~ 시작(종료 시각 미기재)"
+],
+"overall": "ok",
+"math_group": "",
+"math_tbd": false,
+"days": {
+"화": {
+"status": "ok",
+"issues": [],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "화",
+"start": "15:00",
+"end": null
+}
+]
+},
+"목": {
+"status": "ok",
+"issues": [],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "목",
+"start": "15:00",
+"end": null
+}
+]
+},
+"금": {
+"status": "ok",
+"issues": [],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "금",
+"start": "15:00",
+"end": null
+}
+]
+}
+}
+},
+{
+"id": "이서준#리드인",
+"name": "이서준",
+"display": "이서준 (리드인 국어)",
+"school": "",
+"grade": "",
+"status": "active",
+"status_label": "",
+"status_note": "",
+"subjects": [
+"국어"
+],
+"cls": {
+"국어": [
+"리드인 국어"
+]
+},
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "월",
+"start": "16:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "수",
+"start": "16:00",
+"end": null
+},
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "금",
+"start": "16:00",
+"end": null
+}
+],
+"notes": [
+"리드인 국어 명단 이서준 — 기존 이서준 2명(영어 청운중2·M2C / 수학 나유석-중1)과 동명이인 여부 확인 필요",
+"리드인 국어 월·수·금 16:00~ (종료 미기재) — 종료 시각 미기재"
+],
+"overall": "ok",
+"math_group": "",
+"math_tbd": false,
+"days": {
+"월": {
+"status": "ok",
+"issues": [],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "월",
+"start": "16:00",
+"end": null
+}
+]
+},
+"수": {
+"status": "ok",
+"issues": [],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "수",
+"start": "16:00",
+"end": null
+}
+]
+},
+"금": {
+"status": "ok",
+"issues": [],
+"entries": [
+{
+"subject": "국어",
+"cls": "리드인 국어",
+"day": "금",
+"start": "16:00",
+"end": null
+}
+]
+}
+}
 }
 ],
 "classes": [
@@ -25099,9 +26483,59 @@
 "teacher": "",
 "legacy": false,
 "time_unknown": false
+},
+{
+"id": "kor|리드인 국어",
+"subject": "국어",
+"name": "리드인 국어",
+"grade": "",
+"schedule": {},
+"note": "리드인 국어 14명 · 학생별 시간 상이 — 월·화·수·목·금 15:00~ (종료 미기재) (김도준·정승율·김서윤) / 월·화·수·목·금 16:00~ (종료 미기재) (박준영) / 월·화·수 16:30~ (종료 미기재) (서유라) / 월·금 14:40~15:20 (최은서) / 월·목·금 14:40~15:20 (김동율) / 월·수·목 15:00~ (종료 미기재) (송하민) / 월·목·금 17:00~ (종료 미기재) (이윤선) / 월·수·목 16:00~ (종료 미기재) (지희진) / 화·목·금 15:00~ (종료 미기재) (장은율·편서윤) / 화·목 15:00~ (종료 미기재) (이민성) / 월·수·금 16:00~ (종료 미기재) (이서준) · 종료 시각 미기재 구간은 시작 시각만 기재",
+"time_note": "",
+"roster": [
+"김도준",
+"박준영",
+"서유라",
+"정승율",
+"김서윤",
+"최은서#AP",
+"김동율",
+"송하민",
+"이윤선",
+"지희진",
+"장은율",
+"이민성",
+"편서윤",
+"이서준#리드인"
+],
+"recruiting": false,
+"grade_2027": "",
+"teacher": "",
+"legacy": true,
+"time_unknown": true
 }
 ],
 "notices": [
+{
+"kind": "충돌",
+"text": "리드인 국어로 새로 확인된 시간 겹침: 송하민(목 · 영어 RG2 14:45~15:25와 국어 15:00 시작이 최소 25분 겹침). 확인 필요: 이민성(화·목 국어 15:00 시작 → 영어·수학 16:05, 국어 종료 미기재) · 송하민(월·수 국어 15:00 → 영어 16:05)."
+},
+{
+"kind": "동명이인",
+"text": "리드인 국어 이름 일치 자동 매칭 6명: 최은서(금천초4·AP·정다운-초)·김동율(동주초5·OP)·정승율(수학 정다운-초)·송하민(동주초5·RG2)·이민성(금천초6·OG2·나유석-초)·박준영(수학 나유석-초) — 동일인 여부 확인이 필요합니다. 이서준은 기존 이서준 2명(영어 청운중2·M2C / 수학 나유석-중1)과 구분이 안 되어 별도 레코드(이서준 (리드인 국어))로 두었습니다."
+},
+{
+"kind": "국어",
+"text": "서유라: 시간표에 (4:30)으로 적혀 있고 하단 파란 손글씨에 \"유라: 월·화·수 = (2:30~2:40?)\" 메모가 있어 16:30으로 두고 확인 필요로 표시했습니다."
+},
+{
+"kind": "국어",
+"text": "리드인 국어 시간: 최은서 월·금 14:40~15:20 / 김동율 월·목·금 14:40~15:20 / 정승율·김도준·김서윤 월~금 15:00 / 장은율·편서윤 화·목·금 15:00 / 송하민 월·수·목 15:00 / 이민성 화·목 15:00 / 박준영 월~금 16:00 / 지희진 월·수·목 16:00 / 이서준 월·수·금 16:00 / 서유라 월·화·수 16:30 / 이윤선 월·목·금 17:00. 3·4·5시 타임은 시작 시각만 기재되어 종료 시각 미기재로 두었습니다."
+},
+{
+"kind": "국어",
+"text": "리드인 국어 14명(2026년 리드인 국어 시간표·진도표 사진, 2026-12-30)을 국어 과목에 추가했습니다. 기존 훈련도감 국어 5명(편시윤·손지우·이경호·이윤성·신지효)은 그대로입니다. 국어 재원 19명."
+},
 {
 "kind": "기준",
 "text": "수학 시간(요일·시작~종료)은 2026-12-29 김서영(12)·나유석(39)·정다운(10) 선생님 3개 명단(61명) 기준으로 반영했습니다. 12/27 명단 64명 중 61명이며, 천은범(김서영-중3)·서유로(중1-감마)·안시연(중1-알파) 3명은 이번 명단에 없어 기존 시간 유지입니다."
@@ -25176,7 +26610,7 @@
 }
 ],
 "stats": {
-"total_students_active": 260,
+"total_students_active": 268,
 "withdrawn": [
 "엄준환",
 "양현모",
@@ -25199,9 +26633,8 @@
 ],
 "subj_영어": 225,
 "subj_수학": 64,
-"subj_국어": 5,
+"subj_국어": 19,
 "n2": [
-"최은서 (금천초4)",
 "김우빈",
 "한서연",
 "차승원",
@@ -25230,14 +26663,20 @@
 "박지은",
 "김혜린",
 "서유호",
-"이민성",
 "오금빈",
+"김동율",
+"송하민",
 "이한율",
 "곽은서",
-"이윤성"
+"이윤성",
+"박준영",
+"정승율"
 ],
-"n3": [],
-"n1": 226,
+"n3": [
+"최은서 (금천초4)",
+"이민성"
+],
+"n1": 230,
 "link": [
 "김우빈",
 "한서연",
@@ -25254,14 +26693,16 @@
 ],
 "check": [
 "최은서 (금천초4)",
-"서유호"
+"서유호",
+"이민성"
 ],
 "conflict": [
 "양채원",
 "김주원 (금천중2)",
 "전민호",
 "이서은 (동중2·나유석-중2)",
-"최재형"
+"최재형",
+"송하민"
 ],
 "no_timetable": [
 "장은서",
@@ -25282,11 +26723,11 @@
 "박지우 (고3)"
 ],
 "math_active": 64,
-"classes_total": 49,
+"classes_total": 50,
 "classes_by_subj": {
 "영어": 32,
 "수학": 13,
-"국어": 4
+"국어": 5
 }
 }
 }</script>
@@ -25528,7 +26969,9 @@
   function renderMultiChips() {
     var list = multiStudents().filter(function (s) { return isVisible(s); });
     var box = $('multiChips');
-    $('multiLabel').textContent = '다과목 학생 ' + list.length + '명 (2과목)';
+    var nTwo = list.filter(function (s) { return s.subjects.length === 2; }).length;
+    var nThree = list.filter(function (s) { return s.subjects.length >= 3; }).length;
+    $('multiLabel').textContent = '다과목 학생 ' + list.length + '명 (2과목 ' + nTwo + ' · 3과목 ' + nThree + ')';
     box.innerHTML = '';
     list.forEach(function (st) {
       var b = document.createElement('button');
@@ -25658,7 +27101,7 @@
         if (info.status === 'conflict') confDays.push(d);
       });
       if (confDays.length) html += '<div class="sc-banner conflict">❗ ' + confDays.join('·') + ' 충돌 — 시간 조정이 필요합니다</div>';
-      else if (checkDays.length) html += '<div class="sc-banner check">확인 필요 ' + checkDays.join('·') + ' · 수학 종료 시각 확인' + (linkDays.length ? ' · 🔗 연계 ' + linkDays.join('·') : '') + '</div>';
+      else if (checkDays.length) html += '<div class="sc-banner check">확인 필요 ' + checkDays.join('·') + ' — 종료 시각·간격 확인' + (linkDays.length ? ' · 🔗 연계 ' + linkDays.join('·') : '') + '</div>';
       else if (linkDays.length) html += '<div class="sc-banner link">🔗 영어→수학 연계 ' + linkDays.join('·') + ' — 정상 (영어 끝나고 수학)</div>';
       else html += '<div class="sc-banner ok">요일이 겹치지 않아 시간 충돌이 없습니다</div>';
     }
@@ -26260,7 +27703,7 @@
     // 충돌 (실제 시간 겹침)
     var confStu = vis.filter(function (s) { return s.overall === 'conflict'; });
     var hc = '<div class="card-title">❗ 시간 충돌 <b>' + confStu.length + '명</b></div>' +
-      '<p class="card-sub">같은 날 영어와 수학 시간이 실제로 겹칩니다 — 시간 조정이 필요합니다</p><div class="stack">';
+      '<p class="card-sub">같은 날 두 과목 시간이 실제로 겹칩니다(영어·수학·국어) — 시간 조정이 필요합니다</p><div class="stack">';
     confStu.forEach(function (st) {
       var lines = groupIssueLines(st).filter(function (l) { return l.kind === 'conflict'; });
       var txt = lines.map(function (l) { return l.days.join('·') + ' ' + l.text; }).join('  /  ');
@@ -26302,7 +27745,7 @@
     // 확인 필요
     var chkStu = vis.filter(function (s) { return s.overall === 'check'; });
     var h3 = '<div class="card-title">⚠ 확인 필요 <b>' + chkStu.length + '명</b></div>' +
-      '<p class="card-sub">수학이 영어보다 먼저 시작하거나 간격이 60분 미만 — 수학 종료 시각 확인이 필요합니다</p><div class="stack">';
+      '<p class="card-sub">종료 시각 미기재(수학·국어)이거나 간격이 60분 미만 — 종료 시각 확인이 필요합니다</p><div class="stack">';
     chkStu.forEach(function (st) {
       var lines = groupIssueLines(st).filter(function (l) { return l.kind === 'check'; });
       var txt = lines.map(function (l) { return l.days.join('·') + ' ' + detailTextForLine(st, l); }).join('  /  ');
