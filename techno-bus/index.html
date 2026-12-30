@@ -589,6 +589,22 @@
   .counsel-chip{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand-text);font-size:11.5px;font-weight:800;line-height:1.4}
   .counsel-chip.is-warn{background:#FFF3E0;color:#8A3B00}
   @media (prefers-color-scheme: dark){ .counsel-chip.is-warn{background:#3F2C10;color:#FFE1A6} }
+  /* v2.9 연속 수업 · 중간 하원 실수 방지 경고 */
+  .conflict-banner{margin-top:10px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--warn-tx);background:var(--warn-bg);color:var(--warn-tx);font-size:12.5px;font-weight:800;line-height:1.5;display:flex;align-items:flex-start;gap:6px;overflow-wrap:anywhere}
+  .conflict-banner[hidden]{display:none}
+  .conflict-banner strong{font-weight:900}
+  .conflict-badge{background:var(--warn-bg);color:var(--warn-tx);border:1.5px solid var(--warn-tx);font-weight:900}
+  .conflict-lead{padding:11px 12px;border-radius:14px;border:1.5px solid var(--warn-tx);background:var(--warn-bg);color:var(--warn-tx);font-size:14px;font-weight:800;line-height:1.55;overflow-wrap:anywhere}
+  .conflict-lead strong{font-weight:900}
+  .conflict-reasons{display:flex;flex-direction:column;gap:6px}
+  .conflict-reasons[hidden]{display:none}
+  .conflict-reason{font-size:12.5px;font-weight:700;line-height:1.55;color:var(--text);background:var(--card-soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px;overflow-wrap:anywhere}
+  .conflict-sub{font-size:12px;font-weight:800;color:var(--muted);margin-bottom:4px}
+  .conflict-rows{display:flex;flex-direction:column;gap:5px}
+  .conflict-row-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12.5px;font-weight:700;line-height:1.45;color:var(--text);overflow-wrap:anywhere}
+  .conflict-row-main strong{font-weight:900}
+  .conflict-tip{margin:0;font-size:11.8px;font-weight:700;line-height:1.5;color:var(--muted)}
+  .modal-actions .conflict-proceed{color:var(--warn-tx);border-color:var(--warn-tx);background:var(--card);font-weight:900}
   @media (max-width:360px){
     .field-grid{grid-template-columns:1fr}
     .state-btn{min-width:52px;padding:0 8px}
@@ -771,6 +787,7 @@
           </div>
         </details>
 
+        <div class="conflict-banner" id="addConflictBanner" role="status" aria-live="polite" hidden></div>
         <button type="button" class="btn-primary" style="width:100%;margin-top:12px" data-act="add-student">노선에 추가</button>
         <p class="form-msg" id="addMsg" role="status"></p>
       </div>
@@ -820,7 +837,7 @@
           <button type="button" class="btn-ghost danger-ghost" id="resetDemoBtn" data-act="reset-demo">데모 기록 초기화</button>
         </div>
       </div>
-      <p class="app-foot">ILS 테크노관 차량 웹앱 v2.8<br>문의 043-265-5553 · 연결 가이드: ILS_테크노관_차량웹앱_연결가이드.md</p>
+      <p class="app-foot">ILS 테크노관 차량 웹앱 v2.9<br>문의 043-265-5553 · 연결 가이드: ILS_테크노관_차량웹앱_연결가이드.md</p>
     </section>
   </main>
 </div>
@@ -979,6 +996,7 @@
     </details>
 
     <p class="form-msg" id="editMsg" role="status"></p>
+    <div class="conflict-banner" id="editConflictBanner" role="status" aria-live="polite" hidden></div>
     <button type="button" class="btn-ghost danger-ghost edit-withdraw-btn" data-act="edit-withdraw" id="editWithdrawBtn">퇴원(노선 제외)</button>
     <div class="modal-actions">
       <button type="button" class="btn-ghost" data-act="close-modal">취소</button>
@@ -1074,6 +1092,30 @@
   </div>
 </div>
 
+<!-- v2.9 연속 수업 · 차량 확인 모달 -->
+<div class="modal" id="conflictModal" hidden>
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-panel conflict-panel" role="dialog" aria-modal="true" aria-labelledby="conflictTitle">
+    <div class="modal-head">
+      <h2 class="modal-title" id="conflictTitle">⚠️ 연속 수업 · 차량 확인</h2>
+      <button type="button" class="modal-close" data-act="close-modal" aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="conflict-lead" id="conflictLead"></div>
+    <div class="conflict-reasons" id="conflictReasons" hidden></div>
+    <div id="conflictRowsWrap">
+      <div class="conflict-sub" id="conflictRowsTitle">이 학생의 다른 등록 행</div>
+      <div class="conflict-rows" id="conflictRows"></div>
+    </div>
+    <p class="conflict-tip">실제 예외 상황(중간에 귀가 · 다른 학원 이동)일 때만 <strong>그래도 저장</strong>을 눌러 주세요.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn-primary" data-act="conflict-cancel" id="conflictCancelBtn">취소하고 다시 확인</button>
+      <button type="button" class="btn-ghost conflict-proceed" data-act="conflict-proceed" id="conflictProceedBtn">그래도 저장</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   'use strict';
@@ -1156,6 +1198,8 @@
     serverStartCol:false,
     edit:null,
     route:null,
+    conflictBypass:false,
+    conflictCtx:null,
     withdraw:{ search:'', pick:'' },
     form:{
       name:'', phone:'', birthYear:'', startDate:'', stop:'', dir:'', slotKey:'', bus:'auto', time:'', timeAuto:false, slotAuto:null,
@@ -1340,6 +1384,395 @@
     const b = String(note || '').trim();
     if (a && b) return a + ' · ' + b;
     return a || b;
+  }
+
+  /* ================= v2.9 연속 수업 · 중간 하원 실수 방지 경고 ================= */
+  /* 원칙: 같은 날 여러 과목(영어·미술·태권도 등)을 연속으로 듣는 학생은
+   * 첫 학원 등원 + 마지막 학원 하원만 차량 노선에 넣는다.
+   * 중간 이동 차량/중간 하원을 실수로 넣으려 하면 저장 전에 확인 창을 띄운다. */
+  function normStudentName(v) { return String(v == null ? '' : v).replace(/\s+/g, ''); }
+  function normFlowDays(v) {
+    if (Array.isArray(v)) return DAYS.filter(function (d) { return v.indexOf(d) !== -1; });
+    const m = String(v == null ? '' : v).match(/[월화수목금]/g);
+    return m ? DAYS.filter(function (d) { return m.indexOf(d) !== -1; }) : [];
+  }
+  function normHour12(h) {
+    let n = parseInt(h, 10);
+    if (isNaN(n)) return NaN;
+    if (n > 12) n -= 12;
+    return n < 0 ? NaN : n;
+  }
+  /* 시간대 슬롯 키/라벨 → { dir, hour, label } (예: 'out5' · '5시 하원' · '7시 하원') */
+  function parseSlotInfo(slot) {
+    const raw = String(slot == null ? '' : slot).trim();
+    if (SLOT_MAP[raw]) return { key: raw, label: SLOT_MAP[raw].label, dir: SLOT_MAP[raw].dir, hour: SLOT_MAP[raw].hour };
+    const dir = /하원/.test(raw) ? '하원' : (/등원/.test(raw) ? '등원' : '');
+    let hour = NaN;
+    let m = raw.match(/(\d{1,2})\s*시(?:\s*(\d{1,2})\s*분)?/);
+    if (m) hour = parseInt(m[1], 10);
+    if (isNaN(hour)) {
+      m = raw.match(/(\d{1,2})\s*[:：]\s*(\d{2})/);
+      if (m) hour = parseInt(m[1], 10);
+    }
+    if (!isNaN(hour)) hour = normHour12(hour);
+    return { key: '', label: raw, dir: dir, hour: hour };
+  }
+  function rowSlotInfoOf(r) {
+    const si = parseSlotInfo(r && r.slot);
+    if (!isNaN(si.hour)) return si;
+    if (r) {
+      const t = effectiveTime(r) || r.baseTime || '';
+      const m = String(t).match(/^(\d{1,2})\s*[:：]/);
+      if (m) return { key: si.key, label: si.label || r.slot || '', dir: si.dir || r.dir || '', hour: normHour12(parseInt(m[1], 10)) };
+    }
+    return si;
+  }
+  function expandFlowDayList(txt) {
+    const s = String(txt || '').trim();
+    if (!s) return null;
+    if (s.indexOf('매일') !== -1) return DAYS.slice();
+    const out = [];
+    const rangeRe = /([월화수목금])\s*[~～\-–]\s*([월화수목금])/g;
+    let m;
+    while ((m = rangeRe.exec(s))) {
+      const a = DAYS.indexOf(m[1]), b = DAYS.indexOf(m[2]);
+      if (a !== -1 && b !== -1) {
+        const lo = Math.min(a, b), hi = Math.max(a, b);
+        for (let i = lo; i <= hi; i++) if (out.indexOf(DAYS[i]) === -1) out.push(DAYS[i]);
+      }
+    }
+    const rest = s.replace(rangeRe, ' ');
+    for (let i = 0; i < rest.length; i++) {
+      if (DAYS.indexOf(rest[i]) !== -1 && out.indexOf(rest[i]) === -1) out.push(rest[i]);
+    }
+    return out.length ? DAYS.filter(function (d) { return out.indexOf(d) !== -1; }) : null;
+  }
+  /* 비고 메모에서 연속 수업 흐름을 읽는다.
+   * 예: '월,수: 4시 태권도 → 5시 영어 → 6시 하원(18:10)'
+   *  → [{ days:['월','수'], subjects:[{hour:4,subject:'태권도'},{hour:5,subject:'영어'}], homes:[{hour:6}], text:'4시 태권도 → 5시 영어 → 6시 하원(18:10)', hasSubjectFlow:true }] */
+  function parseNoteFlow(note) {
+    const raw = String(note == null ? '' : note).replace(/\[[^\]]*\]/g, ' ').trim();
+    if (!raw) return [];
+    const dayPrefixRe = /((?:월|화|수|목|금)(?:\s*[,·\/]\s*(?:월|화|수|목|금))*|매일)\s*(?:[:：]|(?=\s*\d))/g;
+    const marks = [];
+    let m;
+    while ((m = dayPrefixRe.exec(raw))) marks.push({ idx: m.index, end: dayPrefixRe.lastIndex, days: expandFlowDayList(m[1]) });
+    const segs = [];
+    if (!marks.length) {
+      segs.push({ days: null, text: raw });
+    } else {
+      if (marks[0].idx > 0) {
+        const pre = raw.slice(0, marks[0].idx).replace(/[\s·\/,\-]+$/, '').trim();
+        if (pre) segs.push({ days: null, text: pre });
+      }
+      marks.forEach(function (mk, i) {
+        const to = (i + 1 < marks.length) ? marks[i + 1].idx : raw.length;
+        segs.push({ days: mk.days, text: raw.slice(mk.end, to).replace(/^[\s:：·\/\-]+/, '').trim() });
+      });
+    }
+    const out = [];
+    segs.forEach(function (sg) {
+      const subjects = [];
+      const subRe = /(\d{1,2})\s*시(?:\s*(\d{1,2})\s*분)?\s*(영어|미술|태권도|국어|수학)/g;
+      let mm;
+      while ((mm = subRe.exec(sg.text))) subjects.push({ hour: normHour12(mm[1]), subject: mm[3], text: mm[0].replace(/\s+/g, ' ').trim() });
+      const homes = [];
+      const homeRe = /(\d{1,2})\s*시(?:\s*(\d{1,2})\s*분)?\s*하원/g;
+      while ((mm = homeRe.exec(sg.text))) homes.push({ hour: normHour12(mm[1]) });
+      if (!subjects.length && !homes.length) return;
+      out.push({ days: sg.days, text: sg.text, subjects: subjects, homes: homes, hasSubjectFlow: subjects.length > 0 });
+    });
+    return out;
+  }
+  function collectScheduleConflictReasons(cand, poolRows) {
+    const reasons = [];
+    (poolRows || []).forEach(function (r) {
+      const rDays = Array.isArray(r.days) ? r.days : normFlowDays(r.days);
+      const ov = cand.days.filter(function (d) { return rDays.indexOf(d) !== -1; });
+      if (!ov.length) return;
+      const si = rowSlotInfoOf(r);
+      const rDir = r.dir || si.dir;
+      const rTime = effectiveTime(r) || r.baseTime || '';
+      const rSlot = r.slot || si.label || '';
+      const rowRef = { id: r.id || '', name: r.name || cand.name, dir: rDir, slot: rSlot, time: rTime, stop: r.stop || '', days: rDays.slice(), note: r.note || '' };
+      if (cand.direction === '하원' && rDir === '하원' && !isNaN(si.hour) && si.hour > cand.hour) {
+        reasons.push({ type: 'later_out', key: 'later_out|' + si.hour + '|' + rSlot, days: ov.slice(), hour: si.hour, row: rowRef });
+      }
+      if (cand.direction === '등원' && rDir === '등원' && !isNaN(si.hour) && si.hour < cand.hour) {
+        reasons.push({ type: 'earlier_in', key: 'earlier_in|' + si.hour + '|' + rSlot, days: ov.slice(), hour: si.hour, row: rowRef });
+      }
+      if (cand.direction === '하원') {
+        parseNoteFlow(r.note || '').forEach(function (seg) {
+          if (!seg.hasSubjectFlow) return;
+          const segDays = seg.days || rDays;
+          const dov = cand.days.filter(function (d) { return segDays.indexOf(d) !== -1; });
+          if (!dov.length) return;
+          const flowText = ((seg.days ? daysLabel(seg.days) + ': ' : '') + seg.text).trim();
+          const hit = seg.subjects.find(function (s) { return s.hour === cand.hour; });
+          const maxHome = seg.homes.reduce(function (mx, h) { return (isNaN(h.hour) ? mx : Math.max(mx, h.hour)); }, -1);
+          if (hit) {
+            reasons.push({ type: 'subject_class', key: 'subject_class|' + cand.hour + '|' + hit.subject, days: dov.slice(), hour: cand.hour, subject: hit.subject, flowText: flowText, row: rowRef });
+          } else if (maxHome >= 0 && cand.hour < maxHome) {
+            reasons.push({ type: 'before_last_out', key: 'before_last_out|' + maxHome, days: dov.slice(), hour: maxHome, flowText: flowText, row: rowRef });
+          }
+        });
+      }
+    });
+    if (cand.direction === '하원' && cand.note) {
+      parseNoteFlow(cand.note).forEach(function (seg) {
+        if (!seg.hasSubjectFlow) return;
+        const segDays = seg.days || cand.days;
+        const dov = cand.days.filter(function (d) { return segDays.indexOf(d) !== -1; });
+        if (!dov.length) return;
+        const flowText = ((seg.days ? daysLabel(seg.days) + ': ' : '') + seg.text).trim();
+        const hit = seg.subjects.find(function (s) { return s.hour === cand.hour; });
+        const maxHome = seg.homes.reduce(function (mx, h) { return (isNaN(h.hour) ? mx : Math.max(mx, h.hour)); }, -1);
+        if (hit) reasons.push({ type: 'subject_class', key: 'subject_class|' + cand.hour + '|' + hit.subject, days: dov.slice(), hour: cand.hour, subject: hit.subject, flowText: flowText, row: null });
+        else if (maxHome >= 0 && cand.hour < maxHome) reasons.push({ type: 'before_last_out', key: 'before_last_out|' + maxHome, days: dov.slice(), hour: maxHome, flowText: flowText, row: null });
+      });
+    }
+    return reasons;
+  }
+  function fillConflictReasonMessage(rs, name) {
+    const dl = daysLabel(rs.days || []);
+    if (rs.type === 'later_out') {
+      const t = (rs.row && rs.row.time) ? rs.row.time : '';
+      const slot = (rs.row && rs.row.slot) || (rs.hour + '시 하원');
+      rs.message = name + ' 학생은 ' + dl + '에 ' + slot + (t ? '(' + t + ')' : '') + '이 이미 있어요! 중간 하원 실수가 아닌지 확인해 주세요.';
+      rs.html = esc(name) + ' 학생은 ' + esc(dl) + '에 <strong>' + esc(slot) + (t ? '(' + esc(t) + ')' : '') + '</strong>이 이미 있어요! 중간 하원 실수가 아닌지 확인해 주세요.';
+    } else if (rs.type === 'earlier_in') {
+      const t = (rs.row && rs.row.time) ? rs.row.time : '';
+      const slot = (rs.row && rs.row.slot) || (rs.hour + '시 등원');
+      rs.message = name + ' 학생은 ' + dl + '에 ' + slot + (t ? '(' + t + ')' : '') + '이 이미 있어요! 중간 이동 차량은 넣지 않는 원칙이니 확인해 주세요.';
+      rs.html = esc(name) + ' 학생은 ' + esc(dl) + '에 <strong>' + esc(slot) + (t ? '(' + esc(t) + ')' : '') + '</strong>이 이미 있어요! 중간 이동 차량은 넣지 않는 원칙이니 확인해 주세요.';
+    } else if (rs.type === 'subject_class') {
+      const flow = rs.flowText ? ' (메모: ' + rs.flowText + ')' : '';
+      rs.message = '⚠️ ' + name + ' 학생은 ' + dl + '에 ' + rs.hour + '시 ' + rs.subject + ' 수업이 있어요!' + flow + ' 확인 부탁드립니다.';
+      rs.html = '⚠️ ' + esc(name) + ' 학생은 ' + esc(dl) + '에 <strong>' + esc(rs.hour + '시 ' + rs.subject + ' 수업') + '</strong>이 있어요!' + esc(flow) + ' 확인 부탁드립니다.';
+    } else if (rs.type === 'before_last_out') {
+      const flow = rs.flowText ? ' (메모: ' + rs.flowText + ')' : '';
+      rs.message = '⚠️ ' + name + ' 학생은 ' + dl + '에 메모상 ' + rs.hour + '시 하원 예정이에요!' + flow + ' 중간 하원 실수가 아닌지 확인해 주세요.';
+      rs.html = '⚠️ ' + esc(name) + ' 학생은 ' + esc(dl) + '에 메모상 <strong>' + esc(rs.hour + '시 하원') + '</strong> 예정이에요!' + esc(flow) + ' 중간 하원 실수가 아닌지 확인해 주세요.';
+    }
+  }
+  function buildConflictResult(name, rawReasons, otherRows, meta) {
+    const m = meta || {};
+    const map = {}, list = [];
+    (rawReasons || []).forEach(function (rs) {
+      if (!map[rs.key]) {
+        const cp = Object.assign({}, rs);
+        cp.days = (rs.days || []).slice();
+        map[rs.key] = cp; list.push(cp);
+      } else {
+        (rs.days || []).forEach(function (d) { if (map[rs.key].days.indexOf(d) === -1) map[rs.key].days.push(d); });
+      }
+    });
+    list.forEach(function (rs) { rs.days = DAYS.filter(function (d) { return rs.days.indexOf(d) !== -1; }); });
+    const order = { subject_class: 0, before_last_out: 1, later_out: 2, earlier_in: 3 };
+    list.sort(function (a, b) { return (order[a.type] == null ? 9 : order[a.type]) - (order[b.type] == null ? 9 : order[b.type]) || (a.hour - b.hour); });
+    list.forEach(function (rs) { fillConflictReasonMessage(rs, name); });
+    const subj = list.find(function (x) { return x.type === 'subject_class'; });
+    const later = list.find(function (x) { return x.type === 'later_out'; });
+    let headline = '', headlineHtml = '';
+    if (subj) {
+      subj.inHeadline = true;
+      const dl = daysLabel(subj.days);
+      headline = name + ' 학생은 ' + dl + '에 ' + subj.hour + '시 ' + subj.subject + ' 수업이 있습니다.';
+      headlineHtml = esc(name) + ' 학생은 ' + esc(dl) + '에 <strong>' + esc(subj.hour + '시 ' + subj.subject + ' 수업') + '</strong>이 있습니다.';
+      if (later) {
+        const lt = (later.row && later.row.time) || (later.hour + '시');
+        const ls = (later.row && later.row.slot) || (later.hour + '시 하원');
+        headline += ' (' + ls + ' ' + lt + ' 예정)';
+        headlineHtml += ' (<strong>' + esc(ls + ' ' + lt) + '</strong> 예정)';
+      }
+      headline += ' 확인 부탁드립니다.';
+      headlineHtml += ' 확인 부탁드립니다.';
+    } else if (list.length) {
+      list[0].inHeadline = true;
+      headline = list[0].message;
+      headlineHtml = list[0].html;
+    }
+    return {
+      conflict: list.length > 0, name: name,
+      direction: m.direction || '', slot: m.slot || '', hour: m.hour, days: m.days || [],
+      reasons: list, otherRows: otherRows || [],
+      headline: headline, headlineHtml: headlineHtml, message: headline
+    };
+  }
+  /* 데이터 기반 자동 감지 — 같은 이름(공백 제거 정확 일치)의 다른 활성 행(excludeId 제외)과 비교한다. */
+  function checkStudentScheduleConflict(opts) {
+    const o = opts || {};
+    const name = String(o.name == null ? '' : o.name).trim();
+    const key = normStudentName(name);
+    const si = parseSlotInfo(o.slot);
+    const direction = (o.direction === '하원' || o.direction === '등원') ? o.direction : si.dir;
+    const hour = si.hour;
+    const days = normFlowDays(o.days);
+    const ex = [];
+    if (Array.isArray(o.excludeId)) o.excludeId.forEach(function (x) { if (x != null && x !== '') ex.push(String(x)); });
+    else if (o.excludeId != null && o.excludeId !== '') ex.push(String(o.excludeId));
+    if (Array.isArray(o.excludeIds)) o.excludeIds.forEach(function (x) { if (x != null && x !== '') ex.push(String(x)); });
+    const meta = { direction: direction, slot: si.label || String(o.slot || ''), hour: hour, days: days };
+    if (!key || !days.length || isNaN(hour) || !direction) return buildConflictResult(name, [], [], meta);
+    const pool = [];
+    currentRows().forEach(function (r) {
+      if (normStudentName(r.name) !== key) return;
+      if (r.id != null && ex.indexOf(String(r.id)) !== -1) return;
+      pool.push(r);
+    });
+    if (Array.isArray(o.extraRows)) {
+      o.extraRows.forEach(function (r) {
+        if (!r) return;
+        if (r.name != null && r.name !== '' && normStudentName(r.name) !== key) return;
+        if (r.id != null && r.id !== '' && ex.indexOf(String(r.id)) !== -1) return;
+        pool.push(r);
+      });
+    }
+    const cand = { name: name, direction: direction, hour: hour, days: days, note: o.note || '' };
+    const reasons = collectScheduleConflictReasons(cand, pool);
+    const otherRows = pool.map(function (r) {
+      const info = rowSlotInfoOf(r);
+      return { id: r.id || '', dir: r.dir || info.dir, slot: r.slot || info.label, days: (Array.isArray(r.days) ? r.days : normFlowDays(r.days)).slice(), time: effectiveTime(r) || r.baseTime || '', stop: r.stop || '', note: r.note || '' };
+    });
+    return buildConflictResult(name, reasons, otherRows, meta);
+  }
+  /* 저장 계획(여러 행) 전체를 한 번에 검사 — 같은 저장 안의 형제 행끼리도 서로 비교한다. */
+  function checkScheduleRowsConflict(name, rows, excludeIds) {
+    const ex = Array.isArray(excludeIds) ? excludeIds.slice() : (excludeIds ? [excludeIds] : []);
+    const raw = [];
+    let otherRows = [];
+    (rows || []).forEach(function (r, i) {
+      const sibs = [];
+      (rows || []).forEach(function (s, j) {
+        if (j === i) return;
+        sibs.push({ id: '', dir: s.dir, slot: s.slot, bus: s.bus || '', baseTime: s.time || '', newTime: s.time || '', stop: s.stop || '', name: name, days: (s.days || []).slice(), note: s.note || '', status: '정상' });
+      });
+      const res = checkStudentScheduleConflict({ name: name, direction: r.dir, slot: r.slotKey || r.slot, days: r.days, note: r.note || '', excludeId: ex, extraRows: sibs });
+      res.reasons.forEach(function (rs) { raw.push(rs); });
+      if (res.otherRows.length > otherRows.length) otherRows = res.otherRows;
+    });
+    const first = (rows || [])[0] || {};
+    const si = parseSlotInfo(first.slotKey || first.slot || '');
+    return buildConflictResult(name, raw, otherRows, { direction: first.dir || si.dir, slot: si.label || first.slot || '', hour: si.hour, days: first.days || [] });
+  }
+  /* 입력 칸(이름·요일·시간대)을 바꾸면 실시간으로 미리 보여 주는 주황색 경고 배너용 */
+  function formCandidateRows(kind) {
+    const st = kind === 'add' ? app.form : app.edit;
+    if (!st) return { name:'', rows:[], excludeIds:[] };
+    const name = String(st.name || '').trim();
+    const oldRows = (kind === 'edit' && st.oldRows) ? st.oldRows : null;
+    const mergedNote = function (subject, stop) {
+      const base = String(subject || '');
+      if (!oldRows) return base;
+      return combineSubjectNote(base, legacyNoteForStop(oldRows, stop || '') || '');
+    };
+    const rows = [];
+    if (st.mode !== 'perday') {
+      const days = DAYS.filter(function (d) { return st.days && st.days.has && st.days.has(d); });
+      const sl = SLOT_MAP[st.slotKey];
+      if (sl && days.length) rows.push({ dir: sl.dir, slot: sl.label, slotKey: st.slotKey, time: st.time || '', days: days, note: mergedNote(st.subject, st.stop || ''), stop: st.stop || '' });
+    } else {
+      const groups = {};
+      DAYS.forEach(function (d) {
+        const list = (st.pdDays && st.pdDays[d]) || [];
+        list.forEach(function (e) {
+          const sl = SLOT_MAP[e.slotKey];
+          if (!sl) return;
+          const k = [sl.dir, sl.label, e.subject || '', normStopName(e.stop || '')].join('|');
+          if (!groups[k]) groups[k] = { dir: sl.dir, slot: sl.label, slotKey: e.slotKey, time: e.time || '', days: [], note: e.subject || '', stop: e.stop || '' };
+          if (groups[k].days.indexOf(d) === -1) groups[k].days.push(d);
+        });
+      });
+      Object.keys(groups).forEach(function (k) {
+        const g = groups[k];
+        g.note = mergedNote(g.note, g.stop);
+        rows.push(g);
+      });
+    }
+    const excludeIds = oldRows ? oldRows.map(function (r) { return r.id; }).filter(Boolean) : [];
+    return { name: name, rows: rows, excludeIds: excludeIds };
+  }
+  function renderConflictBanner(kind) {
+    const el = document.getElementById(kind === 'add' ? 'addConflictBanner' : 'editConflictBanner');
+    if (!el) return;
+    const c = formCandidateRows(kind);
+    if (!c.name || !c.rows.length) { el.hidden = true; el.innerHTML = ''; return; }
+    const res = checkScheduleRowsConflict(c.name, c.rows, c.excludeIds);
+    if (!res.conflict) { el.hidden = true; el.innerHTML = ''; return; }
+    const lines = res.headlineHtml || (res.reasons[0] && res.reasons[0].html) || '';
+    const extraN = res.reasons.filter(function (rs) { return !rs.inHeadline && rs.message !== res.headline; }).length;
+    const more = extraN > 0 ? ' 외 ' + extraN + '건' : '';
+    el.innerHTML = '<span aria-hidden="true">⚠️</span><div><strong>연속 수업 · 차량 확인</strong> — ' + lines + more + '</div>';
+    el.hidden = false;
+  }
+  function conflictRowLineHtml(x) {
+    const t = x.time ? ' <strong>' + esc(x.time) + '</strong>' : '';
+    return '<div class="conflict-row-line"><span class="counsel-slot">' + esc(daysLabel(x.days)) + '</span>' +
+      '<span class="conflict-row-main">' + esc(x.dir || '') + ' · ' + esc(x.slot || '') + (x.stop ? ' · ' + esc(x.stop) : '') + t + '</span></div>';
+  }
+  function showConflictModal(result, onProceed) {
+    if (!result || !result.conflict) { if (typeof onProceed === 'function') onProceed(); return; }
+    app.conflictCtx = { result: result, onProceed: onProceed };
+    const lead = document.getElementById('conflictLead');
+    if (lead) lead.innerHTML = result.headlineHtml || esc(result.headline || '');
+    const rEl = document.getElementById('conflictReasons');
+    if (rEl) {
+      const extra = result.reasons.filter(function (rs) { return !rs.inHeadline && rs.message !== result.headline; });
+      if (extra.length) {
+        rEl.innerHTML = extra.map(function (rs) { return '<div class="conflict-reason">' + rs.html + '</div>'; }).join('');
+        rEl.hidden = false;
+      } else { rEl.innerHTML = ''; rEl.hidden = true; }
+    }
+    const rowsEl = document.getElementById('conflictRows');
+    const rowsWrap = document.getElementById('conflictRowsWrap');
+    if (rowsEl) {
+      const list = (result.otherRows || []).slice(0, 6);
+      if (list.length) {
+        rowsEl.innerHTML = list.map(conflictRowLineHtml).join('') + (result.otherRows.length > 6 ? '<div class="conflict-row-line">외 ' + (result.otherRows.length - 6) + '행</div>' : '');
+        if (rowsWrap) rowsWrap.hidden = false;
+      } else { rowsEl.innerHTML = ''; if (rowsWrap) rowsWrap.hidden = true; }
+    }
+    openModal('conflictModal');
+    setTimeout(function () { const b = document.getElementById('conflictCancelBtn'); if (b) { try { b.focus(); } catch (e) {} } }, 80);
+  }
+  function proceedConflictSave() {
+    const ctx = app.conflictCtx;
+    closeModal('conflictModal');
+    if (ctx && typeof ctx.onProceed === 'function') ctx.onProceed();
+  }
+  /* 오늘 노선 카드 방어 배지 — 하원 행인데 연속 수업 메모가 있거나 같은 날 하원 행이 중복일 때 */
+  function conflictBadgeInfo(r) {
+    if (!r || r.dir !== '하원') return null;
+    const day = app.day;
+    if (!Array.isArray(r.days) || r.days.indexOf(day) === -1) return null;
+    const rows = currentRows();
+    const key = normStudentName(r.name);
+    const viewDate = getSelectedDateStr();
+    const sameDay = rows.filter(function (x) {
+      return normStudentName(x.name) === key && Array.isArray(x.days) && x.days.indexOf(day) !== -1 && !isPendingStart(x, viewDate);
+    });
+    for (let i = 0; i < sameDay.length; i++) {
+      const flows = parseNoteFlow(sameDay[i].note || '');
+      for (let j = 0; j < flows.length; j++) {
+        const f = flows[j];
+        if (!f.hasSubjectFlow) continue;
+        const fd = f.days || sameDay[i].days || [];
+        if (fd.indexOf(day) !== -1) return { type: 'flow', text: '연속 수업 메모 — ' + (f.days ? daysLabel(f.days) + ': ' : '') + f.text };
+      }
+    }
+    const outs = sameDay.filter(function (x) { return x.dir === '하원'; });
+    if (outs.length > 1) return { type: 'dup', text: '같은 요일에 하원 행이 ' + outs.length + '개 등록되어 있어요 (' + outs.map(function (x) { return x.slot; }).join(', ') + ')' };
+    return null;
+  }
+  /* 검증용 노출 (앱 동작에는 영향 없음) */
+  if (typeof window !== 'undefined') {
+    window.__tbV29 = {
+      checkStudentScheduleConflict: checkStudentScheduleConflict,
+      checkScheduleRowsConflict: checkScheduleRowsConflict,
+      parseNoteFlow: parseNoteFlow,
+      parseSlotInfo: parseSlotInfo,
+      conflictBadgeInfo: conflictBadgeInfo
+    };
   }
   function birthInfoOf(birthYear, now) {
     const by = normBirthYear(birthYear);
@@ -1710,7 +2143,8 @@
         uid:uid, raw:r, id:r.id, dir:r.dir, slot:r.slot, slotKey:slotKeyOf(r), bus:bus,
         stop:r.stop, name:r.name, days:r.days, note:r.note || '', birthYear:r.birthYear || '', startDate:r.startDate || '', phone:normPhone(r.phone) || '', status:r.status || '정상',
         baseTime:r.baseTime || '', newTime:r.newTime || '',
-        state:ls.state, reason:ls.reason
+        state:ls.state, reason:ls.reason,
+        conflictBadge: conflictBadgeInfo(r)
       };
       uidMap[uid] = ro;
       g.rows.push(ro);
@@ -2047,6 +2481,7 @@
       studentsHtml += '<div class="student ' + (isAbsent ? 'is-absent' : '') + ' ' + (isBoard ? 'is-board' : '') + '">' +
         '<div class="student-row">' +
         '<div class="student-info"><span class="student-name">' + esc(r.name) + '</span>' +
+        (r.conflictBadge ? '<span class="badge warn conflict-badge" title="' + esc(r.conflictBadge.text || '') + '">⚠️ 연속수업 확인</span>' : '') +
         '<span class="days-tag">' + esc(daysLabel(r.days)) + '</span>' +
         birthBadgeLineHtml(r.birthYear) + '</div>' +
         '<div class="state-btns">' +
@@ -3710,6 +4145,7 @@
     renderStopSection();
     renderCounsel();
     renderAutoPreview();
+    renderConflictBanner('add');
   }
   function subjectChipsHtml(current, act) {
     return SUBJECTS.map(function (sub) {
@@ -4024,6 +4460,7 @@
     syncStartField('edit', e.startDate);
     renderEditPreview();
     renderEditAutoTimeBox();
+    renderConflictBanner('edit');
   }
   function switchEditMode(mode) {
     const e = app.edit;
@@ -4713,7 +5150,7 @@
     let status, msg;
     if (targetState === '탑승') {
       if (r.state === 'boarded') { status = '예정'; msg = r.name + ' · 예정으로 되돌렸어요'; }
-      else { status = '탑승'; msg = r.name + ' · 탑승 처리했어요'; }
+      else { status = '탑승'; msg = r.name + ' · 탑승 처리했어요' + (r.conflictBadge ? ' · ⚠️ 연속수업 확인 — 중간 하원 아닌지 한 번 더 봐 주세요' : ''); }
     } else {
       if (r.state === 'absent') { status = '예정'; msg = r.name + ' · 예정으로 되돌렸어요'; }
       else { status = '안 탐'; msg = r.name + ' · 안 탐 처리 — 사유를 고르면 함께 기록돼요'; }
@@ -5004,11 +5441,12 @@
     if (id === 'timeModal') app.timeCtx = null;
     if (id === 'noticeModal') app.noticeCtx = [];
     if (id === 'editModal') app.edit = null;
+    if (id === 'conflictModal') { app.conflictCtx = null; app.conflictBypass = false; }
     if (id === 'withdrawModal') app.withdraw = { search:'', pick:'' };
     if (!document.querySelector('.modal:not([hidden])')) document.body.classList.remove('has-modal');
   }
   function closeAllModals() {
-    ['timeModal','noticeModal','editModal','routeModal','withdrawModal'].forEach(function (id) {
+    ['conflictModal','timeModal','noticeModal','editModal','routeModal','withdrawModal'].forEach(function (id) {
       const el = document.getElementById(id);
       if (el && !el.hidden) closeModal(id);
     });
@@ -5193,6 +5631,15 @@
     const newFlat = []; newRows.forEach(function (r) { r.days.forEach(function (d) { newFlat.push([r.name, r.stop, r.dir, r.slot, r.bus || '미지정', r.time || '', r.note || '', r.birthYear || '', r.startDate || '', r.phone || '', d].join('|')); }); });
     oldFlat.sort(); newFlat.sort();
     if (oldFlat.join('~') === newFlat.join('~')) { closeEditModal(); toast('변경된 내용이 없어요'); return; }
+    /* v2.9 연속 수업 · 중간 하원 실수 방지 — 저장 전에 확인 창 */
+    if (!app.conflictBypass) {
+      const ck = checkScheduleRowsConflict(name, newRows, oldRows.map(function (r) { return r.id; }));
+      if (ck.conflict) {
+        showConflictModal(ck, function () { app.conflictBypass = true; saveEditStudent(); });
+        return;
+      }
+    }
+    app.conflictBypass = false;
     app.busy = true;
     setEditMsg('저장하는 중…', false);
     try {
@@ -5253,6 +5700,15 @@
     if (!name) { setAddMsg('학생 이름을 입력해 주세요.', true); toast('학생 이름을 입력해 주세요.'); return; }
     const plan = schedulePlan(app.form, null);
     if (!plan.ok) { setAddMsg(plan.error, true); toast(plan.error); return; }
+    /* v2.9 연속 수업 · 중간 하원 실수 방지 — 저장 전에 확인 창 */
+    if (!app.conflictBypass) {
+      const ck = checkScheduleRowsConflict(name, plan.rows, null);
+      if (ck.conflict) {
+        showConflictModal(ck, function () { app.conflictBypass = true; addStudent(); });
+        return;
+      }
+    }
+    app.conflictBypass = false;
     app.busy = true;
     setAddMsg('추가하는 중…', false);
     const multi = plan.rows.length > 1;
@@ -5453,6 +5909,8 @@
         if (modal) closeModal(modal.id);
         break;
       }
+      case 'conflict-cancel': closeModal('conflictModal'); break;
+      case 'conflict-proceed': proceedConflictSave(); break;
       case 'form-slot': setFormSlot(t.getAttribute('data-slot')); break;
       case 'form-pick-stop': onPickStop(t.getAttribute('data-slot'), t.getAttribute('data-stop'), t.getAttribute('data-time'), t.getAttribute('data-bus')); break;
       case 'form-stop-clear': clearStopPick(); break;
@@ -5564,12 +6022,17 @@
 
   function bindEvents() {
     document.addEventListener('click', onGlobalClick);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAllModals(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      const cm = document.getElementById('conflictModal');
+      if (cm && !cm.hidden) { closeModal('conflictModal'); return; }
+      closeAllModals();
+    });
 
     const nt = document.getElementById('newTimeInput');
     if (nt) { nt.addEventListener('input', updateTimeModal); nt.addEventListener('change', updateTimeModal); }
     const addNameEl = document.getElementById('addName');
-    if (addNameEl) addNameEl.addEventListener('input', function (e) { app.form.name = e.target.value; });
+    if (addNameEl) addNameEl.addEventListener('input', function (e) { app.form.name = e.target.value; renderConflictBanner('add'); });
     const addPhoneEl = document.getElementById('addPhone');
     if (addPhoneEl) addPhoneEl.addEventListener('input', function (e) {
       const v = formatPhone(e.target.value);
@@ -5600,7 +6063,7 @@
     if (busEl) busEl.addEventListener('change', function (e) { app.form.bus = e.target.value; renderAutoPreview(); });
     // ---- 학생 수정 모달 ----
     const editNameEl = document.getElementById('editName');
-    if (editNameEl) editNameEl.addEventListener('input', function (e) { if (app.edit) app.edit.name = e.target.value; });
+    if (editNameEl) editNameEl.addEventListener('input', function (e) { if (app.edit) app.edit.name = e.target.value; renderConflictBanner('edit'); });
     const editPhoneEl = document.getElementById('editPhone');
     if (editPhoneEl) editPhoneEl.addEventListener('input', function (e) {
       const v = formatPhone(e.target.value);
