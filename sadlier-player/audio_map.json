@@ -1,7 +1,7 @@
 {
- "version": "1.1",
+ "version": "1.2",
  "generatedAt": "2026-12-31",
- "note": "Sadlier Phonics 오디오 메타데이터 (파일명·쪽수·제목·길이·Drive 파일 ID만). 음원 데이터 없음. PDF 쪽번호 = 책 쪽번호 1:1. (3차 p.67~96 A·p.37~66 K 반영)",
+ "note": "Sadlier Phonics 오디오 메타데이터 (파일명·쪽수·제목·길이·Drive 파일 ID만). 음원 데이터 없음. PDF 쪽번호 = 책 쪽번호 1:1. (4차 p.97~126 A·p.67~96 K 반영)",
  "books": {
   "A": {
    "label": "Level A",
@@ -10,9 +10,9 @@
    "folderName": "Sadlier_Phonics_A_Audio_NEW",
    "folderUrl": "https://drive.google.com/drive/folders/1pQyzXYDamjdLppSxUQg5RIihfMQlVeGI",
    "pageStart": 7,
-   "pageEnd": 96,
-   "count": 83,
-   "totalSec": 4945.1,
+   "pageEnd": 126,
+   "count": 109,
+   "totalSec": 6550.2,
    "items": [
     {
      "page": 7,
@@ -677,6 +677,214 @@
      "dur": 68.0,
      "size": 568964,
      "id": "1S3G3sFwaGhWry4NAwmzoXnh9SVWyajv6"
+    },
+    {
+     "page": 99,
+     "file": "p099_Phonics_in_Context.mp3",
+     "title": "Phonics in Context: short o sentence parts (5)",
+     "dur": 57.8,
+     "size": 491204,
+     "id": "1moqQ4CYlreQYf-1mD5Tn_Qj6E1Izle5X"
+    },
+    {
+     "page": 100,
+     "file": "p100_Hop_Bug_Hop.mp3",
+     "title": "Phonics in Context: poem Hop, Bug, Hop! + sentence order (5)",
+     "dur": 52.6,
+     "size": 464588,
+     "id": "1FDUUkjEszLWsYo6s52f5FBDwuiYcMsvZ"
+    },
+    {
+     "page": 101,
+     "file": "p101_Hop_Pop.mp3",
+     "title": "Phonics in Context: story Hop, Pop! (short o)",
+     "dur": 44.1,
+     "size": 373436,
+     "id": "1-j6ZVpOkcQJuJI45Rd9uB9Iz05F4CNvU"
+    },
+    {
+     "page": 102,
+     "file": "p102_A_Hot_Pot.mp3",
+     "title": "Phonics and Writing: A Hot Pot! (word box)",
+     "dur": 33.7,
+     "size": 292700,
+     "id": "1jOezsbs04-Qc99PdGwb6gDyHUWE2QUhG"
+    },
+    {
+     "page": 103,
+     "file": "p103_Assessment.mp3",
+     "title": "Assessment Check-Up: short o (12 pictures)",
+     "dur": 70.7,
+     "size": 593780,
+     "id": "1J6gCo8FWJNMayC-M--BuhTFwKtXhUL9V"
+    },
+    {
+     "page": 104,
+     "file": "p104_Cumulative_Review.mp3",
+     "title": "Cumulative Review: short vowel sound in picture names (12 words)",
+     "dur": 86.9,
+     "size": 737756,
+     "id": "1FcIYmwviocmGSndf0EImVI2zUf9hCZsx"
+    },
+    {
+     "page": 105,
+     "file": "p105_Assessment.mp3",
+     "title": "Assessment Check-Up: mixed short vowels (3 choices each, 12 items)",
+     "dur": 82.8,
+     "size": 700556,
+     "id": "1WKcQ_yo0kWgHbPK6K7FYa31AGpeqteEb"
+    },
+    {
+     "page": 106,
+     "file": "p106_Assessment.mp3",
+     "title": "Assessment Check-Up: mixed short vowels (3 choices each, 12 items)",
+     "dur": 90.8,
+     "size": 754580,
+     "id": "1eM4uvyq_iSoBxArDvtZ2BC45KxL7YeVR"
+    },
+    {
+     "page": 107,
+     "file": "p107_A_Snug_Bug.mp3",
+     "title": "Phonemic Awareness: Short u poem A Snug Bug + Oral Language",
+     "dur": 40.6,
+     "size": 369836,
+     "id": "1kVT300aNethppCJXjTtx2lb9pCuOsjij"
+    },
+    {
+     "page": 108,
+     "file": "p108_short_u.mp3",
+     "title": "Sound to Symbol: short u (15 pictures)",
+     "dur": 64.1,
+     "size": 542948,
+     "id": "156uxGrvrhLrg6NTurg6Tdp6DzKR7VWK2"
+    },
+    {
+     "page": 109,
+     "file": "p109_Blending_short_u.mp3",
+     "title": "Blending Phonemes: short u (blend + 3 picture choices)",
+     "dur": 76.6,
+     "size": 625700,
+     "id": "1PStGoKWPJMTZ0Gd6Yi3FXNbayIakVB7p"
+    },
+    {
+     "page": 110,
+     "file": "p110_Blending_short_u.mp3",
+     "title": "Blending Phonemes: short u (2 blends + picture)",
+     "dur": 69.5,
+     "size": 575924,
+     "id": "11Nd_yT20APj67Wn-0ahUXP3EGsoWnS5U"
+    },
+    {
+     "page": 111,
+     "file": "p111_Onsets_and_Rimes.mp3",
+     "title": "Onsets and Rimes: short u rhyming pictures",
+     "dur": 51.5,
+     "size": 430964,
+     "id": "1BTr2XvdE2go-rHCWCLYY0k-fLtiiS4jK"
+    },
+    {
+     "page": 112,
+     "file": "p112_Blending_Onsets_Rimes.mp3",
+     "title": "Blending Onsets and Rimes: short u 1",
+     "dur": 62.6,
+     "size": 521324,
+     "id": "1gJRNKliFePC_APqu9VNTxrFT4yCN4RV9"
+    },
+    {
+     "page": 113,
+     "file": "p113_Blending_Onsets_Rimes.mp3",
+     "title": "Blending Onsets and Rimes: short u 2",
+     "dur": 73.4,
+     "size": 601652,
+     "id": "1VOTUcPzJpqCH8C9gHCpBVsh84orOxhHx"
+    },
+    {
+     "page": 114,
+     "file": "p114_Word_Building.mp3",
+     "title": "Word Building: ug, un, ut word families",
+     "dur": 46.2,
+     "size": 373532,
+     "id": "1PunBA9sMl6tMUo5vo1nvNYbdibelxce8"
+    },
+    {
+     "page": 115,
+     "file": "p115_Reading_Words.mp3",
+     "title": "Reading Words: short u (3 choices each)",
+     "dur": 92.6,
+     "size": 761396,
+     "id": "1uYSBgNer7Szjvp0XyzEMFhQmD4z1VLl_"
+    },
+    {
+     "page": 116,
+     "file": "p116_Writing_Words.mp3",
+     "title": "Writing Words: short u (3 choices each)",
+     "dur": 71.8,
+     "size": 593372,
+     "id": "161wgv2dDO9q49Pp2rZyGTt1NwSdJde7D"
+    },
+    {
+     "page": 119,
+     "file": "p119_Phonics_in_Context.mp3",
+     "title": "Phonics in Context: short u sentences",
+     "dur": 72.6,
+     "size": 610388,
+     "id": "1inGk_v3k-hxk51jxcihg_6_gWUKhbI67"
+    },
+    {
+     "page": 120,
+     "file": "p120_A_Buggy_Lunch.mp3",
+     "title": "Phonics in Context: poem A Buggy Lunch + 4 sentences",
+     "dur": 50.7,
+     "size": 449372,
+     "id": "13yW-x6yTlYn7gBNoKjfJXTU7GSYtGRQ1"
+    },
+    {
+     "page": 121,
+     "file": "p121_The_Rug.mp3",
+     "title": "Phonics in Context: story The Rug (short u)",
+     "dur": 43.3,
+     "size": 376364,
+     "id": "1IZz15-P5s_LMAcan1cd4UGN889aHfDr4"
+    },
+    {
+     "page": 122,
+     "file": "p122_Mud_Mud_Mud.mp3",
+     "title": "Phonics and Writing: Mud! Mud! Mud! (word box)",
+     "dur": 35.3,
+     "size": 301748,
+     "id": "1NF85g78iefdt8Qe10Gx2PFXB1AvEgCZ7"
+    },
+    {
+     "page": 123,
+     "file": "p123_Assessment.mp3",
+     "title": "Assessment Check-Up: short u (12 pictures)",
+     "dur": 67.5,
+     "size": 571532,
+     "id": "1Duu2YqpPQp17ZlQ58YxPG2aPGEj13013"
+    },
+    {
+     "page": 124,
+     "file": "p124_Cumulative_Review.mp3",
+     "title": "Cumulative Review: find six hidden short vowel words",
+     "dur": 50.3,
+     "size": 435884,
+     "id": "1BvlYOtGo-U0eopwoAj4vliMEQHu4edJx"
+    },
+    {
+     "page": 125,
+     "file": "p125_Teds_Room.mp3",
+     "title": "Phonemic Awareness: Short e poem Ted's Room + Oral Language",
+     "dur": 46.6,
+     "size": 418484,
+     "id": "1cFkVFKQdx9OJ8hgNJWz-WevZfAFh8spn"
+    },
+    {
+     "page": 126,
+     "file": "p126_short_e.mp3",
+     "title": "Sound to Symbol: short e (15 pictures)",
+     "dur": 70.5,
+     "size": 599876,
+     "id": "1K_mENgUpIB1cg2rU8i9jZii-TeMmtBmL"
     }
    ]
   },
@@ -687,9 +895,9 @@
    "folderName": "Sadlier_Phonics_K_Audio_NEW",
    "folderUrl": "https://drive.google.com/drive/folders/1lemc-sNkwe0IjTj2si_RoKnFap3cbMib",
    "pageStart": 7,
-   "pageEnd": 66,
-   "count": 56,
-   "totalSec": 2210.7,
+   "pageEnd": 96,
+   "count": 86,
+   "totalSec": 3354.2,
    "items": [
     {
      "page": 7,
@@ -1138,6 +1346,246 @@
      "dur": 35.4,
      "size": 313268,
      "id": "1sqmed691YIjIXvlCJNIh3JTxlesFGwuN"
+    },
+    {
+     "page": 67,
+     "file": "p067_Initial_d.mp3",
+     "title": "Oral Language / Phonemic Awareness: Initial d",
+     "dur": 24.0,
+     "size": 216044,
+     "id": "1CE-lx9ZR6Kh5-GH06hZLCkfFmNKCPMMj"
+    },
+    {
+     "page": 68,
+     "file": "p068_Letter_Recognition_Dd.mp3",
+     "title": "Letter Recognition: D and d (Dorrie Deer)",
+     "dur": 48.2,
+     "size": 405716,
+     "id": "1VmsV7kSHJteKp5O6VqShAHa2ypP95nJM"
+    },
+    {
+     "page": 69,
+     "file": "p069_Sound_to_Symbol_Dd.mp3",
+     "title": "Sound to Symbol: D and d (Doctor Dee maze)",
+     "dur": 27.0,
+     "size": 239804,
+     "id": "1feN6fuNLAvnyRlROm0iMnrpcJqintp2H"
+    },
+    {
+     "page": 70,
+     "file": "p070_Sound_to_Symbol_Dd_2.mp3",
+     "title": "Sound to Symbol: D and d Dance! action pictures (6 pictures)",
+     "dur": 29.3,
+     "size": 245300,
+     "id": "1Ys0QjZIq6UCZ634OboQXc2a4d2fa1AyS"
+    },
+    {
+     "page": 71,
+     "file": "p071_Initial_k.mp3",
+     "title": "Phonemic Awareness: Initial k (9 pictures)",
+     "dur": 38.1,
+     "size": 322652,
+     "id": "1VmXADc0pL4TWnm7kNSA1xeIdts7JbXL-"
+    },
+    {
+     "page": 72,
+     "file": "p072_Letter_Recognition_Cc.mp3",
+     "title": "Letter Recognition: C and c (Cammy Camel)",
+     "dur": 41.3,
+     "size": 353732,
+     "id": "1rYU-iTw0SLO2qKqXV9NkTN-pRjAwdm5O"
+    },
+    {
+     "page": 73,
+     "file": "p073_Sound_to_Symbol_Cc.mp3",
+     "title": "Sound to Symbol: C and c (6 pictures)",
+     "dur": 29.9,
+     "size": 256100,
+     "id": "17tjth1Fvgd_NDcJiz-XVAUZJRDiuRVp7"
+    },
+    {
+     "page": 74,
+     "file": "p074_Sound_to_Symbol_Cc_2.mp3",
+     "title": "Sound to Symbol: C and c Carl cuts carefully (6 pictures)",
+     "dur": 29.1,
+     "size": 248876,
+     "id": "1s3Fq-6v3isqYVV_kXZ06QsN3WgBVo86U"
+    },
+    {
+     "page": 75,
+     "file": "p075_Review_l_d_c.mp3",
+     "title": "Review: beginning sounds l, d, c (9 pictures)",
+     "dur": 28.6,
+     "size": 242132,
+     "id": "1D7uoU5h61L3hlwEelEOMDJA4weKNZj5i"
+    },
+    {
+     "page": 76,
+     "file": "p076_Final_d.mp3",
+     "title": "Phonemic Awareness: Ending sound d (Dad) (10 pictures)",
+     "dur": 34.9,
+     "size": 299900,
+     "id": "1kI-K3akHfrKYupTAadHBIVC2gBe_9YnI"
+    },
+    {
+     "page": 77,
+     "file": "p077_Initial_n.mp3",
+     "title": "Phonemic Awareness: Initial n (6 pictures)",
+     "dur": 43.7,
+     "size": 375596,
+     "id": "1F1kDIRO5RanRQwDs4UbDc-cLpE_msPy2"
+    },
+    {
+     "page": 78,
+     "file": "p078_Letter_Recognition_Nn.mp3",
+     "title": "Letter Recognition: N and n (Norman Newt)",
+     "dur": 57.5,
+     "size": 465020,
+     "id": "1uCYNipU6Tn3nQq0dcnXSz35mMR8rAK9j"
+    },
+    {
+     "page": 79,
+     "file": "p079_Sound_to_Symbol_Nn.mp3",
+     "title": "Sound to Symbol: N and n (navigator maze)",
+     "dur": 27.9,
+     "size": 246188,
+     "id": "1JvVCVXNI2UyhMFElwXEX7gcrXrcBnf6T"
+    },
+    {
+     "page": 80,
+     "file": "p080_Sound_to_Symbol_Nn_2.mp3",
+     "title": "Sound to Symbol: N and n Now it's ninety-nine degrees (6 pictures)",
+     "dur": 35.7,
+     "size": 307244,
+     "id": "188Riz7lgujjYfNd4RjLLpRWten4k3qf1"
+    },
+    {
+     "page": 81,
+     "file": "p081_Initial_g.mp3",
+     "title": "Oral Language / Phonemic Awareness: Initial g",
+     "dur": 25.0,
+     "size": 228236,
+     "id": "1RiJ44xLHX0H1K-OmYpMZUsR9jLuj8yoa"
+    },
+    {
+     "page": 82,
+     "file": "p082_Letter_Recognition_Gg.mp3",
+     "title": "Letter Recognition: G and g (Gertrude Goat tic-tac-toe)",
+     "dur": 76.3,
+     "size": 632756,
+     "id": "198tfgkiK7aUOW26slWYLd4NYzBk_LLte"
+    },
+    {
+     "page": 83,
+     "file": "p083_Sound_to_Symbol_Gg.mp3",
+     "title": "Sound to Symbol: G and g (6 pictures)",
+     "dur": 29.4,
+     "size": 250940,
+     "id": "1AwlYOR3q_Qxh8qqvpLBThJwsr4gpgOgD"
+    },
+    {
+     "page": 84,
+     "file": "p084_Sound_to_Symbol_Gg_2.mp3",
+     "title": "Sound to Symbol: G and g (4 pictures)",
+     "dur": 32.0,
+     "size": 282140,
+     "id": "13uX5r2R3cOtBYYQjJkXAluyqNHLT3ENJ"
+    },
+    {
+     "page": 85,
+     "file": "p085_Initial_w.mp3",
+     "title": "Phonemic Awareness: Initial w (6 pictures)",
+     "dur": 38.1,
+     "size": 325700,
+     "id": "1TWNdliVCFrTkC__JfD3UKRMLXxEVn8pj"
+    },
+    {
+     "page": 86,
+     "file": "p086_Letter_Recognition_Ww.mp3",
+     "title": "Letter Recognition: W and w (Wanda Walrus)",
+     "dur": 50.3,
+     "size": 429428,
+     "id": "14SXZCxF35D2BfgBBzjN5bSnB3VG7Osp2"
+    },
+    {
+     "page": 87,
+     "file": "p087_Sound_to_Symbol_Ww.mp3",
+     "title": "Sound to Symbol: W and w (6 pictures)",
+     "dur": 33.0,
+     "size": 295604,
+     "id": "1fyB6e4lJgRorWAvy-25xkxnvDqb8I0A6"
+    },
+    {
+     "page": 88,
+     "file": "p088_Sound_to_Symbol_Ww_2.mp3",
+     "title": "Sound to Symbol: W and w Waldo welds a wagon action pictures (6 pictures)",
+     "dur": 34.3,
+     "size": 294140,
+     "id": "1hq4s7jK29wAe3fDoZVY5V1KXWdwDgBKp"
+    },
+    {
+     "page": 89,
+     "file": "p089_Review_n_g_w.mp3",
+     "title": "Review: beginning sounds n, g, w (6 pictures)",
+     "dur": 30.5,
+     "size": 264788,
+     "id": "1GFcE0SOdTRHctOy_zAnpLZrOEDqUDLeA"
+    },
+    {
+     "page": 90,
+     "file": "p090_Final_n_g.mp3",
+     "title": "Phonemic Awareness: Ending sounds n (Dan) and g (Meg) (12 pictures)",
+     "dur": 45.1,
+     "size": 385364,
+     "id": "1O4PubHpMu4m9LT9axeAfGCOAuaDFxVXy"
+    },
+    {
+     "page": 91,
+     "file": "p091_High_Frequency_Words.mp3",
+     "title": "High-Frequency Words: a, be, can, I + 4 sentences",
+     "dur": 45.2,
+     "size": 397124,
+     "id": "1dikUbtTjc6KuMIvjvwy6rJ7vkiPG8DZ3"
+    },
+    {
+     "page": 92,
+     "file": "p092_Review_High_Frequency_Words.mp3",
+     "title": "Review: is, be, for, a + 4 sentences",
+     "dur": 34.2,
+     "size": 295004,
+     "id": "1QKW0I3bNTZ4tfnOrahQTuH7TSq1fl2rr"
+    },
+    {
+     "page": 93,
+     "file": "p093_Cumulative_Review.mp3",
+     "title": "Cumulative Review: beginning sounds l, d, c, n, g, w (6 rows)",
+     "dur": 65.5,
+     "size": 534980,
+     "id": "1nqzDuz_YLqxilp3DRfQZ5196k3xOwP50"
+    },
+    {
+     "page": 94,
+     "file": "p094_Cumulative_Review_2.mp3",
+     "title": "Cumulative Review: glue the beginning letter next to the picture (6 pictures)",
+     "dur": 37.2,
+     "size": 316148,
+     "id": "1W0G3zgvdH_5-qBfArRrEaZBRtHNPRThw"
+    },
+    {
+     "page": 95,
+     "file": "p095_Learn_About_Astronauts.mp3",
+     "title": "Nonfiction Text: Learn About Astronauts",
+     "dur": 50.2,
+     "size": 439772,
+     "id": "1E7AnvgyS-bhkWAfMQgUtDBp0I5y5MTqW"
+    },
+    {
+     "page": 96,
+     "file": "p096_Writing_Off_to_Work_I_Go.mp3",
+     "title": "Writing: Now, It's Off to Work I Go (I will work ___)",
+     "dur": 22.0,
+     "size": 194612,
+     "id": "1nQV6z-Ja2VBvQAk8Emf5UKPrCIU28Vfm"
     }
    ]
   }

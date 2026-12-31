@@ -1,6 +1,6 @@
-/* ILS Sadlier Phonics 전자책 뷰어 — 오프라인 캐시 서비스워커 (v1.1)
+/* ILS Sadlier Phonics 전자책 뷰어 — 오프라인 캐시 서비스워커 (v1.2)
    PDF·음원 파일은 저장하지 않는다. 플레이어 셸(HTML/CSS/JS/맵)만 캐시. */
-const CACHE = 'ils-sadlier-player-v1-1';
+const CACHE = 'ils-sadlier-player-v1-2';
 const ASSETS = ['./', './index.html', './audio_map.json', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', function (event) {
