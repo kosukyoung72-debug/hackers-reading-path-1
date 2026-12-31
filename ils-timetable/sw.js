@@ -1,7 +1,7 @@
-/* ILS 학생 통합 시간표 웹앱 v1.1 — 오프라인 캐시 서비스워커
+/* ILS 학생 통합 시간표 웹앱 v1.2 — 오프라인 캐시 서비스워커
    - data.json · 화면 열기(navigate)는 네트워크 우선 → data.json만 바꿔 올리면 바로 반영
    - 나머지 정적 파일은 캐시 우선 (캐시 이름을 바꾸면 새로 받음) */
-const CACHE = 'ils-student-timetable-v1-1';
+const CACHE = 'ils-student-timetable-v1-2';
 const ASSETS = ['./index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', function (event) {
