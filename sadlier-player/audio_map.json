@@ -1,7 +1,7 @@
 {
- "version": "1.9",
+ "version": "2.0",
  "generatedAt": "2027-01-01",
- "note": "Sadlier Phonics 오디오 메타데이터 (파일명·쪽수·제목·길이·Drive 파일 ID만). 음원 데이터 없음. PDF 쪽번호 = 책 쪽번호 1:1. (10차 p.277~306 A 27개 반영 — A p.7~306 268개·K p.7~236 207개)",
+ "note": "Sadlier Phonics 오디오 메타데이터 (파일명·쪽수·제목·길이·Drive 파일 ID만). 음원 데이터 없음. PDF 쪽번호 = 책 쪽번호 1:1. (11차 최종 p.307~332 A 23개 반영 — A·K 전권 완주! A p.7~332 291개·K p.7~236 207개·총 498개)",
  "books": {
   "A": {
    "label": "Level A",
@@ -10,9 +10,9 @@
    "folderName": "Sadlier_Phonics_A_Audio_NEW",
    "folderUrl": "https://drive.google.com/drive/folders/1pQyzXYDamjdLppSxUQg5RIihfMQlVeGI",
    "pageStart": 7,
-   "pageEnd": 306,
-   "count": 268,
-   "totalSec": 16796.0,
+   "pageEnd": 332,
+   "count": 291,
+   "totalSec": 18318.6,
    "items": [
     {
      "page": 7,
@@ -2157,6 +2157,190 @@
      "dur": 89.0,
      "size": 731156,
      "id": "1lytC9JSd7ZN3Tar5G3cEB2awEIJDv9BW"
+    },
+    {
+     "page": 307,
+     "file": "p307_Learn_About_Clouds.mp3",
+     "title": "Nonfiction Text: Learn About Clouds",
+     "dur": 56.2,
+     "size": 504956,
+     "id": "1EysXZ_81fR4UNwmPE2O6xuwXSItvCxtC"
+    },
+    {
+     "page": 308,
+     "file": "p308_Stuck_in_the_Mud.mp3",
+     "title": "Phonics and Writing: Stuck in the Mud (word box)",
+     "dur": 41.3,
+     "size": 352988,
+     "id": "1dbMvgLovX78B2D3BD-NIP9FEWcD1zI5Q"
+    },
+    {
+     "page": 309,
+     "file": "p309_Review_Consonant_Digraph_Riddles.mp3",
+     "title": "Review: consonant digraph riddles (5 riddles: cherry, whale, thorn, sheep, lock)",
+     "dur": 67.2,
+     "size": 586244,
+     "id": "1dGmjyWD1hCF3CGEvNHNzYFvA0xoPo50P"
+    },
+    {
+     "page": 310,
+     "file": "p310_Assessment_digraphs.mp3",
+     "title": "Assessment Check-Up: consonant digraphs (12 pictures: th sh wh ch ck)",
+     "dur": 59.4,
+     "size": 509900,
+     "id": "19dwk8rRrOy0olqED5oNXIw3GU_UWuwtY"
+    },
+    {
+     "page": 313,
+     "file": "p313_Tommy.mp3",
+     "title": "Read Aloud: Tommy (Gwendolyn Brooks) + Oral Language",
+     "dur": 45.5,
+     "size": 393284,
+     "id": "1RPI9p82y34mfEvD9uJRHFTdl6fvMkU2C"
+    },
+    {
+     "page": 315,
+     "file": "p315_Compound_Words.mp3",
+     "title": "Compound Words: sun+flower, rain+coat, wheel+chair, wish+bone, butter+fly (5 items)",
+     "dur": 61.9,
+     "size": 539612,
+     "id": "1M4Kemt4tSbWr4EJG1Bt3_V0ttii6j6eX"
+    },
+    {
+     "page": 316,
+     "file": "p316_Work_Together_compound_words.mp3",
+     "title": "Work Together: join Box 1 + Box 2 (mailbox, raincoat, wheelchair, shoelace, popcorn, backpack)",
+     "dur": 50.7,
+     "size": 439988,
+     "id": "1sREFit606dIpux1oU2ZMTtIB59Xy4mz5"
+    },
+    {
+     "page": 317,
+     "file": "p317_Contractions.mp3",
+     "title": "Contractions: she is, you are, it is, I am, we are, they are + write a sentence",
+     "dur": 82.0,
+     "size": 723212,
+     "id": "1G3RM7DRPMb7cuIcArpDne16GDuX0L0rQ"
+    },
+    {
+     "page": 318,
+     "file": "p318_Contractions_Two_Words.mp3",
+     "title": "Contractions: write the two words (12 items: I'll ... it'll)",
+     "dur": 96.7,
+     "size": 804524,
+     "id": "13AwF_8hURM5Ef7QVHEDJm9mw8nQMfyLO"
+    },
+    {
+     "page": 319,
+     "file": "p319_Spelling_and_Writing_contraction_sort.mp3",
+     "title": "Spelling and Writing: sort contractions (12 words + 5 headings)",
+     "dur": 46.6,
+     "size": 400604,
+     "id": "19yu8vISycvGjilPom-pM2-Aq9KfrYDD6"
+    },
+    {
+     "page": 320,
+     "file": "p320_Things_We_Do_in_Summer.mp3",
+     "title": "Spelling and Writing: Things We Do in Summer (12 contractions in word box)",
+     "dur": 31.5,
+     "size": 272612,
+     "id": "1hOhjb1a1lg42pK9PBEQn1tL-OFr06Ll-"
+    },
+    {
+     "page": 321,
+     "file": "p321_Inflectional_Ending_s.mp3",
+     "title": "Inflectional Ending s: dig, plant, water, grow, pick (5 sentences)",
+     "dur": 67.8,
+     "size": 587084,
+     "id": "1LViZ1BEdLero9sUB6DMcADQ0SsxTmlgM"
+    },
+    {
+     "page": 322,
+     "file": "p322_Inflectional_Endings_ing_ed.mp3",
+     "title": "Inflectional Endings ing and ed: mix, kick, yell, crawl (4 root words)",
+     "dur": 79.6,
+     "size": 688460,
+     "id": "1NxfXcLhQCQCFQmQ0qEj7P0udDBWVh1PV"
+    },
+    {
+     "page": 323,
+     "file": "p323_Root_Words.mp3",
+     "title": "Work Together: find the ending and print the root word (5 sentences: plant, quack, play, spill, sail)",
+     "dur": 49.5,
+     "size": 433508,
+     "id": "1zNFFdDWyhInQbsEQLcrfDkkB9U5_Dn5O"
+    },
+    {
+     "page": 324,
+     "file": "p324_Living_Things_Grow.mp3",
+     "title": "Words with Inflectional Endings ing and ed in Context: Living Things Grow (poem) + 2 questions",
+     "dur": 53.0,
+     "size": 470348,
+     "id": "1sAyjI8JzCpDIzoC5yoE7kOLKtjQw5zYm"
+    },
+    {
+     "page": 325,
+     "file": "p325_High_Frequency_Words_ask_going_he_just_play_up.mp3",
+     "title": "High-Frequency Words: ask, going, he, just, play, up + 6 sentences",
+     "dur": 57.2,
+     "size": 497804,
+     "id": "1_jILa90yt_8AGMRUY2pnTXu9jGYuf6J4"
+    },
+    {
+     "page": 326,
+     "file": "p326_Review_High_Frequency_Words_3.mp3",
+     "title": "Review: high-frequency words + Check-Up",
+     "dur": 99.8,
+     "size": 820700,
+     "id": "1HBYy1MI7K4YuAlvDtpxCiKBim43rG5lc"
+    },
+    {
+     "page": 327,
+     "file": "p327_Learn_About_Growing.mp3",
+     "title": "Nonfiction Text: Learn About Growing",
+     "dur": 54.9,
+     "size": 467660,
+     "id": "1ufntld1VEaqHpllmy6iS2kN1gfFIsZEi"
+    },
+    {
+     "page": 328,
+     "file": "p328_Looking_Around_the_Neighborhood.mp3",
+     "title": "Phonics and Writing: Looking Around the Neighborhood (word box: s, ed, ing endings)",
+     "dur": 45.1,
+     "size": 390620,
+     "id": "1RmGEnX8v27tjw009gPvMAsuILDv3-BSY"
+    },
+    {
+     "page": 329,
+     "file": "p329_Assessment_Compound_Words.mp3",
+     "title": "Assessment Check-Up: compound words (8 items, 3 choices each: raincoat ... campfire)",
+     "dur": 92.6,
+     "size": 763268,
+     "id": "1kvTOlq0gxUCifFDuntrUxDXnGPqFMsmz"
+    },
+    {
+     "page": 330,
+     "file": "p330_Assessment_Contractions.mp3",
+     "title": "Assessment Check-Up: contractions (18 items, 3 choices each)",
+     "dur": 134.2,
+     "size": 1111340,
+     "id": "1w1tofzunOUpsYw63Xyaszznxwd4AZGcz"
+    },
+    {
+     "page": 331,
+     "file": "p331_Assessment_Inflectional_Endings.mp3",
+     "title": "Assessment Check-Up: words with inflectional endings (6 items, 3 choices each: raining ... sailing)",
+     "dur": 72.0,
+     "size": 613916,
+     "id": "1JM_oX8h-LnZAdiFeVxdCPafJ8CYHuJ24"
+    },
+    {
+     "page": 332,
+     "file": "p332_Assessment_Inflectional_Endings_2.mp3",
+     "title": "Assessment Check-Up: words with inflectional endings (6 items, 3 choices each: jumping ... filling)",
+     "dur": 77.9,
+     "size": 635396,
+     "id": "1SxEiHfyz7Jp1ot6-UQfH4JjJ_LYdZu2a"
     }
    ]
   },
