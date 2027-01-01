@@ -1,7 +1,7 @@
 {
- "version": "1.5",
+ "version": "1.6",
  "generatedAt": "2027-01-01",
- "note": "Sadlier Phonics 오디오 메타데이터 (파일명·쪽수·제목·길이·Drive 파일 ID만). 음원 데이터 없음. PDF 쪽번호 = 책 쪽번호 1:1. (6차 p.157~186 A·p.127~156 K 반영)",
+ "note": "Sadlier Phonics 오디오 메타데이터 (파일명·쪽수·제목·길이·Drive 파일 ID만). 음원 데이터 없음. PDF 쪽번호 = 책 쪽번호 1:1. (7차 p.187~216 A·p.157~186 K 반영)",
  "books": {
   "A": {
    "label": "Level A",
@@ -10,9 +10,9 @@
    "folderName": "Sadlier_Phonics_A_Audio_NEW",
    "folderUrl": "https://drive.google.com/drive/folders/1pQyzXYDamjdLppSxUQg5RIihfMQlVeGI",
    "pageStart": 7,
-   "pageEnd": 186,
-   "count": 160,
-   "totalSec": 9766.8,
+   "pageEnd": 216,
+   "count": 188,
+   "totalSec": 11563.3,
    "items": [
     {
      "page": 7,
@@ -1293,6 +1293,230 @@
      "dur": 57.6,
      "size": 498740,
      "id": "1lVCk2JbCKmFVY-kpcb_5zCYjoLmAbgk4"
+    },
+    {
+     "page": 187,
+     "file": "p187_The_Bike_and_the_Kite.mp3",
+     "title": "Phonics in Context: story The Bike and the Kite (long i)",
+     "dur": 40.5,
+     "size": 362180,
+     "id": "1jYWSThVMk0BAITe_x7Jbv0PNn_NgSiSb"
+    },
+    {
+     "page": 188,
+     "file": "p188_A_Five_Mile_Hike.mp3",
+     "title": "Phonics and Writing: A Five-Mile Hike (word box)",
+     "dur": 35.0,
+     "size": 291692,
+     "id": "1apcdX5A5ib-3zwu3JlHNXLhypD6PcdZ2"
+    },
+    {
+     "page": 189,
+     "file": "p189_Assessment.mp3",
+     "title": "Assessment Check-Up: long i (12 pictures)",
+     "dur": 53.8,
+     "size": 463268,
+     "id": "1O-6YKfFxayAobLVSznMo1joHWrCNuZq8"
+    },
+    {
+     "page": 190,
+     "file": "p190_Cumulative_Review.mp3",
+     "title": "Cumulative Review: a or i word pairs (6 puzzles)",
+     "dur": 52.8,
+     "size": 444812,
+     "id": "10zeOFeuEVqFfWWyHYFvuCV1x5xLKD3Ig"
+    },
+    {
+     "page": 191,
+     "file": "p191_Let_It_Snow.mp3",
+     "title": "Phonemic Awareness: Long o poem Let It Snow + Oral Language",
+     "dur": 39.8,
+     "size": 348020,
+     "id": "1ro4B4nGKriSFB0hQwqz5Zcq4UxVYpV22"
+    },
+    {
+     "page": 192,
+     "file": "p192_Long_o.mp3",
+     "title": "Phonemic Awareness: Long o (16 pictures)",
+     "dur": 72.8,
+     "size": 631580,
+     "id": "1X2NDKI2yPeBwvlu7yZoanrNTgdkEO1TO"
+    },
+    {
+     "page": 193,
+     "file": "p193_Sound_to_Symbol_oe.mp3",
+     "title": "Sound to Symbol: o_e (long o, silent e)",
+     "dur": 64.3,
+     "size": 553748,
+     "id": "15U1cENoqnIhdLTPleUVQ40rr84UcH2pm"
+    },
+    {
+     "page": 194,
+     "file": "p194_Sound_to_Symbol_oa_ow.mp3",
+     "title": "Sound to Symbol: oa and ow (long o)",
+     "dur": 68.6,
+     "size": 576284,
+     "id": "1qAgUpCRTIAfHo6QVXCwSkhMFNwM-5WZn"
+    },
+    {
+     "page": 195,
+     "file": "p195_Onsets_and_Rimes.mp3",
+     "title": "Onsets and Rimes: long o rhyming words (8 pictures)",
+     "dur": 109.0,
+     "size": 896660,
+     "id": "1EDCns0ciV9mfDvkgU-1jA4ltv9wZ3rj7"
+    },
+    {
+     "page": 196,
+     "file": "p196_Onsets_and_Rimes_2.mp3",
+     "title": "Onsets and Rimes: long o rhyming pictures",
+     "dur": 42.5,
+     "size": 365660,
+     "id": "1LLvN_5-WmcLum4xNwLJHBQClpbHx7hES"
+    },
+    {
+     "page": 197,
+     "file": "p197_Word_Building.mp3",
+     "title": "Word Building: ose, oat, ow word families",
+     "dur": 45.4,
+     "size": 388100,
+     "id": "1lQ4UZ0Swp_QAkJwFVLqEPf1skEtLdPOd"
+    },
+    {
+     "page": 198,
+     "file": "p198_Reading_Words.mp3",
+     "title": "Reading Words: long o (3 choices each)",
+     "dur": 132.4,
+     "size": 1087196,
+     "id": "1oEjus-H9W-MfJSgIAWvvCCl3wOt0B7Vm"
+    },
+    {
+     "page": 199,
+     "file": "p199_Writing_Words.mp3",
+     "title": "Writing Words: long o (3 choices each)",
+     "dur": 73.4,
+     "size": 617036,
+     "id": "1v352RL4IAKB27LhIuUpXV0GacYYbY59r"
+    },
+    {
+     "page": 200,
+     "file": "p200_Vowel_Discrimination.mp3",
+     "title": "Vowel Discrimination: long o and short o (16 pictures)",
+     "dur": 87.3,
+     "size": 723956,
+     "id": "1ePJM8As_hv_-uWILh-AiI2Deh0OTm3jc"
+    },
+    {
+     "page": 203,
+     "file": "p203_Phonics_in_Context.mp3",
+     "title": "Phonics in Context: long o sentences",
+     "dur": 78.9,
+     "size": 688076,
+     "id": "1EqZu4dFk1jpzJRYzdqrTwtGrw50eatrI"
+    },
+    {
+     "page": 204,
+     "file": "p204_Tadpole_to_Toad.mp3",
+     "title": "Phonics in Context: Tadpole to Toad + 4 sentences",
+     "dur": 70.5,
+     "size": 595820,
+     "id": "10lGkq-iVVUrMYtvJVYBWA2JcfCHyJ1XD"
+    },
+    {
+     "page": 205,
+     "file": "p205_Rose_Mows.mp3",
+     "title": "Phonics in Context: story Rose Mows (long o)",
+     "dur": 46.5,
+     "size": 410588,
+     "id": "1bhkzfAKAFOKqz7lfNZavJnLL6R_ah3Cu"
+    },
+    {
+     "page": 206,
+     "file": "p206_Welcome_to_Camp_La_Goat_Ta.mp3",
+     "title": "Phonics and Writing: Welcome to Camp La-Goat-Ta (word box)",
+     "dur": 40.3,
+     "size": 340628,
+     "id": "1NAHWG8z1jB64aTsOsDYP5rVBuSMM-pSQ"
+    },
+    {
+     "page": 207,
+     "file": "p207_Assessment.mp3",
+     "title": "Assessment Check-Up: long o (12 pictures)",
+     "dur": 55.9,
+     "size": 486356,
+     "id": "1c6k8aTdeoNLoHJSjP2XSS7X95y6q89h6"
+    },
+    {
+     "page": 208,
+     "file": "p208_Cumulative_Review.mp3",
+     "title": "Cumulative Review: combine words from three boxes to make sentences",
+     "dur": 45.4,
+     "size": 389228,
+     "id": "1vTBVN2oQknk6iK2ruqLApuEG-8loDn55"
+    },
+    {
+     "page": 209,
+     "file": "p209_Assessment.mp3",
+     "title": "Assessment Check-Up: long vowels a, i, o (3 choices each, 12 items)",
+     "dur": 84.7,
+     "size": 700916,
+     "id": "1ks3x_y5J5YM9_pztwXSDlQBzEKWWcAzi"
+    },
+    {
+     "page": 210,
+     "file": "p210_Assessment_2.mp3",
+     "title": "Assessment: long vowels a, i, o (3 choices each, 12 items)",
+     "dur": 96.0,
+     "size": 797540,
+     "id": "1nzNMpd_wMujQ0plQVittWvtsY0Zj_UBW"
+    },
+    {
+     "page": 211,
+     "file": "p211_June.mp3",
+     "title": "Phonemic Awareness: Long u poem June + Oral Language",
+     "dur": 47.6,
+     "size": 400748,
+     "id": "11aW02kCJSrEmaP3A4N4nNQ5opEJG2edU"
+    },
+    {
+     "page": 212,
+     "file": "p212_Long_u.mp3",
+     "title": "Phonemic Awareness: Long u (12 pictures)",
+     "dur": 65.9,
+     "size": 547844,
+     "id": "1SfeTj9Ks5R7D924X0KHVs8HijEtA-Zu1"
+    },
+    {
+     "page": 213,
+     "file": "p213_Sound_to_Symbol_ue.mp3",
+     "title": "Sound to Symbol: u_e (long u, silent e)",
+     "dur": 70.5,
+     "size": 612236,
+     "id": "1O0UiYSXZt1ubf9wVc7T6aPo5AjHgdLFI"
+    },
+    {
+     "page": 214,
+     "file": "p214_Sound_to_Symbol_ui_ue.mp3",
+     "title": "Sound to Symbol: ui and ue (long u)",
+     "dur": 49.3,
+     "size": 418940,
+     "id": "10F1iu7Ji5IDXyG_0Q9sWLE1b1gBuJvHr"
+    },
+    {
+     "page": 215,
+     "file": "p215_Three_in_a_Row.mp3",
+     "title": "Sound to Symbol: long u three-in-a-row game (3 games of 9 words/pictures)",
+     "dur": 72.8,
+     "size": 601676,
+     "id": "1Ff1fmLEq_7coj3O56U6OOfmDvsfJ5SI0"
+    },
+    {
+     "page": 216,
+     "file": "p216_Onsets_and_Rimes.mp3",
+     "title": "Onsets and Rimes: long u rhyming words (6 rows)",
+     "dur": 54.6,
+     "size": 459836,
+     "id": "1URuMIlT7Y2w6pqu7hkZ4y3EaWG5AdBgT"
     }
    ]
   },
@@ -1303,9 +1527,9 @@
    "folderName": "Sadlier_Phonics_K_Audio_NEW",
    "folderUrl": "https://drive.google.com/drive/folders/1lemc-sNkwe0IjTj2si_RoKnFap3cbMib",
    "pageStart": 7,
-   "pageEnd": 156,
-   "count": 138,
-   "totalSec": 5260.3,
+   "pageEnd": 186,
+   "count": 164,
+   "totalSec": 6316.4,
    "items": [
     {
      "page": 7,
@@ -2410,6 +2634,214 @@
      "dur": 47.5,
      "size": 394052,
      "id": "1pcBDRF1I8bEuHF3CiiG821YnwQM3EeMG"
+    },
+    {
+     "page": 157,
+     "file": "p157_Sound_to_Symbol_i.mp3",
+     "title": "Sound to Symbol: short i (8 pictures)",
+     "dur": 27.8,
+     "size": 242372,
+     "id": "1ffdQpaYkEt3lYBaVfONZdWhOlB0eBFgg"
+    },
+    {
+     "page": 158,
+     "file": "p158_Sound_to_Symbol_i_2.mp3",
+     "title": "Phonemic Awareness / Sound to Symbol: short i Pick a bib for Pig! (6 pictures, i/u/o bubbles)",
+     "dur": 29.8,
+     "size": 257660,
+     "id": "1hkFT6M9osnLU078sn4K30479iWo7TY3_"
+    },
+    {
+     "page": 159,
+     "file": "p159_Blend_Phonemes_i.mp3",
+     "title": "Blend Phonemes: short i (bib, fin, kit + picture choices)",
+     "dur": 43.5,
+     "size": 360092,
+     "id": "1bLfIPXOG2D8MWq1Mr36-Dc0FpBoyRClk"
+    },
+    {
+     "page": 160,
+     "file": "p160_Blend_Phonemes_i_2.mp3",
+     "title": "Blend Phonemes: short i (6 words + picture choices)",
+     "dur": 60.9,
+     "size": 494540,
+     "id": "12iJaLxaMfrJ9093gbm02WA6jI1MX-pRz"
+    },
+    {
+     "page": 163,
+     "file": "p163_Decodable_Text.mp3",
+     "title": "Decodable Text: short i sentences (Can a pig sit? It can!)",
+     "dur": 35.0,
+     "size": 294452,
+     "id": "1qFecW1ZDx-zNhr_EhTOU6DnpP32uTlWz"
+    },
+    {
+     "page": 164,
+     "file": "p164_Fish_Swim_to_Win.mp3",
+     "title": "Phonics and Writing: Fish swim to win! (word box)",
+     "dur": 35.8,
+     "size": 299180,
+     "id": "1GRxcnU_rsOS6m3GumQPCmo9Bw0ytK-Rs"
+    },
+    {
+     "page": 165,
+     "file": "p165_Review_short_i.mp3",
+     "title": "Review: short i (5 rows of 3 pictures, print i and color)",
+     "dur": 46.3,
+     "size": 385292,
+     "id": "1h_3voP1hJ5UPflgfYcDZQLDD9ZmLzAW3"
+    },
+    {
+     "page": 166,
+     "file": "p166_Review_short_i_2.mp3",
+     "title": "Review: short i (9 pictures, print i on the line)",
+     "dur": 30.0,
+     "size": 250268,
+     "id": "1S2raOCer3OT7cPRBjiAKRyeHcV4vCUmx"
+    },
+    {
+     "page": 167,
+     "file": "p167_Short_o.mp3",
+     "title": "Phonemic Awareness: Short o (Olive jogs with Pop.) (maze)",
+     "dur": 24.4,
+     "size": 216884,
+     "id": "1vq4ZPnknQBhDUsBk1VWy3EFO9LW7Azce"
+    },
+    {
+     "page": 168,
+     "file": "p168_Letter_Recognition_Oo.mp3",
+     "title": "Letter Recognition: O and o (Ollie Octopus)",
+     "dur": 39.6,
+     "size": 345140,
+     "id": "1TTxHtsR1oug8PijRkedm-QGirMssodMl"
+    },
+    {
+     "page": 169,
+     "file": "p169_Sound_to_Symbol_o.mp3",
+     "title": "Sound to Symbol: short o Hop on! Hop off! (9 pictures, print o and color)",
+     "dur": 34.8,
+     "size": 297596,
+     "id": "1x_xAgq3OtWF9xMWBE8TrUjiw3fhcQ9Pb"
+    },
+    {
+     "page": 170,
+     "file": "p170_Sound_to_Symbol_o_2.mp3",
+     "title": "Phonemic Awareness / Sound to Symbol: short o Dot got a big box! (6 pictures, a/i/o bubbles)",
+     "dur": 33.7,
+     "size": 284252,
+     "id": "1lZ2dW_tZctSyT8vihoMkIubejessbtdV"
+    },
+    {
+     "page": 171,
+     "file": "p171_Blend_Phonemes_o.mp3",
+     "title": "Blend Phonemes: short o (cot, fox, log + picture choices)",
+     "dur": 43.2,
+     "size": 369692,
+     "id": "1VRhOEIPCztuaGhY1HVJEYeiTWz4kVU6f"
+    },
+    {
+     "page": 172,
+     "file": "p172_Blend_Phonemes_o_2.mp3",
+     "title": "Blend Phonemes: short o (6 words + picture choices)",
+     "dur": 53.1,
+     "size": 437084,
+     "id": "1f9MRpBuTpy2MRqKIslKqgxLSpQf4g_DX"
+    },
+    {
+     "page": 175,
+     "file": "p175_Decodable_Text.mp3",
+     "title": "Decodable Text: short o sentences (I am hot.)",
+     "dur": 33.7,
+     "size": 298892,
+     "id": "1L-8dysOxI7FivmfjaMF651313cu_64Ls"
+    },
+    {
+     "page": 176,
+     "file": "p176_Pops_Job.mp3",
+     "title": "Phonics and Writing: Pop's Job (word box)",
+     "dur": 32.1,
+     "size": 273332,
+     "id": "1JMIaF7oQ4hRRf8fqqggGePCiWDjvAMNJ"
+    },
+    {
+     "page": 177,
+     "file": "p177_Review_short_o.mp3",
+     "title": "Review: short o (9 pictures, color)",
+     "dur": 33.8,
+     "size": 273764,
+     "id": "1LVoiYDfOD6cogLfHQo-pSbUPWIHjZ3Bb"
+    },
+    {
+     "page": 178,
+     "file": "p178_Review_short_o_2.mp3",
+     "title": "Review: short o (9 pictures, print o on the line)",
+     "dur": 31.2,
+     "size": 264380,
+     "id": "1Rc9C0J6a1dI4ult0aTfIRNnsiQE3OVaV"
+    },
+    {
+     "page": 179,
+     "file": "p179_High_Frequency_Words.mp3",
+     "title": "High-Frequency Words: my, not, That, This + 4 sentences",
+     "dur": 84.7,
+     "size": 682028,
+     "id": "1jxD5LshRKJ_7rehJWLDPLOEkL5jjY-dH"
+    },
+    {
+     "page": 180,
+     "file": "p180_Review_High_Frequency_Words.mp3",
+     "title": "Review: high-frequency words my, that, for, you, this, not, me, is + Check-Up",
+     "dur": 52.1,
+     "size": 441620,
+     "id": "19dZn-MCW6EYah2Dkp09fT9hlGonlVr44"
+    },
+    {
+     "page": 181,
+     "file": "p181_Short_u.mp3",
+     "title": "Phonemic Awareness: Short u (Upton tugs at the rug.) (9 pictures)",
+     "dur": 33.4,
+     "size": 283532,
+     "id": "1Z1Fv64EPYej8orawJ7Xsj560qL-80NPT"
+    },
+    {
+     "page": 182,
+     "file": "p182_Letter_Recognition_Uu.mp3",
+     "title": "Letter Recognition: U and u (Ulma Umbrella Bird)",
+     "dur": 63.4,
+     "size": 538292,
+     "id": "1YsFb50cmH_EblKw3RJQrN9AceOfBDkoN"
+    },
+    {
+     "page": 183,
+     "file": "p183_Sound_to_Symbol_u.mp3",
+     "title": "Sound to Symbol: short u The cub has fun with the bug. (8 pictures)",
+     "dur": 32.4,
+     "size": 280508,
+     "id": "1Jl1JEZlXlb_nBnr3Q3j_VJKypRmlU8TP"
+    },
+    {
+     "page": 184,
+     "file": "p184_Sound_to_Symbol_u_2.mp3",
+     "title": "Phonemic Awareness / Sound to Symbol: short u Up, up, up went the bug! (6 pictures)",
+     "dur": 31.9,
+     "size": 275228,
+     "id": "1FcC3hksMhCACmsiOJRjbVAC-TE5GHU4V"
+    },
+    {
+     "page": 185,
+     "file": "p185_Blend_Phonemes_u.mp3",
+     "title": "Blend Phonemes: short u (cut, hug, run + picture choices)",
+     "dur": 44.3,
+     "size": 367676,
+     "id": "1682aUrZosq50SUIxX0-KJWHH6Wzvw1qH"
+    },
+    {
+     "page": 186,
+     "file": "p186_Blend_Phonemes_u_2.mp3",
+     "title": "Blend Phonemes: short u (6 words + picture choices)",
+     "dur": 45.2,
+     "size": 382940,
+     "id": "1w0FFNqahLwWSDmSWCrpU3LBUhIdoXhbY"
     }
    ]
   }
