@@ -1,7 +1,7 @@
 {
- "version": "1.7",
+ "version": "1.8",
  "generatedAt": "2027-01-01",
- "note": "Sadlier Phonics 오디오 메타데이터 (파일명·쪽수·제목·길이·Drive 파일 ID만). 음원 데이터 없음. PDF 쪽번호 = 책 쪽번호 1:1. (8차 p.217~246 A·p.187~216 K 반영)",
+ "note": "Sadlier Phonics 오디오 메타데이터 (파일명·쪽수·제목·길이·Drive 파일 ID만). 음원 데이터 없음. PDF 쪽번호 = 책 쪽번호 1:1. (9차 p.247~276 A·p.217~236 K 반영 — Book K 완주, p.237~240 부록·미니북 제외)",
  "books": {
   "A": {
    "label": "Level A",
@@ -10,9 +10,9 @@
    "folderName": "Sadlier_Phonics_A_Audio_NEW",
    "folderUrl": "https://drive.google.com/drive/folders/1pQyzXYDamjdLppSxUQg5RIihfMQlVeGI",
    "pageStart": 7,
-   "pageEnd": 246,
-   "count": 214,
-   "totalSec": 13239.8,
+   "pageEnd": 276,
+   "count": 241,
+   "totalSec": 15027.5,
    "items": [
     {
      "page": 7,
@@ -1725,6 +1725,222 @@
      "dur": 58.7,
      "size": 517676,
      "id": "1VEunRrJMBfN5AL1m8jZX-rrBz7fAKEJU"
+    },
+    {
+     "page": 247,
+     "file": "p247_Final_y.mp3",
+     "title": "Phonemic Awareness: Sounds of Final y as a Vowel (long i and long e)",
+     "dur": 78.3,
+     "size": 670268,
+     "id": "1JyV_u31JEyb9A_p3SNbiG9cnekIwQblX"
+    },
+    {
+     "page": 248,
+     "file": "p248_Writing_Words_Final_y.mp3",
+     "title": "Writing Words: final y (2 choices each, 12 items)",
+     "dur": 73.1,
+     "size": 600476,
+     "id": "1XvJiNpDJwJmlY6rMDb9tslMH5awKkv8p"
+    },
+    {
+     "page": 249,
+     "file": "p249_ar_Sound.mp3",
+     "title": "Phonemic Awareness: ar sound (car) (8 pictures)",
+     "dur": 48.6,
+     "size": 435260,
+     "id": "1mgY6R7vKIjtt7zSKNOW6H5V6GEDVdcnD"
+    },
+    {
+     "page": 250,
+     "file": "p250_Sound_to_Symbol_ar.mp3",
+     "title": "Sound to Symbol: ar (5 rows of 3 pictures)",
+     "dur": 51.4,
+     "size": 432188,
+     "id": "1dAkg-ke5YvbiC72dldhlR7ofkt8OK2_O"
+    },
+    {
+     "page": 251,
+     "file": "p251_or_Sound.mp3",
+     "title": "Phonemic Awareness: or sound (corn) (5 rows of 4 pictures)",
+     "dur": 61.4,
+     "size": 522428,
+     "id": "1JNZCLOQKq0mMxceioDbDG-FTCKvnM6y6"
+    },
+    {
+     "page": 252,
+     "file": "p252_Sound_to_Symbol_or.mp3",
+     "title": "Sound to Symbol: or (9 pictures)",
+     "dur": 58.6,
+     "size": 516572,
+     "id": "17Fu96ABxu6eAOO-7VUpPsu1xfmtJdAAj"
+    },
+    {
+     "page": 253,
+     "file": "p253_ur_Sound.mp3",
+     "title": "Phonemic Awareness: ur sound (turn) (5 rows of 4 pictures)",
+     "dur": 63.3,
+     "size": 544580,
+     "id": "1uD6hInLffRKKO8lhXnYKoVjlQtVEPutZ"
+    },
+    {
+     "page": 254,
+     "file": "p254_Sound_to_Symbol_er_ir_ur.mp3",
+     "title": "Sound to Symbol: er, ir, ur + 2 clues",
+     "dur": 75.7,
+     "size": 629228,
+     "id": "1YQwPdz1o8lbIv4zmCwox3UOx-8NAgOqn"
+    },
+    {
+     "page": 255,
+     "file": "p255_Spelling_and_Writing_sort.mp3",
+     "title": "Spelling and Writing: sort long vowel words (12 words + 7 headings)",
+     "dur": 43.6,
+     "size": 373388,
+     "id": "1JuUdoIQTgaVr0nOeLw2bEAJdELrAwBet"
+    },
+    {
+     "page": 256,
+     "file": "p256_Spelling_and_Writing_notes.mp3",
+     "title": "Spelling and Writing: Write notes to Jake and Lane (word box)",
+     "dur": 35.7,
+     "size": 312212,
+     "id": "1HQIsUDItpJJXtwu_ZI3LoYWKYKuOJFP9"
+    },
+    {
+     "page": 257,
+     "file": "p257_High_Frequency_Words.mp3",
+     "title": "High-Frequency Words: down, How, little, Please, Put, said + 6 sentences",
+     "dur": 58.9,
+     "size": 521300,
+     "id": "1poAFbOtA8F6ZT9wvPezcbbqlGhXFyJNi"
+    },
+    {
+     "page": 258,
+     "file": "p258_Review_High_Frequency_Words.mp3",
+     "title": "Review: high-frequency words + Check-Up",
+     "dur": 60.6,
+     "size": 522548,
+     "id": "1oiKUkAtCvM5gWracNZ8tT1FBcQfvWKBP"
+    },
+    {
+     "page": 259,
+     "file": "p259_Learn_About_Earth.mp3",
+     "title": "Nonfiction Text: Learn About Earth",
+     "dur": 50.9,
+     "size": 424556,
+     "id": "1Xp48euF_J5klEMjKaRkVPGAHHuGZVibR"
+    },
+    {
+     "page": 260,
+     "file": "p260_In_the_Yard.mp3",
+     "title": "Phonics and Writing: In the Yard (word box)",
+     "dur": 32.4,
+     "size": 292292,
+     "id": "1tNK3x3APWMz_LMddXK_dNq-XP01-f_AK"
+    },
+    {
+     "page": 261,
+     "file": "p261_Assessment_1.mp3",
+     "title": "Assessment: long vowels (15 items, 3 choices)",
+     "dur": 126.7,
+     "size": 1052996,
+     "id": "19tFYkdZfLwp7Q8LWwFcZkLlKjdwNnRw6"
+    },
+    {
+     "page": 262,
+     "file": "p262_Assessment_2.mp3",
+     "title": "Assessment: long vowels (15 items, 3 choices)",
+     "dur": 116.0,
+     "size": 950732,
+     "id": "1jA8a_iVN7J3LleUsDDw4zZ2FLnhMQtFT"
+    },
+    {
+     "page": 265,
+     "file": "p265_Ears_Hear.mp3",
+     "title": "Read Aloud: Ears Hear (Hymes) + Oral Language",
+     "dur": 61.0,
+     "size": 544196,
+     "id": "1KhtW7-tIO3aanDzF6yfzdvh_5SPf5ugr"
+    },
+    {
+     "page": 267,
+     "file": "p267_l_Blends.mp3",
+     "title": "Phonemic Awareness: sounds of l blends (5 rows)",
+     "dur": 80.7,
+     "size": 689204,
+     "id": "1Mz6OjYtSmDhbQoobw6H7qEeISCuqdNIT"
+    },
+    {
+     "page": 268,
+     "file": "p268_Practicing_l_Blends.mp3",
+     "title": "Sound to Symbol: practicing l blends (12 pictures)",
+     "dur": 57.9,
+     "size": 492044,
+     "id": "1-BbVJ82j26VgTByUnMJ98MfUMzsxwrn_"
+    },
+    {
+     "page": 269,
+     "file": "p269_Writing_Words_l_Blends.mp3",
+     "title": "Writing Words: l blends (3 choices each, 9 items)",
+     "dur": 76.8,
+     "size": 649100,
+     "id": "1LukE-3-KWchLEBoVJ827rQV4KJefi6vs"
+    },
+    {
+     "page": 270,
+     "file": "p270_Our_Senses.mp3",
+     "title": "Phonics in Context: poem Our Senses + 2 questions",
+     "dur": 60.9,
+     "size": 517220,
+     "id": "1CsThO5KMgH2xBV8BeQeSAC_D1IOkNJdN"
+    },
+    {
+     "page": 271,
+     "file": "p271_r_Blends.mp3",
+     "title": "Phonemic Awareness: sounds of r blends (5 rows)",
+     "dur": 83.6,
+     "size": 715916,
+     "id": "1UbGxwIAhjS9QR_NoN2AyPbnAIx2AS3Pb"
+    },
+    {
+     "page": 272,
+     "file": "p272_Practicing_r_Blends.mp3",
+     "title": "Sound to Symbol: practicing r blends (12 pictures)",
+     "dur": 65.9,
+     "size": 559028,
+     "id": "13xefrF0LPYGBRcLUp5ca7xWA2oiSCUc4"
+    },
+    {
+     "page": 273,
+     "file": "p273_Writing_Words_r_Blends.mp3",
+     "title": "Writing Words: r blends (3 choices each, 9 items)",
+     "dur": 81.1,
+     "size": 667796,
+     "id": "1Kooi-QzTxeGrFXgXGz-1ueEY54gHCLLp"
+    },
+    {
+     "page": 274,
+     "file": "p274_Tasty_Treats.mp3",
+     "title": "Phonics in Context: poem Tasty Treats + 2 questions",
+     "dur": 51.6,
+     "size": 452396,
+     "id": "1AQeb3zZU5HV2Qf9Hn42gr3xD6nlXIUAc"
+    },
+    {
+     "page": 275,
+     "file": "p275_s_Blends.mp3",
+     "title": "Phonemic Awareness: sounds of s blends (5 rows)",
+     "dur": 80.7,
+     "size": 690524,
+     "id": "1MVDctzbjm6DzZp83YzXNNi7vKPND-XC3"
+    },
+    {
+     "page": 276,
+     "file": "p276_Practicing_s_Blends.mp3",
+     "title": "Sound to Symbol: practicing s blends (12 pictures)",
+     "dur": 52.3,
+     "size": 453476,
+     "id": "1lsp53lPn-ZKyt_3pie_zB3BU3lLvjjoD"
     }
    ]
   },
@@ -1735,9 +1951,9 @@
    "folderName": "Sadlier_Phonics_K_Audio_NEW",
    "folderUrl": "https://drive.google.com/drive/folders/1lemc-sNkwe0IjTj2si_RoKnFap3cbMib",
    "pageStart": 7,
-   "pageEnd": 216,
-   "count": 187,
-   "totalSec": 7254.0,
+   "pageEnd": 236,
+   "count": 207,
+   "totalSec": 8044.1,
    "items": [
     {
      "page": 7,
@@ -3234,6 +3450,166 @@
      "dur": 34.2,
      "size": 285260,
      "id": "1HHFmzqP5Mm4ykfKG0n7ri9Ds61khMXww"
+    },
+    {
+     "page": 217,
+     "file": "p217_Long_i.mp3",
+     "title": "Phonemic Awareness: long i (Mike is a fire fighter!) (9 pictures)",
+     "dur": 45.7,
+     "size": 385460,
+     "id": "1xfBY7Uoc50zVzhUAew6-nK_d7Y_ihYpd"
+    },
+    {
+     "page": 218,
+     "file": "p218_Sound_to_Symbol_i_e.mp3",
+     "title": "Phonemic Awareness / Sound to Symbol: long i (Nine in line!) (6 pictures)",
+     "dur": 34.5,
+     "size": 292628,
+     "id": "1v8CfPfN6KgpyTRWjl1rmWSReEtTBeK6l"
+    },
+    {
+     "page": 219,
+     "file": "p219_Long_o.mp3",
+     "title": "Phonemic Awareness: long o (Moe hopes to find his bone.) (maze)",
+     "dur": 23.4,
+     "size": 206444,
+     "id": "1GOLSB3-HyD_b_AS-kyHrjnOBXAjovNKn"
+    },
+    {
+     "page": 220,
+     "file": "p220_Sound_to_Symbol_o_e.mp3",
+     "title": "Phonemic Awareness / Sound to Symbol: long o (Rose follows her nose!) (6 pictures)",
+     "dur": 32.2,
+     "size": 283172,
+     "id": "1nnAVuO33H9IL0IHZt9KPI6Kc4kLYdAA5"
+    },
+    {
+     "page": 221,
+     "file": "p221_Review_Long_Vowels_a_i_o.mp3",
+     "title": "Review: long vowels a, i, o (6 rows)",
+     "dur": 40.4,
+     "size": 347468,
+     "id": "1wd-F0r-aBphRFajlIiZi2Bc3IqlcGlvI"
+    },
+    {
+     "page": 222,
+     "file": "p222_Review_Long_Vowels.mp3",
+     "title": "Review: long vowels (9 pictures)",
+     "dur": 29.3,
+     "size": 246980,
+     "id": "1RXuXbxlECceUMmOxUyLqABBOj7hNfKff"
+    },
+    {
+     "page": 223,
+     "file": "p223_Decodable_Text.mp3",
+     "title": "Decodable Text: long vowel sentences (Dave can ride a bike.)",
+     "dur": 30.2,
+     "size": 264548,
+     "id": "1nsTeQbin53F-jE1vPUcEl93LGA_L9uuW"
+    },
+    {
+     "page": 224,
+     "file": "p224_A_Home_for_Mole.mp3",
+     "title": "Phonics and Writing: A Home for Mole (word box)",
+     "dur": 33.4,
+     "size": 288860,
+     "id": "1FQVlJs5Phn02NsDX57t5kDwGPfdY9X0N"
+    },
+    {
+     "page": 225,
+     "file": "p225_Long_u.mp3",
+     "title": "Phonemic Awareness: long u (June plays a tune.) (9 pictures)",
+     "dur": 38.9,
+     "size": 322436,
+     "id": "1HuWB9_ZzLmiFNPHpeCBze9zBE8UB46KW"
+    },
+    {
+     "page": 226,
+     "file": "p226_Sound_to_Symbol_u_e.mp3",
+     "title": "Phonemic Awareness / Sound to Symbol: long u (Five mules rule the band!) (6 pictures)",
+     "dur": 39.3,
+     "size": 334724,
+     "id": "1nbSeerZ-B-iu9vFuUNGvQoys6KzVFR-J"
+    },
+    {
+     "page": 227,
+     "file": "p227_Long_e.mp3",
+     "title": "Phonemic Awareness: long e (What a tree I see!) (11 pictures)",
+     "dur": 60.7,
+     "size": 509948,
+     "id": "1WTKF5fDdnlJda5syeWkNyl3Xim8VQRbg"
+    },
+    {
+     "page": 228,
+     "file": "p228_Sound_to_Symbol_ee.mp3",
+     "title": "Phonemic Awareness / Sound to Symbol: long e (Beep! Beep! Here come three sheep.) (6 pictures)",
+     "dur": 33.3,
+     "size": 286940,
+     "id": "1RwaoQ79IfQNFxPkVyVwIie8u_usAOMJf"
+    },
+    {
+     "page": 229,
+     "file": "p229_High_Frequency_Words.mp3",
+     "title": "High-Frequency Words: one, too, have, what + 4 sentences",
+     "dur": 47.8,
+     "size": 416732,
+     "id": "1bYY0sDJRk0R8P6V4ptX9QepFiTwZKW9X"
+    },
+    {
+     "page": 230,
+     "file": "p230_Review_High_Frequency_Words.mp3",
+     "title": "Review: high-frequency words + Check-Up",
+     "dur": 46.2,
+     "size": 402092,
+     "id": "1qoMnbFRtWrL5WCcZE6eivIEEiyeVfMfT"
+    },
+    {
+     "page": 231,
+     "file": "p231_Cumulative_Review_1.mp3",
+     "title": "Cumulative Review: long vowels a, i, o, u, e (5 rows)",
+     "dur": 50.8,
+     "size": 423692,
+     "id": "1oYFS1RFIPJzNydL5wCzgAE-tNB65B8zi"
+    },
+    {
+     "page": 232,
+     "file": "p232_Cumulative_Review_2.mp3",
+     "title": "Cumulative Review: long vowel sound (7 pictures)",
+     "dur": 36.2,
+     "size": 302900,
+     "id": "1wF8uwynYKwk-842xYvkBsSiTnqeXRBcw"
+    },
+    {
+     "page": 233,
+     "file": "p233_Learn_About_Imagination.mp3",
+     "title": "Nonfiction Text: Learn About Imagination",
+     "dur": 48.9,
+     "size": 444572,
+     "id": "1SQTOx9HMbj2PIdGwwMPix4KvtqLHN5nl"
+    },
+    {
+     "page": 234,
+     "file": "p234_Need_a_Bone.mp3",
+     "title": "Phonics and Writing: Need a bone? (word box)",
+     "dur": 36.2,
+     "size": 312308,
+     "id": "1cgHC_fh91Jsf83iLV-kxRHMVkIypedD2"
+    },
+    {
+     "page": 235,
+     "file": "p235_Assessment.mp3",
+     "title": "Assessment Check-Up: long vowels a, i, o, u, e (9 pictures)",
+     "dur": 33.2,
+     "size": 275492,
+     "id": "1zcuse_sLP91z1G8srO8c77QrF5x6_UXp"
+    },
+    {
+     "page": 236,
+     "file": "p236_Assessment_2.mp3",
+     "title": "Assessment: picture names (8 items, word + 2 pictures)",
+     "dur": 49.5,
+     "size": 417116,
+     "id": "1vfyUgVOeJWa3FSP9Ev4YnQxDXmy7Vml6"
     }
    ]
   }
