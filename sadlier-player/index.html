@@ -50,64 +50,76 @@
   }
   button{font:inherit; color:inherit; cursor:pointer; border:0; background:none; padding:0}
   button:disabled{cursor:default; opacity:.42}
+  button:focus-visible, a:focus-visible, input:focus-visible{outline:2px solid var(--brand); outline-offset:1px}
   a{color:var(--brand)}
   #app{height:100vh; height:100dvh; display:flex; flex-direction:column; overflow:hidden}
+  #app.welcome #header, #app.welcome #mini, #app.welcome #chip, #app.welcome #moreMenu{display:none}
 
-  /* ───────── header ───────── */
+  /* ───────── header (초슬림 한 줄) ───────── */
   #header{
-    display:flex; align-items:center; gap:8px 10px; flex-wrap:wrap;
-    padding:8px 12px; background:var(--card); border-bottom:1px solid var(--border);
-    z-index:6;
+    flex:0 0 auto; height:44px;
+    display:flex; align-items:center; gap:6px 8px; flex-wrap:nowrap;
+    padding:0 10px; background:var(--card); border-bottom:1px solid var(--border);
+    z-index:10;
   }
-  #app.welcome #header, #app.welcome #dock{display:none}
-  .brand{display:flex; align-items:center; gap:8px; min-width:0}
-  .brand .bico{font-size:25px; line-height:1}
-  .brand .btxt{display:flex; flex-direction:column; line-height:1.12; min-width:0}
-  .brand b{font-size:16px; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
-  .brand small{font-size:10.5px; color:var(--muted); font-weight:600; white-space:nowrap}
+  .brand{display:flex; align-items:center; gap:5px; min-width:0; flex:0 0 auto}
+  .brand .bico{font-size:19px; line-height:1}
+  .brand b{font-size:14.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
+  .brand .ver{font-size:9.5px; font-weight:800; color:var(--brand); background:var(--brand-soft); border:1px solid var(--brand-line); padding:1px 5px; border-radius:99px; white-space:nowrap}
 
-  .bookswitch{display:flex; gap:2px; background:var(--brand-soft); border:1px solid var(--brand-line); padding:3px; border-radius:14px}
-  .bookbtn{padding:5px 10px; border-radius:10px; font-size:12.5px; font-weight:700; color:var(--brand-text); white-space:nowrap; display:inline-flex; align-items:baseline; gap:4px}
-  .bookbtn b{font-size:15px}
-  .bookbtn .bmeta{font-weight:600; font-size:11.5px; opacity:.85}
+  .bookswitch{display:flex; gap:2px; background:var(--brand-soft); border:1px solid var(--brand-line); padding:2px; border-radius:11px; flex:0 0 auto}
+  .bookbtn{padding:3px 9px; border-radius:8px; font-size:11.5px; font-weight:700; color:var(--brand-text); white-space:nowrap; display:inline-flex; align-items:baseline; gap:3px; height:28px}
+  .bookbtn b{font-size:13.5px; line-height:1}
+  .bookbtn .bmeta{font-weight:600; font-size:10.5px; opacity:.85}
   .bookbtn[aria-pressed="true"]{background:var(--brand); color:#fff; box-shadow:0 2px 6px rgba(91,45,130,.3)}
 
-  .nav{display:flex; align-items:center; gap:6px; margin-left:auto}
+  .nav{display:flex; align-items:center; gap:4px; margin-left:auto; flex:0 0 auto}
   .nbtn{
-    height:46px; padding:0 14px; border-radius:12px; border:1px solid var(--border); background:var(--card);
-    font-weight:800; font-size:15px; display:inline-flex; align-items:center; gap:5px; white-space:nowrap;
+    height:32px; padding:0 10px; border-radius:9px; border:1px solid var(--border); background:var(--card);
+    font-weight:800; font-size:13px; display:inline-flex; align-items:center; gap:4px; white-space:nowrap;
     transition:background .12s, transform .05s;
   }
   .nbtn:hover{background:var(--brand-soft); border-color:var(--brand-line)}
   .nbtn:active{transform:translateY(1px)}
-  .pageno{display:flex; align-items:center; gap:5px; background:var(--soft); border:1px solid var(--border); border-radius:12px; padding:4px 10px; height:46px}
+  .pageno{display:flex; align-items:center; gap:3px; background:var(--soft); border:1px solid var(--border); border-radius:9px; padding:2px 6px; height:32px}
   .pageno input{
-    width:58px; height:34px; border:1px solid var(--brand-line); border-radius:8px; text-align:center;
-    font-size:17px; font-weight:800; color:var(--brand); background:#fff; padding:0 2px;
+    width:42px; height:26px; border:1px solid var(--brand-line); border-radius:7px; text-align:center;
+    font-size:14.5px; font-weight:800; color:var(--brand); background:#fff; padding:0 2px;
   }
-  .pageno input:focus{outline:2px solid var(--brand); outline-offset:1px}
-  .pageno .tot{font-weight:700; color:var(--muted); font-size:13.5px; white-space:nowrap}
+  .pageno .tot{font-weight:700; color:var(--muted); font-size:12px; white-space:nowrap}
   #pageTotal{font-variant-numeric:tabular-nums}
 
-  .tools{display:flex; align-items:center; gap:6px; margin-left:auto}
-  .zoomgrp{display:flex; gap:4px}
+  .tools{display:flex; align-items:center; gap:4px; flex:0 0 auto}
+  .zoomgrp{display:flex; gap:3px}
   .tbtn2{
-    height:40px; min-width:40px; padding:0 10px; border-radius:10px; border:1px solid var(--border);
-    background:var(--card); font-weight:700; font-size:13px; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; gap:2px;
+    height:32px; min-width:32px; padding:0 8px; border-radius:9px; border:1px solid var(--border);
+    background:var(--card); font-weight:700; font-size:12px; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; gap:2px;
   }
   .tbtn2:hover{background:var(--brand-soft); border-color:var(--brand-line)}
   .tbtn2:active{transform:translateY(1px)}
   .tbtn2[aria-pressed="true"]{background:var(--brand); color:#fff; border-color:var(--brand)}
+  #btnMore{display:none}
 
-  /* ───────── stage ───────── */
+  #moreMenu{
+    position:fixed; top:44px; right:8px; z-index:46; width:186px;
+    display:flex; flex-direction:column; gap:5px; padding:8px;
+    background:var(--card); border:1px solid var(--border); border-radius:14px;
+    box-shadow:0 10px 30px rgba(45,25,80,.2);
+  }
+  #moreMenu[hidden]{display:none}
+  .mi{height:36px; padding:0 11px; border-radius:10px; background:var(--soft); border:1px solid var(--border); font-size:13px; font-weight:700; display:flex; align-items:center; gap:8px; text-align:left}
+  .mi:hover{background:var(--brand-soft); border-color:var(--brand-line)}
+  .mver{font-size:10.5px; color:var(--faint); text-align:center; padding-top:2px}
+
+  /* ───────── stage (PDF 영역 최대) ───────── */
   #stage{
     flex:1 1 auto; min-height:0; position:relative; display:flex; overflow:auto;
     background:radial-gradient(1100px 420px at 50% -120px, var(--bg-glow) 0%, rgba(235,225,248,0) 70%), var(--bg);
-    padding:8px; -webkit-overflow-scrolling:touch;
+    padding:6px; -webkit-overflow-scrolling:touch;
   }
   #viewer{margin:auto; display:none}
   #viewer.on{display:block}
-  #cv{display:block; border-radius:8px; box-shadow:0 6px 24px rgba(45,25,80,.16); background:#fff}
+  #cv{display:block; border-radius:4px; box-shadow:0 6px 24px rgba(45,25,80,.16); background:#fff}
 
   /* welcome */
   #welcome{margin:auto; width:min(680px,100%); padding:18px 16px 28px}
@@ -172,68 +184,254 @@
   #dropOverlay[hidden]{display:none}
   #dropOverlay div{background:var(--card); border-radius:18px; padding:18px 26px; font-size:18px; color:var(--brand); box-shadow:var(--shadow)}
 
-  /* ───────── dock ───────── */
-  #dock{
-    background:var(--card); border-top:1px solid var(--border); padding:8px 12px calc(8px + env(safe-area-inset-bottom));
-    box-shadow:0 -4px 20px rgba(45,25,80,.06); z-index:5;
+  /* ───────── 플로팅 미니 플레이어 (v1.3) ───────── */
+  #mini{
+    position:fixed; z-index:50;
+    right:12px; bottom:calc(12px + env(safe-area-inset-bottom));
+    max-width:calc(100vw - 8px);
+    font-size:13px; color:var(--text);
+    user-select:none; -webkit-user-select:none;
   }
-  .dock-top{display:flex; align-items:center; gap:8px 10px; flex-wrap:wrap}
-  .sound{display:flex; align-items:center; gap:8px; min-width:0; flex:1 1 260px}
-  .s-ico{font-size:22px; line-height:1; flex:0 0 auto}
-  .s-text{min-width:0; flex:1 1 auto}
-  .s-title{font-weight:800; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .s-sub{font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .small{height:36px; padding:0 12px; border-radius:10px; border:1px solid var(--brand-line); background:var(--brand-soft); color:var(--brand); font-weight:800; font-size:12.5px; white-space:nowrap}
-  .small:hover{background:#E9DDF8}
+  #mini[hidden]{display:none}
+  #mini.placed{right:auto; bottom:auto; transform:none !important}
+  #mini[data-state="expanded"]{width:min(92vw,520px)}
 
-  .src-seg{display:flex; background:var(--brand-soft); border:1px solid var(--brand-line); border-radius:12px; padding:3px; gap:2px; flex:0 0 auto}
-  .seg-btn{padding:7px 12px; border-radius:9px; font-size:12.5px; font-weight:800; color:var(--brand-text); white-space:nowrap}
-  .seg-btn[aria-pressed="true"]{background:var(--brand); color:#fff; box-shadow:0 2px 6px rgba(91,45,130,.25)}
+  #miniBar{
+    display:flex; align-items:center; gap:6px;
+    height:48px; padding:4px 6px 4px 3px;
+    background:rgba(255,255,255,.76);
+    -webkit-backdrop-filter:blur(14px) saturate(1.35); backdrop-filter:blur(14px) saturate(1.35);
+    border:1px solid rgba(214,194,240,.95);
+    border-radius:99px;
+    box-shadow:0 6px 24px rgba(45,25,80,.18);
+    touch-action:none; cursor:grab;
+  }
+  #miniBar:active{cursor:grabbing}
+  #mini[data-state="expanded"] #miniBar{
+    width:100%; border-radius:16px 16px 0 0; border-bottom-color:var(--line);
+    background:rgba(255,255,255,.88); box-shadow:none; cursor:default;
+  }
+  #mini[data-state="icon"] #miniBar{display:none}
+  #mini[data-state="icon"] #miniPanel{display:none}
 
-  #drivePanel{display:flex; align-items:stretch; gap:10px; margin-top:8px; flex-wrap:wrap}
-  #drivePanel[hidden]{display:none}
-  #driveFrame{
-    flex:1 1 520px; min-width:0; width:100%; height:196px; border:0; border-radius:14px; background:#1e1e23;
+  .grip{
+    width:16px; height:36px; flex:0 0 auto; display:flex; align-items:center; justify-content:center;
+    color:var(--faint); font-size:14px; cursor:grab; touch-action:none;
   }
-  .drive-side{display:flex; flex-direction:column; justify-content:center; gap:8px; flex:0 0 auto}
-  .linkbtn{
-    display:inline-flex; align-items:center; justify-content:center; height:42px; padding:0 14px; border:1px solid var(--brand-line);
-    border-radius:11px; background:var(--brand-soft); color:var(--brand); font-weight:800; font-size:13px; text-decoration:none; white-space:nowrap;
+  .mplay{
+    width:40px; height:40px; border-radius:50%; flex:0 0 auto;
+    background:var(--brand); color:#fff; font-size:17px; font-weight:800;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 3px 10px rgba(91,45,130,.32);
   }
-  .linkbtn:hover{background:#E9DDF8}
-  .drive-note{font-size:11.5px; color:var(--muted); text-align:center; margin-top:6px; width:100%}
+  .mplay:hover{background:#4E2574}
+  .mplay.playing{background:#2F6B4A; box-shadow:0 3px 10px rgba(46,125,79,.28)}
 
-  #localPanel{margin-top:6px; display:flex; flex-direction:column; gap:6px}
-  #localPanel[hidden]{display:none}
-  .transport{display:flex; gap:7px; align-items:center; flex-wrap:wrap}
-  .playbtn{
-    height:56px; min-width:138px; padding:0 20px; border-radius:16px; background:var(--brand); color:#fff;
-    font-size:19px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; gap:8px;
-    box-shadow:0 4px 14px rgba(91,45,130,.3);
+  .minfo{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:4px; padding:0 2px}
+  .mtitle{font-size:12.5px; font-weight:800; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:min(46vw,260px)}
+  .mtitle .mico{font-size:11.5px; margin-right:2px}
+  .mprog{height:3px; border-radius:99px; background:var(--line); overflow:hidden}
+  #mFill{display:block; height:100%; width:0%; background:var(--brand); border-radius:99px; transition:width .15s linear}
+  .mtime{font-variant-numeric:tabular-nums; font-size:11px; font-weight:800; color:var(--muted); white-space:nowrap; flex:0 0 auto}
+
+  .micon{
+    width:30px; height:30px; border-radius:50%; flex:0 0 auto;
+    display:flex; align-items:center; justify-content:center; font-size:14px;
+    color:var(--brand); background:var(--brand-soft); border:1px solid var(--brand-line);
   }
-  .playbtn:hover{background:#4E2574}
-  .playbtn.playing{background:#2F6B4A; box-shadow:0 4px 14px rgba(46,125,79,.25)}
-  .tbtn{
-    height:46px; padding:0 12px; border-radius:12px; border:1px solid var(--border); background:var(--soft);
-    font-size:13px; font-weight:800; color:var(--text); white-space:nowrap; display:inline-flex; align-items:center; gap:4px;
+  .micon:hover{background:#E9DDF8}
+
+  #iconBtn{
+    display:none; width:46px; height:46px; border-radius:50%;
+    align-items:center; justify-content:center; font-size:20px; position:relative;
+    background:rgba(255,255,255,.80);
+    -webkit-backdrop-filter:blur(14px) saturate(1.35); backdrop-filter:blur(14px) saturate(1.35);
+    border:1px solid rgba(214,194,240,.95); box-shadow:0 6px 24px rgba(45,25,80,.2);
+    cursor:pointer;
   }
-  .tbtn:hover{background:var(--brand-soft); border-color:var(--brand-line)}
-  .tbtn:active{transform:translateY(1px)}
-  .tbtn.on{background:var(--brand-soft); border-color:var(--brand); color:var(--brand)}
+  #mini[data-state="icon"] #iconBtn{display:flex}
+  #iconBtn.playing::after{content:""; position:absolute; right:4px; top:4px; width:10px; height:10px; border-radius:50%; background:#2E7D4F; border:2px solid #fff; box-shadow:0 0 0 3px rgba(46,125,79,.22)}
+
+  #miniPanel{
+    display:none; flex-direction:column; gap:8px;
+    padding:8px 10px 10px;
+    max-height:calc(100vh - 64px); max-height:calc(100dvh - 64px); overflow-y:auto;
+    background:rgba(255,255,255,.90);
+    -webkit-backdrop-filter:blur(14px) saturate(1.35); backdrop-filter:blur(14px) saturate(1.35);
+    border:1px solid rgba(214,194,240,.95); border-top:0;
+    border-radius:0 0 16px 16px;
+    box-shadow:0 14px 34px rgba(45,25,80,.22);
+  }
+  #mini[data-state="expanded"] #miniPanel{display:flex}
+  #mini[data-state="expanded"] #mTime{display:none}
+  #mini[data-state="expanded"] .mtitle{max-width:none}
+
+  .psub{font-size:11.5px; color:var(--muted); line-height:1.35; padding:0 2px}
+  .psub:empty{display:none}
+  .prow{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+  .prow.navrow{justify-content:flex-start}
+  .prow .pspace{flex:1 1 auto}
+  .pbtn{
+    height:36px; padding:0 11px; border-radius:10px; border:1px solid var(--border); background:var(--soft);
+    font-size:12.5px; font-weight:800; color:var(--text); white-space:nowrap;
+    display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  }
+  .pbtn:hover{background:var(--brand-soft); border-color:var(--brand-line)}
+  .pbtn:active{transform:translateY(1px)}
+  .pbtn.on{background:var(--brand-soft); border-color:var(--brand); color:var(--brand)}
+  .pbtn.acc{color:var(--brand)}
+
   .seekrow{display:flex; align-items:center; gap:8px}
-  .seekrow input[type="range"]{flex:1 1 auto; accent-color:var(--brand); height:30px; margin:0}
-  .tm{font-variant-numeric:tabular-nums; font-size:12.5px; font-weight:800; color:var(--muted); min-width:40px; text-align:center}
-  .speedrow{display:flex; align-items:center; gap:5px; flex-wrap:wrap}
-  .sp-label{font-size:12px; font-weight:800; color:var(--muted); margin-right:2px}
-  .spd{height:34px; padding:0 10px; border-radius:9px; border:1px solid var(--border); font-size:12.5px; font-weight:800; background:var(--card); color:var(--muted)}
+  .seekrow input[type="range"]{flex:1 1 auto; accent-color:var(--brand); height:28px; margin:0; min-width:0}
+  .tm{font-variant-numeric:tabular-nums; font-size:11.5px; font-weight:800; color:var(--muted); min-width:36px; text-align:center}
+  .speedrow{display:flex; align-items:center; gap:4px; flex-wrap:wrap}
+  .sp-label{font-size:11.5px; font-weight:800; color:var(--muted); margin-right:1px}
+  .spd{height:30px; padding:0 9px; border-radius:8px; border:1px solid var(--border); font-size:11.5px; font-weight:800; background:var(--card); color:var(--muted)}
   .spd:hover{border-color:var(--brand-line)}
   .spd[aria-pressed="true"]{background:var(--brand); color:#fff; border-color:var(--brand)}
-  .hint-line{font-size:11.5px; color:var(--muted)}
+
+  #localCtl{display:flex; flex-direction:column; gap:7px}
+  #localCtl[hidden]{display:none}
+  #localCtl.off{opacity:.55}
+  #miniPanel .psub{order:1}
+  #miniPanel .navrow{order:2}
+  #miniPanel #localCtl{order:3}
+  #miniPanel #drivePanel{order:4}
+  #miniPanel .srcrow{order:5}
+  #miniPanel.pane-drive #drivePanel{order:3}
+  #miniPanel.pane-drive #localCtl{order:4}
+
+  .src-seg{display:flex; background:var(--brand-soft); border:1px solid var(--brand-line); border-radius:10px; padding:2px; gap:2px; flex:0 0 auto}
+  .seg-btn{padding:5px 10px; border-radius:8px; font-size:11.5px; font-weight:800; color:var(--brand-text); white-space:nowrap}
+  .seg-btn[aria-pressed="true"]{background:var(--brand); color:#fff; box-shadow:0 2px 6px rgba(91,45,130,.25)}
+
+  #drivePanel{display:flex; flex-direction:column; gap:6px}
+  #drivePanel[hidden]{display:none}
+  #driveFrame{width:100%; height:170px; border:0; border-radius:12px; background:#1e1e23}
+  .drive-side{display:flex; gap:6px}
+  .linkbtn{
+    flex:1; display:inline-flex; align-items:center; justify-content:center; height:34px; padding:0 10px;
+    border:1px solid var(--brand-line); border-radius:10px; background:var(--brand-soft); color:var(--brand);
+    font-weight:800; font-size:12px; text-decoration:none; white-space:nowrap;
+  }
+  .linkbtn:hover{background:#E9DDF8}
+  .drive-note{font-size:11px; color:var(--muted); text-align:center; line-height:1.35}
+
+  /* 음원 없는 쪽 미니 칩 */
+  #chip{
+    position:fixed; z-index:50; right:12px; bottom:calc(12px + env(safe-area-inset-bottom));
+    display:flex; align-items:center; gap:6px; height:30px; padding:0 5px 0 10px;
+    border-radius:99px; background:rgba(255,255,255,.58);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    border:1px solid rgba(214,194,240,.7); box-shadow:0 2px 10px rgba(45,25,80,.08);
+    color:var(--muted); font-size:11.5px; font-weight:700; opacity:.92; white-space:nowrap;
+  }
+  #chip[hidden]{display:none}
+  #chip .chip-ico{font-size:11px}
+  #chipNext{
+    height:24px; padding:0 9px; border-radius:99px; background:var(--brand-soft); color:var(--brand);
+    font-size:11px; font-weight:800; border:1px solid var(--brand-line);
+  }
+  #chipNext[hidden]{display:none}
+
+  #btnHw{color:var(--brand); border-color:var(--brand-line); background:var(--brand-soft); font-weight:800}
+  #btnHw:hover{background:#E9DDF8}
+
+  /* ───────── 숙제 링크 모달 ───────── */
+  #hwModal{position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:12px}
+  #hwModal[hidden]{display:none}
+  .hwm-back{position:absolute; inset:0; background:rgba(34,27,46,.42); -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px)}
+  .hwm{position:relative; z-index:1; width:min(100%,440px); max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px); overflow-y:auto; background:var(--card); border:1px solid var(--border); border-radius:20px; box-shadow:0 20px 60px rgba(45,25,80,.3); padding:14px 14px 12px; display:flex; flex-direction:column; gap:9px}
+  .hwm-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .hwm-head b{font-size:16px}
+  .hwm-x{width:32px; height:32px; border-radius:50%; background:var(--soft); border:1px solid var(--border); font-size:13px; flex:0 0 auto}
+  .hwm-lbl{font-size:11.5px; font-weight:800; color:var(--muted)}
+  .hwm-row{display:flex; align-items:center; gap:8px}
+  .hwm-books{display:flex; gap:6px}
+  .hwm-book{height:36px; padding:0 13px; border-radius:10px; border:1px solid var(--brand-line); background:var(--brand-soft); color:var(--brand-text); font-weight:800; font-size:13px; display:inline-flex; align-items:center; gap:5px}
+  .hwm-book small{font-size:11px; font-weight:700; opacity:.8}
+  .hwm-book[aria-pressed="true"]{background:var(--brand); color:#fff; border-color:var(--brand)}
+  .hwm-inputrow{display:flex; gap:6px}
+  #hwPages{flex:1 1 auto; min-width:0; height:40px; border:1.5px solid var(--brand-line); border-radius:11px; padding:0 11px; font-size:15px; font-weight:700; color:var(--text); background:#fff}
+  #hwPages:focus{outline:2px solid var(--brand); outline-offset:0}
+  .hwm-chipbtn{height:40px; padding:0 10px; border-radius:11px; border:1px solid var(--brand-line); background:var(--brand-soft); color:var(--brand); font-size:12px; font-weight:800; white-space:nowrap}
+  .hwm-chipbtn:disabled{opacity:.4}
+  .hwm-warn{font-size:12px; color:var(--warn); background:var(--warn-bg); border-radius:9px; padding:6px 9px; line-height:1.4}
+  .hwm-warn[hidden]{display:none}
+  .hwm-preview{border:1px solid var(--line); border-radius:12px; background:var(--soft); padding:8px 9px; display:flex; flex-direction:column; gap:5px}
+  .hwm-sum{font-size:12.5px; font-weight:800; color:var(--brand)}
+  .hwm-list{display:flex; flex-direction:column; gap:4px; max-height:150px; overflow-y:auto}
+  .hwm-item{display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text)}
+  .hwm-item b{color:var(--brand); min-width:36px}
+  .hwm-item .hwm-ttl{flex:1 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .hwm-item .hwm-dd{color:var(--muted); font-variant-numeric:tabular-nums; font-size:11px}
+  .hwm-item .hwm-x{width:24px; height:24px; border-radius:50%; font-size:10px; flex:0 0 auto; background:#fff}
+  .hwm-url{font-size:10.5px; color:var(--muted); word-break:break-all; background:var(--soft); border:1px solid var(--line); border-radius:8px; padding:5px 8px; font-family:ui-monospace,Menlo,Consolas,monospace}
+  .hwm-url[hidden]{display:none}
+  .hwm-btns{display:flex; gap:6px; flex-wrap:wrap}
+  .hwm-btn{flex:1 1 44%; height:42px; padding:0 10px; border-radius:11px; border:1px solid var(--border); background:var(--soft); font-size:12.5px; font-weight:800; white-space:nowrap}
+  .hwm-btn.primary{background:var(--brand); color:#fff; border-color:var(--brand); box-shadow:0 3px 10px rgba(91,45,130,.25)}
+  .hwm-btn:disabled{opacity:.4}
+  .hwm-foot{text-align:center}
+  .hwm-foot a{font-size:12px; font-weight:700; color:var(--brand)}
+
+  /* ───────── 숙제 전용 화면 (pages= 링크) ───────── */
+  body.hw-mode #app, body.hw-mode #mini, body.hw-mode #chip, body.hw-mode #moreMenu, body.hw-mode #hwModal{display:none !important}
+  #hw{position:fixed; inset:0; z-index:70; overflow-y:auto; -webkit-overflow-scrolling:touch;
+      background:linear-gradient(180deg,#F8F4FE 0%, #EFE6FB 100%);
+      padding:calc(14px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom));}
+  #hw[hidden]{display:none}
+  .hw-wrap{max-width:560px; margin:0 auto}
+  .hw-card{background:rgba(255,255,255,.94); border:1px solid var(--border); border-radius:24px; box-shadow:0 10px 34px rgba(45,25,80,.12); padding:18px 16px 14px}
+  .hw-badge{display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.1em; color:var(--brand); background:var(--brand-soft); border:1px solid var(--brand-line); padding:3px 10px; border-radius:99px}
+  #hwTitle{margin:10px 0 4px; font-size:21px; letter-spacing:-.02em; line-height:1.25}
+  .hw-meta{font-size:13px; color:var(--muted); font-weight:700}
+  .hw-empty{margin-top:16px; padding:18px 12px; border:1px dashed var(--brand-line); border-radius:14px; background:var(--soft); color:var(--muted); font-size:13.5px; font-weight:700; text-align:center; line-height:1.6}
+  .hw-empty[hidden]{display:none}
+  #hwMain[hidden]{display:none}
+  .hw-big{width:100%; height:58px; border-radius:18px; background:var(--brand); color:#fff; font-size:18px; font-weight:800; box-shadow:0 5px 16px rgba(91,45,130,.3); margin-top:14px; display:flex; align-items:center; justify-content:center; gap:8px}
+  .hw-big:hover{background:#4E2574}
+  .hw-big.playing{background:#2F6B4A; box-shadow:0 5px 16px rgba(46,125,79,.25)}
+  .hw-speedrow{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:10px}
+  .hw-spd-lbl{font-size:12px; font-weight:800; color:var(--muted)}
+  .hw-spd{height:34px; padding:0 12px; border-radius:10px; border:1px solid var(--border); background:var(--soft); font-weight:800; font-size:13px; color:var(--muted)}
+  .hw-spd[aria-pressed="true"]{background:var(--brand); color:#fff; border-color:var(--brand)}
+  .hw-auto{display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; color:var(--muted); margin-left:auto}
+  .hw-auto input{accent-color:var(--brand); width:16px; height:16px}
+  .hw-hintbar{margin-top:9px; font-size:11.5px; line-height:1.5; color:var(--muted); background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:7px 9px}
+  .hw-hintbar[hidden]{display:none}
+  .hw-list{display:flex; flex-direction:column; gap:8px; margin-top:12px}
+  .hw-item{border:1px solid var(--line); border-radius:16px; background:var(--soft); padding:9px 9px 9px 10px; transition:border-color .12s, background .12s}
+  .hw-item.cur{border-color:var(--brand); background:#F6EFFE; box-shadow:0 2px 10px rgba(91,45,130,.12)}
+  .hw-item.done{background:#F0F8F2; border-color:#CDE7D5}
+  .hw-row{display:flex; align-items:center; gap:9px; cursor:pointer}
+  .hw-item.done .hw-row{cursor:default}
+  .hw-play{width:44px; height:44px; border-radius:50%; flex:0 0 auto; background:var(--brand); color:#fff; display:flex; align-items:center; justify-content:center; font-size:16px; box-shadow:0 2px 8px rgba(91,45,130,.25)}
+  .hw-item.cur .hw-play{background:#4E2574}
+  .hw-item.done .hw-play{background:#2E7D4F}
+  .hw-info{flex:1 1 auto; min-width:0}
+  .hw-line1{display:flex; align-items:baseline; gap:6px; min-width:0}
+  .hw-line1 b{font-size:14.5px; color:var(--brand); white-space:nowrap}
+  .hw-ttl{font-size:13px; font-weight:700; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .hw-prog{height:4px; border-radius:99px; background:#E7DFF3; overflow:hidden; margin-top:6px}
+  .hw-prog span{display:block; height:100%; width:0%; background:var(--brand); border-radius:99px; transition:width .15s linear}
+  .hw-item.done .hw-prog span{background:#2E7D4F}
+  .hw-hint{font-size:10.5px; color:var(--muted); margin-top:4px; font-weight:600}
+  .hw-hint[hidden]{display:none}
+  .hw-dur{font-size:11px; font-weight:800; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; flex:0 0 auto}
+  .hw-check{width:36px; height:36px; border-radius:50%; border:1.5px solid var(--border); background:#fff; color:var(--faint); font-size:15px; font-weight:800; flex:0 0 auto; display:flex; align-items:center; justify-content:center}
+  .hw-check[aria-pressed="true"]{background:#2E7D4F; border-color:#2E7D4F; color:#fff}
+  .hw-embed{margin-top:8px}
+  .hw-embed[hidden]{display:none}
+  .hw-embed iframe{display:block; width:100%; height:150px; border:0; border-radius:14px; background:#1e1e23}
+  .hw-foot{margin-top:16px; display:flex; flex-direction:column; align-items:center; gap:8px}
+  .hw-foot a{font-size:12.5px; color:var(--muted); font-weight:700; text-decoration:underline}
+  .hw-folder{height:32px; padding:0 12px; border-radius:99px; border:1px solid var(--brand-line); background:var(--brand-soft); color:var(--brand); font-size:11.5px; font-weight:800}
 
   #toast{
-    position:fixed; left:50%; top:14px; transform:translate(-50%,-20px); max-width:min(92vw,560px);
+    position:fixed; left:50%; top:12px; transform:translate(-50%,-20px); max-width:min(92vw,560px);
     background:#2B2535; color:#fff; font-size:13px; font-weight:700; padding:10px 16px; border-radius:12px;
-    opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; z-index:60; box-shadow:0 6px 24px rgba(0,0,0,.25);
+    opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; z-index:100; box-shadow:0 6px 24px rgba(0,0,0,.25);
     white-space:normal; text-align:center;
   }
   #toast.on{opacity:1; transform:translate(-50%,0)}
@@ -241,55 +439,51 @@
   .fileinputs{position:absolute; left:-9999px; top:0; width:1px; height:1px; opacity:0; overflow:hidden}
 
   /* ───────── desktop ───────── */
-  @media (min-width: 980px){
-    #localPanel{display:grid; grid-template-columns:auto 1fr; column-gap:18px; align-items:center}
-    #localPanel[hidden]{display:none}
-    .transport{grid-row:1 / span 2}
-    .seekrow{grid-column:2}
-    .speedrow{grid-column:2}
-    #driveFrame{height:186px}
+  @media (min-width: 761px){
+    #btnMore{display:none !important}
+    #moreMenu{display:none !important}
   }
   /* ───────── mobile ───────── */
   @media (max-width: 760px){
-    #header{padding:6px 10px; gap:6px}
-    .brand small{display:none}
-    .brand b{font-size:15px}
+    #header{height:40px; padding:0 6px; gap:4px}
+    .brand .btxt{display:none}
+    .brand .bico{font-size:18px}
+    .brand .ver{display:none}
+    .bookswitch{padding:2px; gap:1px}
+    .bookbtn{padding:3px 7px; height:26px}
     .bookbtn .bmeta{display:none}
-    .bookbtn{padding:6px 14px}
-    .bookbtn b{font-size:16px}
-    .nav{margin-left:0; order:4; flex:1 1 auto; gap:5px}
-    .nbtn{padding:0 11px; font-size:15px}
+    .bookbtn b{font-size:13.5px}
+    .nav{gap:3px}
+    .nbtn{height:30px; padding:0 7px}
     .nbtn .lbl{display:none}
-    .tools{order:2; margin-left:auto; display:contents}
-    #zoomOut{order:5} #zoomIn{order:6} #zoomFit{display:none}
-    #btnFull{order:2} #btnFile{order:2} #btnFolder{order:2}
-    .tlbl{display:none}
-    .zoomgrp{order:5; display:flex; gap:4px}
-    .bookswitch{order:3}
-    #header{flex-wrap:wrap}
-    .brand{order:1}
-    .pageno{height:44px; padding:3px 8px}
-    .pageno input{width:50px; height:34px}
-    .nbtn{height:44px}
-    .tbtn2{height:40px; min-width:38px; padding:0 8px}
-    .zoomgrp .tbtn2{min-width:36px; padding:0 6px}
+    .pageno{height:30px; padding:2px 4px; gap:2px}
+    .pageno input{width:34px; height:24px; font-size:13.5px}
+    .pageno .tot{font-size:10.5px}
+    .tbtn2{height:30px; min-width:30px; padding:0 6px; font-size:12px}
+    .zoomgrp .tbtn2{min-width:28px; padding:0 4px}
+    #zoomFit, #btnFull, #btnFile, #btnFolder{display:none}
+    #btnMore{display:inline-flex; font-size:15px; font-weight:800}
+    #btnHw{padding:0 7px}
+    #btnHw .hlbl{display:none}
 
+    #stage{padding:4px}
     #welcome{padding:10px 10px 20px}
     .wcard{padding:18px 14px 14px; border-radius:20px}
     #welcome h1{font-size:21px}
     .wedu{grid-template-columns:1fr}
     .btn.big{width:100%; min-width:0}
 
-    #dock{padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
-    .sound{flex:1 1 100%}
-    .src-seg{width:100%}
-    .seg-btn{flex:1; text-align:center}
-    .playbtn{flex:1 1 100px; min-width:118px; height:56px; font-size:18px}
-    .tbtn{padding:0 10px; font-size:12.5px}
-    #driveFrame{height:158px; flex:1 1 100%}
-    .drive-side{flex-direction:row; width:100%}
-    .drive-side .linkbtn{flex:1}
-    .drive-note{display:none}
+    #mini{left:50%; right:auto; transform:translateX(-50%); bottom:calc(8px + env(safe-area-inset-bottom)); max-width:calc(100vw - 8px)}
+    #miniBar{height:46px; gap:5px; padding:3px 5px 3px 2px}
+    .mplay{width:38px; height:38px; font-size:16px}
+    .mtitle{font-size:12px; max-width:44vw}
+    .mtime{font-size:10.5px}
+    #mini[data-state="expanded"]{width:calc(100vw - 12px)}
+    #miniPanel{padding:8px 8px 9px}
+    #driveFrame{height:150px}
+    .pbtn{height:34px; padding:0 9px; font-size:12px}
+    #chip{left:50%; right:auto; transform:translateX(-50%); bottom:calc(8px + env(safe-area-inset-bottom))}
+    .spd{height:28px; padding:0 8px; font-size:11px}
   }
   @media (prefers-reduced-motion: reduce){
     *{transition:none !important; animation:none !important}
@@ -302,12 +496,14 @@
   <header id="header">
     <div class="brand">
       <span class="bico" aria-hidden="true">📖</span>
-      <div class="btxt"><b>Sadlier Phonics</b><small>전자책 플레이어 · ILS</small></div>
+      <span class="btxt"><b>Sadlier Phonics</b></span>
+      <span class="ver" title="버전 v1.3">v1.3</span>
     </div>
     <div class="bookswitch" id="bookSwitch" role="group" aria-label="책 선택">
       <button class="bookbtn" data-book="A" aria-pressed="false"><b>A</b><span class="bmeta"></span></button>
       <button class="bookbtn" data-book="K" aria-pressed="false"><b>K</b><span class="bmeta"></span></button>
     </div>
+    <button id="btnHw" class="tbtn2" type="button" title="숙제 링크 만들기" aria-label="숙제 링크 만들기"><span aria-hidden="true">🔗</span><span class="hlbl"> 숙제</span></button>
     <div class="nav" role="group" aria-label="쪽 이동">
       <button id="btnPrev" class="nbtn" title="이전 쪽"><span aria-hidden="true">◀</span><span class="lbl">이전 쪽</span></button>
       <div class="pageno"><input id="pageInput" type="text" inputmode="numeric" autocomplete="off" aria-label="쪽 번호" value="1"><span class="tot">/ <span id="pageTotal">–</span></span></div>
@@ -322,8 +518,17 @@
       <button id="btnFull" class="tbtn2" title="전체 화면" aria-label="전체 화면">⛶</button>
       <button id="btnFile" class="tbtn2" title="다른 PDF 열기">📂<span class="tlbl"> PDF</span></button>
       <button id="btnFolder" class="tbtn2" title="내 PC 음원 폴더 선택">📁<span class="tlbl"> 음원 폴더</span></button>
+      <button id="btnMore" class="tbtn2" title="더 보기" aria-label="더 보기" aria-haspopup="true" aria-expanded="false">⋯</button>
     </div>
   </header>
+
+  <div id="moreMenu" hidden>
+    <button id="mFit" class="mi" type="button">⤢ 맞춤 보기</button>
+    <button id="mFull" class="mi" type="button">⛶ 전체 화면</button>
+    <button id="mFile" class="mi" type="button">📂 다른 PDF 열기</button>
+    <button id="mFolder" class="mi" type="button">📁 음원 폴더</button>
+    <div class="mver">Sadlier Phonics 뷰어 v1.3</div>
+  </div>
 
   <main id="stage">
     <section id="welcome">
@@ -341,22 +546,24 @@
         <div class="wedu">
           <div class="wstep"><span class="n">1</span><div><b>PDF 열기</b><br>처음 한 번만 고르면 이 기기에 기억해요.</div></div>
           <div class="wstep"><span class="n">2</span><div><b>쪽 넘기기</b><br>◀ 이전 쪽 · 다음 쪽 ▶ 또는 쪽 번호 입력.</div></div>
-          <div class="wstep"><span class="n">3</span><div><b>음원 재생</b><br>드라이브 미리보기 또는 내 PC 음원 폴더.</div></div>
+          <div class="wstep"><span class="n">3</span><div><b>음원 재생</b><br>책 위에 떠 있는 미니 플레이어 ▶ 또는 드라이브 미리보기.</div></div>
         </div>
         <details class="wguide">
           <summary>선생님 10초 사용법 · 음원 폴더 안내</summary>
           <div class="wbody">
             <ol>
               <li><b>PDF 열기</b> — 위 📄 영역을 누르고 <b>Sadlier Phonics A.pdf</b> 또는 <b>K.pdf</b>를 고릅니다. (끌어다 놓아도 돼요. PDF는 서버에 올라가지 않고 이 브라우저에서만 열립니다.)</li>
-              <li><b>쪽 넘기기</b> — 아래 컨트롤 바에서 ▶ 다음 쪽 / ◀ 이전 쪽을 누르거나 쪽 번호를 입력합니다. 양옆으로 밀어도 넘어가요.</li>
-              <li><b>음원 듣기</b> — 쪽을 넘기면 그 쪽 음원이 자동으로 뜹니다.
-                <br>· <b>☁️ 드라이브</b>: 인터넷만 되면 바로. Google 드라이브 미리보기에서 ▶ 를 누르세요.
-                <br>· <b>💻 내 PC 폴더</b>: 📁 음원 폴더 버튼으로 <b>Sadlier_Phonics_A_Audio_NEW</b> 폴더를 고르면 <b>▶ 재생·속도(0.7~1.2x)·반복·A-B 구간 반복</b>이 모두 작동해요. 한 번 고른 폴더는 이 기기에 기억됩니다.</li>
-              <li><b>음원 없는 쪽</b>(표지·가정안내문·미니북)은 “이 페이지는 음원 없음”으로 표시되고, <b>다음 음원 쪽 →</b> 버튼이 나타납니다.</li>
+              <li><b>쪽 넘기기</b> — 위 ◀ 이전 쪽 / 다음 쪽 ▶ 를 누르거나 쪽 번호를 입력합니다. 책 화면을 양옆으로 밀어도 넘어가요.</li>
+              <li><b>음원 듣기</b> — 쪽을 넘기면 그 쪽 음원이 자동으로 뜹니다. <b>책 화면 위에 떠 있는 미니 플레이어</b>를 쓰세요.
+                <br>· <b>▶ 버튼</b>으로 바로 재생/일시정지. <b>⌃</b>를 누르면 시크바·배속(0.7~1.2x)·5초 이동·이전/다음 쪽이 펼쳐집니다.
+                <br>· 플레이어는 <b>⠿ 부분을 잡고 끌어</b> 책 위 아무 곳이나 옮길 수 있어요(마우스·터치 모두). <b>🎧 아이콘</b>으로 작게 접을 수도 있어요.
+                <br>· <b>☁️ 드라이브</b>: 인터넷만 되면 바로. 펼친 카드 안의 드라이브 미리보기에서 ▶ 를 누르세요.
+                <br>· <b>💻 내 PC 폴더</b>: 📁 음원 폴더 버튼으로 <b>Sadlier_Phonics_A_Audio_NEW</b> 폴더를 고르면 <b>재생·배속·반복·A-B 구간 반복</b>이 모두 작동해요. 한 번 고른 폴더는 이 기기에 기억됩니다.</li>
+              <li><b>음원 없는 쪽</b>(표지·가정안내문·미니북)은 작고 흐린 <b>“음원 없음”</b> 칩만 표시되고, <b>다음 음원 쪽 →</b> 버튼이 나타납니다.</li>
             </ol>
           </div>
         </details>
-        <div class="wfoot">ILS · Sadlier Phonics 웹 전자책 뷰어 v1.0</div>
+        <div class="wfoot">ILS · Sadlier Phonics 웹 전자책 뷰어 v1.3</div>
       </div>
     </section>
 
@@ -365,23 +572,52 @@
     <div id="dropOverlay" hidden><div>📄 <b>PDF 파일을 놓으세요</b></div></div>
     <div id="loading" hidden><div class="spin" aria-hidden="true"></div><div id="loadingText">불러오는 중…</div></div>
   </main>
+</div>
 
-  <footer id="dock">
-    <div class="dock-top">
-      <div class="sound">
-        <span class="s-ico" id="soundIcon" aria-hidden="true">🔊</span>
-        <div class="s-text">
-          <div class="s-title" id="soundTitle">—</div>
-          <div class="s-sub" id="soundSub">—</div>
-        </div>
-        <button id="btnNextAudio" class="small" hidden>다음 음원 쪽 →</button>
+<!-- 플로팅 미니 플레이어 (책 위에 얹힘) -->
+<section id="mini" hidden data-state="mini" aria-label="음원 플레이어">
+  <div id="miniBar">
+    <button class="grip" id="miniGrip" type="button" title="끌어서 옮기기 (탭하면 펼치기)" aria-label="플레이어 옮기기">⠿</button>
+    <button id="btnPlay" class="mplay" type="button" aria-pressed="false" aria-label="재생" title="재생">▶</button>
+    <div class="minfo" id="miniInfo">
+      <div class="mtitle"><span class="mico" id="mIco" aria-hidden="true">🔊</span><span id="mTitle">—</span></div>
+      <div class="mprog"><span id="mFill"></span></div>
+    </div>
+    <span class="mtime" id="mTime">0:00 / 0:00</span>
+    <button id="miniExpand" class="micon" type="button" aria-expanded="false" aria-label="플레이어 펼치기" title="펼치기">⌃</button>
+  </div>
+  <button id="iconBtn" type="button" aria-label="플레이어 열기" title="플레이어 열기">🎧</button>
+  <div id="miniPanel">
+    <div class="psub" id="panelSub"></div>
+    <div class="prow navrow">
+      <button id="btnExpPrev" class="pbtn" type="button">◀ 이전 쪽</button>
+      <button id="btnExpNext" class="pbtn" type="button">다음 쪽 ▶</button>
+      <span class="pspace"></span>
+      <button id="btnIcon" class="pbtn acc" type="button" title="작은 🎧 아이콘으로 접기">🎧 아이콘</button>
+    </div>
+    <div id="localCtl">
+      <div class="seekrow">
+        <span class="tm" id="tCur">0:00</span>
+        <input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="재생 위치">
+        <span class="tm" id="tDur">0:00</span>
       </div>
-      <div class="src-seg" role="group" aria-label="음원 방식">
-        <button id="srcDrive" class="seg-btn" aria-pressed="true">☁️ 드라이브</button>
-        <button id="srcLocal" class="seg-btn" aria-pressed="false">💻 내 PC 폴더</button>
+      <div class="prow">
+        <button id="btnBack5" class="pbtn" type="button" title="5초 뒤로">⏪ 5초</button>
+        <button id="btnFwd5" class="pbtn" type="button" title="5초 앞으로">5초 ⏩</button>
+        <button id="btnRestart" class="pbtn" type="button" title="처음부터 다시 듣기">⏮ 처음</button>
+        <button id="btnLoop" class="pbtn" type="button" aria-pressed="false" title="이 페이지 반복">🔁 반복</button>
+        <button id="btnAB" class="pbtn" type="button" aria-pressed="false" title="구간 반복: 재생 중 A 누르고, B 누르면 그 구간만 반복">🔂 구간</button>
+      </div>
+      <div class="speedrow">
+        <span class="sp-label">속도</span>
+        <button class="spd" type="button" data-rate="0.7" aria-pressed="false">0.7</button>
+        <button class="spd" type="button" data-rate="0.8" aria-pressed="false">0.8</button>
+        <button class="spd" type="button" data-rate="0.9" aria-pressed="false">0.9</button>
+        <button class="spd" type="button" data-rate="1" aria-pressed="true">1.0</button>
+        <button class="spd" type="button" data-rate="1.1" aria-pressed="false">1.1</button>
+        <button class="spd" type="button" data-rate="1.2" aria-pressed="false">1.2</button>
       </div>
     </div>
-
     <div id="drivePanel" hidden>
       <iframe id="driveFrame" title="Google 드라이브 음원 미리보기" allow="autoplay; encrypted-media" referrerpolicy="no-referrer"></iframe>
       <div class="drive-side">
@@ -390,37 +626,91 @@
       </div>
       <div class="drive-note">드라이브 미리보기의 큰 ▶ 를 누르면 재생돼요 · 속도·반복은 “내 PC 폴더” 모드에서</div>
     </div>
-
-    <div id="localPanel" hidden>
-      <div class="transport">
-        <button id="btnBack10" class="tbtn" title="10초 뒤로">⏪ 10초</button>
-        <button id="btnPlay" class="playbtn" aria-pressed="false">▶ 재생</button>
-        <button id="btnFwd10" class="tbtn" title="10초 앞으로">10초 ⏩</button>
-        <button id="btnRestart" class="tbtn" title="처음부터 다시 듣기">⏮ 처음</button>
-        <button id="btnLoop" class="tbtn" aria-pressed="false" title="이 페이지 반복">🔁 반복</button>
-        <button id="btnAB" class="tbtn" aria-pressed="false" title="구간 반복: 재생 중 A 누르고, B 누르면 그 구간만 반복">🔂 구간</button>
-      </div>
-      <div class="seekrow">
-        <span class="tm" id="tCur">0:00</span>
-        <input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="재생 위치">
-        <span class="tm" id="tDur">0:00</span>
-      </div>
-      <div class="speedrow">
-        <span class="sp-label">속도</span>
-        <button class="spd" data-rate="0.7" aria-pressed="false">0.7</button>
-        <button class="spd" data-rate="0.8" aria-pressed="false">0.8</button>
-        <button class="spd" data-rate="0.9" aria-pressed="false">0.9</button>
-        <button class="spd" data-rate="1" aria-pressed="true">1.0</button>
-        <button class="spd" data-rate="1.1" aria-pressed="false">1.1</button>
-        <button class="spd" data-rate="1.2" aria-pressed="false">1.2</button>
+    <div class="prow srcrow">
+      <div class="src-seg" role="group" aria-label="음원 방식">
+        <button id="srcDrive" class="seg-btn" type="button" aria-pressed="true">☁️ 드라이브</button>
+        <button id="srcLocal" class="seg-btn" type="button" aria-pressed="false">💻 내 PC 폴더</button>
       </div>
     </div>
-  </footer>
+  </div>
+</section>
+
+<!-- 음원 없는 쪽 미니 칩 -->
+<div id="chip" hidden>
+  <span class="chip-ico" aria-hidden="true">🔇</span><span id="chipTxt">음원 없음</span>
+  <button id="chipNext" type="button" hidden>다음 음원 쪽 →</button>
+</div>
+
+<!-- 숙제 링크 만들기 모달 -->
+<div id="hwModal" hidden>
+  <div class="hwm-back" id="hwmBack"></div>
+  <div class="hwm" role="dialog" aria-modal="true" aria-labelledby="hwmTitle">
+    <div class="hwm-head">
+      <b id="hwmTitle">🔗 숙제 링크 만들기</b>
+      <button id="hwClose" class="hwm-x" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="hwm-row">
+      <span class="hwm-lbl">책</span>
+      <div class="hwm-books" role="group" aria-label="숙제 책 선택">
+        <button class="hwm-book" data-hwbook="A" type="button" aria-pressed="true"><b>A</b><small>Level A</small></button>
+        <button class="hwm-book" data-hwbook="K" type="button" aria-pressed="false"><b>K</b><small>Level K</small></button>
+      </div>
+    </div>
+    <div class="hwm-row" style="flex-direction:column;align-items:stretch;gap:5px">
+      <label class="hwm-lbl" for="hwPages">페이지 — 범위·여러 쪽 (예: 12-14 또는 12, 13, 15 또는 12-14, 18)</label>
+      <div class="hwm-inputrow">
+        <input id="hwPages" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 12-14, 18">
+        <button id="hwAddCur" class="hwm-chipbtn" type="button">+ 현재 쪽 p.–</button>
+      </div>
+    </div>
+    <div id="hwWarn" class="hwm-warn" hidden></div>
+    <div class="hwm-preview">
+      <div id="hwSum" class="hwm-sum">페이지를 입력하면 숙제 목록이 나와요</div>
+      <div id="hwPreviewList" class="hwm-list"></div>
+    </div>
+    <div id="hwUrl" class="hwm-url" hidden></div>
+    <div class="hwm-btns">
+      <button id="hwCopyLink" class="hwm-btn primary" type="button" disabled>🔗 숙제 링크 복사</button>
+      <button id="hwCopyNote" class="hwm-btn" type="button" disabled>📝 알림장 문구 함께 복사</button>
+    </div>
+    <div class="hwm-foot">
+      <a id="hwOpenPreview" href="#" target="_blank" rel="noopener">↗ 숙제 화면 미리보기</a>
+    </div>
+  </div>
+</div>
+
+<!-- 숙제 전용 화면 (URL ?book=A&pages=... 로 진입) -->
+<div id="hw" hidden>
+  <div class="hw-wrap">
+    <div class="hw-card">
+      <span class="hw-badge">ILS · SADLIER PHONICS 숙제</span>
+      <h1 id="hwTitle">🎧 Sadlier Phonics 숙제 음원</h1>
+      <div class="hw-meta" id="hwMeta"></div>
+      <div id="hwEmpty" class="hw-empty" hidden>숙제 페이지를 찾을 수 없어요.<br>선생님께 링크를 다시 받아 주세요.</div>
+      <div id="hwMain">
+        <button id="hwPlayAll" class="hw-big" type="button">▶ 전체 차례로 듣기</button>
+        <div class="hw-speedrow">
+          <span class="hw-spd-lbl">속도</span>
+          <button class="hw-spd" type="button" data-rate="0.8" aria-pressed="false">0.8x</button>
+          <button class="hw-spd" type="button" data-rate="1" aria-pressed="true">1.0x</button>
+          <button class="hw-spd" type="button" data-rate="1.2" aria-pressed="false">1.2x</button>
+          <label class="hw-auto"><input type="checkbox" id="hwAutoNext" checked> 다음 쪽 자동재생</label>
+        </div>
+        <div id="hwHint" class="hw-hintbar" hidden></div>
+        <div id="hwList" class="hw-list"></div>
+      </div>
+      <div class="hw-foot">
+        <button id="hwPickFolder" class="hw-folder" type="button">💻 이 기기의 음원 폴더 고르기</button>
+        <a id="hwTeacherLink" href="./">선생님 전체 뷰어로 열기</a>
+      </div>
+    </div>
+  </div>
 </div>
 
 <input type="file" id="filePdf" class="fileinputs" accept=".pdf,application/pdf">
 <input type="file" id="fileDir" class="fileinputs" webkitdirectory multiple>
 <audio id="au" preload="metadata"></audio>
+<audio id="hwAu" preload="metadata"></audio>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -456,6 +746,12 @@ const state = {
 let map = null, bookMeta = { A: null, K: null }, audioByPage = { A: {}, K: {} };
 const au = $('au');
 au.preload = 'metadata';
+
+/* 플로팅 플레이어 UI 상태 */
+const ui = {
+  pos: LS.get('ils.sadlierPlayer.miniPos', null) || null,
+  drag: null
+};
 
 /* ───────────────────────── toast / loading ───────────────────────── */
 let toastTimer = null;
@@ -585,6 +881,8 @@ function showWelcome(){
   $('app').classList.add('welcome');
   $('welcome').style.display = '';
   $('viewer').classList.remove('on');
+  $('mini').hidden = true;
+  $('chip').hidden = true;
 }
 function showViewer(){
   $('app').classList.remove('welcome');
@@ -646,8 +944,11 @@ async function renderPage(){
     if (token !== state.renderToken) return;
     const base = page.getViewport({ scale: 1 });
     const stage = $('stage');
-    const aw = Math.max(120, stage.clientWidth - 16);
-    const ah = Math.max(120, stage.clientHeight - 16);
+    const cs = getComputedStyle(stage);
+    const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    const aw = Math.max(120, stage.clientWidth - padX);
+    const ah = Math.max(120, stage.clientHeight - padY);
     const fit = Math.min(aw / base.width, ah / base.height);
     const scale = fit * state.zoom;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -773,6 +1074,16 @@ function refreshAudio(){
   state.cur = r;
   updateDock(r);
 }
+function localTitleOf(r){
+  if (r.item) return r.item.title;
+  return r.file.name.replace(/\.mp3$/i, '').replace(/^p\d{3}_/, '').replace(/_/g, ' ');
+}
+
+function setLocalCtlEnabled(on){
+  $('localCtl').classList.toggle('off', !on);
+  const els = [$('seek'), $('btnBack5'), $('btnFwd5'), $('btnRestart'), $('btnLoop'), $('btnAB')].concat(Array.from(document.querySelectorAll('.spd')));
+  els.forEach(e => { if (e) e.disabled = !on; });
+}
 
 function updateDock(r){
   const pg = state.page;
@@ -785,36 +1096,44 @@ function updateDock(r){
   const nA = Object.keys(state.local.A).length, nK = Object.keys(state.local.K).length;
   $('srcLocal').title = nA + nK > 0 ? '내 PC 음원 폴더 — A ' + nA + '개 · K ' + nK + '개' : '내 PC 음원 폴더 선택';
 
-  // next-audio helper
   const nxt = nextAudioPage();
-  if (r.mode === 'none' && nxt){ $('btnNextAudio').hidden = false; $('btnNextAudio').textContent = '다음 음원 쪽 p.' + nxt + ' →'; }
-  else $('btnNextAudio').hidden = true;
 
   if (r.mode === 'none'){
-    $('soundIcon').textContent = '🔇';
-    if (!bookOK){
-      $('soundTitle').textContent = 'p.' + pg + ' · 책을 골라 주세요 (A / K)';
-      $('soundSub').textContent = 'PDF 파일 이름에서 책을 알아내지 못했어요. 위 A / K 버튼으로 골라 주세요.';
-    } else {
-      $('soundTitle').textContent = 'p.' + pg + ' · 이 페이지는 음원 없음';
-      $('soundSub').textContent = '표지 · 가정안내문 · 미니북 등 음원이 없는 쪽이에요.' + (nxt ? ' 다음 음원 쪽은 p.' + nxt : '');
-    }
+    $('mini').hidden = true;
     $('driveFrame').dataset.id = '';
     $('driveFrame').src = 'about:blank';
     $('drivePanel').hidden = true;
-    $('localPanel').hidden = true;
+    $('localCtl').hidden = true;
+    $('miniPanel').classList.remove('pane-drive');
+    // 미니 칩
+    $('chip').hidden = false;
+    $('chipTxt').textContent = bookOK ? ('p.' + pg + ' · 음원 없음') : ('p.' + pg + ' · A / K 책을 골라 주세요');
+    $('chip').title = bookOK
+      ? '표지 · 가정안내문 · 미니북 등 음원이 없는 쪽이에요.'
+      : 'PDF 파일 이름에서 책을 알아내지 못했어요. 위 A / K 버튼으로 골라 주세요.';
+    if (bookOK && nxt){ $('chipNext').hidden = false; $('chipNext').textContent = '다음 음원 p.' + nxt + ' →'; }
+    else $('chipNext').hidden = true;
     return;
   }
 
+  $('chip').hidden = true;
+  $('mini').hidden = false;
+  if (ui.pos){ $('mini').style.left = ui.pos.x + 'px'; $('mini').style.top = ui.pos.y + 'px'; $('mini').classList.add('placed'); }
+  keepInView();
+
   if (r.mode === 'drive'){
-    $('soundIcon').textContent = '☁️';
-    $('soundTitle').textContent = 'p.' + pg + ' · ' + item.title + ' · ' + fmt(item.dur);
-    let sub = 'Google 드라이브 미리보기에서 ▶ 를 누르면 재생돼요';
+    $('mIco').textContent = '☁️';
+    $('mTitle').textContent = 'p.' + pg + ' · ' + item.title;
+    $('mTime').textContent = fmt(item.dur);
+    $('mFill').style.width = '0%';
+    let sub = '☁️ Google 드라이브 미리보기에서 ▶ 를 누르면 재생돼요';
     if (r.via === 'fallback') sub = '이 쪽은 PC 폴더에 없어서 드라이브 음원으로 열었어요';
     else if (state.source === 'local' && !state.local[state.book][pg]) sub = '💻 PC 폴더에 이 책 음원이 없어 드라이브로 재생해요 · 📁 음원 폴더를 골라 주세요';
-    $('soundSub').textContent = sub;
+    $('panelSub').textContent = sub;
     $('drivePanel').hidden = false;
-    $('localPanel').hidden = true;
+    $('localCtl').hidden = false;
+    $('miniPanel').classList.add('pane-drive');
+    setLocalCtlEnabled(false);
     const fr = $('driveFrame');
     if (fr.dataset.id !== item.id){
       fr.dataset.id = item.id;
@@ -826,27 +1145,32 @@ function updateDock(r){
   }
 
   // local
-  $('soundIcon').textContent = '🔊';
-  const title = item ? item.title : r.file.name.replace(/\.mp3$/i, '').replace(/^p\d{3}_/, '').replace(/_/g, ' ');
+  $('mIco').textContent = '🔊';
+  const title = localTitleOf(r);
   const dur = state.audioDur || (item ? item.dur : 0);
-  $('soundTitle').textContent = 'p.' + pg + ' · ' + title + (dur ? ' · ' + fmt(dur) : '');
+  $('mTitle').textContent = 'p.' + pg + ' · ' + title;
+  $('mTime').textContent = fmt(isFinite(au.currentTime) ? au.currentTime : 0) + ' / ' + fmt(dur);
   let sub = '💻 내 PC 음원 · ' + r.file.name;
   if (r.via === 'fallback') sub = '☁️ 드라이브 목록에 없는 쪽이라 📁 PC 폴더 음원으로 재생해요';
-  $('soundSub').textContent = sub;
+  $('panelSub').textContent = sub;
   $('driveFrame').dataset.id = '';
   $('driveFrame').src = 'about:blank';
   $('drivePanel').hidden = true;
-  $('localPanel').hidden = false;
+  $('localCtl').hidden = false;
+  $('miniPanel').classList.remove('pane-drive');
+  setLocalCtlEnabled(true);
   updateTimeUI();
 }
 
-/* ───────────────────────── audio UI ───────────────────────── */
-function isLocalMode(){ return state.cur && state.cur.mode === 'local'; }
+/* ───────────────────────── 플로팅 미니 플레이어 UI ───────────────────────── */
 function setPlayBtn(playing){
   const b = $('btnPlay');
-  b.textContent = playing ? '⏸ 멈춤' : '▶ 재생';
+  b.textContent = playing ? '⏸' : '▶';
   b.classList.toggle('playing', !!playing);
   b.setAttribute('aria-pressed', playing ? 'true' : 'false');
+  b.setAttribute('aria-label', playing ? '일시정지' : '재생');
+  b.title = playing ? '일시정지' : '재생';
+  $('iconBtn').classList.toggle('playing', !!playing);
 }
 function updateTimeUI(){
   const dur = state.audioDur || (state.cur && state.cur.item ? state.cur.item.dur : 0) || 0;
@@ -854,7 +1178,87 @@ function updateTimeUI(){
   $('tCur').textContent = fmt(cur);
   $('tDur').textContent = fmt(dur);
   if (!seekDragging) $('seek').value = dur ? Math.round(clamp(cur / dur, 0, 1) * 1000) : 0;
+  if (state.cur && state.cur.mode === 'local'){
+    $('mFill').style.width = (dur ? clamp(cur / dur, 0, 1) * 100 : 0).toFixed(1) + '%';
+    $('mTime').textContent = fmt(cur) + ' / ' + fmt(dur);
+  }
 }
+
+function setMiniState(st){
+  const mini = $('mini');
+  mini.dataset.state = st;
+  $('miniExpand').textContent = st === 'expanded' ? '⌄' : '⌃';
+  $('miniExpand').setAttribute('aria-expanded', st === 'expanded' ? 'true' : 'false');
+  $('miniExpand').setAttribute('aria-label', st === 'expanded' ? '플레이어 접기' : '플레이어 펼치기');
+  $('miniExpand').title = st === 'expanded' ? '접기' : '펼치기';
+  keepInView();
+}
+function toggleExpandMini(){
+  setMiniState($('mini').dataset.state === 'expanded' ? 'mini' : 'expanded');
+}
+
+function placeMini(x, y){
+  const mini = $('mini');
+  const w = mini.offsetWidth, h = mini.offsetHeight;
+  x = clamp(x, 4, Math.max(4, window.innerWidth - w - 4));
+  y = clamp(y, 4, Math.max(4, window.innerHeight - h - 4));
+  ui.pos = { x: Math.round(x), y: Math.round(y) };
+  mini.style.left = ui.pos.x + 'px';
+  mini.style.top = ui.pos.y + 'px';
+  mini.classList.add('placed');
+}
+function saveMiniPos(){ if (ui.pos) LS.set('ils.sadlierPlayer.miniPos', ui.pos); }
+function keepInView(){
+  const mini = $('mini');
+  if (!mini || mini.hidden || !mini.classList.contains('placed') || !ui.pos) return;
+  const w = mini.offsetWidth, h = mini.offsetHeight;
+  let x = Math.min(ui.pos.x, window.innerWidth - w - 4);
+  let y = Math.min(ui.pos.y, window.innerHeight - h - 4);
+  x = Math.max(4, x); y = Math.max(4, y);
+  ui.pos = { x: Math.round(x), y: Math.round(y) };
+  mini.style.left = ui.pos.x + 'px'; mini.style.top = ui.pos.y + 'px';
+}
+
+function initMiniDrag(){
+  const bar = $('miniBar');
+  const mini = $('mini');
+  bar.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const t = e.target;
+    if (t.closest('button') && !t.closest('.grip')) return;
+    const rect = mini.getBoundingClientRect();
+    ui.drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: rect.left, oy: rect.top, moved: false, target: t };
+    try { bar.setPointerCapture(e.pointerId); } catch(err){}
+  });
+  bar.addEventListener('pointermove', (e) => {
+    const d = ui.drag;
+    if (!d || e.pointerId !== d.id) return;
+    const dx = e.clientX - d.sx, dy = e.clientY - d.sy;
+    if (!d.moved && Math.hypot(dx, dy) > 5) d.moved = true;
+    if (!d.moved) return;
+    e.preventDefault();
+    placeMini(d.ox + dx, d.oy + dy);
+  });
+  function end(e){
+    const d = ui.drag;
+    if (!d || e.pointerId !== d.id) return;
+    ui.drag = null;
+    try { bar.releasePointerCapture(e.pointerId); } catch(err){}
+    if (d.moved){
+      saveMiniPos();
+      return;
+    }
+    if (e.type === 'pointerup'){
+      const t = e.target;
+      if (!(t.closest('button') && !t.closest('.grip'))) toggleExpandMini();
+    }
+  }
+  bar.addEventListener('pointerup', end);
+  bar.addEventListener('pointercancel', end);
+}
+
+/* ───────────────────────── audio UI ───────────────────────── */
+function isLocalMode(){ return state.cur && state.cur.mode === 'local'; }
 function resetAB(){
   state.ab = { a: null, b: null, active: false };
   updateABUI();
@@ -880,7 +1284,11 @@ async function togglePlay(){
     toast('이 페이지는 음원이 없어요' + (nextAudioPage() ? ' — 다음 음원 쪽으로 넘겨 보세요' : ''));
     return;
   }
-  if (r.mode === 'drive'){ toast('드라이브 미리보기의 ▶ 를 눌러 주세요'); return; }
+  if (r.mode === 'drive'){
+    if ($('mini').dataset.state !== 'expanded') setMiniState('expanded');
+    toast('드라이브 미리보기의 ▶ 를 눌러 주세요');
+    return;
+  }
   if (au.paused){
     try { await au.play(); } catch(e){ toast('재생을 시작하지 못했어요 — 다시 눌러 주세요'); }
   } else au.pause();
@@ -961,6 +1369,392 @@ async function applyLocalFolder(fileList){
   try { await idbPut('misc', 'localAudio', { A: res.idx.A, K: res.idx.K, savedAt: Date.now() }); } catch(e){ console.warn('음원 기기 저장 실패', e); }
   toast('💻 음원 ' + res.count + '개를 읽었어요 — A ' + res.countA + '개 · K ' + res.countK + '개', 3200);
   refreshAudio();
+  if (hw.active) hwSetup();
+}
+
+/* ───────────────────────── 숙제 링크 만들기 모달 ───────────────────────── */
+const HW_BASE = location.origin + location.pathname;
+const hwM = { book: 'A', pages: [], missing: [], bad: [] };
+
+function parsePageSpec(str){
+  const set = new Set(); const bad = [];
+  String(str || '').split(/[,\u3001\s]+/).filter(Boolean).forEach(tok => {
+    const t = tok.replace(/[~–—]/g, '-').replace(/^p\.?/i, '');
+    const m = /^(\d+)(?:-(\d+))?$/.exec(t);
+    if (!m){ bad.push(tok); return; }
+    const a = parseInt(m[1], 10), b = m[2] ? parseInt(m[2], 10) : a;
+    if (a < 1 || b < a || b - a > 400){ bad.push(tok); return; }
+    for (let i = a; i <= b; i++) set.add(i);
+  });
+  return { pages: Array.from(set).sort((x, y) => x - y), bad };
+}
+function compressPages(pages){
+  const out = []; let i = 0;
+  while (i < pages.length){
+    let j = i;
+    while (j + 1 < pages.length && pages[j + 1] === pages[j] + 1) j++;
+    const len = j - i + 1;
+    if (len >= 3) out.push(pages[i] + '-' + pages[j]);
+    else for (let k = i; k <= j; k++) out.push(String(pages[k]));
+    i = j + 1;
+  }
+  return out.join(',');
+}
+function rangeLabel(pages, dash){
+  dash = dash || '–';
+  if (!pages || !pages.length) return '';
+  const parts = []; let i = 0;
+  while (i < pages.length){
+    let j = i;
+    while (j + 1 < pages.length && pages[j + 1] === pages[j] + 1) j++;
+    const len = j - i + 1;
+    if (len >= 3) parts.push(pages[i] + dash + pages[j]);
+    else for (let k = i; k <= j; k++) parts.push(String(pages[k]));
+    i = j + 1;
+  }
+  return 'p.' + parts.join(', ');
+}
+function durLabel(sec){ sec = Math.round(sec || 0); const m = Math.floor(sec / 60), s = sec % 60; return m ? (m + '분 ' + s + '초') : (s + '초'); }
+function buildHwUrl(book, pages){ return HW_BASE + '?book=' + encodeURIComponent(book) + '&pages=' + compressPages(pages); }
+function noticeTextFor(book, pages){
+  return '[ILS 영어 숙제] Sadlier Phonics ' + book + ' ' + rangeLabel(pages, '~') + ' 음원 듣기\n' + buildHwUrl(book, pages);
+}
+
+function hwSyncModal(){
+  document.querySelectorAll('.hwm-book').forEach(b => b.setAttribute('aria-pressed', b.dataset.hwbook === hwM.book ? 'true' : 'false'));
+  const cur = state.page;
+  const ok = !!(cur && audioByPage[hwM.book] && audioByPage[hwM.book][cur]);
+  $('hwAddCur').textContent = '+ 현재 쪽 p.' + (cur || '–');
+  $('hwAddCur').disabled = !ok;
+}
+function hwOpenModal(){
+  hwM.book = state.book === 'K' ? 'K' : 'A';
+  const cur = state.page;
+  $('hwPages').value = (cur && audioByPage[hwM.book] && audioByPage[hwM.book][cur]) ? String(cur) : '';
+  $('hwModal').hidden = false;
+  closeMore();
+  hwSyncModal();
+  hwRenderModal();
+  setTimeout(() => { try { const i = $('hwPages'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); } catch(e){} }, 30);
+}
+function hwCloseModal(){ $('hwModal').hidden = true; }
+
+function hwRenderModal(){
+  const mapB = audioByPage[hwM.book] || {};
+  const parsed = parsePageSpec($('hwPages').value);
+  const good = parsed.pages.filter(p => mapB[p]);
+  const missing = parsed.pages.filter(p => !mapB[p]);
+  hwM.pages = good; hwM.missing = missing; hwM.bad = parsed.bad;
+
+  const warn = [];
+  if (missing.length) warn.push('음원이 없어서 뺰 페이지: ' + missing.map(p => 'p.' + p).join(', '));
+  if (parsed.bad.length) warn.push('읽지 못한 입력: ' + parsed.bad.join(' '));
+  $('hwWarn').hidden = !warn.length;
+  $('hwWarn').textContent = warn.join(' · ');
+
+  const list = $('hwPreviewList'); list.innerHTML = '';
+  const total = good.reduce((s, p) => s + (mapB[p].dur || 0), 0);
+  $('hwSum').textContent = good.length
+    ? ('선택 ' + good.length + '쪽 · 총 재생 ' + durLabel(total) + ' · ' + rangeLabel(good))
+    : '페이지를 입력하면 숙제 목록이 나와요 (예: 12-14, 18)';
+
+  good.forEach(p => {
+    const it = mapB[p];
+    const row = document.createElement('div'); row.className = 'hwm-item';
+    row.innerHTML = '<b></b><span class="hwm-ttl"></span><span class="hwm-dd"></span><button class="hwm-x" type="button" aria-label="빼기">✕</button>';
+    row.querySelector('b').textContent = 'p.' + p;
+    row.querySelector('.hwm-ttl').textContent = it.title;
+    row.querySelector('.hwm-dd').textContent = fmt(it.dur || 0);
+    row.querySelector('.hwm-x').addEventListener('click', () => {
+      const rest = good.filter(x => x !== p);
+      $('hwPages').value = rest.length ? compressPages(rest) : '';
+      hwRenderModal();
+    });
+    list.appendChild(row);
+  });
+
+  const url = good.length ? buildHwUrl(hwM.book, good) : '';
+  $('hwUrl').hidden = !url;
+  $('hwUrl').textContent = url;
+  $('hwCopyLink').disabled = !good.length;
+  $('hwCopyNote').disabled = !good.length;
+  $('hwOpenPreview').style.visibility = good.length ? 'visible' : 'hidden';
+  $('hwOpenPreview').href = url || '#';
+  return url;
+}
+
+async function copyText(text){
+  try {
+    if (navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); return true; }
+  } catch(e){}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy'); ta.remove(); return ok;
+  } catch(e){ return false; }
+}
+
+/* ───────────────────────── 숙제 전용 화면 (pages= 링크) ───────────────────────── */
+const hw = { active: false, book: 'A', pages: [], items: [], cur: -1, rate: 1, autoNext: true, done: {}, localMode: false, curUrl: null };
+const hwAu = $('hwAu');
+
+function readHwParams(){
+  const sp = new URLSearchParams(location.search);
+  const raw = sp.get('pages');
+  if (raw == null || raw === '') return null;
+  let book = String(sp.get('book') || 'A').toUpperCase();
+  if (book !== 'A' && book !== 'K') book = 'A';
+  return { book, pages: parsePageSpec(raw).pages };
+}
+function hwLocalFile(it){ return (state.local[hw.book] && state.local[hw.book][it.page]) || null; }
+
+function initHw(book, pages){
+  hw.active = true; hw.book = book; hw.pages = pages;
+  document.body.classList.add('hw-mode');
+  $('hw').hidden = false;
+  $('hwTeacherLink').href = location.pathname;
+  $('hwTitle').textContent = '🎧 Sadlier Phonics ' + book + ' 숙제 음원';
+  hwSetup();
+}
+function hwSetup(){
+  const book = hw.book;
+  const mapB = audioByPage[book] || {};
+  hw.items = hw.pages.filter(p => mapB[p]).map(p => ({ page: p, item: mapB[p] }));
+  hw.done = LS.get('ils.sadlierPlayer.hwDone.' + book, {}) || {};
+  let r = parseFloat(LS.get('ils.sadlierPlayer.hwRate', 1)) || 1;
+  if (r !== 0.8 && r !== 1 && r !== 1.2) r = 1;
+  hw.rate = r;
+  try { hwAu.playbackRate = r; } catch(e){}
+  document.querySelectorAll('.hw-spd').forEach(b => b.setAttribute('aria-pressed', String(parseFloat(b.dataset.rate) === r)));
+  hw.autoNext = LS.get('ils.sadlierPlayer.hwAuto', true) !== false;
+  $('hwAutoNext').checked = hw.autoNext;
+  hw.localMode = hw.items.length > 0 && hw.items.every(it => !!hwLocalFile(it));
+  hw.cur = -1;
+  if (hw.curUrl){ try { URL.revokeObjectURL(hw.curUrl); } catch(e){} hw.curUrl = null; }
+  try { hwAu.pause(); hwAu.removeAttribute('src'); hwAu.load(); } catch(e){}
+
+  const total = hw.items.reduce((s, it) => s + (it.item.dur || 0), 0);
+  $('hwMeta').textContent = hw.items.length ? (rangeLabel(hw.pages, '–') + ' · 총 ' + hw.items.length + '개 · ' + durLabel(total)) : '';
+  $('hwEmpty').hidden = hw.items.length > 0;
+  $('hwMain').hidden = hw.items.length === 0;
+  $('hwHint').hidden = hw.localMode;
+  $('hwHint').textContent = hw.localMode ? '' : '☁️ 드라이브 모드 — 카드의 ▶ 를 누르면 아래에 드라이브 미리보기가 열려요. 미리보기의 ▶ 로 듣고, 다 들으면 ✓ 를 누르면 다음 쪽이 열려요. 💻 음원 폴더를 고르면 배속·자동 연속 재생이 돼요.';
+  $('hwPlayAll').textContent = '▶ 전체 차례로 듣기';
+  $('hwPlayAll').classList.remove('playing');
+  renderHwList();
+}
+
+function renderHwList(){
+  const list = $('hwList'); list.innerHTML = '';
+  hw.items.forEach((it, i) => {
+    const card = document.createElement('div');
+    card.className = 'hw-item';
+    card.dataset.page = it.page;
+    card.innerHTML =
+      '<div class="hw-row">' +
+        '<button class="hw-play" type="button" aria-label="재생" title="재생">▶</button>' +
+        '<div class="hw-info">' +
+          '<div class="hw-line1"><b></b><span class="hw-ttl"></span></div>' +
+          '<div class="hw-prog"><span></span></div>' +
+          '<div class="hw-hint" hidden>드라이브 미리보기의 ▶ 를 누르면 재생돼요</div>' +
+        '</div>' +
+        '<span class="hw-dur"></span>' +
+        '<button class="hw-check" type="button" aria-pressed="false" aria-label="다 들었어요" title="다 들었어요">✓</button>' +
+      '</div>' +
+      '<div class="hw-embed" hidden><iframe title="음원 미리보기" allow="autoplay; encrypted-media" referrerpolicy="no-referrer"></iframe></div>';
+    card.querySelector('.hw-line1 b').textContent = 'p.' + it.page;
+    card.querySelector('.hw-ttl').textContent = it.item.title || '';
+    card.querySelector('.hw-dur').textContent = fmt(it.item.dur || 0);
+    it.el = card;
+    it.playEl = card.querySelector('.hw-play');
+    it.checkEl = card.querySelector('.hw-check');
+    it.fillEl = card.querySelector('.hw-prog span');
+    it.embedEl = card.querySelector('.hw-embed');
+    it.iframeEl = card.querySelector('iframe');
+    it.hintEl = card.querySelector('.hw-hint');
+    it.iframeEl.title = 'p.' + it.page + ' 음원 미리보기';
+    card.querySelector('.hw-row').addEventListener('click', (e) => { if (e.target.closest('button')) return; hwTapPlay(i); });
+    it.playEl.addEventListener('click', (e) => { e.stopPropagation(); hwTapPlay(i); });
+    it.checkEl.addEventListener('click', (e) => { e.stopPropagation(); hwToggleDone(i); });
+    if (hw.done[it.page]){ it.el.classList.add('done'); it.checkEl.setAttribute('aria-pressed', 'true'); }
+    list.appendChild(card);
+  });
+}
+
+function hwUpdateBtns(){
+  if (!hw.active) return;
+  const playing = !hwAu.paused && !hwAu.ended;
+  hw.items.forEach((it, i) => {
+    if (!it.el) return;
+    const isCur = i === hw.cur;
+    it.playEl.textContent = (hw.localMode && isCur && playing) ? '⏸' : '▶';
+    it.playEl.setAttribute('aria-label', (hw.localMode && isCur && playing) ? '일시정지' : '재생');
+    if (hw.localMode) it.el.classList.toggle('cur', isCur);
+  });
+  const main = $('hwPlayAll');
+  if (!hw.localMode){
+    main.textContent = '▶ 전체 차례로 듣기'; main.classList.remove('playing');
+  } else if (playing){
+    main.textContent = '⏸ 일시정지'; main.classList.add('playing');
+  } else if (hw.cur >= 0 && hwAu.src && hwAu.currentTime > 0.1 && hwAu.duration && hwAu.currentTime < hwAu.duration - 0.2){
+    main.textContent = '▶ 계속 듣기'; main.classList.remove('playing');
+  } else {
+    main.textContent = '▶ 전체 차례로 듣기'; main.classList.remove('playing');
+  }
+}
+function hwOnTime(){
+  if (!hw.active || hw.cur < 0) return;
+  const it = hw.items[hw.cur]; if (!it || !it.fillEl) return;
+  const d = (isFinite(hwAu.duration) && hwAu.duration > 0) ? hwAu.duration : (it.item.dur || 0);
+  it.fillEl.style.width = (d ? clamp(hwAu.currentTime / d, 0, 1) * 100 : 0).toFixed(1) + '%';
+}
+function hwOnEnded(){
+  if (!hw.active || !hw.localMode || hw.cur < 0) return;
+  const i = hw.cur; const it = hw.items[i];
+  if (it.fillEl) it.fillEl.style.width = '100%';
+  hwSetDone(i, true);
+  if (hw.autoNext && i < hw.items.length - 1){
+    hwPlayIndex(i + 1);
+  } else {
+    hwUpdateBtns();
+    if (i >= hw.items.length - 1) toast('숙제 음원을 다 들었어요! 🎉', 2600);
+  }
+}
+function hwLoadSrc(i){
+  const it = hw.items[i];
+  const f = hwLocalFile(it); if (!f) return false;
+  if (hw.curUrl){ try { URL.revokeObjectURL(hw.curUrl); } catch(e){} }
+  hw.curUrl = URL.createObjectURL(f);
+  hwAu.src = hw.curUrl;
+  try { hwAu.playbackRate = hw.rate; } catch(e){}
+  hwAu.load();
+  hw.cur = i;
+  if (it.fillEl) it.fillEl.style.width = '0%';
+  if (it.hintEl) it.hintEl.hidden = true;
+  hw.items.forEach((o, k) => { if (o.el) o.el.classList.toggle('cur', k === i); });
+  return true;
+}
+function hwPlayErr(){ toast('재생을 시작하지 못했어요 — 다시 눌러 주세요', 2400); }
+function hwPlayIndex(i){
+  if (!hw.localMode){ hwDriveOpen(i); return; }
+  if (i < 0 || i >= hw.items.length) return;
+  if (i === hw.cur && hwAu.src){ if (hwAu.paused) hwAu.play().catch(hwPlayErr); return; }
+  if (!hwLoadSrc(i)) return;
+  hwAu.play().catch(hwPlayErr);
+}
+function hwTapPlay(i){
+  if (!hw.localMode){ hwDriveTap(i); return; }
+  if (i === hw.cur && hwAu.src){
+    if (hwAu.paused) hwAu.play().catch(hwPlayErr);
+    else hwAu.pause();
+  } else hwPlayIndex(i);
+}
+function hwTogglePlayAll(){
+  if (!hw.localMode){ hwDrivePlayAll(); return; }
+  if (!hwAu.paused){ hwAu.pause(); return; }
+  if (hw.cur >= 0 && hwAu.src && hwAu.currentTime > 0.1 && hwAu.duration && hwAu.currentTime < hwAu.duration - 0.2){
+    hwAu.play().catch(hwPlayErr); return;
+  }
+  let start = hw.items.findIndex(it => !hw.done[it.page]);
+  if (start < 0) start = 0;
+  hwPlayIndex(start);
+}
+function hwSetRate(r){
+  r = parseFloat(r) || 1;
+  hw.rate = r;
+  try { hwAu.playbackRate = r; } catch(e){}
+  LS.set('ils.sadlierPlayer.hwRate', r);
+  document.querySelectorAll('.hw-spd').forEach(b => b.setAttribute('aria-pressed', String(parseFloat(b.dataset.rate) === r)));
+  if (!hw.localMode) toast('배속은 💻 음원 폴더를 골랐을 때 적용돼요', 2200);
+}
+function hwDriveClose(i){
+  const it = hw.items[i]; if (!it) return;
+  it.embedEl.hidden = true;
+  it.iframeEl.src = 'about:blank';
+  it.el.classList.remove('cur');
+  if (it.hintEl) it.hintEl.hidden = true;
+  if (hw.cur === i) hw.cur = -1;
+}
+function hwDriveOpen(i, noToast){
+  const it = hw.items[i]; if (!it) return;
+  hw.items.forEach((o, k) => { if (k !== i && !o.embedEl.hidden) hwDriveClose(k); });
+  const fresh = it.embedEl.hidden;
+  if (fresh){
+    it.iframeEl.src = 'https://drive.google.com/file/d/' + encodeURIComponent(it.item.id) + '/preview';
+    it.embedEl.hidden = false;
+  }
+  it.el.classList.add('cur');
+  hw.cur = i;
+  if (!noToast && fresh) toast('☁️ 아래 드라이브 미리보기에서 ▶ 를 누르세요', 2400);
+  setTimeout(() => { try { it.el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch(e){} }, 80);
+  hwUpdateBtns();
+}
+function hwDriveTap(i){
+  const it = hw.items[i];
+  if (!it.embedEl.hidden) hwDriveClose(i);
+  else hwDriveOpen(i);
+}
+function hwDrivePlayAll(){
+  let start = hw.items.findIndex(it => !hw.done[it.page]);
+  if (start < 0) start = 0;
+  hwDriveOpen(start);
+}
+function hwSetDone(i, v){
+  const it = hw.items[i]; if (!it) return;
+  if (v) hw.done[it.page] = true; else delete hw.done[it.page];
+  it.el.classList.toggle('done', !!v);
+  it.checkEl.setAttribute('aria-pressed', v ? 'true' : 'false');
+  LS.set('ils.sadlierPlayer.hwDone.' + hw.book, hw.done);
+}
+function hwToggleDone(i){
+  const it = hw.items[i];
+  const nv = !hw.done[it.page];
+  hwSetDone(i, nv);
+  if (nv && !hw.localMode){
+    let next = -1;
+    for (let k = i + 1; k < hw.items.length; k++){ if (!hw.done[hw.items[k].page]){ next = k; break; } }
+    if (next < 0) next = hw.items.findIndex(o => !hw.done[o.page]);
+    if (next >= 0) hwDriveOpen(next, true);
+    else toast('숙제 음원을 다 들었어요! 🎉', 2600);
+  }
+}
+
+function wireHw(){
+  $('btnHw').addEventListener('click', hwOpenModal);
+  $('hwClose').addEventListener('click', hwCloseModal);
+  $('hwmBack').addEventListener('click', hwCloseModal);
+  document.querySelectorAll('.hwm-book').forEach(b => b.addEventListener('click', () => { hwM.book = b.dataset.hwbook; hwSyncModal(); hwRenderModal(); }));
+  $('hwPages').addEventListener('input', hwRenderModal);
+  $('hwAddCur').addEventListener('click', () => {
+    const p = state.page;
+    if (!p || !audioByPage[hwM.book] || !audioByPage[hwM.book][p]) return;
+    const cur = parsePageSpec($('hwPages').value).pages;
+    if (cur.includes(p)){ toast('이미 목록에 있어요 — p.' + p); return; }
+    $('hwPages').value = compressPages(cur.concat(p).sort((a, b) => a - b));
+    hwRenderModal();
+  });
+  $('hwCopyLink').addEventListener('click', async () => {
+    const url = hwRenderModal(); if (!url) return;
+    const ok = await copyText(url);
+    toast(ok ? '복사됨! 숙제 링크를 붙여넣으세요' : '복사가 막혔어요 — 아래 주소를 길게 눌러 복사해 주세요', 2400);
+  });
+  $('hwCopyNote').addEventListener('click', async () => {
+    const url = hwRenderModal(); if (!url) return;
+    const ok = await copyText(noticeTextFor(hwM.book, hwM.pages));
+    toast(ok ? '복사됨! 알림장 문구를 붙여넣으세요' : '복사가 막혔어요 — 알림장 앱에 직접 붙여넣어 주세요', 2400);
+  });
+  $('hwPlayAll').addEventListener('click', hwTogglePlayAll);
+  document.querySelectorAll('.hw-spd').forEach(b => b.addEventListener('click', () => hwSetRate(b.dataset.rate)));
+  $('hwAutoNext').addEventListener('change', (e) => { hw.autoNext = e.target.checked; LS.set('ils.sadlierPlayer.hwAuto', hw.autoNext); });
+  $('hwPickFolder').addEventListener('click', () => $('fileDir').click());
+  hwAu.addEventListener('play', hwUpdateBtns);
+  hwAu.addEventListener('pause', hwUpdateBtns);
+  hwAu.addEventListener('timeupdate', hwOnTime);
+  hwAu.addEventListener('ended', hwOnEnded);
+  hwAu.addEventListener('error', () => { if (hw.active && hw.localMode && hw.cur >= 0) toast('음원을 재생하지 못했어요 — 💻 음원 폴더를 다시 골라 주세요', 3000); });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('hwModal').hidden) hwCloseModal(); });
 }
 
 /* ───────────────────────── welcome saved list ───────────────────────── */
@@ -1012,8 +1806,18 @@ async function openFromSaved(key){
   } catch(e){ toast('저장된 PDF를 열지 못했어요'); }
 }
 
-/* ───────────────────────── events ───────────────────────── */
+/* ───────────────────────── 이벤트 ───────────────────────── */
 let seekDragging = false;
+
+function toggleFullscreen(){
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+  else toast('이 브라우저는 전체 화면을 지원하지 않아요');
+}
+function closeMore(){
+  $('moreMenu').hidden = true;
+  $('btnMore').setAttribute('aria-expanded', 'false');
+}
 
 function wire(){
   // pdf inputs
@@ -1032,6 +1836,23 @@ function wire(){
   $('dropzone').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); $('filePdf').click(); } });
   $('btnFile').addEventListener('click', () => $('filePdf').click());
   $('btnFolder').addEventListener('click', () => $('fileDir').click());
+
+  // 모바일 더보기 메뉴
+  $('btnMore').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = $('moreMenu').hidden;
+    $('moreMenu').hidden = !open;
+    $('btnMore').setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  $('mFit').addEventListener('click', () => { setZoom(1); closeMore(); });
+  $('mFull').addEventListener('click', () => { toggleFullscreen(); closeMore(); });
+  $('mFile').addEventListener('click', () => { closeMore(); $('filePdf').click(); });
+  $('mFolder').addEventListener('click', () => { closeMore(); $('fileDir').click(); });
+  document.addEventListener('click', (e) => {
+    if ($('moreMenu').hidden) return;
+    if (e.target.closest('#moreMenu') || e.target.closest('#btnMore')) return;
+    closeMore();
+  });
 
   // drag & drop
   let dragDepth = 0;
@@ -1063,11 +1884,7 @@ function wire(){
   $('zoomIn').addEventListener('click', zoomIn);
   $('zoomOut').addEventListener('click', zoomOut);
   $('zoomFit').addEventListener('click', () => setZoom(1));
-  $('btnFull').addEventListener('click', () => {
-    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
-    else toast('이 브라우저는 전체 화면을 지원하지 않아요');
-  });
+  $('btnFull').addEventListener('click', toggleFullscreen);
 
   // book chips
   document.querySelectorAll('.bookbtn').forEach(b => b.addEventListener('click', () => setBook(b.dataset.book, true)));
@@ -1081,12 +1898,20 @@ function wire(){
     if (!n){ toast('PC에 받아 둔 Sadlier 음원 폴더를 골라 주세요'); $('fileDir').click(); return; }
     state.source = 'local'; LS.set('ils.sadlierPlayer.source', 'local'); refreshAudio();
   });
-  $('btnNextAudio').addEventListener('click', () => { const n = nextAudioPage(); if (n) goTo(n); });
+  $('chipNext').addEventListener('click', () => { const n = nextAudioPage(); if (n) goTo(n); });
+
+  // 미니 플레이어
+  initMiniDrag();
+  $('miniExpand').addEventListener('click', toggleExpandMini);
+  $('btnExpPrev').addEventListener('click', prevPage);
+  $('btnExpNext').addEventListener('click', nextPage);
+  $('btnIcon').addEventListener('click', () => setMiniState('icon'));
+  $('iconBtn').addEventListener('click', () => setMiniState('mini'));
 
   // audio transport
   $('btnPlay').addEventListener('click', togglePlay);
-  $('btnBack10').addEventListener('click', () => seekBy(-10));
-  $('btnFwd10').addEventListener('click', () => seekBy(10));
+  $('btnBack5').addEventListener('click', () => seekBy(-5));
+  $('btnFwd5').addEventListener('click', () => seekBy(5));
   $('btnRestart').addEventListener('click', () => { if (!isLocalMode()) return; au.currentTime = 0; au.play().catch(() => {}); });
   $('btnLoop').addEventListener('click', () => {
     state.loop = !state.loop;
@@ -1110,6 +1935,8 @@ function wire(){
     if (!dur) return;
     const t = (parseInt($('seek').value, 10) / 1000) * dur;
     $('tCur').textContent = fmt(t);
+    $('mFill').style.width = (parseInt($('seek').value, 10) / 10).toFixed(1) + '%';
+    $('mTime').textContent = fmt(t) + ' / ' + fmt(dur);
   });
   $('seek').addEventListener('change', () => {
     const dur = state.audioDur || au.duration || 0;
@@ -1124,6 +1951,7 @@ function wire(){
   window.addEventListener('keydown', (e) => {
     const t = e.target;
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (e.key === 'Escape'){ if (!$('moreMenu').hidden){ closeMore(); return; } if ($('mini').dataset.state === 'expanded'){ setMiniState('mini'); return; } }
     if (!state.doc) return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); nextPage(); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); prevPage(); }
@@ -1133,7 +1961,7 @@ function wire(){
   });
 
   // resize
-  window.addEventListener('resize', () => { if (state.doc && !$('app').classList.contains('welcome')) scheduleRender(140); });
+  window.addEventListener('resize', () => { keepInView(); if (state.doc && !$('app').classList.contains('welcome')) scheduleRender(140); });
   if (window.ResizeObserver){ try { new ResizeObserver(() => { if (state.doc) scheduleRender(140); }).observe($('stage')); } catch(e){} }
 
   // swipe on stage
@@ -1149,11 +1977,20 @@ function wire(){
     if (dt > 700 || Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
     if (dx < 0) nextPage(); else prevPage();
   }, { passive: true });
+
+  // 숙제 링크 모달·숙제 화면 이벤트
+  wireHw();
 }
 
 /* ───────────────────────── boot ───────────────────────── */
+function registerSw(){
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')){
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+}
 async function boot(){
   wire();
+  if (ui.pos){ try { $('mini').style.left = ui.pos.x + 'px'; $('mini').style.top = ui.pos.y + 'px'; $('mini').classList.add('placed'); } catch(e){} }
   try { await loadMap(); } catch(e){ console.warn(e); }
   // 저장된 음원 폴더 불러오기
   try {
@@ -1162,6 +1999,16 @@ async function boot(){
   } catch(e){ console.warn('음원 복원 실패', e); }
   const nLocal = Object.keys(state.local.A).length + Object.keys(state.local.K).length;
   if (!nLocal && state.source === 'local') state.source = 'drive';
+
+  // 숙제 링크(?book=A&pages=7-9,12) 로 들어오면 숙제 전용 화면으로 바로 진입 (PDF 없이 동작)
+  const hwReq = readHwParams();
+  if (hwReq){
+    const mapB = audioByPage[hwReq.book] || {};
+    initHw(hwReq.book, hwReq.pages.filter(p => mapB[p]));
+    registerSw();
+    return;
+  }
+
   setRate(LS.get('ils.sadlierPlayer.rate', 1));
 
   // 저장된 PDF 가 있으면 이어서 열기
@@ -1173,10 +2020,7 @@ async function boot(){
     if (key && saved[key] && saved[key].file) openFromSaved(key);
   } catch(e){ console.warn(e); await renderSaved(); }
 
-  // service worker
-  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')){
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  }
+  registerSw();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
