@@ -1,7 +1,7 @@
 {
- "version": "1.8",
+ "version": "1.9",
  "generatedAt": "2027-01-01",
- "note": "Sadlier Phonics 오디오 메타데이터 (파일명·쪽수·제목·길이·Drive 파일 ID만). 음원 데이터 없음. PDF 쪽번호 = 책 쪽번호 1:1. (9차 p.247~276 A·p.217~236 K 반영 — Book K 완주, p.237~240 부록·미니북 제외)",
+ "note": "Sadlier Phonics 오디오 메타데이터 (파일명·쪽수·제목·길이·Drive 파일 ID만). 음원 데이터 없음. PDF 쪽번호 = 책 쪽번호 1:1. (10차 p.277~306 A 27개 반영 — A p.7~306 268개·K p.7~236 207개)",
  "books": {
   "A": {
    "label": "Level A",
@@ -10,9 +10,9 @@
    "folderName": "Sadlier_Phonics_A_Audio_NEW",
    "folderUrl": "https://drive.google.com/drive/folders/1pQyzXYDamjdLppSxUQg5RIihfMQlVeGI",
    "pageStart": 7,
-   "pageEnd": 276,
-   "count": 241,
-   "totalSec": 15027.5,
+   "pageEnd": 306,
+   "count": 268,
+   "totalSec": 16796.0,
    "items": [
     {
      "page": 7,
@@ -1941,6 +1941,222 @@
      "dur": 52.3,
      "size": 453476,
      "id": "1lsp53lPn-ZKyt_3pie_zB3BU3lLvjjoD"
+    },
+    {
+     "page": 277,
+     "file": "p277_Writing_Words_s_Blends.mp3",
+     "title": "Writing Words: s blends (3 choices each, 9 items)",
+     "dur": 74.9,
+     "size": 650540,
+     "id": "1pFGjIAwiapnCIy3ZIRD_lX1WGCYEUyDW"
+    },
+    {
+     "page": 278,
+     "file": "p278_A_Scarecrow_Speaks.mp3",
+     "title": "Phonics in Context: A Scarecrow Speaks + 4 sentences",
+     "dur": 73.9,
+     "size": 673676,
+     "id": "1FlwuBbn78qBmCBoJoEWSrUJ4EF8Gmaio"
+    },
+    {
+     "page": 279,
+     "file": "p279_Final_Blends.mp3",
+     "title": "Phonemic Awareness: final blends (8 items, nk/nt/nd/sk/st/ng/mp)",
+     "dur": 105.9,
+     "size": 889388,
+     "id": "19kCKrztnd-9smG8znMzvcm7FNcdZJ4bJ"
+    },
+    {
+     "page": 280,
+     "file": "p280_Writing_Words_Final_Blends.mp3",
+     "title": "Writing Words: final blends (3 choices each, 9 items)",
+     "dur": 83.3,
+     "size": 723020,
+     "id": "1BiMU85Fj7HchMNGasC-uuJjKuxwcFL5u"
+    },
+    {
+     "page": 281,
+     "file": "p281_Spelling_and_Writing_sort_blends.mp3",
+     "title": "Spelling and Writing: sort blends (12 words + 4 headings)",
+     "dur": 47.2,
+     "size": 405068,
+     "id": "1cXuojZeQJwEkvQcJQf9GX6B5MMw0JLpX"
+    },
+    {
+     "page": 282,
+     "file": "p282_Spelling_and_Writing_note.mp3",
+     "title": "Spelling and Writing: thank-you note to a friend",
+     "dur": 29.9,
+     "size": 256172,
+     "id": "1KwbTwY9eBWfFBFAw0X8h3xlQry1rgE2U"
+    },
+    {
+     "page": 283,
+     "file": "p283_High_Frequency_Words.mp3",
+     "title": "High-Frequency Words: again, ate, big, Look, to, yellow + 6 sentences",
+     "dur": 51.3,
+     "size": 439940,
+     "id": "1YHPbMOkx2rQ_5ntUB0G8kNM2_tz_kRaZ"
+    },
+    {
+     "page": 284,
+     "file": "p284_Review_High_Frequency_Words.mp3",
+     "title": "Review: high-frequency words + Check-Up",
+     "dur": 84.4,
+     "size": 707876,
+     "id": "1mPU1apW3i_Uv9POX5a818e5EKJP69tIK"
+    },
+    {
+     "page": 285,
+     "file": "p285_Learn_About_Senses.mp3",
+     "title": "Nonfiction Text: Learn About Senses",
+     "dur": 59.4,
+     "size": 522284,
+     "id": "19FPSeZAxSAhMh_h6tkmdVK-FDR0vBz9x"
+    },
+    {
+     "page": 286,
+     "file": "p286_Best_Friends.mp3",
+     "title": "Phonics and Writing: Best Friends (word box)",
+     "dur": 32.4,
+     "size": 290660,
+     "id": "1dAZcTfp3GHrXZ4d7QLTpIThyTEc5REpO"
+    },
+    {
+     "page": 287,
+     "file": "p287_Review_crossword.mp3",
+     "title": "Review: crossword (Across 2 brick, 4 wink, 5 green / Down 1 trunk, 3 swing, 6 nest)",
+     "dur": 47.7,
+     "size": 397508,
+     "id": "1FzRxH1Vy9ljNJOxAAO06faWa7ony5LQ9"
+    },
+    {
+     "page": 288,
+     "file": "p288_Assessment_blends.mp3",
+     "title": "Assessment Check-Up: initial and final blends (12 words)",
+     "dur": 54.3,
+     "size": 475628,
+     "id": "1RzjxPQ93ouvtP0wfV1b5vi0NKGlrzocB"
+    },
+    {
+     "page": 291,
+     "file": "p291_Clouds.mp3",
+     "title": "Read Aloud: Clouds (Rossetti) + Oral Language",
+     "dur": 37.4,
+     "size": 325100,
+     "id": "174yEEnGZjVCQbxktj3IHFOitcx1Do8rN"
+    },
+    {
+     "page": 293,
+     "file": "p293_th_Sound.mp3",
+     "title": "Phonemic Awareness: initial th (12 pictures)",
+     "dur": 80.5,
+     "size": 683036,
+     "id": "17bsa73tknTz-DfxD33M6TWRy3_MxcuTU"
+    },
+    {
+     "page": 294,
+     "file": "p294_Writing_Words_th.mp3",
+     "title": "Writing Words: th and t (9 items)",
+     "dur": 96.7,
+     "size": 791780,
+     "id": "1JXagaV-TDPSTEvmTg82aHeAkRtfQI1WM"
+    },
+    {
+     "page": 295,
+     "file": "p295_sh_Sound.mp3",
+     "title": "Sound to Symbol: sh and th (12 pictures)",
+     "dur": 96.7,
+     "size": 815516,
+     "id": "1zsYlEt6SnbxSTAiQ3OgoGDRvC98ZGWrh"
+    },
+    {
+     "page": 296,
+     "file": "p296_Writing_Words_sh.mp3",
+     "title": "Writing Words: sh (8 items + draw your own)",
+     "dur": 80.3,
+     "size": 688244,
+     "id": "1j239rGnt6vPW7uCujP4rbU0Vh6QVTUZQ"
+    },
+    {
+     "page": 297,
+     "file": "p297_wh_Sound.mp3",
+     "title": "Phonemic Awareness: initial wh (12 pictures)",
+     "dur": 75.8,
+     "size": 650156,
+     "id": "1pEm3PA-gUCbeX6ZrsE_qDgWgCqY6uj0e"
+    },
+    {
+     "page": 298,
+     "file": "p298_Writing_Words_wh.mp3",
+     "title": "Writing Words: wh (5 sentences)",
+     "dur": 59.0,
+     "size": 502316,
+     "id": "1Nr9TDJ3B8iay84tWepV5_BIAajQ0DVH_"
+    },
+    {
+     "page": 299,
+     "file": "p299_ch_Sound.mp3",
+     "title": "Phonemic Awareness: initial ch (12 pictures)",
+     "dur": 68.3,
+     "size": 600020,
+     "id": "1yzCIXSGxvmCwd5X9RD352LFoXeul2mwL"
+    },
+    {
+     "page": 300,
+     "file": "p300_Writing_Words_ch.mp3",
+     "title": "Writing Words: ch and c (9 items)",
+     "dur": 69.3,
+     "size": 582956,
+     "id": "1ZhZqeoiJL9Nila7ByLtoU3n8Nv2kuHBP"
+    },
+    {
+     "page": 301,
+     "file": "p301_ck_Sound.mp3",
+     "title": "Phonemic Awareness: final ck (9 pictures)",
+     "dur": 72.0,
+     "size": 614732,
+     "id": "1sEnXKaM_IiFmTxzX0IQCzgjZc-Ts-y-v"
+    },
+    {
+     "page": 302,
+     "file": "p302_Writing_Words_ck.mp3",
+     "title": "Writing Words: ck (3 choices each, 9 items)",
+     "dur": 71.1,
+     "size": 605228,
+     "id": "1GlAEbh-yPYadZrmNmKXP3FKFVBpuxiV1"
+    },
+    {
+     "page": 303,
+     "file": "p303_Spelling_and_Writing_digraph_sort.mp3",
+     "title": "Spelling and Writing: sort digraphs (12 words + 5 headings)",
+     "dur": 41.0,
+     "size": 335804,
+     "id": "168LPqJx8yFmJI6JBw9VEVDq479zDWp3s"
+    },
+    {
+     "page": 304,
+     "file": "p304_Spelling_and_Writing_pilot.mp3",
+     "title": "Spelling and Writing: pretend you are the pilot",
+     "dur": 31.0,
+     "size": 264812,
+     "id": "1D15VSmufLVFA4q6DjHMzUlNbG6FZe8V3"
+    },
+    {
+     "page": 305,
+     "file": "p305_High_Frequency_Words_2.mp3",
+     "title": "High-Frequency Words: come, find, open, out, want, We + 6 sentences",
+     "dur": 55.8,
+     "size": 481676,
+     "id": "1iTmpkDtb_snvqZRcXaGIaVmgiluhG-I2"
+    },
+    {
+     "page": 306,
+     "file": "p306_Review_High_Frequency_Words_2.mp3",
+     "title": "Review: high-frequency words + Check-Up",
+     "dur": 89.0,
+     "size": 731156,
+     "id": "1lytC9JSd7ZN3Tar5G3cEB2awEIJDv9BW"
     }
    ]
   },
