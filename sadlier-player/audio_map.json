@@ -1,7 +1,7 @@
 {
- "version": "1.4",
+ "version": "1.5",
  "generatedAt": "2027-01-01",
- "note": "Sadlier Phonics 오디오 메타데이터 (파일명·쪽수·제목·길이·Drive 파일 ID만). 음원 데이터 없음. PDF 쪽번호 = 책 쪽번호 1:1. (5차 p.127~156 A·p.97~126 K 반영)",
+ "note": "Sadlier Phonics 오디오 메타데이터 (파일명·쪽수·제목·길이·Drive 파일 ID만). 음원 데이터 없음. PDF 쪽번호 = 책 쪽번호 1:1. (6차 p.157~186 A·p.127~156 K 반영)",
  "books": {
   "A": {
    "label": "Level A",
@@ -10,9 +10,9 @@
    "folderName": "Sadlier_Phonics_A_Audio_NEW",
    "folderUrl": "https://drive.google.com/drive/folders/1pQyzXYDamjdLppSxUQg5RIihfMQlVeGI",
    "pageStart": 7,
-   "pageEnd": 156,
-   "count": 134,
-   "totalSec": 8058.5,
+   "pageEnd": 186,
+   "count": 160,
+   "totalSec": 9766.8,
    "items": [
     {
      "page": 7,
@@ -1085,6 +1085,214 @@
      "dur": 82.6,
      "size": 691028,
      "id": "1i_WITDMV66laYZyK8USjCq0aqiA5vT9t"
+    },
+    {
+     "page": 157,
+     "file": "p157_Sound_to_Symbol_ae.mp3",
+     "title": "Sound to Symbol: a_e (long a, silent e)",
+     "dur": 57.7,
+     "size": 491996,
+     "id": "1Tkg-Gye_OHg7PdaUU0U0FhrIOPkthO6d"
+    },
+    {
+     "page": 158,
+     "file": "p158_Sound_to_Symbol_ai_ay.mp3",
+     "title": "Sound to Symbol: ai and ay (long a)",
+     "dur": 78.0,
+     "size": 666956,
+     "id": "1CYXxtw6Pxps78MG9inv7DQ0HhvU83qvB"
+    },
+    {
+     "page": 159,
+     "file": "p159_Onsets_and_Rimes.mp3",
+     "title": "Onsets and Rimes: long a rhyming pictures",
+     "dur": 64.4,
+     "size": 530780,
+     "id": "1bgVo62VXRQJnlhTyEs4rUQV-wRLZqET1"
+    },
+    {
+     "page": 160,
+     "file": "p160_Word_Families.mp3",
+     "title": "Rhyming with Word Families: long a (8 pictures × 4 words)",
+     "dur": 91.0,
+     "size": 744380,
+     "id": "1jMgKt-tCLiiv6kxffA_Ot-uy0dsizlrN"
+    },
+    {
+     "page": 161,
+     "file": "p161_Word_Building.mp3",
+     "title": "Word Building: ay, ake, ail word families",
+     "dur": 46.6,
+     "size": 387812,
+     "id": "1bDMwSjkMHdKrtB98fMvh1C-FUtkUZL9L"
+    },
+    {
+     "page": 162,
+     "file": "p162_Reading_Words.mp3",
+     "title": "Reading Words: long a (3 choices each)",
+     "dur": 138.6,
+     "size": 1100132,
+     "id": "1_5HEbJOYPsX9kOvVB3zANUEhM75W_hsQ"
+    },
+    {
+     "page": 163,
+     "file": "p163_Writing_Words.mp3",
+     "title": "Writing Words: long a (3 choices each)",
+     "dur": 68.2,
+     "size": 577532,
+     "id": "1gHSQHyh6MkhFP0Y-71KwHSjMlCjaXt7z"
+    },
+    {
+     "page": 164,
+     "file": "p164_Vowel_Discrimination.mp3",
+     "title": "Vowel Discrimination: long a and short a (16 pictures)",
+     "dur": 75.8,
+     "size": 633236,
+     "id": "1waWdhrQsnKz_EY0NAPxp2zLH3a-6BWL6"
+    },
+    {
+     "page": 167,
+     "file": "p167_Phonics_in_Context.mp3",
+     "title": "Phonics in Context: long a sentences",
+     "dur": 65.1,
+     "size": 560684,
+     "id": "1pOAHnKWd7fHHb_oM8EpJ2shkpl_mQ967"
+    },
+    {
+     "page": 168,
+     "file": "p168_Recycle_Today.mp3",
+     "title": "Phonics in Context: poem Recycle Today + 4 sentences",
+     "dur": 56.8,
+     "size": 495380,
+     "id": "1ncpFdANiKpnGdJNQ0ijdJHh_ytJ9j1qX"
+    },
+    {
+     "page": 169,
+     "file": "p169_At_the_Lake.mp3",
+     "title": "Phonics in Context: story At the Lake (long a)",
+     "dur": 44.8,
+     "size": 387092,
+     "id": "1zVCJljT2KpfOyBZH2WQt0676yP2JV96K"
+    },
+    {
+     "page": 170,
+     "file": "p170_Save_Save_Save.mp3",
+     "title": "Phonics and Writing: Save! Save! Save! (word box)",
+     "dur": 39.9,
+     "size": 346796,
+     "id": "1TxTYDAweuUzAc3xZyVVAQlU-sajz8SJ_"
+    },
+    {
+     "page": 171,
+     "file": "p171_Review.mp3",
+     "title": "Review: long vowel a tic-tac-toe (3 games of 9 pictures)",
+     "dur": 68.3,
+     "size": 571508,
+     "id": "1cnLQbx017Flxbka-JJXqlksl5u21hddp"
+    },
+    {
+     "page": 172,
+     "file": "p172_Assessment.mp3",
+     "title": "Assessment Check-Up: long a (12 pictures)",
+     "dur": 65.7,
+     "size": 561932,
+     "id": "1Ez4t0xr6_Yj3MnM419k4vqNxQSK6SLGQ"
+    },
+    {
+     "page": 173,
+     "file": "p173_Five_in_a_Hive.mp3",
+     "title": "Phonemic Awareness: Long i poem Five in a Hive + Oral Language",
+     "dur": 44.8,
+     "size": 387020,
+     "id": "1eZLGzgFSTAT2OgTeEIkSet7NaGay2ayD"
+    },
+    {
+     "page": 174,
+     "file": "p174_Long_i.mp3",
+     "title": "Phonemic Awareness: Long i (16 pictures)",
+     "dur": 79.1,
+     "size": 670748,
+     "id": "1almEgV_UKYlwShD06x7uAC_zItoE0J1R"
+    },
+    {
+     "page": 175,
+     "file": "p175_Sound_to_Symbol_ie.mp3",
+     "title": "Sound to Symbol: i_e (long i, silent e)",
+     "dur": 78.2,
+     "size": 664364,
+     "id": "1i5oggq_JFXeKqZYvUtjHTnrNhtMJmlbO"
+    },
+    {
+     "page": 176,
+     "file": "p176_Sound_to_Symbol_igh_ie.mp3",
+     "title": "Sound to Symbol: igh and ie (long i)",
+     "dur": 40.8,
+     "size": 363308,
+     "id": "1ZW2mMmLVTLJ1X-iAozCppJSAxXgq-0fn"
+    },
+    {
+     "page": 177,
+     "file": "p177_Onsets_and_Rimes.mp3",
+     "title": "Onsets and Rimes: long i rhyming pictures",
+     "dur": 49.3,
+     "size": 412748,
+     "id": "1LqGqexhg5zsULj7C-ztvfc-VnbIZLY5G"
+    },
+    {
+     "page": 178,
+     "file": "p178_Word_Building.mp3",
+     "title": "Word Building: ine, ide, ight word families (hive letters)",
+     "dur": 65.0,
+     "size": 555596,
+     "id": "1h7z52ZtnuNoT5JNf-ad0b-cNxBClK8lq"
+    },
+    {
+     "page": 179,
+     "file": "p179_Reading_Words.mp3",
+     "title": "Reading Words: long i (3 choices each)",
+     "dur": 114.8,
+     "size": 951236,
+     "id": "1A1-JOJ6O0xvEdeXAgJArPZxamkkfB0mr"
+    },
+    {
+     "page": 180,
+     "file": "p180_Writing_Words.mp3",
+     "title": "Writing Words: long i crossword (Across 1 night, 4 vine / Down 1 nine, 2 hive, 3 tie)",
+     "dur": 46.0,
+     "size": 396572,
+     "id": "1CdcOJukLGRFWfHMn3fystO2amK5PvFBB"
+    },
+    {
+     "page": 181,
+     "file": "p181_Spelling_and_Writing.mp3",
+     "title": "Spelling and Writing Words: long i (12 pictures)",
+     "dur": 65.3,
+     "size": 535148,
+     "id": "13IUucZRSUu66plwiSNQrfS52bJRKS3IN"
+    },
+    {
+     "page": 182,
+     "file": "p182_Vowel_Discrimination.mp3",
+     "title": "Vowel Discrimination: long i and short i (10 pictures)",
+     "dur": 42.1,
+     "size": 354860,
+     "id": "1YSbt37DGTO_Q7Rm40KWx9KANQShSWFvq"
+    },
+    {
+     "page": 185,
+     "file": "p185_Phonics_in_Context.mp3",
+     "title": "Phonics in Context: long i sentences",
+     "dur": 64.4,
+     "size": 538028,
+     "id": "1G-A6sBQXmd-7kC9VNysk5QCHK39YxRGF"
+    },
+    {
+     "page": 186,
+     "file": "p186_I_Like_the_Earth.mp3",
+     "title": "Phonics in Context: poem I Like the Earth + 4 sentences",
+     "dur": 57.6,
+     "size": 498740,
+     "id": "1lVCk2JbCKmFVY-kpcb_5zCYjoLmAbgk4"
     }
    ]
   },
@@ -1095,9 +1303,9 @@
    "folderName": "Sadlier_Phonics_K_Audio_NEW",
    "folderUrl": "https://drive.google.com/drive/folders/1lemc-sNkwe0IjTj2si_RoKnFap3cbMib",
    "pageStart": 7,
-   "pageEnd": 126,
-   "count": 113,
-   "totalSec": 4336.1,
+   "pageEnd": 156,
+   "count": 138,
+   "totalSec": 5260.3,
    "items": [
     {
      "page": 7,
@@ -2002,6 +2210,206 @@
      "dur": 36.3,
      "size": 319556,
      "id": "1knV7C411aZiS1sr8M24XpBa5mvO8nqqn"
+    },
+    {
+     "page": 127,
+     "file": "p127_Initial_z.mp3",
+     "title": "Phonemic Awareness: Initial z (zigzag maze)",
+     "dur": 22.2,
+     "size": 200828,
+     "id": "18x3PztO2tBe_ycxR_yM-zbVKl_kNq0oz"
+    },
+    {
+     "page": 128,
+     "file": "p128_Letter_Recognition_Zz.mp3",
+     "title": "Letter Recognition / Sound to Symbol: Z and z (9 pictures)",
+     "dur": 42.2,
+     "size": 375620,
+     "id": "1fPQthHUk_6Mve2mDGmvie238mJ3-ZC4q"
+    },
+    {
+     "page": 129,
+     "file": "p129_Final_x.mp3",
+     "title": "Phonemic Awareness: Ending sound x (Max) (8 pictures)",
+     "dur": 34.8,
+     "size": 302876,
+     "id": "1iPq1eVy2DnDVZFjwp27WVGhQITuE7unn"
+    },
+    {
+     "page": 130,
+     "file": "p130_Letter_Recognition_Xx.mp3",
+     "title": "Letter Recognition / Sound to Symbol: X and x (6 pictures)",
+     "dur": 34.5,
+     "size": 303860,
+     "id": "153ZxAOifKGoRjSEtqYN7-8LM6syCl05u"
+    },
+    {
+     "page": 131,
+     "file": "p131_High_Frequency_Words.mp3",
+     "title": "High-Frequency Words: Do, like, with, you + 4 sentences",
+     "dur": 49.1,
+     "size": 424124,
+     "id": "1VqRprKeReMK5aaQ2QlOKlMpjmA59R_Rw"
+    },
+    {
+     "page": 132,
+     "file": "p132_Review_High_Frequency_Words.mp3",
+     "title": "Review: high-frequency words do, you, like, with, for, be + Check-Up (8 words)",
+     "dur": 41.1,
+     "size": 349436,
+     "id": "1Ki6Ed0bUAHvmvLMqXsf2wSqGFWqdk0w4"
+    },
+    {
+     "page": 133,
+     "file": "p133_Review_q_k_j_v_y_z.mp3",
+     "title": "Review: beginning sounds q, k, j, v, y, z (9 pictures, 3 letter choices)",
+     "dur": 27.9,
+     "size": 246716,
+     "id": "1PQ8snehOgDaViYimyeK3hVSnYybsjfXe"
+    },
+    {
+     "page": 134,
+     "file": "p134_Cumulative_Review.mp3",
+     "title": "Cumulative Review: beginning sounds k, r, j, v, p, qu, z, y (16 pictures)",
+     "dur": 40.9,
+     "size": 347060,
+     "id": "1SlMwk4-4Amm_LAM1WGAqs_Pohlar-uxS"
+    },
+    {
+     "page": 135,
+     "file": "p135_Learn_About_Bread.mp3",
+     "title": "Nonfiction Text: Learn About Bread",
+     "dur": 37.5,
+     "size": 333044,
+     "id": "1PT1mTIrDjIcocHrm4UWhrQzi4flFkhXY"
+    },
+    {
+     "page": 136,
+     "file": "p136_Writing_What_Do_You_Like.mp3",
+     "title": "Writing: What Do You Like?",
+     "dur": 15.9,
+     "size": 141668,
+     "id": "1DZ3HjSYTVvfJvoCGQiOERbPdCgauSy-A"
+    },
+    {
+     "page": 137,
+     "file": "p137_Assessment.mp3",
+     "title": "Assessment: beginning sounds p, v, y, qu, r, j, z, k (9 pictures, 3 choices)",
+     "dur": 32.4,
+     "size": 276740,
+     "id": "1un1uxUOlyzsanoUNiosZcmwIVmgakP_b"
+    },
+    {
+     "page": 138,
+     "file": "p138_Assessment_2.mp3",
+     "title": "Assessment: write the beginning letter or letters (9 pictures)",
+     "dur": 31.3,
+     "size": 266996,
+     "id": "1nCzbKMgNGFg4-wFxF3WNc6E8BeWP4TPu"
+    },
+    {
+     "page": 141,
+     "file": "p141_Read_Aloud_Jump_or_Jiggle.mp3",
+     "title": "Read Aloud: Jump or Jiggle (Evelyn Beyer) + Oral Language",
+     "dur": 55.0,
+     "size": 464732,
+     "id": "1CwdvDFshhCzlKd8cCVYbNsKWRQfkLT1t"
+    },
+    {
+     "page": 143,
+     "file": "p143_Initial_a.mp3",
+     "title": "Phonemic Awareness: short a (6 pictures)",
+     "dur": 33.5,
+     "size": 288356,
+     "id": "1dCLhTWVxBNzOc_vDTcqTO_DutJTJaNFH"
+    },
+    {
+     "page": 144,
+     "file": "p144_Letter_Recognition_Aa.mp3",
+     "title": "Letter Recognition: A and a (Alex Alligator)",
+     "dur": 47.2,
+     "size": 398060,
+     "id": "1JwIB8LfJVlEXCNdE-mXs8huD4MNOiBdV"
+    },
+    {
+     "page": 145,
+     "file": "p145_Sound_to_Symbol_a.mp3",
+     "title": "Sound to Symbol: short a (8 pictures + example tag)",
+     "dur": 25.0,
+     "size": 209012,
+     "id": "1mIY_EaEcEVCku_d2n_MKEPzukUirwvuu"
+    },
+    {
+     "page": 146,
+     "file": "p146_Sound_to_Symbol_a_2.mp3",
+     "title": "Sound to Symbol: short a Dad! Dad! Get the cat! (6 pictures, a/i/o bubbles)",
+     "dur": 31.7,
+     "size": 273908,
+     "id": "1ucJkGB8l7u8GACPdnVIyOc5Zv9xBHGWA"
+    },
+    {
+     "page": 147,
+     "file": "p147_Blend_Phonemes_a.mp3",
+     "title": "Blend Phonemes: short a (bag, can, map + picture choices)",
+     "dur": 46.0,
+     "size": 380612,
+     "id": "18Q6rUPhvjwrKtnSzxvJieG2-otjgl1AQ"
+    },
+    {
+     "page": 148,
+     "file": "p148_Blend_Phonemes_a_2.mp3",
+     "title": "Blend Phonemes: short a (6 words + picture choices)",
+     "dur": 51.3,
+     "size": 424124,
+     "id": "1NEWRD4wXplM1n3CsS5_rxGrvsERCUrkt"
+    },
+    {
+     "page": 151,
+     "file": "p151_Decodable_Text.mp3",
+     "title": "Decodable Text: short a sentences (The cat ran. / I ran.)",
+     "dur": 27.5,
+     "size": 237356,
+     "id": "1Y7hRdTdpvQpGtFyFGE_h6cuyKTGByMpQ"
+    },
+    {
+     "page": 152,
+     "file": "p152_Oh_That_Bat.mp3",
+     "title": "Phonics and Writing: Oh, That Bat! (word box)",
+     "dur": 30.3,
+     "size": 258308,
+     "id": "1tLQ-wZKV6OGPLFk1OqVw_7TbiNQXZrYv"
+    },
+    {
+     "page": 153,
+     "file": "p153_Review_short_a.mp3",
+     "title": "Review: short a (6 picture pairs, circle and print a)",
+     "dur": 45.9,
+     "size": 390980,
+     "id": "17N0gezex3EFC8pVSELgb64QR-4FU4WgH"
+    },
+    {
+     "page": 154,
+     "file": "p154_Review_short_a_2.mp3",
+     "title": "Review: short a (12 pictures, print a on the line)",
+     "dur": 33.3,
+     "size": 276884,
+     "id": "1G-JRWCVxCWUkwz4tWXz_A22Sd0KQhfn7"
+    },
+    {
+     "page": 155,
+     "file": "p155_Initial_i.mp3",
+     "title": "Phonemic Awareness: Short i (Ilsa fills the bin) (8 pictures)",
+     "dur": 40.2,
+     "size": 346652,
+     "id": "1VcrPIiauE52XGab186kNkOzeYl170i24"
+    },
+    {
+     "page": 156,
+     "file": "p156_Letter_Recognition_Ii.mp3",
+     "title": "Letter Recognition: I and i (Iggy Iguana)",
+     "dur": 47.5,
+     "size": 394052,
+     "id": "1pcBDRF1I8bEuHF3CiiG821YnwQM3EeMG"
     }
    ]
   }
