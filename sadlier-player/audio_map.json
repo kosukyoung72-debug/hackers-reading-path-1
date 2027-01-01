@@ -1,7 +1,7 @@
 {
- "version": "1.6",
+ "version": "1.7",
  "generatedAt": "2027-01-01",
- "note": "Sadlier Phonics 오디오 메타데이터 (파일명·쪽수·제목·길이·Drive 파일 ID만). 음원 데이터 없음. PDF 쪽번호 = 책 쪽번호 1:1. (7차 p.187~216 A·p.157~186 K 반영)",
+ "note": "Sadlier Phonics 오디오 메타데이터 (파일명·쪽수·제목·길이·Drive 파일 ID만). 음원 데이터 없음. PDF 쪽번호 = 책 쪽번호 1:1. (8차 p.217~246 A·p.187~216 K 반영)",
  "books": {
   "A": {
    "label": "Level A",
@@ -10,9 +10,9 @@
    "folderName": "Sadlier_Phonics_A_Audio_NEW",
    "folderUrl": "https://drive.google.com/drive/folders/1pQyzXYDamjdLppSxUQg5RIihfMQlVeGI",
    "pageStart": 7,
-   "pageEnd": 216,
-   "count": 188,
-   "totalSec": 11563.3,
+   "pageEnd": 246,
+   "count": 214,
+   "totalSec": 13239.8,
    "items": [
     {
      "page": 7,
@@ -1517,6 +1517,214 @@
      "dur": 54.6,
      "size": 459836,
      "id": "1URuMIlT7Y2w6pqu7hkZ4y3EaWG5AdBgT"
+    },
+    {
+     "page": 217,
+     "file": "p217_Word_Building.mp3",
+     "title": "Word Building: une, uit, ube, ue, ute word families (long u)",
+     "dur": 38.4,
+     "size": 326204,
+     "id": "142Mn10U1dUxe0bv6-MnAO5ChkADiSaVs"
+    },
+    {
+     "page": 218,
+     "file": "p218_Reading_Words.mp3",
+     "title": "Reading Words: long u (3 choices each, 15 items)",
+     "dur": 106.2,
+     "size": 890060,
+     "id": "1wLBdnhzfkKK0vO5yv3-3SHtXuvYAg0QO"
+    },
+    {
+     "page": 219,
+     "file": "p219_Writing_Words.mp3",
+     "title": "Writing Words: long u (3 choices each, 9 items)",
+     "dur": 92.3,
+     "size": 764636,
+     "id": "1S_Bqk8ZM7P-RkMKOqcre9rwF7m9iSKcq"
+    },
+    {
+     "page": 220,
+     "file": "p220_Vowel_Discrimination.mp3",
+     "title": "Vowel Discrimination: long u and short u (6 pictures)",
+     "dur": 29.8,
+     "size": 253724,
+     "id": "1QNotXcjmcSOhsMjtC0UbNoQckAMTpXxI"
+    },
+    {
+     "page": 223,
+     "file": "p223_Phonics_in_Context.mp3",
+     "title": "Phonics in Context: long u sentences (6 items)",
+     "dur": 68.6,
+     "size": 568700,
+     "id": "14ouGvEVbjQTItLdeU5Twr_o4q7McYxR0"
+    },
+    {
+     "page": 224,
+     "file": "p224_What_Am_I.mp3",
+     "title": "Phonics in Context: riddle What Am I? + 4 sentences",
+     "dur": 55.7,
+     "size": 499772,
+     "id": "19iHY2FIJjUKQgKMAZ0nqUYLgJ4YH3qJS"
+    },
+    {
+     "page": 225,
+     "file": "p225_June_and_I.mp3",
+     "title": "Phonics in Context: story June and I (long u)",
+     "dur": 53.5,
+     "size": 467804,
+     "id": "1YL-6VCB9VuTMzooR8Wne1UYy6M-i18EJ"
+    },
+    {
+     "page": 226,
+     "file": "p226_A_Day_in_June.mp3",
+     "title": "Phonics and Writing: A Day in June (word box)",
+     "dur": 31.5,
+     "size": 268580,
+     "id": "1jPqfLjE3J7zhcZV46abjtDKEm9W-VUAo"
+    },
+    {
+     "page": 227,
+     "file": "p227_Assessment.mp3",
+     "title": "Assessment Check-Up: long u (12 pictures)",
+     "dur": 86.3,
+     "size": 714356,
+     "id": "1VacbxpgHACliOX0Zq1UeCDGncO_rFTKt"
+    },
+    {
+     "page": 228,
+     "file": "p228_Cumulative_Review.mp3",
+     "title": "Cumulative Review: reorder words to make sentences (6 sentences)",
+     "dur": 87.5,
+     "size": 736700,
+     "id": "1VuJ7NkZ67GPUUSe6nZ88jfbGWiXI3gGA"
+    },
+    {
+     "page": 229,
+     "file": "p229_Green_Trees.mp3",
+     "title": "Phonemic Awareness: Long e poem Green Trees + Oral Language",
+     "dur": 46.6,
+     "size": 405236,
+     "id": "1s3dkgVX6ICXjTi0CQ0lHH5J-61dlzop0"
+    },
+    {
+     "page": 230,
+     "file": "p230_Long_e.mp3",
+     "title": "Phonemic Awareness: Long e (6 rows of 4 pictures)",
+     "dur": 54.6,
+     "size": 450716,
+     "id": "14B78YuZq7u9asiEtKfvge1D_Uv_LZhox"
+    },
+    {
+     "page": 231,
+     "file": "p231_Sound_to_Symbol_ea.mp3",
+     "title": "Sound to Symbol: ea (long e)",
+     "dur": 65.5,
+     "size": 545972,
+     "id": "1GvxCNYqy9R2OLfEvcFHDraxbi4vZclsX"
+    },
+    {
+     "page": 232,
+     "file": "p232_Sound_to_Symbol_ee.mp3",
+     "title": "Sound to Symbol: ee (long e)",
+     "dur": 60.2,
+     "size": 508292,
+     "id": "1JRk36xjUSjoOuXfm-Auv-rRVsbyXeO6R"
+    },
+    {
+     "page": 233,
+     "file": "p233_Onsets_and_Rimes.mp3",
+     "title": "Onsets and Rimes: long e rhyming words (6 rows)",
+     "dur": 70.2,
+     "size": 570116,
+     "id": "1qwCDuZtePRaM5yXFFJD1yv1a-YKEc5bl"
+    },
+    {
+     "page": 234,
+     "file": "p234_Word_Building_ee_eel_eat.mp3",
+     "title": "Word Building: ee, eel, eat word families",
+     "dur": 44.4,
+     "size": 375740,
+     "id": "1RbKOpqD3xjke5OeJEYUrbcxKPOc8ZUWz"
+    },
+    {
+     "page": 235,
+     "file": "p235_Word_Building_petals.mp3",
+     "title": "Word Building: eed, eal, ee flower pots (12 words)",
+     "dur": 65.7,
+     "size": 557300,
+     "id": "1nbnK1KvBruWh5i9ZY-lf-o6Ufvf5liNu"
+    },
+    {
+     "page": 236,
+     "file": "p236_Reading_Words.mp3",
+     "title": "Reading Words: long e (3 choices each, 15 items)",
+     "dur": 140.8,
+     "size": 1133348,
+     "id": "1TDKcVg2xAhIh3oYKdglZNSylEgpFGuEZ"
+    },
+    {
+     "page": 237,
+     "file": "p237_Writing_Words.mp3",
+     "title": "Writing Words: long e (3 choices each, 9 items)",
+     "dur": 70.7,
+     "size": 602036,
+     "id": "1pbXg9KGsLe-I2x4jiy-G1qvTB_ryy9cK"
+    },
+    {
+     "page": 238,
+     "file": "p238_Vowel_Discrimination.mp3",
+     "title": "Vowel Discrimination: long e and short e (16 pictures)",
+     "dur": 81.0,
+     "size": 663428,
+     "id": "1nPyq1bShpnK4XA5xmBA6bUY8ZmzBgSFh"
+    },
+    {
+     "page": 241,
+     "file": "p241_Phonics_in_Context.mp3",
+     "title": "Phonics in Context: long e sentences (6 items)",
+     "dur": 70.8,
+     "size": 609452,
+     "id": "15Md0b2iDf7rl1HtZiyawYWdeDOYNeTBw"
+    },
+    {
+     "page": 242,
+     "file": "p242_In_the_Big_Tree.mp3",
+     "title": "Phonics in Context: story In the Big Tree + 4 sentences",
+     "dur": 60.7,
+     "size": 531356,
+     "id": "1XPsVCQWh3j2j3O4CrE8nWQzGOmQf6tz_"
+    },
+    {
+     "page": 243,
+     "file": "p243_The_Seals_Win.mp3",
+     "title": "Phonics in Context: story The Seals Win (long e)",
+     "dur": 45.9,
+     "size": 404588,
+     "id": "178_Ms_LZRfSF9izpmnxmsa3E2InzXPKV"
+    },
+    {
+     "page": 244,
+     "file": "p244_Seeds_Trees_and_Leaves.mp3",
+     "title": "Phonics and Writing: Seeds, Trees, and Leaves! (word box)",
+     "dur": 31.9,
+     "size": 278468,
+     "id": "1U0-7C9xHiQ3I9hyslvbLo-pAT_ZUmF2s"
+    },
+    {
+     "page": 245,
+     "file": "p245_Assessment.mp3",
+     "title": "Assessment Check-Up: long e (12 pictures)",
+     "dur": 59.0,
+     "size": 526724,
+     "id": "15oMRAapNAj5stNNAaJseFYsyGVAzG8bH"
+    },
+    {
+     "page": 246,
+     "file": "p246_Cumulative_Review.mp3",
+     "title": "Cumulative Review: sentence order (4 sentences)",
+     "dur": 58.7,
+     "size": 517676,
+     "id": "1VEunRrJMBfN5AL1m8jZX-rrBz7fAKEJU"
     }
    ]
   },
@@ -1527,9 +1735,9 @@
    "folderName": "Sadlier_Phonics_K_Audio_NEW",
    "folderUrl": "https://drive.google.com/drive/folders/1lemc-sNkwe0IjTj2si_RoKnFap3cbMib",
    "pageStart": 7,
-   "pageEnd": 186,
-   "count": 164,
-   "totalSec": 6316.4,
+   "pageEnd": 216,
+   "count": 187,
+   "totalSec": 7254.0,
    "items": [
     {
      "page": 7,
@@ -2842,6 +3050,190 @@
      "dur": 45.2,
      "size": 382940,
      "id": "1w0FFNqahLwWSDmSWCrpU3LBUhIdoXhbY"
+    },
+    {
+     "page": 189,
+     "file": "p189_Decodable_Text.mp3",
+     "title": "Decodable Text: short u sentences (The cub is in the tub.)",
+     "dur": 37.6,
+     "size": 322676,
+     "id": "1R4Qtqv0M5OwvKvBm9h5pOGxjkbhFdm0A"
+    },
+    {
+     "page": 190,
+     "file": "p190_Gus_Gets_on_the_Bus.mp3",
+     "title": "Phonics and Writing: Gus gets on the bus! (word box)",
+     "dur": 38.2,
+     "size": 338588,
+     "id": "13wMmv4YXf8MuisdsZCvNaCFbMWcQkfq5"
+    },
+    {
+     "page": 191,
+     "file": "p191_Review_short_u.mp3",
+     "title": "Review: short u (12 pictures, print u on the line)",
+     "dur": 40.0,
+     "size": 325844,
+     "id": "1gd36WZ4e9IKHFbfqMTWXNp-1XJxiJlrk"
+    },
+    {
+     "page": 192,
+     "file": "p192_Review_short_u_2.mp3",
+     "title": "Review: short u (9 pictures, print u on the line)",
+     "dur": 31.9,
+     "size": 268772,
+     "id": "1nkjFOd5J-FQY3I8Md5l7_r3md6Ybm14Z"
+    },
+    {
+     "page": 193,
+     "file": "p193_Short_e.mp3",
+     "title": "Phonemic Awareness: Short e (What did Ed set up?) (12 pictures, color red)",
+     "dur": 49.2,
+     "size": 413564,
+     "id": "1r524B6R76DIMaKd45CajS_tFGpzfATEY"
+    },
+    {
+     "page": 194,
+     "file": "p194_Letter_Recognition_Ee.mp3",
+     "title": "Letter Recognition: E and e (Emma Elephant maze)",
+     "dur": 20.4,
+     "size": 188684,
+     "id": "1xPeWhbUmXCb0OZZnkj-zEY4lusli9ReL"
+    },
+    {
+     "page": 195,
+     "file": "p195_Sound_to_Symbol_e.mp3",
+     "title": "Sound to Symbol: short e (3 rows of 3 pictures, print e and color)",
+     "dur": 33.1,
+     "size": 284204,
+     "id": "1Sa5H8yB8_bSEHTOejkF2owRhq8lVEiCL"
+    },
+    {
+     "page": 196,
+     "file": "p196_Sound_to_Symbol_e_2.mp3",
+     "title": "Phonemic Awareness / Sound to Symbol: short e Get it in the net! (6 pictures, 3 bubbles)",
+     "dur": 27.8,
+     "size": 239708,
+     "id": "1zmDYHagB768ZNLFhxBfcEEUvitYfwkVW"
+    },
+    {
+     "page": 197,
+     "file": "p197_Blend_Phonemes_e.mp3",
+     "title": "Blend Phonemes: short e (red, wet, men + picture choices)",
+     "dur": 43.8,
+     "size": 362396,
+     "id": "1tad9dkg7f4M4AXvOfQZwXH0Nh2L-nzri"
+    },
+    {
+     "page": 198,
+     "file": "p198_Blend_Phonemes_e_2.mp3",
+     "title": "Blend Phonemes: short e (6 words + picture choices)",
+     "dur": 51.8,
+     "size": 426836,
+     "id": "1h-ezWbO1P5jK9HrH26Kj24ZlHM6uFaH1"
+    },
+    {
+     "page": 201,
+     "file": "p201_Decodable_Text.mp3",
+     "title": "Decodable Text: short e sentences (Ted is not my pet yet.)",
+     "dur": 35.9,
+     "size": 320876,
+     "id": "1F__WWVb_O3EqQb1r-dYMO4xsxmL4djsf"
+    },
+    {
+     "page": 202,
+     "file": "p202_Ten_Red_Hens.mp3",
+     "title": "Phonics and Writing: Ten Red Hens (word box)",
+     "dur": 35.7,
+     "size": 297332,
+     "id": "1EXY4A67-g0xlbuP46HhDYd79yZt75rec"
+    },
+    {
+     "page": 203,
+     "file": "p203_Review_short_e.mp3",
+     "title": "Review: short e (6 rows of 3 pictures, print e and circle)",
+     "dur": 52.2,
+     "size": 432500,
+     "id": "1NcvLGAbcznCnWIYs_o_XOalWGVHvBm3L"
+    },
+    {
+     "page": 204,
+     "file": "p204_Review_short_e_2.mp3",
+     "title": "Review: short e (9 pictures, print e on the line)",
+     "dur": 34.4,
+     "size": 281276,
+     "id": "1LtFMVk6mH_9oAljWkL1T83f8uenkc9xy"
+    },
+    {
+     "page": 205,
+     "file": "p205_High_Frequency_Words.mp3",
+     "title": "High-Frequency Words: jump, run, So, too + 4 sentences",
+     "dur": 49.7,
+     "size": 419084,
+     "id": "1CUIJztfVXnBF_ErY7btsKtT9DSlt0qEI"
+    },
+    {
+     "page": 206,
+     "file": "p206_Review_High_Frequency_Words.mp3",
+     "title": "Review: high-frequency words too, jump, run, can, so, not, that, with + Check-Up",
+     "dur": 45.6,
+     "size": 397628,
+     "id": "1wFfAq6SrRg75rC2kEcUaqtNVA0njwbxU"
+    },
+    {
+     "page": 207,
+     "file": "p207_Learn_About_Our_Legs.mp3",
+     "title": "Nonfiction Text: Learn About Our Legs",
+     "dur": 53.2,
+     "size": 475148,
+     "id": "16eBLQPRlIdi5EdycihOmXoDdeJB_30HP"
+    },
+    {
+     "page": 208,
+     "file": "p208_Fun_in_the_Sun.mp3",
+     "title": "Phonics and Writing: Fun in the Sun (word box)",
+     "dur": 33.7,
+     "size": 294524,
+     "id": "1ypX6I4MIzuS9NS3LpgdvXYXgFBfD6KZJ"
+    },
+    {
+     "page": 209,
+     "file": "p209_Assessment.mp3",
+     "title": "Assessment: short vowels picture names (9 pictures, 2 choices)",
+     "dur": 70.3,
+     "size": 577628,
+     "id": "18uWbvnZmaG1rjTnhfm57hZOL8j9b8f9r"
+    },
+    {
+     "page": 210,
+     "file": "p210_Assessment_2.mp3",
+     "title": "Assessment: write the vowel to complete the picture name (9 pictures)",
+     "dur": 24.3,
+     "size": 209804,
+     "id": "1k3udtLHvH8o0NtY2VE_eUdC28FEpKeY7"
+    },
+    {
+     "page": 213,
+     "file": "p213_Read_Aloud_Unicorn.mp3",
+     "title": "Read Aloud: I Drew a Yellow Unicorn (Jack Prelutsky) + Oral Language",
+     "dur": 62.8,
+     "size": 570260,
+     "id": "1NVgSCx0qHa3yD_u0grYiBkno8HQq1Y8_"
+    },
+    {
+     "page": 215,
+     "file": "p215_Long_a.mp3",
+     "title": "Phonemic Awareness: short a and long a (Kate dresses up in a cape!) (6 pictures)",
+     "dur": 31.8,
+     "size": 277172,
+     "id": "1VUj7_1IZfTdngcy_6cOSy_k9q4QLZhnq"
+    },
+    {
+     "page": 216,
+     "file": "p216_Wake_up_Jake.mp3",
+     "title": "Sound to Symbol: long a Wake up, Jake! (7 pictures)",
+     "dur": 34.2,
+     "size": 285260,
+     "id": "1HHFmzqP5Mm4ykfKG0n7ri9Ds61khMXww"
     }
    ]
   }
