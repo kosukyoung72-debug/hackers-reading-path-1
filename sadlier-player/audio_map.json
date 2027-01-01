@@ -1,7 +1,7 @@
 {
- "version": "1.2",
- "generatedAt": "2026-12-31",
- "note": "Sadlier Phonics 오디오 메타데이터 (파일명·쪽수·제목·길이·Drive 파일 ID만). 음원 데이터 없음. PDF 쪽번호 = 책 쪽번호 1:1. (4차 p.97~126 A·p.67~96 K 반영)",
+ "version": "1.4",
+ "generatedAt": "2027-01-01",
+ "note": "Sadlier Phonics 오디오 메타데이터 (파일명·쪽수·제목·길이·Drive 파일 ID만). 음원 데이터 없음. PDF 쪽번호 = 책 쪽번호 1:1. (5차 p.127~156 A·p.97~126 K 반영)",
  "books": {
   "A": {
    "label": "Level A",
@@ -10,9 +10,9 @@
    "folderName": "Sadlier_Phonics_A_Audio_NEW",
    "folderUrl": "https://drive.google.com/drive/folders/1pQyzXYDamjdLppSxUQg5RIihfMQlVeGI",
    "pageStart": 7,
-   "pageEnd": 126,
-   "count": 109,
-   "totalSec": 6550.2,
+   "pageEnd": 156,
+   "count": 134,
+   "totalSec": 8058.5,
    "items": [
     {
      "page": 7,
@@ -885,6 +885,206 @@
      "dur": 70.5,
      "size": 599876,
      "id": "1K_mENgUpIB1cg2rU8i9jZii-TeMmtBmL"
+    },
+    {
+     "page": 127,
+     "file": "p127_Blending_short_e.mp3",
+     "title": "Blending Phonemes: short e (blend + 4 picture choices)",
+     "dur": 69.9,
+     "size": 577028,
+     "id": "1MMoOrcFUaHpPOFlmNyRWIAduv4-Ydlzc"
+    },
+    {
+     "page": 128,
+     "file": "p128_Blending_short_e.mp3",
+     "title": "Blending Phonemes: short e (9 blends + pictures)",
+     "dur": 75.1,
+     "size": 621716,
+     "id": "1w_E6J3bkPu6FiX3cbAW14ujCZLEmz41q"
+    },
+    {
+     "page": 129,
+     "file": "p129_Onsets_and_Rimes.mp3",
+     "title": "Onsets and Rimes: short e rhyming pictures",
+     "dur": 53.0,
+     "size": 449108,
+     "id": "1vAVLDihY6Xd4psae0q6svM2nyCBJ7H88"
+    },
+    {
+     "page": 130,
+     "file": "p130_Blending_Onsets_Rimes.mp3",
+     "title": "Blending Onsets and Rimes: short e 1",
+     "dur": 66.6,
+     "size": 555116,
+     "id": "16bvVBJmZfNh_CfXvqQtFTr34wCK-cGM6"
+    },
+    {
+     "page": 131,
+     "file": "p131_Blending_Onsets_Rimes.mp3",
+     "title": "Blending Onsets and Rimes: short e 2 (9 blends + pictures)",
+     "dur": 62.9,
+     "size": 530396,
+     "id": "1XgNHufnRCcezS5xaBEqzItUizQJQiv-v"
+    },
+    {
+     "page": 132,
+     "file": "p132_Word_Building.mp3",
+     "title": "Word Building: en, et, ell word families",
+     "dur": 42.4,
+     "size": 354836,
+     "id": "18PEpKAY-Vh-7M-bYb9NECR0LymQtwDXx"
+    },
+    {
+     "page": 133,
+     "file": "p133_Reading_Words.mp3",
+     "title": "Reading Words: short e (3 choices each)",
+     "dur": 93.7,
+     "size": 773372,
+     "id": "1RoMGOYKO-t3CJpFDCP9Ya4RmXUCHazKo"
+    },
+    {
+     "page": 134,
+     "file": "p134_Writing_Words.mp3",
+     "title": "Writing Words: short e (3 choices each)",
+     "dur": 87.1,
+     "size": 714644,
+     "id": "1wqvUpU5erQm4jluIPtgvjsD7iZTpMNtC"
+    },
+    {
+     "page": 137,
+     "file": "p137_Phonics_in_Context.mp3",
+     "title": "Phonics in Context: short e sentences",
+     "dur": 66.0,
+     "size": 554156,
+     "id": "1_FazwGJRQKTlftPrtQ5Eb1eRSNblHEMX"
+    },
+    {
+     "page": 138,
+     "file": "p138_The_Big_Bug_Race.mp3",
+     "title": "Phonics in Context: poem The Big Bug Race + 4 sentences",
+     "dur": 66.0,
+     "size": 559604,
+     "id": "15mG_K2_7R5ouxNF9-MMfHf6G4PvdXKVe"
+    },
+    {
+     "page": 139,
+     "file": "p139_Ned_and_His_Red_Hen.mp3",
+     "title": "Phonics in Context: story Ned and His Red Hen (short e)",
+     "dur": 47.7,
+     "size": 421220,
+     "id": "14CYBh9rAMbSPbAtZg5DLV9sdsso-mdzS"
+    },
+    {
+     "page": 140,
+     "file": "p140_A_Wet_Wet_Hen.mp3",
+     "title": "Phonics and Writing: A Wet, Wet Hen! (word box)",
+     "dur": 33.8,
+     "size": 287924,
+     "id": "1vNgqh65Wa7xH2Pt1LzBqnJBaICZOhoEL"
+    },
+    {
+     "page": 141,
+     "file": "p141_Assessment.mp3",
+     "title": "Assessment Check-Up: short e (12 pictures)",
+     "dur": 78.4,
+     "size": 638324,
+     "id": "1FGJ1lRZIGjIPL7KHi3UFmJGfe-P1-MSv"
+    },
+    {
+     "page": 142,
+     "file": "p142_Cumulative_Review.mp3",
+     "title": "Cumulative Review: combine words from boxes 1, 2, 3 to make sentences",
+     "dur": 39.0,
+     "size": 340892,
+     "id": "1_hn8Eo_tKeOKdB9VInzrRetVlKkZs5ww"
+    },
+    {
+     "page": 143,
+     "file": "p143_Spelling_and_Writing.mp3",
+     "title": "Spelling and Writing: sort words by short vowel sound (10 words)",
+     "dur": 45.3,
+     "size": 376964,
+     "id": "1X7TVilmF58QhSFhpi9xqfLgnQegsgpf3"
+    },
+    {
+     "page": 144,
+     "file": "p144_Spelling_and_Writing.mp3",
+     "title": "Spelling and Writing: write a sentence about each picture (word box)",
+     "dur": 28.0,
+     "size": 241556,
+     "id": "1saeXvKRR6pbw9Jxeg0ERxjbb-SYr87EY"
+    },
+    {
+     "page": 145,
+     "file": "p145_High_Frequency_Words.mp3",
+     "title": "High-Frequency Words: and, help, it, No, see, will + 6 sentences",
+     "dur": 54.7,
+     "size": 472916,
+     "id": "1PPrB42AJRbuh6hRbNODP_NkaV5HfVWLZ"
+    },
+    {
+     "page": 146,
+     "file": "p146_Review_High_Frequency_Words.mp3",
+     "title": "Review: high-frequency words see, it, and, help, will + Check-Up (10 words)",
+     "dur": 65.0,
+     "size": 556676,
+     "id": "1PRfG9vYDV6X_rer-M6uZipSE1BlzLjiT"
+    },
+    {
+     "page": 147,
+     "file": "p147_Learn_About_Bugs.mp3",
+     "title": "Nonfiction text: Learn About Bugs (Treehopper, Walkingstick, Katydid)",
+     "dur": 42.3,
+     "size": 377180,
+     "id": "1Z17A1xWK13hUAYxxUc5opRlTpcNnarRU"
+    },
+    {
+     "page": 148,
+     "file": "p148_Dig_Pat_Dig.mp3",
+     "title": "Phonics and Writing: Dig, Pat, Dig! (word box)",
+     "dur": 35.3,
+     "size": 300980,
+     "id": "1wC5pE5OlYzvfOe9SRid8vvtJM_qSif1U"
+    },
+    {
+     "page": 149,
+     "file": "p149_Assessment.mp3",
+     "title": "Assessment: short vowels (3 choices each, 12 items)",
+     "dur": 89.5,
+     "size": 741428,
+     "id": "1Q_05jzD9yjGKjeCJSKAxq4r6B1WFACDO"
+    },
+    {
+     "page": 150,
+     "file": "p150_Assessment.mp3",
+     "title": "Assessment: short vowels (3 choices each, 15 items)",
+     "dur": 106.0,
+     "size": 875420,
+     "id": "1VCwORLh9NlYhrpcDNpIC8C3p1iKDXYe_"
+    },
+    {
+     "page": 153,
+     "file": "p153_Yesterdays_Paper.mp3",
+     "title": "Read Aloud poem: Yesterday's Paper (Mabel Watts) + Oral Language",
+     "dur": 37.8,
+     "size": 336812,
+     "id": "1R6G2NPgpGkHf_p2lreOTMSA6IYXy_TIy"
+    },
+    {
+     "page": 155,
+     "file": "p155_What_Can_You_Make.mp3",
+     "title": "Phonemic Awareness: Long a poem What Can You Make? + Oral Language",
+     "dur": 40.2,
+     "size": 365972,
+     "id": "1DCSWkTDyz50EzqkEyW-mezqrmTB_8P9n"
+    },
+    {
+     "page": 156,
+     "file": "p156_Long_a.mp3",
+     "title": "Phonemic Awareness: Long a (16 pictures)",
+     "dur": 82.6,
+     "size": 691028,
+     "id": "1i_WITDMV66laYZyK8USjCq0aqiA5vT9t"
     }
    ]
   },
@@ -895,9 +1095,9 @@
    "folderName": "Sadlier_Phonics_K_Audio_NEW",
    "folderUrl": "https://drive.google.com/drive/folders/1lemc-sNkwe0IjTj2si_RoKnFap3cbMib",
    "pageStart": 7,
-   "pageEnd": 96,
-   "count": 86,
-   "totalSec": 3354.2,
+   "pageEnd": 126,
+   "count": 113,
+   "totalSec": 4336.1,
    "items": [
     {
      "page": 7,
@@ -1586,6 +1786,222 @@
      "dur": 22.0,
      "size": 194612,
      "id": "1nQV6z-Ja2VBvQAk8Emf5UKPrCIU28Vfm"
+    },
+    {
+     "page": 97,
+     "file": "p097_Assessment.mp3",
+     "title": "Assessment: beginning sounds l, d, c, n, g, w (9 pictures)",
+     "dur": 27.8,
+     "size": 241964,
+     "id": "1NvenhQpP9_titAoEkdpnyrIaTTuowNLI"
+    },
+    {
+     "page": 98,
+     "file": "p098_Assessment.mp3",
+     "title": "Assessment: beginning sounds l, d, c, n, g, w (9 pictures, 3 choices)",
+     "dur": 27.7,
+     "size": 240116,
+     "id": "1uBeV_sjecxz2N0fXtofC9Fzf2zPfqFz8"
+    },
+    {
+     "page": 101,
+     "file": "p101_Read_Aloud_Yellow_Butter.mp3",
+     "title": "Read Aloud: Yellow Butter (Mary Ann Hoberman) + Oral Language",
+     "dur": 57.8,
+     "size": 495764,
+     "id": "1xROb-BJuntbyUekKeLNnRXaWmIzdqsa8"
+    },
+    {
+     "page": 103,
+     "file": "p103_Initial_p.mp3",
+     "title": "Phonemic Awareness: Initial p (5 pictures + draw your own)",
+     "dur": 36.6,
+     "size": 312332,
+     "id": "1EkAMW6yHIXT2lB2KIVHp8ATdYiXjB1gb"
+    },
+    {
+     "page": 104,
+     "file": "p104_Letter_Recognition_Pp.mp3",
+     "title": "Letter Recognition: P and p (Penny Pony maze)",
+     "dur": 17.4,
+     "size": 159788,
+     "id": "1I_42FJoAPDmBnWoriTMbiUszdJg0otI8"
+    },
+    {
+     "page": 105,
+     "file": "p105_Sound_to_Symbol_Pp.mp3",
+     "title": "Sound to Symbol: P and p (6 pictures)",
+     "dur": 34.9,
+     "size": 295100,
+     "id": "15-wIyAQqq04MgOVtNrM7L6mgkq8cTd_B"
+    },
+    {
+     "page": 106,
+     "file": "p106_Sound_to_Symbol_Pp_2.mp3",
+     "title": "Sound to Symbol: P and p Penelope eats peanuts (6 pictures)",
+     "dur": 35.0,
+     "size": 292868,
+     "id": "1z2tTe2UpS73W9T9dcQfRmvBgdS8GF91Y"
+    },
+    {
+     "page": 107,
+     "file": "p107_Initial_r.mp3",
+     "title": "Phonemic Awareness: Initial r (raisin rolls maze)",
+     "dur": 28.1,
+     "size": 247220,
+     "id": "19Hm9Trsm5KAtdwyeJAVEOzRamTrLvWf8"
+    },
+    {
+     "page": 108,
+     "file": "p108_Letter_Recognition_Rr.mp3",
+     "title": "Letter Recognition: R and r (Rosie Rabbit)",
+     "dur": 46.7,
+     "size": 403796,
+     "id": "1X2BCSP1yQGu67fN74V4E5HHol2vmg6mx"
+    },
+    {
+     "page": 109,
+     "file": "p109_Sound_to_Symbol_Rr.mp3",
+     "title": "Sound to Symbol: R and r (6 pictures)",
+     "dur": 33.7,
+     "size": 296204,
+     "id": "1XCxS7A2DOgrgJQECsho3h3KXykpGxGc3"
+    },
+    {
+     "page": 110,
+     "file": "p110_Sound_to_Symbol_Rr_2.mp3",
+     "title": "Sound to Symbol: R and r Run, raisins, run! action pictures (7 pictures)",
+     "dur": 41.3,
+     "size": 344324,
+     "id": "16B5zbyzXRbfzgmXXG7EcesRnHhzMTbFg"
+    },
+    {
+     "page": 111,
+     "file": "p111_Initial_k.mp3",
+     "title": "Phonemic Awareness: Initial k (10 pictures)",
+     "dur": 39.4,
+     "size": 336980,
+     "id": "1REH_po4PlCiMXG9hcywVT3y2GyYI6zqp"
+    },
+    {
+     "page": 112,
+     "file": "p112_Letter_Recognition_Kk.mp3",
+     "title": "Letter Recognition: K and k (Kelly Kangaroo)",
+     "dur": 44.5,
+     "size": 360332,
+     "id": "1CClHxMjUdS38XeQ7GLmn-4z8l9x0jfRO"
+    },
+    {
+     "page": 113,
+     "file": "p113_Sound_to_Symbol_Kk.mp3",
+     "title": "Sound to Symbol: K and k (king maze)",
+     "dur": 22.8,
+     "size": 212156,
+     "id": "1IJ7UtUJ2INspEEK2ZBDvbE9kkXd8XQoz"
+    },
+    {
+     "page": 114,
+     "file": "p114_Sound_to_Symbol_Kk_2.mp3",
+     "title": "Sound to Symbol: K and k Kim flies a kite (9 pictures)",
+     "dur": 42.5,
+     "size": 351404,
+     "id": "1bgbX4ftigPfx9xfBl-weqT_jJKgtzbC6"
+    },
+    {
+     "page": 115,
+     "file": "p115_Initial_j.mp3",
+     "title": "Phonemic Awareness: Initial j (6 jars)",
+     "dur": 29.1,
+     "size": 256124,
+     "id": "1lTIbwxUmkMKjXPSmFiccFi5OIunPLWsw"
+    },
+    {
+     "page": 116,
+     "file": "p116_Letter_Recognition_Jj.mp3",
+     "title": "Letter Recognition: J and j (Jamal Jaguar)",
+     "dur": 35.1,
+     "size": 299516,
+     "id": "1Fj2oiJKmEtPUNojTF_T_cpqBRxWq4-MB"
+    },
+    {
+     "page": 117,
+     "file": "p117_Sound_to_Symbol_Jj.mp3",
+     "title": "Sound to Symbol: J and j (6 pictures)",
+     "dur": 35.8,
+     "size": 315332,
+     "id": "1UBoqGrkC2LOr5oC6xcEN59QCSHZZjTnO"
+    },
+    {
+     "page": 118,
+     "file": "p118_Sound_to_Symbol_Jj_2.mp3",
+     "title": "Sound to Symbol: J and j (5 rows of 3 pictures)",
+     "dur": 41.9,
+     "size": 353012,
+     "id": "1OYztNnhHHV5Fy3DNcjtyBkt-AaUpZg3F"
+    },
+    {
+     "page": 119,
+     "file": "p119_Review_p_r_k_j.mp3",
+     "title": "Review: beginning sounds p, r, k, j (6 pictures)",
+     "dur": 25.7,
+     "size": 220844,
+     "id": "1fTVyDg8R71QRQloHUPsRNx82smV5qGyi"
+    },
+    {
+     "page": 120,
+     "file": "p120_Final_p.mp3",
+     "title": "Phonemic Awareness: Ending sound p (Kip) (8 pictures)",
+     "dur": 32.2,
+     "size": 275924,
+     "id": "1kO8X7cqrkdHrO5rqbMnL3RbpZXFyEqdI"
+    },
+    {
+     "page": 121,
+     "file": "p121_Initial_qu.mp3",
+     "title": "Phonemic Awareness: Initial qu (8 pictures + draw your own)",
+     "dur": 41.9,
+     "size": 366812,
+     "id": "1qFdivtVPWC8uSbqnjPpezLLJD1CG4x5E"
+    },
+    {
+     "page": 122,
+     "file": "p122_Letter_Recognition_Qu.mp3",
+     "title": "Letter Recognition / Sound to Symbol: Qu and qu (6 pictures)",
+     "dur": 39.1,
+     "size": 341012,
+     "id": "1xjy_LCTlBQev9MS-wee4SBWg2okgeEFK"
+    },
+    {
+     "page": 123,
+     "file": "p123_Initial_v.mp3",
+     "title": "Phonemic Awareness: Initial v (9 pictures)",
+     "dur": 45.5,
+     "size": 382412,
+     "id": "1PDxmPVlLF0_ptyRV4NP9Lcc6YXfeC598"
+    },
+    {
+     "page": 124,
+     "file": "p124_Letter_Recognition_Vv.mp3",
+     "title": "Letter Recognition / Sound to Symbol: V and v (9 pictures)",
+     "dur": 40.5,
+     "size": 361436,
+     "id": "1vITufxPwtUyqB7QTCvzjyaexvERMQG1D"
+    },
+    {
+     "page": 125,
+     "file": "p125_Initial_y.mp3",
+     "title": "Phonemic Awareness: Initial y (9 pictures)",
+     "dur": 42.6,
+     "size": 355652,
+     "id": "1aJopDQVLdC6QGk2PoMJst5H3IEA4MzbT"
+    },
+    {
+     "page": 126,
+     "file": "p126_Letter_Recognition_Yy.mp3",
+     "title": "Letter Recognition / Sound to Symbol: Y and y (6 pictures)",
+     "dur": 36.3,
+     "size": 319556,
+     "id": "1knV7C411aZiS1sr8M24XpBa5mvO8nqqn"
     }
    ]
   }
