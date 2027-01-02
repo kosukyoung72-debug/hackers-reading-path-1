@@ -605,6 +605,45 @@
   .conflict-row-main strong{font-weight:900}
   .conflict-tip{margin:0;font-size:11.8px;font-weight:700;line-height:1.5;color:var(--muted)}
   .modal-actions .conflict-proceed{color:var(--warn-tx);border-color:var(--warn-tx);background:var(--card);font-weight:900}
+  /* v3.0 양방향 변경 알림 — 빨간 배너 · 알림음 · 원장님 발송 카드 */
+  .alert-banner{position:sticky;top:0;z-index:120;margin:0 -16px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;flex-direction:column;gap:8px;background:#C62828;color:#FFFFFF;box-shadow:0 8px 22px rgba(120,10,10,.30);border-bottom:3px solid #8E0000}
+  .alert-banner-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .alert-banner-title{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:900;letter-spacing:-.01em}
+  .alert-pulse{width:10px;height:10px;border-radius:50%;background:#FFE082;flex:none;animation:alertPulse 1s ease-in-out infinite}
+  @keyframes alertPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+  .alert-mute-btn{min-height:34px;padding:0 11px;border-radius:999px;border:1.5px solid rgba(255,255,255,.75);background:rgba(0,0,0,.18);color:#FFFFFF;font-size:11.5px;font-weight:900;white-space:nowrap}
+  .alert-banner-list{display:flex;flex-direction:column;gap:8px}
+  .alert-item{padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.20);border:1.5px solid rgba(255,255,255,.55);display:flex;flex-direction:column;gap:7px}
+  .alert-item-text{font-size:15px;font-weight:800;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+  .alert-item-meta{font-size:11.5px;font-weight:700;opacity:.92}
+  .alert-ack-btn{width:100%;min-height:52px;border-radius:14px;border:0;background:#FFFFFF;color:#B71C1C;font-size:16.5px;font-weight:900;letter-spacing:-.01em;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+  .alert-ack-btn:active{opacity:.82}
+  .alert-ack-btn:disabled{opacity:.6}
+  .alert-banner-err{padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.32);font-size:12px;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+  .alert-card{border-color:var(--brand)}
+  .alert-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .alert-card-head .card-title{margin-bottom:0}
+  .alert-count-pill{flex:none;display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;font-size:11.5px;font-weight:900;border:1.5px solid var(--border);background:var(--card-soft);color:var(--muted);white-space:nowrap}
+  .alert-count-pill.is-wait{background:var(--danger-bg);color:var(--danger-tx);border-color:var(--danger-tx)}
+  .alert-count-pill.is-done{background:var(--ok-bg);color:var(--ok-tx);border-color:var(--ok-tx)}
+  .alert-textarea{min-height:78px;padding:11px 12px;line-height:1.5;resize:vertical;font-weight:700}
+  .alert-kakao-preview{margin-top:8px;padding:10px 11px;border-radius:14px;background:var(--brand-soft);border:1.5px solid var(--brand);color:var(--brand-text);display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+  .alert-kakao-label{font-size:11px;font-weight:900;opacity:.85}
+  .alert-kakao-text{font-size:12.5px;font-weight:700;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;width:100%}
+  .alert-send-btn{width:100%;margin-top:10px;min-height:50px;font-size:15px}
+  .alert-server-warn{margin-top:8px;padding:10px 11px;border-radius:12px;background:var(--warn-bg);color:var(--warn-tx);font-size:12px;font-weight:800;line-height:1.5;overflow-wrap:anywhere}
+  .alert-sent-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:14px;padding-top:10px;border-top:1.5px solid var(--line);font-size:12.5px;font-weight:900;color:var(--muted)}
+  .alert-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+  .alert-empty{font-size:12.5px;font-weight:700;color:var(--muted);padding:6px 2px}
+  .alert-row{padding:10px 11px;border-radius:14px;border:1.5px solid var(--border);background:var(--card-soft);display:flex;flex-direction:column;gap:6px}
+  .alert-row.is-wait{border-color:var(--danger-tx)}
+  .alert-row-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .alert-pill-wait{background:var(--danger-bg);color:var(--danger-tx);border:1.5px solid var(--danger-tx);font-weight:900}
+  .alert-pill-done{background:var(--ok-bg);color:var(--ok-tx);border:1.5px solid var(--ok-tx);font-weight:900}
+  .alert-row-time{font-size:11.5px;font-weight:700;color:var(--faint);white-space:nowrap}
+  .alert-row-text{font-size:13.5px;font-weight:800;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+  .alert-row-meta{font-size:11.5px;font-weight:700;color:var(--muted)}
+  .alert-row .btn-copy{align-self:flex-start}
   @media (max-width:360px){
     .field-grid{grid-template-columns:1fr}
     .state-btn{min-width:52px;padding:0 8px}
@@ -617,6 +656,15 @@
 </head>
 <body>
 <div class="app">
+  <!-- v3.0 변경 알림 빨간 배너 (화면 맨 위 고정) -->
+  <div class="alert-banner" id="alertBanner" role="alert" aria-live="assertive" hidden>
+    <div class="alert-banner-top">
+      <span class="alert-banner-title"><span class="alert-pulse" aria-hidden="true"></span>🔔 변경 알림 <span id="alertBannerCount"></span></span>
+      <button type="button" class="alert-mute-btn" id="alertMuteBtn" data-act="alert-mute" aria-pressed="false" title="알림음 켜기/끄기">🔊 소리 켜짐</button>
+    </div>
+    <div class="alert-banner-list" id="alertBannerList"></div>
+    <div class="alert-banner-err" id="alertBannerErr" hidden></div>
+  </div>
   <header class="app-header">
     <div class="header-row">
       <h1 class="app-title">ILS 테크노관 차량</h1>
@@ -673,6 +721,22 @@
         <span class="count-pill warn" id="approvalCount">0건</span>
       </div>
       <p class="pane-desc">3분 이상 시간 변경 요청이 여기에 쌓입니다. <strong>승인</strong>하면 노선에 확정 반영되고, 학부모 안내문은 자동으로 만들어집니다.</p>
+      <!-- v3.0 변경 알림 — 원장님 발송 · 차량팀 확인 현황 -->
+      <div class="card alert-card" id="alertCard">
+        <div class="alert-card-head">
+          <h3 class="card-title">📢 변경 알림 보내기</h3>
+          <span class="alert-count-pill" id="alertPendingPill">미확인 0건</span>
+        </div>
+        <p class="help-text">노선이 바뀐 내용을 적어 보내면 <strong>차량팀 앱 맨 위에 빨간 배너와 알림음</strong>이 바로 뜹니다. 차량팀이 <strong>[확인 완료]</strong>를 누르면 아래 목록에 <strong>✅ 확인 완료</strong>(시각·확인자)로 바뀝니다.</p>
+        <label class="field-label" for="alertContentInput">알림 내용</label>
+        <textarea id="alertContentInput" class="field alert-textarea" rows="2" maxlength="200" placeholder="예: 오늘 4시 등원 1호차 해링턴 15:55 → 15:45로 10분 앞당깁니다."></textarea>
+        <div class="alert-kakao-preview" id="alertKakaoPreview" hidden></div>
+        <button type="button" class="btn-primary alert-send-btn" data-act="alert-send" id="alertSendBtn">알림 보내기 + 카톡 문구 복사</button>
+        <div class="alert-server-warn" id="alertServerWarn" hidden></div>
+        <p class="form-msg" id="alertMsg" role="status"></p>
+        <div class="alert-sent-head"><span>보낸 알림 · 확인 현황</span><span class="date-count" id="alertSentCount"></span></div>
+        <div class="alert-list" id="alertList"></div>
+      </div>
       <div class="req-list" id="approvalList"></div>
     </section>
 
@@ -830,6 +894,17 @@
         <div id="capacityView"></div>
         <p class="help-text">정원은 구글 시트 <strong>설정</strong> 탭의 <code>1호차_정원</code>·<code>2호차_정원</code>을 바꾸면 앱에 자동 반영됩니다.</p>
       </div>
+      <div class="card" id="alertSettingsCard">
+        <h3 class="card-title">내 이름 · 변경 알림음</h3>
+        <p class="help-text">변경 알림을 <strong>[확인 완료]</strong>할 때 ‘확인자’로 이 이름이 기록되어 원장님께 보입니다. (예: 기사님 · 동승자님 · 원장님)</p>
+        <label class="field-label" for="actorInput">내 이름/역할</label>
+        <input id="actorInput" class="field" type="text" maxlength="20" placeholder="예: 기사님 · 동승자님 · 원장님" autocomplete="off">
+        <div class="btn-row">
+          <button type="button" class="btn-ghost" id="settingsMuteBtn" data-act="alert-mute">🔊 알림음 켜짐</button>
+          <button type="button" class="btn-ghost" data-act="alert-test-sound">알림음 미리 듣기</button>
+        </div>
+        <p class="help-text">앱이 켜져 있는 동안 20초마다 새 알림을 확인합니다. 소리를 꺼도 빨간 배너는 그대로 뜹니다.</p>
+      </div>
       <div class="card">
         <h3 class="card-title">데모 · 오프라인 데이터</h3>
         <p class="help-text" id="demoDataInfo"></p>
@@ -837,7 +912,7 @@
           <button type="button" class="btn-ghost danger-ghost" id="resetDemoBtn" data-act="reset-demo">데모 기록 초기화</button>
         </div>
       </div>
-      <p class="app-foot">ILS 테크노관 차량 웹앱 v2.9<br>문의 043-265-5553 · 연결 가이드: ILS_테크노관_차량웹앱_연결가이드.md</p>
+      <p class="app-foot">ILS 테크노관 차량 웹앱 v3.0<br>문의 043-265-5553 · 연결 가이드: ILS_테크노관_차량웹앱_연결가이드.md</p>
     </section>
   </main>
 </div>
@@ -1070,6 +1145,34 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<!-- v3.0 변경 알림 확인자 선택 모달 -->
+<div class="modal" id="actorModal" hidden>
+  <div class="modal-backdrop" data-act="close-modal"></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="actorTitle">
+    <div class="modal-head">
+      <h2 class="modal-title" id="actorTitle">누가 확인하나요?</h2>
+      <button type="button" class="modal-close" data-act="close-modal" aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <p class="modal-sub">확인한 분을 원장님께 알려드려요. 한 번 저장하면 이 기기에서 계속 씁니다.</p>
+    <span class="field-label">역할</span>
+    <div class="chip-row" id="actorRoleChips" role="group" aria-label="역할 선택">
+      <button type="button" class="chip generic" data-act="actor-role" data-role="기사님">기사님</button>
+      <button type="button" class="chip generic" data-act="actor-role" data-role="동승자님">동승자님</button>
+      <button type="button" class="chip generic" data-act="actor-role" data-role="원장님">원장님</button>
+      <button type="button" class="chip generic" data-act="actor-role" data-role="선생님">선생님</button>
+    </div>
+    <label class="field-label" for="actorNameInput">이름 (선택)</label>
+    <input id="actorNameInput" class="field" type="text" maxlength="20" placeholder="예: 김민수" autocomplete="off">
+    <p class="form-msg" id="actorMsg" role="status"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" data-act="close-modal">취소</button>
+      <button type="button" class="btn-primary" id="actorConfirmBtn" data-act="actor-confirm">확인 완료</button>
+    </div>
+  </div>
+</div>
+
 <!-- v2.6 퇴원생 등록 모달 -->
 <div class="modal" id="withdrawModal" hidden>
   <div class="modal-backdrop" data-act="close-modal"></div>
@@ -1149,7 +1252,11 @@
     cache:'ils_tb_cache_v2',
     demoMaster:'ils_tb_demo_master_v2',
     demoReqs:'ils_tb_demo_requests_v2',
-    demoLogPrefix:'ils_tb_demo_log_'
+    demoLogPrefix:'ils_tb_demo_log_',
+    actor:'ils_tb_actor',
+    alertMute:'ils_tb_alert_mute',
+    demoAlerts:'ils_tb_demo_alerts_v1',
+    myAlerts:'ils_tb_my_alerts_v1'
   };
   /* 기본 Apps Script 웹 앱 주소 — 매장에 붙여 넣지 않아도 처음부터 실시간 연결 */
   /* v2.6.1 (2026-12-26): Code_v26 새 배포 /exec 주소로 교체 */
@@ -1181,6 +1288,16 @@
     masterRows:[],
     logs:[],
     approvals:[],
+    alerts:[],
+    serverAlerts:false,
+    alertDraft:'',
+    alertMute:false,
+    actor:'',
+    actorDraft:{ role:'', name:'' },
+    pendingAckId:'',
+    soundedIds:{},
+    polling:false,
+    masterSig:'',
     lastSync:null,
     syncDate:'',
     demoMaster:null,
@@ -2227,8 +2344,10 @@
     badge.title = app.error ? String(app.error) : info.text;
   }
   function updateTabBadge() {
-    const n = currentApprovals().filter(function (r) { return r.status === '대기'; }).length;
     const tb = document.getElementById('approvalTabBadge');
+    if (!tb) return;
+    const approvals = currentApprovals().filter(function (r) { return r.status === '대기'; }).length;
+    const n = approvals + bannerAlerts().length;
     if (n > 0) { tb.hidden = false; tb.textContent = n > 99 ? '99+' : String(n); }
     else tb.hidden = true;
   }
@@ -2534,6 +2653,7 @@
   }
 
   function renderApprovals() {
+    renderAlertCard();
     const reqs = currentApprovals().slice();
     const pending = reqs.filter(function (r) { return r.status === '대기'; })
       .sort(function (a,b) { return String(b.at || '').localeCompare(String(a.at || '')); });
@@ -5002,6 +5122,9 @@
     const pinEl = document.getElementById('pinInput');
     if (urlEl && document.activeElement !== urlEl) urlEl.value = app.url || '';
     if (pinEl && document.activeElement !== pinEl) pinEl.value = app.pin || '';
+    const actorEl = document.getElementById('actorInput');
+    if (actorEl && document.activeElement !== actorEl) actorEl.value = app.actor || '';
+    renderMuteButtons();
 
     const info = connectionInfo();
     const st = document.getElementById('settingsConnStatus');
@@ -5047,6 +5170,8 @@
     else if (app.tab === 'approvals') renderApprovals();
     else if (app.tab === 'students') { syncStudentForm(); renderRosterList(); }
     else if (app.tab === 'settings') updateSettingsUI();
+    renderAlertBanner();
+    renderMuteButtons();
   }
 
   /* ================= 서버 연동 ================= */
@@ -5079,11 +5204,13 @@
         app.mode = 'demo';
         app.error = err && err.message ? err.message : String(err);
         app.masterRows = []; app.logs = []; app.approvals = [];
+        app.alerts = loadDemoAlerts();
         initDemo();
       }
     } finally {
       app.loading = false;
       renderAll();
+      refreshAlertViews({ chime: true });
     }
   }
   function applyServerData(data, date) {
@@ -5092,6 +5219,10 @@
     app.logs = Array.isArray(data.logsToday) ? data.logsToday : [];
     app.approvals = Array.isArray(data.approvals) ? data.approvals : [];
     app.syncDate = date || data.date || '';
+    /* v3.0 서버는 alerts 배열을 내려준다. 구버전(v2.x) 서버는 키가 없으므로 그대로 두면 알림만 조용히 꺼진다. */
+    app.serverAlerts = Object.prototype.hasOwnProperty.call(data, 'alerts');
+    if (app.serverAlerts) applyAlerts(data.alerts);
+    app.masterSig = masterSignature(app.masterRows);
     /* v27 이상 서버는 각 행에 startDate 키를 내려준다(→ [시작] 태그를 서버가 떼고 note를 자름) */
     app.serverStartCol = Array.isArray(data.master) && data.master.some(function (r) { return r && Object.prototype.hasOwnProperty.call(r, 'startDate'); });
   }
@@ -5120,6 +5251,389 @@
     let data = null;
     try { data = JSON.parse(text); } catch (e) { throw new Error('서버 응답을 읽지 못했어요'); }
     return data;
+  }
+
+  /* ================= v3.0 양방향 변경 알림 (배너 · 알림음 · 발송 · 확인) ================= */
+  function alertDone(a) { return String((a && a.status) || '').trim() === '확인완료'; }
+  function normalizeAlert(a) {
+    return {
+      id: String(a.id || ''), at: String(a.at || ''), date: String(a.date || '').slice(0, 10) || String(a.at || '').slice(0, 10),
+      content: String(a.content || ''), author: String(a.author || '원장님'),
+      status: alertDone(a) ? '확인완료' : '미확인', ackAt: String(a.ackAt || ''), ackBy: String(a.ackBy || '')
+    };
+  }
+  function applyAlerts(list) {
+    if (!Array.isArray(list)) return;
+    app.alerts = list.map(normalizeAlert).filter(function (a) { return a.id || a.content; });
+  }
+  function upsertAlert(a) {
+    if (!a || !a.id) return;
+    const n = normalizeAlert(a);
+    const i = app.alerts.findIndex(function (x) { return x.id === n.id; });
+    if (i === -1) app.alerts.push(n); else app.alerts[i] = Object.assign({}, app.alerts[i], n);
+  }
+  function shiftYmdStr(s, delta) {
+    const d = parseYmd(s);
+    if (!d) return s;
+    d.setDate(d.getDate() + delta);
+    return ymd(d);
+  }
+  function fmtAlertClock(a) {
+    const at = String((a && a.at) || '');
+    const hm = at.length >= 16 ? at.slice(11, 16) : '';
+    const d = at.slice(0, 10);
+    if (!hm) return (a && a.date) ? a.date : '';
+    if (!d || d === todayYmd()) return hm;
+    const p = parseYmd(d);
+    return p ? ((p.getMonth() + 1) + '월 ' + p.getDate() + '일 ' + hm) : hm;
+  }
+  function loadDemoAlerts() { return safeParse(safeGet(LS.demoAlerts)) || []; }
+  function saveDemoAlerts() { safeSet(LS.demoAlerts, JSON.stringify(app.alerts || [])); }
+  function myAlertIds() {
+    const list = safeParse(safeGet(LS.myAlerts));
+    return Array.isArray(list) ? list : [];
+  }
+  function rememberMyAlert(id) {
+    if (!id) return;
+    const list = myAlertIds();
+    if (list.indexOf(id) === -1) list.push(id);
+    safeSet(LS.myAlerts, JSON.stringify(list.slice(-80)));
+  }
+  function isMyAlert(id) { return myAlertIds().indexOf(id) !== -1; }
+  /* 차량팀 화면 맨 위에 뜨는 미확인 알림 — 이 기기에서 보낸 알림은 뺀다(원장님은 아래 목록에서 확인) */
+  function bannerAlerts() {
+    const cutoff = shiftYmdStr(todayYmd(), -2);
+    return app.alerts.filter(function (a) {
+      if (alertDone(a)) return false;
+      const d = a.date || String(a.at || '').slice(0, 10);
+      if (d && d < cutoff) return false;
+      if (isMyAlert(a.id)) return false;
+      return true;
+    }).sort(function (x, y) {
+      return String(y.at || '').localeCompare(String(x.at || '')) || String(y.id).localeCompare(String(x.id));
+    });
+  }
+  function renderMuteButtons() {
+    const mb = document.getElementById('alertMuteBtn');
+    if (mb) { mb.textContent = app.alertMute ? '🔇 소리 꺼짐' : '🔊 소리 켜짐'; mb.setAttribute('aria-pressed', app.alertMute ? 'true' : 'false'); }
+    const sb = document.getElementById('settingsMuteBtn');
+    if (sb) sb.textContent = app.alertMute ? '🔇 알림음 꺼짐' : '🔊 알림음 켜짐';
+  }
+  function renderAlertBanner() {
+    const el = document.getElementById('alertBanner');
+    if (!el) return;
+    const listEl = document.getElementById('alertBannerList');
+    const list = bannerAlerts();
+    if (!list.length) {
+      el.hidden = true;
+      if (listEl) listEl.innerHTML = '';
+      const errEl = document.getElementById('alertBannerErr');
+      if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
+      return;
+    }
+    const cnt = document.getElementById('alertBannerCount'); if (cnt) cnt.textContent = list.length + '건';
+    renderMuteButtons();
+    listEl.innerHTML = list.map(function (a) {
+      return '<div class="alert-item" data-alert-id="' + esc(a.id) + '">' +
+        '<div class="alert-item-text">' + esc(a.content) + '</div>' +
+        '<div class="alert-item-meta">' + esc(a.author || '원장님') + ' · ' + esc(fmtAlertClock(a)) + '</div>' +
+        '<button type="button" class="alert-ack-btn" data-act="alert-ack" data-alert-id="' + esc(a.id) + '"' + (app.busy ? ' disabled' : '') + '>✓ 확인 완료</button>' +
+        '</div>';
+    }).join('');
+    el.hidden = false;
+  }
+  function renderAlertCard() {
+    const listEl = document.getElementById('alertList');
+    if (!listEl) return;
+    const pill = document.getElementById('alertPendingPill');
+    const all = app.alerts.slice().sort(function (x, y) { return String(y.at || '').localeCompare(String(x.at || '')); });
+    const pending = all.filter(function (a) { return !alertDone(a); });
+    if (pill) {
+      pill.textContent = pending.length ? ('⏳ 미확인 ' + pending.length + '건') : (all.length ? '✅ 모두 확인됨' : '미확인 0건');
+      pill.className = 'alert-count-pill ' + (pending.length ? 'is-wait' : (all.length ? 'is-done' : ''));
+    }
+    const cnt = document.getElementById('alertSentCount'); if (cnt) cnt.textContent = all.length ? ('최근 ' + Math.min(all.length, 20) + '건') : '';
+    const warn = document.getElementById('alertServerWarn');
+    if (warn) {
+      const show = (app.mode === 'live' && !app.serverAlerts);
+      warn.hidden = !show;
+      warn.innerHTML = show ? '⚠️ 앱 서버(Apps Script)가 아직 v3.0이 아니에요. 구글 시트 → 확장 프로그램 → Apps Script에 <strong>Code_v30</strong>을 붙여넣고 <strong>[배포 → 배포 관리 → 수정 → 새 버전]</strong>을 하면 알림 보내기·확인이 켜집니다.' : '';
+    }
+    if (!all.length) {
+      listEl.innerHTML = '<div class="alert-empty">아직 보낸 알림이 없어요. 위에 내용을 적어 보내면 차량팀 앱에 빨간 배너가 바로 뜹니다.</div>';
+      return;
+    }
+    listEl.innerHTML = all.slice(0, 20).map(function (a) {
+      const done = alertDone(a);
+      const badge = done
+        ? '<span class="badge alert-pill-done">✅ 확인 완료 (' + esc(fmtAlertClock({ at: a.ackAt, date: a.ackAt ? '' : a.date })) + (a.ackBy ? ' · ' + esc(a.ackBy) : '') + ')</span>'
+        : '<span class="badge alert-pill-wait">⏳ 미확인</span>';
+      return '<div class="alert-row ' + (done ? 'is-done' : 'is-wait') + '" data-alert-id="' + esc(a.id) + '">' +
+        '<div class="alert-row-top">' + badge + '<span class="alert-row-time">' + esc(String(a.at || '').slice(5, 16)) + '</span></div>' +
+        '<div class="alert-row-text">' + esc(a.content) + '</div>' +
+        '<div class="alert-row-meta">보낸 사람 ' + esc(a.author || '원장님') + (done && a.ackBy ? ' · 확인자 ' + esc(a.ackBy) : '') + '</div>' +
+        '<button type="button" class="btn-copy small" data-act="alert-copy" data-alert-id="' + esc(a.id) + '">카톡 문구 복사</button>' +
+        '</div>';
+    }).join('');
+  }
+  let alertAudioCtx = null;
+  function ensureAudioCtx() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!alertAudioCtx) alertAudioCtx = new AC();
+      if (alertAudioCtx.state === 'suspended') { try { alertAudioCtx.resume(); } catch (e) {} }
+      return alertAudioCtx;
+    } catch (e) { return null; }
+  }
+  /* Web Audio '띵동' 알림음 (띵-동 두 번) — 재생되면 true */
+  function playAlertChime() {
+    if (app.alertMute) return false;
+    const ctx = ensureAudioCtx();
+    if (!ctx) return false;
+    let played = false;
+    try {
+      if (ctx.state === 'running') {
+        const now = ctx.currentTime + 0.02;
+        [[880, 0], [660, 0.2], [880, 0.55], [660, 0.75]].forEach(function (t) {
+          const o = ctx.createOscillator(); const g = ctx.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(t[0], now + t[1]);
+          g.gain.setValueAtTime(0.0001, now + t[1]);
+          g.gain.exponentialRampToValueAtTime(0.3, now + t[1] + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + t[1] + 0.38);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now + t[1]); o.stop(now + t[1] + 0.42);
+        });
+        played = true;
+      }
+    } catch (e) { played = false; }
+    try { if (played && navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) navigator.vibrate([180, 90, 180]); } catch (e) {}
+    return played;
+  }
+  function toggleAlertMute() {
+    app.alertMute = !app.alertMute;
+    safeSet(LS.alertMute, app.alertMute ? '1' : '0');
+    renderMuteButtons();
+    toast(app.alertMute ? '알림음을 껐어요 (빨간 배너는 그대로 뜹니다)' : '알림음을 켰어요');
+    if (!app.alertMute) { if (playAlertChime()) bannerAlerts().forEach(function (a) { app.soundedIds[a.id] = true; }); }
+  }
+  function refreshAlertViews(opts) {
+    opts = opts || {};
+    const list = bannerAlerts();
+    let toChime = [];
+    if (opts.chime && !app.alertMute) toChime = list.filter(function (a) { return !app.soundedIds[a.id]; });
+    renderAlertBanner();
+    if (app.tab === 'approvals') renderAlertCard();
+    updateTabBadge();
+    if (toChime.length) {
+      if (playAlertChime()) toChime.forEach(function (a) { app.soundedIds[a.id] = true; });
+    }
+  }
+  function showBannerError(msg) {
+    const el = document.getElementById('alertBannerErr');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.hidden = !msg;
+  }
+  function setAlertMsg(msg, isErr) {
+    const el = document.getElementById('alertMsg');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.className = 'form-msg' + (isErr ? ' is-error' : '');
+  }
+  function setActorMsg(msg, isErr) {
+    const el = document.getElementById('actorMsg');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.className = 'form-msg' + (isErr ? ' is-error' : '');
+  }
+  function alertKakaoText(content, dateStr, timeStr) {
+    const ds = dateStr || todayYmd();
+    const d = parseYmd(ds);
+    const head = d ? ((d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WEEK_KO[d.getDay()] + ')') : ds;
+    return '[긴급 노선 변경] ' + String(content || '').trim() + '\n· ' + head + (timeStr ? ' ' + timeStr : '') + ' · 확인 부탁드립니다. (ILS 테크노관)';
+  }
+  function renderKakaoPreview() {
+    const box = document.getElementById('alertKakaoPreview');
+    if (!box) return;
+    const content = String(app.alertDraft || '').trim();
+    if (!content) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = '<div class="alert-kakao-label">카톡 문구 미리보기 (복사해서 학부모·직원 단톡방에 붙여넣기)</div>' +
+      '<div class="alert-kakao-text">' + esc(alertKakaoText(content, todayYmd(), fmtClock(new Date()))) + '</div>' +
+      '<button type="button" class="btn-copy small" data-act="alert-copy-kakao">카톡 문구 복사</button>';
+  }
+  async function tryCopy(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; }
+    } catch (e) {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  async function sendAlert() {
+    if (app.busy) return;
+    const ta = document.getElementById('alertContentInput');
+    const content = String((ta ? ta.value : app.alertDraft) || '').trim();
+    if (!content) { setAlertMsg('알림 내용을 입력해 주세요.', true); if (ta) ta.focus(); return; }
+    const author = app.actor || '원장님';
+    const kakao = alertKakaoText(content, todayYmd(), fmtClock(new Date()));
+    const copied = await tryCopy(kakao); /* 사용자가 버튼을 누른 직후라 클립보드 허용 */
+    setAlertMsg('');
+
+    if (app.mode === 'demo') {
+      const a = normalizeAlert({ id: 'demo-' + Date.now(), at: nowStampLocal(), date: todayYmd(), content: content, author: author, status: '미확인' });
+      app.alerts.push(a); saveDemoAlerts(); rememberMyAlert(a.id);
+      app.alertDraft = ''; if (ta) ta.value = '';
+      renderKakaoPreview(); refreshAlertViews();
+      setAlertMsg('데모 모드 — 이 기기에서만 보이는 연습용 알림을 보냈어요.' + (copied ? ' 카톡 문구도 복사됐어요.' : ''), false);
+      toast('변경 알림을 보냈어요 (데모)');
+      return;
+    }
+
+    app.busy = true;
+    const sb = document.getElementById('alertSendBtn'); if (sb) sb.disabled = true;
+    let res = null;
+    try {
+      res = await postAction({ action: 'send_alert', content: content, author: author });
+    } catch (err) {
+      app.busy = false; if (sb) sb.disabled = false;
+      setAlertMsg('보내지 못했어요: ' + (err && err.message ? err.message : err) + (copied ? ' — 카톡 문구는 복사됐어요.' : ''), true);
+      return;
+    }
+    app.busy = false; if (sb) sb.disabled = false;
+    if (!res || !res.ok) {
+      const raw = String((res && res.error) || '');
+      if (/알 수 없는 action/i.test(raw)) {
+        setAlertMsg('앱 서버(Apps Script)가 아직 v3.0이 아니에요. Code_v30을 한 번 배포하면 보낼 수 있어요.' + (copied ? ' (카톡 문구는 복사됐어요)' : ''), true);
+      } else {
+        setAlertMsg('보내지 못했어요: ' + (raw || '서버 오류') + (copied ? ' (카톡 문구는 복사됐어요)' : ''), true);
+      }
+      return;
+    }
+    if (res.alert) { upsertAlert(res.alert); rememberMyAlert(res.alert.id); }
+    app.alertDraft = ''; if (ta) ta.value = '';
+    renderKakaoPreview(); refreshAlertViews(); renderAlertBanner();
+    setAlertMsg((copied ? '보냈어요! 차량팀 앱에 빨간 배너가 뜨고, 카톡 문구도 복사됐어요.' : '보냈어요! 차량팀 앱에 빨간 배너가 뜹니다. (카톡 문구는 아래 [보낸 알림]에서 복사)'), false);
+    toast('변경 알림을 보냈어요');
+  }
+  function renderActorChips() {
+    document.querySelectorAll('#actorRoleChips [data-act="actor-role"]').forEach(function (b) {
+      b.classList.toggle('is-on', b.getAttribute('data-role') === app.actorDraft.role);
+    });
+  }
+  function openActorModal(id) {
+    app.pendingAckId = id || '';
+    app.actorDraft = { role: '', name: '' };
+    const ni = document.getElementById('actorNameInput'); if (ni) ni.value = '';
+    setActorMsg('');
+    renderActorChips();
+    openModal('actorModal');
+  }
+  function confirmActor() {
+    const role = app.actorDraft.role || '';
+    const name = String(app.actorDraft.name || '').trim();
+    if (!role && !name) { setActorMsg('역할을 고르거나 이름을 적어 주세요.', true); return; }
+    const actor = [role, name].filter(Boolean).join(' ');
+    app.actor = actor; safeSet(LS.actor, actor);
+    const ai = document.getElementById('actorInput'); if (ai) ai.value = actor;
+    const id = app.pendingAckId;
+    closeModal('actorModal');
+    if (id) doAckAlert(id, actor);
+  }
+  async function ackAlert(id) {
+    if (!id || app.busy) return;
+    if (!app.actor) { openActorModal(id); return; }
+    await doAckAlert(id, app.actor);
+  }
+  async function doAckAlert(id, by) {
+    if (!id || app.busy) return;
+    const target = app.alerts.find(function (x) { return x.id === id; });
+    if (!target) return;
+    if (app.mode === 'demo') {
+      target.status = '확인완료'; target.ackAt = nowStampLocal(); target.ackBy = by;
+      saveDemoAlerts();
+      showBannerError('');
+      refreshAlertViews();
+      toast('확인 완료! 원장님께 알려드렸어요.');
+      return;
+    }
+    app.busy = true;
+    showBannerError('');
+    renderAlertBanner();
+    let res = null;
+    try {
+      res = await postAction({ action: 'ack_alert', id: id, ackBy: by });
+    } catch (err) {
+      app.busy = false; renderAlertBanner();
+      showBannerError('확인을 보내지 못했어요: ' + (err && err.message ? err.message : err) + ' — 잠시 후 다시 눌러 주세요.');
+      return;
+    }
+    app.busy = false;
+    if (!res || !res.ok) {
+      const raw = String((res && res.error) || '');
+      const msg = /알 수 없는 action/i.test(raw)
+        ? '앱 서버(Apps Script)가 아직 v3.0이 아니어서 확인이 전달되지 않았어요. Code_v30 배포 후 다시 눌러 주세요.'
+        : (raw || '확인을 보내지 못했어요. 잠시 후 다시 눌러 주세요.');
+      renderAlertBanner();
+      showBannerError(msg);
+      return;
+    }
+    if (res.alert) upsertAlert(res.alert);
+    else { target.status = '확인완료'; target.ackAt = nowStampLocal(); target.ackBy = by; }
+    refreshAlertViews();
+    toast('확인 완료! 원장님께 알려드렸어요. 최신 노선을 다시 불러옵니다.');
+    await fetchState({ silent: true }); /* 노선 변경이 이미 노선_마스터에 반영돼 있으면 화면을 즉시 갱신 */
+  }
+  function masterSignature(rows) {
+    return (rows || []).map(function (r) {
+      return [r.id, r.dir, r.slot, r.bus, r.baseTime, r.newTime, r.stop, r.name, (r.days || []).join(''), r.note, r.birthYear, r.startDate, r.status].join('~');
+    }).join('|');
+  }
+  function uiBusyForData() {
+    if (document.querySelector('.modal:not([hidden])')) return true;
+    const ae = document.activeElement;
+    if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) return true;
+    return false;
+  }
+  /* 20초마다 자동 폴링 — 알림은 모달·입력 중이어도 배너·알림음으로 즉시, 노선은 화면이 한가할 때 반영 */
+  async function pollTick() {
+    if (!app.url || app.mode !== 'live' || app.busy || app.polling) return;
+    if (document.visibilityState !== 'visible') return;
+    app.polling = true;
+    try {
+      const date = getSelectedDateStr();
+      const sep = app.url.indexOf('?') === -1 ? '?' : '&';
+      const url = app.url + sep + 'date=' + encodeURIComponent(date) + '&_=' + Date.now();
+      const res = await fetch(url, { method: 'GET', cache: 'no-store', redirect: 'follow' });
+      const data = await res.json();
+      if (!data || data.ok === false) throw new Error((data && data.error) || '서버 응답 오류');
+      const hasAlerts = Object.prototype.hasOwnProperty.call(data, 'alerts');
+      app.serverAlerts = hasAlerts;
+      if (hasAlerts) applyAlerts(data.alerts);
+      const prevSig = app.masterSig;
+      if (!uiBusyForData()) {
+        applyServerData(data, date);
+        app.mode = 'live'; app.error = ''; app.lastSync = new Date(); app.syncDate = date;
+        safeSet(LS.cache, JSON.stringify({ savedAt: Date.now(), date: date, data: data }));
+        const newSig = masterSignature(app.masterRows);
+        const routeChanged = !!prevSig && newSig !== prevSig;
+        app.masterSig = newSig;
+        renderAll();
+        if (routeChanged) toast('노선이 업데이트되어 화면을 새로 고쳤어요');
+      }
+      refreshAlertViews({ chime: true });
+    } catch (err) {
+      /* 조용히 넘어가고 다음 주기에 다시 시도 */
+    } finally {
+      app.polling = false;
+    }
   }
 
   /* ================= 기록 ================= */
@@ -5443,10 +5957,11 @@
     if (id === 'editModal') app.edit = null;
     if (id === 'conflictModal') { app.conflictCtx = null; app.conflictBypass = false; }
     if (id === 'withdrawModal') app.withdraw = { search:'', pick:'' };
+    if (id === 'actorModal') { app.pendingAckId = ''; app.actorDraft = { role:'', name:'' }; }
     if (!document.querySelector('.modal:not([hidden])')) document.body.classList.remove('has-modal');
   }
   function closeAllModals() {
-    ['conflictModal','timeModal','noticeModal','editModal','routeModal','withdrawModal'].forEach(function (id) {
+    ['conflictModal','timeModal','noticeModal','editModal','routeModal','withdrawModal','actorModal'].forEach(function (id) {
       const el = document.getElementById(id);
       if (el && !el.hidden) closeModal(id);
     });
@@ -6016,6 +6531,33 @@
       case 'connect': await connectFromSettings(); break;
       case 'disconnect': disconnectFromSettings(); break;
       case 'reset-demo': resetDemoData(); break;
+      case 'alert-ack': await ackAlert(t.getAttribute('data-alert-id')); break;
+      case 'alert-mute': toggleAlertMute(); break;
+      case 'alert-send': await sendAlert(); break;
+      case 'alert-test-sound': {
+        if (app.alertMute) { app.alertMute = false; safeSet(LS.alertMute, '0'); renderMuteButtons(); }
+        ensureAudioCtx();
+        if (!playAlertChime()) toast('알림음을 미리 들을 수 없어요 — 화면을 한 번 누른 뒤 다시 시도해 주세요');
+        break;
+      }
+      case 'alert-copy-kakao': {
+        const content = String(app.alertDraft || '').trim();
+        if (content) copyText(alertKakaoText(content, todayYmd(), fmtClock(new Date())), t, '카톡 문구를 복사했어요');
+        break;
+      }
+      case 'alert-copy': {
+        const a = app.alerts.find(function (x) { return x.id === t.getAttribute('data-alert-id'); });
+        if (a) copyText(alertKakaoText(a.content, a.date || String(a.at || '').slice(0, 10), String(a.at || '').slice(11, 16)), t, '카톡 문구를 복사했어요');
+        break;
+      }
+      case 'actor-role': {
+        const role = t.getAttribute('data-role') || '';
+        app.actorDraft.role = (app.actorDraft.role === role) ? '' : role;
+        setActorMsg('');
+        renderActorChips();
+        break;
+      }
+      case 'actor-confirm': confirmActor(); break;
       default: break;
     }
   }
@@ -6131,6 +6673,21 @@
       setWithdrawMsg('');
       renderWithdrawList();
     });
+    // ---- v3.0 변경 알림 ----
+    const alertTa = document.getElementById('alertContentInput');
+    if (alertTa) alertTa.addEventListener('input', function (e) { app.alertDraft = e.target.value; renderKakaoPreview(); });
+    const actorNameEl = document.getElementById('actorNameInput');
+    if (actorNameEl) actorNameEl.addEventListener('input', function (e) { app.actorDraft.name = e.target.value; });
+    const actorInputEl = document.getElementById('actorInput');
+    if (actorInputEl) actorInputEl.addEventListener('input', function (e) { app.actor = String(e.target.value || '').trim(); safeSet(LS.actor, app.actor); });
+    /* 첫 손가락 터치에서 오디오를 허용해 두면, 이후 알림이 왔을 때 '띵동' 소리가 바로 난다 */
+    document.addEventListener('pointerdown', function () {
+      ensureAudioCtx();
+      if (app.alertMute) return;
+      const un = bannerAlerts().filter(function (a) { return !app.soundedIds[a.id]; });
+      if (un.length && playAlertChime()) un.forEach(function (a) { app.soundedIds[a.id] = true; });
+    }, { passive: true });
+
     const refreshBtn = document.getElementById('refreshBtn');
     if (refreshBtn) refreshBtn.addEventListener('click', async function () {
       if (app.url) await fetchState({ silent:false });
@@ -6155,6 +6712,11 @@
     }
     app.url = String(savedUrl).trim();
     app.pin = String(safeGet(LS.pin) || '').trim();
+    app.actor = String(safeGet(LS.actor) || '').trim();
+    app.alertMute = safeGet(LS.alertMute) === '1';
+    app.alerts = [];
+    app.soundedIds = {};
+    app.alertDraft = '';
     app.day = defaultDay();
     app.form.dir = '';
     app.form.phone = '';
@@ -6185,6 +6747,7 @@
     app.route = null;
     app.counselAuto = readCounselQuery();
     initDemo();
+    if (!app.url) app.alerts = loadDemoAlerts();
     bindEvents();
     syncStudentForm();
     renderAll();
@@ -6193,17 +6756,12 @@
       app.loading = true;
       renderHeader();
       fetchState({ silent:false }).then(function () { if (app.counselAuto) applyCounselAutoFill(); });
-    } else if (app.counselAuto) {
-      applyCounselAutoFill();
+    } else {
+      if (app.counselAuto) applyCounselAutoFill();
+      refreshAlertViews({ chime: true });
     }
-    setInterval(function () {
-      if (!app.url || app.mode !== 'live' || app.busy) return;
-      if (document.visibilityState !== 'visible') return;
-      if (document.querySelector('.modal:not([hidden])')) return;
-      const ae = document.activeElement;
-      if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) return;
-      fetchState({ silent:true });
-    }, 30000);
+    /* v3.0: 20초마다 자동 폴링 — 알림(빨간 배너·띵동)은 모달·입력 중에도 즉시 도착 */
+    setInterval(function () { pollTick(); }, 20000);
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
       window.addEventListener('load', function () {
